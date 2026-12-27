@@ -42,6 +42,8 @@ Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al p
 
 Solo se publican titular, medio, fecha y enlace. La descripción que manda el medio se usa para clasificar y no se guarda. «Afecta a» sale de una tabla de palabras clave que está al principio del script: es orientativo.
 
+En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda el archivo en `main` si cambia y publica la página. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
+
 ### Condiciones de uso de cada medio
 
 | Medio | Condiciones | Estado |
@@ -57,15 +59,13 @@ El País y Cinco Días rechazan las visitas automáticas (error 403), así que s
 ### Pendiente
 
 - Reserva Federal y BCE: fuera de `fuentes.json` por ahora porque sus canales llegan en inglés.
-- Ejecución cada 30 minutos: `.github/workflows/noticias.yml` solo se lanza a mano (`workflow_dispatch`).
-- Publicación: si GitHub Pages publica desde la rama, los commits del workflow no la relanzan; los titulares se verán con el siguiente commit hecho a mano.
 
 ## Cómo se hace un cambio
 
 1. Se prepara y se prueba en local.
 2. El propietario revisa el diff y da el visto bueno.
-3. Se sube directamente a `main`. Ramas y pull requests, solo si el propietario los pide.
+3. Se trae lo último (`git pull --rebase`, porque las noticias se guardan solas) y se sube directamente a `main`. Ramas y pull requests, solo si el propietario los pide.
 
-Para deshacer el último cambio: `git revert HEAD` y `git push`.
+Para deshacer un cambio: `git revert <commit>` y `git push`. El último commit puede ser de las noticias automáticas: míralo antes con `git log`.
 
 Las carteras y alarmas que cada persona guarda se quedan en su navegador; no van al repositorio.
