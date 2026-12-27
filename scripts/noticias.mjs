@@ -6,12 +6,14 @@
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {motivo, resumen} from './registro.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const IDIOMAS = [['es', DATOS], ['en', DATOS + '/en']];
 const DIAS = 7;
 const MAX_POR_FUENTE = 10; // para que un medio muy activo no tape a los demás
 const ESPERA_MS = 20000;
+const lineas = []; // resumen final, una por canal
 
 // Palabras clave por bloque de la cartera, en minúsculas y sin tildes.
 // Se buscan como palabras completas; un * al final admite cualquier terminación.
@@ -105,8 +107,8 @@ async function actualiza(idioma, carpeta, ahora) {
   let bien = 0;
   resultados.forEach((r, i) => {
     const nombre = fuentes[i].fuente + ' (' + fuentes[i].canal + ')';
-    if (r.status === 'fulfilled') { bien++; di('bien   ' + nombre + ': ' + r.value.length + ' de los últimos ' + DIAS + ' días encajan en algún bloque'); nuevas.push(...r.value); }
-    else di('FALLO  ' + nombre + ': ' + (r.reason.cause?.code || r.reason.message));
+    if (r.status === 'fulfilled') { bien++; nuevas.push(...r.value); }
+    lineas.push({fuente: '[' + idioma + '] ' + nombre, fallo: r.status === 'rejected', detalle: r.status === 'fulfilled' ? r.value.length + ' de los últimos ' + DIAS + ' días encajan en algún bloque' : motivo(r.reason)});
   });
   if (!bien) { di('No ha respondido ningún canal: se deja el archivo como estaba.'); return 0; }
 
@@ -139,5 +141,6 @@ async function actualiza(idioma, carpeta, ahora) {
 const ahora = new Date();
 let respuestas = 0;
 for (const [idioma, carpeta] of IDIOMAS) respuestas += await actualiza(idioma, carpeta, ahora);
+await resumen('Noticias', lineas);
 // Un idioma sin canales no impide guardar el otro; solo es un error si no responde ninguno.
-if (!respuestas) process.exit(1);
+if (!respuestas) process.exitCode = 1;

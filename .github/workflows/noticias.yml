@@ -20,6 +20,8 @@ jobs:
       contents: write # para guardar titulares y datos
     concurrency:
       group: noticias
+    env:
+      RESUMEN: resumen.txt # cada lectura añade aquí una línea por fuente
     outputs:
       cambio: ${{ steps.guardar.outputs.cambio }}
     steps:
@@ -49,6 +51,12 @@ jobs:
           fi
           git push origin HEAD:main
           echo "cambio=si" >> "$GITHUB_OUTPUT"
+      - name: Resumen por fuente
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f "$RESUMEN" ] || exit 0
+          cat "$RESUMEN"
+          { echo '```'; cat "$RESUMEN"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   # Publica la última versión de main: tras un push, si hay noticias o datos nuevos o al lanzarlo a mano.
   publicar:

@@ -58,7 +58,7 @@ Cada dato de `mercado.json` lleva `fuente`, `url`, `fecha` y `modo`. La página 
 | Brent | automático | EIA, precio al contado; se publica una vez por semana |
 | S&P 500, Nasdaq, oro y mediana de objetivos | manual | la que indique cada dato |
 
-`node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada día a las 5:22 UTC y también al lanzarlo a mano. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
+`node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada día a las 5:22 UTC y también al lanzarlo a mano. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución con la causa. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
 
 Para cambiar un dato manual, edita `valor`, `fecha` y, si hace falta, `fuente` y `url` en los dos archivos.
 
@@ -82,7 +82,7 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 
 Los titulares no se traducen: en español salen de prensa económica y en inglés, de organismos oficiales. Solo se publican titular, medio, fecha y enlace. La descripción que manda el medio se usa para clasificar y no se guarda. «Afecta a» sale de una tabla de palabras clave que está al principio del script: es orientativo.
 
-En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda en `main` los titulares (y los datos de mercado, una vez al día) si cambian y publica la página. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
+En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda en `main` los titulares (y los datos de mercado, una vez al día) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 
 ### Condiciones de uso de cada medio
 
