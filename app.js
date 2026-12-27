@@ -503,16 +503,17 @@ dash.draw('c-bloques', (el) => {
 });
 
 dash.draw('noticias', (el) => {
-  const d = listo(el, ['noticias']); if (!d) return;
+  const d = listo(el, [el.dataset.source || 'noticias']); if (!d) return;
   el.replaceChildren();
   const rows = d[0].slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(+el.dataset.desde || 0, el.dataset.hasta ? +el.dataset.hasta : undefined);
   rows.forEach((r) => {
     const it = document.createElement('div'); it.className = 'p27-new';
     const t = document.createElement(/^https:\/\//.test(String(r.url || '')) ? 'a' : 'div'); t.className = 'p27-ev-t'; t.textContent = r.titular;
     if (t.tagName === 'A') { t.href = r.url; t.target = '_blank'; t.rel = 'noopener noreferrer'; }
-    const p = document.createElement('div'); p.textContent = r.por_que;
     const m = document.createElement('div'); m.className = 'p27-k'; m.textContent = F.date(r.fecha) + ' · ' + r.fuente + ' · Afecta a: ' + r.afecta;
-    it.append(t, p, m); el.append(it);
+    it.append(t);
+    if (r.por_que) { const p = document.createElement('div'); p.textContent = r.por_que; it.append(p); }
+    it.append(m); el.append(it);
   });
 });
 dash.draw('noticias-fecha', (el) => {

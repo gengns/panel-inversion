@@ -1,7 +1,7 @@
 // Motor mínimo: carga los datos de la carpeta data/, guarda carteras y alarmas
 // en este navegador y redibuja la página. No hace falta tocarlo para cambiar datos o textos.
 (function () {
-  var DATOS = ["ano2026", "bancos", "cadena", "calendario", "demografia", "emergentes", "empleo", "expertos", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "supuestos", "tendencias"];
+  var DATOS = ["analisis", "ano2026", "bancos", "cadena", "calendario", "demografia", "emergentes", "empleo", "expertos", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "supuestos", "tendencias"];
   var datos = {}, calcs = {}, draws = {}, cache = {}, hechos = new Map();
   var CLAVE = 'panel-inversion:';
   function leeGuardado(col) {
