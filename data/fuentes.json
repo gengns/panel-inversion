@@ -1,0 +1,32 @@
+[
+ {
+  "fuente": "Expansión",
+  "canal": "https://e00-expansion.uecdn.es/rss/mercados.xml",
+  "dominio": "expansion.com"
+ },
+ {
+  "fuente": "Expansión",
+  "canal": "https://e00-expansion.uecdn.es/rss/economia.xml",
+  "dominio": "expansion.com"
+ },
+ {
+  "fuente": "Cinco Días",
+  "canal": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada",
+  "dominio": "cincodias.elpais.com"
+ },
+ {
+  "fuente": "El País",
+  "canal": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada",
+  "dominio": "elpais.com"
+ },
+ {
+  "fuente": "El Mundo",
+  "canal": "https://e00-elmundo.uecdn.es/elmundo/rss/economia.xml",
+  "dominio": "elmundo.es"
+ },
+ {
+  "fuente": "Europa Press",
+  "canal": "https://www.europapress.es/rss/rss.aspx?ch=00136",
+  "dominio": "europapress.es"
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "id": "n01",
+  "fecha": "2026-12-23",
+  "titular": "EE. UU. y China prorrogan su tregua comercial hasta el 10 de julio de 2027",
+  "por_que": "Mantiene bajos los aranceles y el suministro de tierras raras, pero la ley de chips sigue pendiente.",
+  "afecta": "Infraestructura de IA y emergentes",
+  "fuente": "AP",
+  "url": "https://www.wfsb.com/2026/12/23/us-china-agree-extend-trade-truce-6-months/?outputType=amp"
+ },
+ {
+  "id": "n02",
+  "fecha": "2026-12-23",
+  "titular": "Francia adelanta sus presidenciales al 11 y 25 de abril",
+  "por_que": "Un posible foco de tensión para la deuda y la bolsa europeas.",
+  "afecta": "Deuda pública y bolsa europea",
+  "fuente": "Elíseo",
+  "url": "https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1"
+ },
+ {
+  "id": "n03",
+  "fecha": "2026-12-19",
+  "titular": "Los ataques iraníes vuelven a reducir el paso de crudo por Ormuz",
+  "por_que": "El petróleo caro mantiene la inflación alta y a los bancos centrales subiendo tipos.",
+  "afecta": "Deuda pública y liquidez",
+  "fuente": "Iran International",
+  "url": "https://www.iranintl.com/en/202612197211"
+ },
+ {
+  "id": "n04",
+  "fecha": "2026-12-16",
+  "titular": "Allianz: 2027 será el año en que se separen ganadores y perdedores de la IA",
+  "por_que": "Ve la aportación de la IA al crecimiento reducida a la mitad y prefiere bolsa europea.",
+  "afecta": "Bolsa mundial y europea",
+  "fuente": "Allianz Research",
+  "url": "https://www.allianz.com/en/economic_research/insights/publications/specials_fmo/261216-economic-outlook-2027.html"
+ },
+ {
+  "id": "n05",
+  "fecha": "2026-12-16",
+  "titular": "Dalio: los países muy endeudados devaluarán su moneda antes que impagar",
+  "por_que": "Es el argumento a favor del oro y de no tener todo en deuda a largo plazo.",
+  "afecta": "Oro y deuda pública",
+  "fuente": "Fortune",
+  "url": "https://fortune.com/2026/12/16/ray-dalio-says-heavily-indebted-countries-like-the-u-s-wont-default-instead-theyll-devalue-their-currency-as-inflation-runs-rampant/"
+ },
+ {
+  "id": "n06",
+  "fecha": "2026-12-11",
+  "titular": "El Hang Seng cae un 13 % en 2026 con Tencent, Alibaba y BYD perdiendo cerca del 41 %",
+  "por_que": "La bolsa china barata siguió abaratándose: el descuento no garantiza la subida.",
+  "afecta": "Mercados emergentes",
+  "fuente": "Dr Wealth",
+  "url": "https://drwealth.com/the-hang-seng-fell-13-in-2026-biotech-banks-and-landlords-still-made-money/"
+ },
+ {
+  "id": "n07",
+  "fecha": "2026-12-10",
+  "titular": "El Consejo Mundial del Oro ve un rebote del 10 % al 20 % si la economía empeora",
+  "por_que": "Tras caer un 16 % en el año, el oro vuelve a funcionar como seguro.",
+  "afecta": "Oro",
+  "fuente": "World Gold Council",
+  "url": "https://www.gold.org/news-and-events/press-releases/golds-2027-outlook-upside-potential-outweighs-downside-risks"
+ },
+ {
+  "id": "n08",
+  "fecha": "2026-12-03",
+  "titular": "La IA vuelve a ser el segundo motivo de despido en EE. UU.",
+  "por_que": "20.992 despidos atribuidos a la IA en noviembre; presiona a software, consultoría y servicios.",
+  "afecta": "Sectores presionados",
+  "fuente": "CFO Dive",
+  "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/"
+ },
+ {
+  "id": "n09",
+  "fecha": "2026-11-19",
+  "titular": "La AIE prevé que el consumo eléctrico de los centros de datos se duplique hacia 2030",
+  "por_que": "Faltan turbinas, transformadores y conexiones a la red: es el cuello de botella de la IA.",
+  "afecta": "Infraestructura de IA",
+  "fuente": "S&P Global",
+  "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea"
+ },
+ {
+  "id": "n10",
+  "fecha": "2026-11-15",
+  "titular": "La mitad de las recomendaciones de ChatGPT y Gemini cae en solo diez valores",
+  "por_que": "Si muchos siguen la misma respuesta, las subidas y las caídas se amplifican.",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Crypto Briefing",
+  "url": "https://cryptobriefing.com/chatgpt-gemini-stock-picks-concentrated-10-stocks/"
+ }
+]

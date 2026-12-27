@@ -1,92 +1,344 @@
 [
  {
-  "id": "n01",
-  "fecha": "2026-12-23",
-  "titular": "EE. UU. y China prorrogan su tregua comercial hasta el 10 de julio de 2027",
-  "por_que": "Mantiene bajos los aranceles y el suministro de tierras raras, pero la ley de chips sigue pendiente.",
-  "afecta": "Infraestructura de IA y emergentes",
-  "fuente": "AP",
-  "url": "https://www.wfsb.com/2026/12/23/us-china-agree-extend-trade-truce-6-months/?outputType=amp"
+  "id": "n2a61182d96",
+  "fecha": "2026-12-27",
+  "titular": "De una fábrica en China a su árbol de Navidad: así opera la ruta del papel asiático que tiene en jaque a la industria española",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/26/6b197555fdddff39488b4590.html"
  },
  {
-  "id": "n02",
-  "fecha": "2026-12-23",
-  "titular": "Francia adelanta sus presidenciales al 11 y 25 de abril",
-  "por_que": "Un posible foco de tensión para la deuda y la bolsa europeas.",
-  "afecta": "Deuda pública y bolsa europea",
-  "fuente": "Elíseo",
-  "url": "https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1"
+  "id": "n4b474f994f",
+  "fecha": "2026-12-27",
+  "titular": "Desde la Inteligencia Artificial, que se tira a la piscina (y al Mar del Norte), hasta el 'libertario' Milei que mete a Argentina en el 'rescate permanente'",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/27/6b2bf984fc6c83e9658b4587.html"
  },
  {
-  "id": "n03",
-  "fecha": "2026-12-19",
-  "titular": "Los ataques iraníes vuelven a reducir el paso de crudo por Ormuz",
-  "por_que": "El petróleo caro mantiene la inflación alta y a los bancos centrales subiendo tipos.",
-  "afecta": "Deuda pública y liquidez",
-  "fuente": "Iran International",
-  "url": "https://www.iranintl.com/en/202612197211"
+  "id": "n62cb0ab721",
+  "fecha": "2026-12-27",
+  "titular": "Hernández de Cos, el 'milagro español' del año al que quería tentar Feijóo y ha logrado el BCE: \"No aceptaré instrucciones\"",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/27/6b2bed9fe9cf4adc1e8b456f.html"
  },
  {
-  "id": "n04",
-  "fecha": "2026-12-16",
-  "titular": "Allianz: 2027 será el año en que se separen ganadores y perdedores de la IA",
-  "por_que": "Ve la aportación de la IA al crecimiento reducida a la mitad y prefiere bolsa europea.",
-  "afecta": "Bolsa mundial y europea",
-  "fuente": "Allianz Research",
-  "url": "https://www.allianz.com/en/economic_research/insights/publications/specials_fmo/261216-economic-outlook-2027.html"
+  "id": "n99df7bf4aa",
+  "fecha": "2026-12-27",
+  "titular": "Los tres valores del Ibex que caen en Bolsa pese a la mejora de sus perspectivas de beneficios",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-27/los-tres-valores-del-ibex-que-caen-en-bolsa-pese-a-la-mejora-de-sus-perspectivas-de-beneficios.html"
  },
  {
-  "id": "n05",
-  "fecha": "2026-12-16",
-  "titular": "Dalio: los países muy endeudados devaluarán su moneda antes que impagar",
-  "por_que": "Es el argumento a favor del oro y de no tener todo en deuda a largo plazo.",
-  "afecta": "Oro y deuda pública",
-  "fuente": "Fortune",
-  "url": "https://fortune.com/2026/12/16/ray-dalio-says-heavily-indebted-countries-like-the-u-s-wont-default-instead-theyll-devalue-their-currency-as-inflation-runs-rampant/"
+  "id": "n9a2912df4e",
+  "fecha": "2026-12-27",
+  "titular": "EE UU castiga a China y Europa paga los platos rotos",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-27/ee-uu-castiga-a-china-y-europa-paga-los-platos-rotos.html"
  },
  {
-  "id": "n06",
-  "fecha": "2026-12-11",
-  "titular": "El Hang Seng cae un 13 % en 2026 con Tencent, Alibaba y BYD perdiendo cerca del 41 %",
-  "por_que": "La bolsa china barata siguió abaratándose: el descuento no garantiza la subida.",
-  "afecta": "Mercados emergentes",
-  "fuente": "Dr Wealth",
-  "url": "https://drwealth.com/the-hang-seng-fell-13-in-2026-biotech-banks-and-landlords-still-made-money/"
- },
- {
-  "id": "n07",
-  "fecha": "2026-12-10",
-  "titular": "El Consejo Mundial del Oro ve un rebote del 10 % al 20 % si la economía empeora",
-  "por_que": "Tras caer un 16 % en el año, el oro vuelve a funcionar como seguro.",
-  "afecta": "Oro",
-  "fuente": "World Gold Council",
-  "url": "https://www.gold.org/news-and-events/press-releases/golds-2027-outlook-upside-potential-outweighs-downside-risks"
- },
- {
-  "id": "n08",
-  "fecha": "2026-12-03",
-  "titular": "La IA vuelve a ser el segundo motivo de despido en EE. UU.",
-  "por_que": "20.992 despidos atribuidos a la IA en noviembre; presiona a software, consultoría y servicios.",
-  "afecta": "Sectores presionados",
-  "fuente": "CFO Dive",
-  "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/"
- },
- {
-  "id": "n09",
-  "fecha": "2026-11-19",
-  "titular": "La AIE prevé que el consumo eléctrico de los centros de datos se duplique hacia 2030",
-  "por_que": "Faltan turbinas, transformadores y conexiones a la red: es el cuello de botella de la IA.",
+  "id": "nabea4ee081",
+  "fecha": "2026-12-27",
+  "titular": "EE UU estrecha el control sobre el puñado de fabricantes de chips que cambiará el mundo",
+  "por_que": "",
   "afecta": "Infraestructura de IA",
-  "fuente": "S&P Global",
-  "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea"
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-27/ee-uu-estrecha-el-control-sobre-el-punado-de-fabricantes-de-chips-que-cambiara-el-mundo.html"
  },
  {
-  "id": "n10",
-  "fecha": "2026-11-15",
-  "titular": "La mitad de las recomendaciones de ChatGPT y Gemini cae en solo diez valores",
-  "por_que": "Si muchos siguen la misma respuesta, las subidas y las caídas se amplifican.",
+  "id": "nd0c0582ff7",
+  "fecha": "2026-12-27",
+  "titular": "NVIDIA Shield TV 2: todo lo que sabemos del esperado regreso del reproductor",
+  "por_que": "",
   "afecta": "Infraestructura de IA",
-  "fuente": "Crypto Briefing",
-  "url": "https://cryptobriefing.com/chatgpt-gemini-stock-picks-concentrated-10-stocks/"
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/smartlife/gadgets/2026-12-27/nvidia-shield-tv-2-todo-lo-que-sabemos-del-esperado-regreso-del-reproductor.html"
+ },
+ {
+  "id": "nf70201927b",
+  "fecha": "2026-12-27",
+  "titular": "Los grandes almacenes BHV de París cierran tras 170 años y dejan 650 empleos en el aire",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/27/6b3101d5e9cf4a23348b4576.html"
+ },
+ {
+  "id": "n04a565f242",
+  "fecha": "2026-12-26",
+  "titular": "¿Qué sube y qué baja en 2027? La inflación se modera, pero la vivienda seguirá encareciéndose",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-26/que-sube-y-que-baja-en-2027-la-inflacion-se-modera-pero-la-vivienda-seguira-encareciendose.html"
+ },
+ {
+  "id": "n383c4b0058",
+  "fecha": "2026-12-26",
+  "titular": "Mecenas de la IA, asesor de Trump y promotor de ‘chatbots’ pornográficos: ¿Quién es Marc Andreessen?",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-26/mecenas-de-la-ia-asesor-de-trump-y-promotor-de-chatbots-pornograficos-quien-es-marc-andreessen.html"
+ },
+ {
+  "id": "n8256794eae",
+  "fecha": "2026-12-26",
+  "titular": "Luz al final del chip",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2026/12/26/luz-final-chip.html"
+ },
+ {
+  "id": "nc0fe6f4692",
+  "fecha": "2026-12-26",
+  "titular": "Así será la economía mundial en 2027, el año de la verdad para la inteligencia artificial",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/negocios/2026-12-26/asi-sera-la-economia-mundial-en-2027-el-ano-de-la-verdad-para-la-inteligencia-artificial.html"
+ },
+ {
+  "id": "nd3f0a8d50f",
+  "fecha": "2026-12-26",
+  "titular": "Cifras con letras: algunos de los mejores libros de economía de 2026",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/negocios/2026-12-26/cifras-con-letras-algunos-de-los-mejores-libros-de-economia-de-2026.html"
+ },
+ {
+  "id": "nddbe305aa1",
+  "fecha": "2026-12-26",
+  "titular": "La banca renuncia al mandato de competitividad del BCE",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/empresas/banca/2026/12/26/banca-renuncia-mandato-competitividad-bce.html"
+ },
+ {
+  "id": "nb30ac610fa",
+  "fecha": "2026-12-25",
+  "titular": "Trump asegura que firmará la ley para restringir la exportación de chips avanzados de IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/internacional/noticia-trump-asegura-firmara-ley-restringir-exportacion-chips-avanzados-ia-20261225065818.html"
+ },
+ {
+  "id": "ne757002b05",
+  "fecha": "2026-12-25",
+  "titular": "Siete 'startups' españolas que no dependen de la IA para dejar huella",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/25/6b2babe621efa0856b8b458a.html"
+ },
+ {
+  "id": "n1918170d8a",
+  "fecha": "2026-12-24",
+  "titular": "Sumar exige a la Audiencia que le entregue la información sobre los beneficios de la banca por la facilidad de depósito",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/companias/2026-12-24/sumar-exige-a-la-audiencia-que-le-entregue-la-informacion-sobre-los-beneficios-de-la-banca-por-la-facilidad-de-deposito.html"
+ },
+ {
+  "id": "n2144840db4",
+  "fecha": "2026-12-24",
+  "titular": "Un 2027 volátil: Kutxabank alerta del riesgo de crédito y liquidez en la IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Bolsa europea",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-24/un-2027-volatil-kutxabank-alerta-del-riesgo-de-credito-y-liquidez-en-la-ia.html"
+ },
+ {
+  "id": "n2af49aa274",
+  "fecha": "2026-12-24",
+  "titular": "Singapur dice que Megaspeed será imputada tras las denuncias de desvío de chips de Nvidia",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/24/6b2d29fdfc6c8393658b456d.html"
+ },
+ {
+  "id": "n2b9ed05cbf",
+  "fecha": "2026-12-24",
+  "titular": "El Ibex 35 prolonga el 'rally navideño' y despide la semana por encima de 19.500 puntos",
+  "por_que": "",
+  "afecta": "Emergentes y Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-anota-subida-035-sesion-consolida-encima-19500-puntos-20261224143058.html"
+ },
+ {
+  "id": "n51b93e29ff",
+  "fecha": "2026-12-24",
+  "titular": "Balance monetario 2026: entre la euforia tecnológica y la cautela de los bancos centrales",
+  "por_que": "",
+  "afecta": "Infraestructura de IA, Deuda pública y Liquidez",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-24/balance-monetario-2026-entre-la-euforia-tecnologica-y-la-cautela-de-los-bancos-centrales.html"
+ },
+ {
+  "id": "n5f70925b96",
+  "fecha": "2026-12-24",
+  "titular": "Un año económico resumido en portadas",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/aniversario/48-a/2026-12-24/un-ano-economico-resumido-en-portadas.html"
+ },
+ {
+  "id": "n658041991d",
+  "fecha": "2026-12-24",
+  "titular": "Sam Altman, CEO de OpenAI, pide a Washington crear una agencia que vele por la seguridad de la IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/24/6b2d2fe5fc6c834a598b4593.html"
+ },
+ {
+  "id": "n84c85baeb8",
+  "fecha": "2026-12-24",
+  "titular": "Trump asegura que promulgará la ley de chips a pesar de la oposición de China",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/24/6b2d66a7e9cf4a4e218b4594.html"
+ },
+ {
+  "id": "n9ed8f6a0e3",
+  "fecha": "2026-12-24",
+  "titular": "China confirma la prórroga de seis meses de la tregua comercial con Estados Unidos",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/24/6b2cb955e4d4d8093b8b4573.html"
+ },
+ {
+  "id": "nc45a91a7bb",
+  "fecha": "2026-12-24",
+  "titular": "Países Bajos prohíbe a Meta vender sus gafas inteligentes en el país",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/noticia-paises-bajos-prohibe-meta-vender-gafas-inteligentes-pais-20261224162120.html"
+ },
+ {
+  "id": "ne6deca3d59",
+  "fecha": "2026-12-24",
+  "titular": "Cuáles son los valores 'más españoles' de la Bolsa que baten a las multinacionales del Ibex",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2026/12/24/son-valores-espanoles-bolsa-baten-multinacionales-ibex.html"
+ },
+ {
+  "id": "nec3a6cfab5",
+  "fecha": "2026-12-24",
+  "titular": "El PP afronta la liquidación de Sareb, su propia creación, asumiendo 27.800 millones de deuda pública",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/companias/2026-12-24/el-pp-afronta-la-liquidacion-de-la-sareb-su-propia-creacion-asumiendo-27800-millones-de-deuda-publica.html"
+ },
+ {
+  "id": "n09a83de493",
+  "fecha": "2026-12-23",
+  "titular": "Trump analiza si firmará los controles a la exportación de chips avalados por el Congreso",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/economia/2026/12/23/trump-analiza-firmara-controles-exportacion-chips-avalados-congreso.html"
+ },
+ {
+  "id": "n1465d6b3ec",
+  "fecha": "2026-12-23",
+  "titular": "Iberdrola: el ‘blue chip’ español que más brilla en Europa",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2026/12/23/iberdrola-blue-chip-espanol-brilla-europa.html"
+ },
+ {
+  "id": "n266c8fab09",
+  "fecha": "2026-12-23",
+  "titular": "La regulación de EEUU amenaza en Bolsa a los chips europeos",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2026/12/23/regulacion-eeuu-amenaza-bolsa-chips-europeos.html"
+ },
+ {
+  "id": "n2f4399bf12",
+  "fecha": "2026-12-23",
+  "titular": "Nervios ante el choque legislativo por los chips",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/opinion/2026/12/23/nervios-choque-legislativo-chips.html"
+ },
+ {
+  "id": "n3330c8fa66",
+  "fecha": "2026-12-23",
+  "titular": "Ganadores y perdedores en el mercado bursátil de 2026",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/economia/financial-times/2026/12/23/ganadores-perdedores-mercado-bursatil-2026.html"
+ },
+ {
+  "id": "n4b38e8f5f8",
+  "fecha": "2026-12-23",
+  "titular": "Las divisas latinoamericanas con mejores perspectivas para 2027",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Liquidez",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2026/12/23/divisas-latinoamericanas-mejores-perspectivas-2027.html"
+ },
+ {
+  "id": "n5c3fcfeca2",
+  "fecha": "2026-12-23",
+  "titular": "Los robots estadounidenses superarán a los chinos en 2027",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-23/los-robots-estadounidenses-superaran-a-los-chinos-en-2027.html"
+ },
+ {
+  "id": "n7dee8f1389",
+  "fecha": "2026-12-23",
+  "titular": "La inflación industrial se modera al 19,6% en noviembre por el abaratamiento del refino de petróleo",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/economia/2026/12/23/inflacion-industrial-modera-19-6-noviembre-abaratamiento-refino-petroleo.html"
+ },
+ {
+  "id": "n997a4da1af",
+  "fecha": "2026-12-23",
+  "titular": "Euríbor hoy, miércoles 23 de diciembre: recupera la tendencia al alza",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/23/6b2a5f42e9cf4abc6b8b4585.html"
+ },
+ {
+  "id": "n284a0c9eb1",
+  "fecha": "2026-12-21",
+  "titular": "¿Cuál es el mejor banco del mundo en 2026? ‘The Banker’ elige a Banco Santander",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-21/cual-es-el-mejor-banco-del-mundo-en-2026-the-banker-elige-a-banco-santander.html"
  }
 ]
