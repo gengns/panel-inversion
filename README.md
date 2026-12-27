@@ -1,5 +1,7 @@
 # Dónde invertir según tu plazo
 
+Página pública: <https://gengns.github.io/panel-inversion/>
+
 Herramienta para comparar cómo quedaría un reparto de dinero a 1–10 años en cinco escenarios, con calendario, noticias y análisis de fondo.
 
 **No es asesoramiento financiero.** Las plantillas y las rentabilidades de los escenarios son supuestos inventados para comparar historias, no previsiones. Los datos de mercado son una foto del 23–27 de diciembre de 2026 y no se actualizan solos.
