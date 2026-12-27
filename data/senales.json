@@ -1,0 +1,58 @@
+[
+ {
+  "id": "s1",
+  "senal": "Gasto de las grandes tecnológicas",
+  "hoy": "Más de 1 billón de dólares previsto para 2027",
+  "mirar": "Si alguna recorta su cifra en los resultados de enero y febrero",
+  "por_que": "Toda la cadena, de la energía a los actuadores, vive de ese gasto."
+ },
+ {
+  "id": "s2",
+  "senal": "Bono de EE. UU. a 10 años",
+  "hoy": "5,02 %",
+  "mirar": "Subidas sostenidas",
+  "por_que": "Cuanto más paga la deuda segura, menos se paga por beneficios lejanos."
+ },
+ {
+  "id": "s3",
+  "senal": "Crédito de empresas con peor calificación",
+  "hoy": "Allianz prevé que su diferencial suba a 400 puntos básicos en 2027",
+  "mirar": "Un ensanchamiento rápido",
+  "por_que": "Muchos centros de datos se financian con deuda; si se encarece, se frenan."
+ },
+ {
+  "id": "s4",
+  "senal": "Concentración de beneficios",
+  "hoy": "Nvidia y Micron, casi la mitad del crecimiento esperado",
+  "mirar": "Un tropiezo en sus resultados",
+  "por_que": "El índice entero depende de dos compañías."
+ },
+ {
+  "id": "s5",
+  "senal": "Recomendaciones repetidas",
+  "hoy": "La mitad de las recomendaciones de los chatbots cae en 10 valores",
+  "mirar": "Que todo el mundo cite los mismos nombres",
+  "por_que": "Cuando ya han comprado todos, quedan pocos compradores nuevos y muchas ventas posibles."
+ },
+ {
+  "id": "s6",
+  "senal": "Tierras raras",
+  "hoy": "Tregua hasta el 10 de julio de 2027; ley de chips pendiente",
+  "mirar": "Nuevos controles chinos a la exportación",
+  "por_que": "Sin imanes no hay motores ni actuadores."
+ },
+ {
+  "id": "s7",
+  "senal": "Petróleo y estrecho de Ormuz",
+  "hoy": "Brent a 90,65 dólares",
+  "mirar": "Vuelta por encima de 100",
+  "por_que": "Reaviva la inflación y obliga a subir tipos."
+ },
+ {
+  "id": "s8",
+  "senal": "Correcciones del Nasdaq",
+  "hoy": "Tres en 2026",
+  "mirar": "Que las caídas dejen de recuperarse",
+  "por_que": "Hasta ahora cada caída se ha comprado; el día que no, cambia el régimen."
+ }
+]

@@ -1,0 +1,11 @@
+# Publica la página en GitLab Pages. En GitHub no hace falta: se activa en Settings > Pages.
+pages:
+  stage: deploy
+  script:
+    - mkdir public
+    - cp -r index.html app.js motor.js base.css estilo.css data vendor public/
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

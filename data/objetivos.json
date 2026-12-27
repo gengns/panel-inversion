@@ -1,0 +1,67 @@
+[
+ {
+  "id": "o1",
+  "casa": "JPMorgan",
+  "objetivo": 7700
+ },
+ {
+  "id": "o2",
+  "casa": "Bank of America",
+  "objetivo": 7800
+ },
+ {
+  "id": "o3",
+  "casa": "UBS Global Wealth",
+  "objetivo": 8200
+ },
+ {
+  "id": "o4",
+  "casa": "Wells Fargo",
+  "objetivo": 8200
+ },
+ {
+  "id": "o5",
+  "casa": "Jefferies",
+  "objetivo": 8200
+ },
+ {
+  "id": "o6",
+  "casa": "Citi",
+  "objetivo": 8300
+ },
+ {
+  "id": "o7",
+  "casa": "Société Générale",
+  "objetivo": 8500
+ },
+ {
+  "id": "o8",
+  "casa": "HSBC",
+  "objetivo": 8500
+ },
+ {
+  "id": "o9",
+  "casa": "Goldman Sachs",
+  "objetivo": 8700
+ },
+ {
+  "id": "o10",
+  "casa": "Morgan Stanley",
+  "objetivo": 8700
+ },
+ {
+  "id": "o11",
+  "casa": "Barclays",
+  "objetivo": 8700
+ },
+ {
+  "id": "o12",
+  "casa": "UBS Research",
+  "objetivo": 8900
+ },
+ {
+  "id": "o13",
+  "casa": "Deutsche Bank",
+  "objetivo": 9000
+ }
+]

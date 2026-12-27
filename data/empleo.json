@@ -1,0 +1,79 @@
+[
+ {
+  "id": "ia_2025",
+  "indicador": "Despidos atribuidos a la IA, enero–noviembre de 2025",
+  "valor": 54694,
+  "unidad": "empleos",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "ia_2026",
+  "indicador": "Despidos atribuidos a la IA, enero–noviembre de 2026",
+  "valor": 142393,
+  "unidad": "empleos",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "total_2026",
+  "indicador": "Despidos anunciados en total, enero–noviembre de 2026",
+  "valor": 692510,
+  "unidad": "empleos",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "ia_nov",
+  "indicador": "Despidos atribuidos a la IA en noviembre de 2026",
+  "valor": 20992,
+  "unidad": "empleos",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "total_nov",
+  "indicador": "Despidos anunciados en noviembre de 2026",
+  "valor": 75321,
+  "unidad": "empleos",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "joven_expuesto",
+  "indicador": "Empleo de 22 a 25 años en las profesiones más expuestas a la IA",
+  "valor": -11,
+  "unidad": "% desde nov 2022 hasta jun 2026",
+  "fuente": "Stanford Digital Economy Lab con datos de ADP"
+ },
+ {
+  "id": "joven_no_expuesto",
+  "indicador": "Empleo de 22 a 25 años en las profesiones menos expuestas",
+  "valor": 10,
+  "unidad": "% desde nov 2022 hasta jun 2026",
+  "fuente": "Stanford Digital Economy Lab con datos de ADP"
+ },
+ {
+  "id": "paro_grad",
+  "indicador": "Paro de recién titulados en EE. UU.",
+  "valor": 5.7,
+  "unidad": "%, junio de 2026",
+  "fuente": "Reserva Federal de Nueva York"
+ },
+ {
+  "id": "paro_total",
+  "indicador": "Paro general en EE. UU.",
+  "valor": 4.1,
+  "unidad": "%, junio de 2026",
+  "fuente": "Reserva Federal de Nueva York"
+ },
+ {
+  "id": "wef_nuevos",
+  "indicador": "Empleos nuevos previstos en el mundo",
+  "valor": 170,
+  "unidad": "millones",
+  "fuente": "Foro Económico Mundial"
+ },
+ {
+  "id": "wef_perdidos",
+  "indicador": "Empleos desplazados previstos en el mundo",
+  "valor": 92,
+  "unidad": "millones",
+  "fuente": "Foro Económico Mundial"
+ }
+]

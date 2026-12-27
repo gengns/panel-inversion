@@ -1,0 +1,62 @@
+[
+ {
+  "id": "t1",
+  "tendencia": "Gasto en centros de datos de IA",
+  "dato": "Más de 1 billón de dólares previsto en 2027",
+  "lectura": "Sostiene a chips, energía y refrigeración; el riesgo es que los ingresos de la IA no lo justifiquen."
+ },
+ {
+  "id": "t2",
+  "tendencia": "Tipos de interés al alza",
+  "dato": "Fed, BCE y Banco de Japón subieron en diciembre",
+  "lectura": "La liquidez y la deuda corta vuelven a pagar; presiona a las valoraciones más altas."
+ },
+ {
+  "id": "t3",
+  "tendencia": "Deuda pública cara",
+  "dato": "Bono de EE. UU. a 10 años por encima del 5 %; deuda federal de más de 40 billones de dólares",
+  "lectura": "Es el argumento central de Dalio a favor del oro y de diversificar divisas."
+ },
+ {
+  "id": "t4",
+  "tendencia": "Energía y estrecho de Ormuz",
+  "dato": "Brent en torno a 90 dólares; el crudo por Ormuz cayó a cerca del 60 % del nivel previo a la guerra",
+  "lectura": "Mantiene la inflación alta en Europa y condiciona al BCE."
+ },
+ {
+  "id": "t5",
+  "tendencia": "Corrección de la IA en bolsa",
+  "dato": "Tercera corrección del Nasdaq en 2026, con cerca de un 18 % de caída desde octubre",
+  "lectura": "El mercado ya separa ganadores de perdedores; la concentración en pocos valores sigue."
+ },
+ {
+  "id": "t6",
+  "tendencia": "IA y empleo de oficina",
+  "dato": "La IA es ya el segundo motivo de despido más citado en EE. UU.",
+  "lectura": "Afecta sobre todo a perfiles júnior de software, soporte y administración."
+ },
+ {
+  "id": "t7",
+  "tendencia": "Ciberataques con IA",
+  "dato": "Decenas de empresas y organismos con redes caídas a finales de 2026",
+  "lectura": "Más gasto en ciberseguridad y riesgo de frenazo regulatorio a la IA."
+ },
+ {
+  "id": "t8",
+  "tendencia": "EE. UU. y China",
+  "dato": "Tregua comercial prorrogada hasta el 10 de julio de 2027",
+  "lectura": "La ley de chips sigue pendiente de firma y Pekín estudia responder con tierras raras."
+ },
+ {
+  "id": "t9",
+  "tendencia": "Oro",
+  "dato": "Bajó un 16 % hasta noviembre tras marcar récord en enero",
+  "lectura": "Los bancos centrales siguen comprando; funciona como seguro si la economía empeora."
+ },
+ {
+  "id": "t10",
+  "tendencia": "Envejecimiento",
+  "dato": "Los mayores de 65 años pasarán del 10 % al 24 % de la población mundial en 2100",
+  "lectura": "Menos mano de obra en China y Europa; más en India y África; empuja la automatización."
+ }
+]

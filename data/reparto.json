@@ -1,0 +1,170 @@
+[
+ {
+  "id": "defensivo-liquidez",
+  "perfil": "Defensivo",
+  "bloque": "Liquidez y Letras del Tesoro",
+  "pct": 30,
+  "euros": 15000,
+  "razon": "Paga en torno al 3 % a un año sin riesgo de bolsa; es la reserva para comprar si hay caídas."
+ },
+ {
+  "id": "defensivo-bonos",
+  "perfil": "Defensivo",
+  "bloque": "Deuda pública europea a medio plazo",
+  "pct": 25,
+  "euros": 12500,
+  "razon": "El bono alemán a 10 años ronda el 3,2 %; gana valor si llega una recesión y bajan los tipos."
+ },
+ {
+  "id": "defensivo-global",
+  "perfil": "Defensivo",
+  "bloque": "Bolsa mundial diversificada",
+  "pct": 15,
+  "euros": 7500,
+  "razon": "Participa de las subidas sin depender de unos pocos valores."
+ },
+ {
+  "id": "defensivo-ia",
+  "perfil": "Defensivo",
+  "bloque": "Infraestructura de IA: chips, energía y refrigeración",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "Donde va el gasto de más de un billón de dólares; también lo más volátil."
+ },
+ {
+  "id": "defensivo-emergentes",
+  "perfil": "Defensivo",
+  "bloque": "Mercados emergentes",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "Cotizan con fuerte descuento y el FMI les da el mayor crecimiento."
+ },
+ {
+  "id": "defensivo-oro",
+  "perfil": "Defensivo",
+  "bloque": "Oro",
+  "pct": 12,
+  "euros": 6000,
+  "razon": "Seguro frente a deuda, inflación y geopolítica."
+ },
+ {
+  "id": "defensivo-europa",
+  "perfil": "Defensivo",
+  "bloque": "Bolsa europea y sectores poco expuestos a la IA",
+  "pct": 8,
+  "euros": 4000,
+  "razon": "Menos dependencia del ciclo de la IA, según Allianz."
+ },
+ {
+  "id": "equilibrado-liquidez",
+  "perfil": "Equilibrado",
+  "bloque": "Liquidez y Letras del Tesoro",
+  "pct": 15,
+  "euros": 7500,
+  "razon": "Paga en torno al 3 % a un año sin riesgo de bolsa; es la reserva para comprar si hay caídas."
+ },
+ {
+  "id": "equilibrado-bonos",
+  "perfil": "Equilibrado",
+  "bloque": "Deuda pública europea a medio plazo",
+  "pct": 15,
+  "euros": 7500,
+  "razon": "El bono alemán a 10 años ronda el 3,2 %; gana valor si llega una recesión y bajan los tipos."
+ },
+ {
+  "id": "equilibrado-global",
+  "perfil": "Equilibrado",
+  "bloque": "Bolsa mundial diversificada",
+  "pct": 25,
+  "euros": 12500,
+  "razon": "Participa de las subidas sin depender de unos pocos valores."
+ },
+ {
+  "id": "equilibrado-ia",
+  "perfil": "Equilibrado",
+  "bloque": "Infraestructura de IA: chips, energía y refrigeración",
+  "pct": 12,
+  "euros": 6000,
+  "razon": "Donde va el gasto de más de un billón de dólares; también lo más volátil."
+ },
+ {
+  "id": "equilibrado-emergentes",
+  "perfil": "Equilibrado",
+  "bloque": "Mercados emergentes",
+  "pct": 12,
+  "euros": 6000,
+  "razon": "Cotizan con fuerte descuento y el FMI les da el mayor crecimiento."
+ },
+ {
+  "id": "equilibrado-oro",
+  "perfil": "Equilibrado",
+  "bloque": "Oro",
+  "pct": 8,
+  "euros": 4000,
+  "razon": "Seguro frente a deuda, inflación y geopolítica."
+ },
+ {
+  "id": "equilibrado-europa",
+  "perfil": "Equilibrado",
+  "bloque": "Bolsa europea y sectores poco expuestos a la IA",
+  "pct": 13,
+  "euros": 6500,
+  "razon": "Menos dependencia del ciclo de la IA, según Allianz."
+ },
+ {
+  "id": "crecimiento-liquidez",
+  "perfil": "Crecimiento",
+  "bloque": "Liquidez y Letras del Tesoro",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "Paga en torno al 3 % a un año sin riesgo de bolsa; es la reserva para comprar si hay caídas."
+ },
+ {
+  "id": "crecimiento-bonos",
+  "perfil": "Crecimiento",
+  "bloque": "Deuda pública europea a medio plazo",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "El bono alemán a 10 años ronda el 3,2 %; gana valor si llega una recesión y bajan los tipos."
+ },
+ {
+  "id": "crecimiento-global",
+  "perfil": "Crecimiento",
+  "bloque": "Bolsa mundial diversificada",
+  "pct": 30,
+  "euros": 15000,
+  "razon": "Participa de las subidas sin depender de unos pocos valores."
+ },
+ {
+  "id": "crecimiento-ia",
+  "perfil": "Crecimiento",
+  "bloque": "Infraestructura de IA: chips, energía y refrigeración",
+  "pct": 25,
+  "euros": 12500,
+  "razon": "Donde va el gasto de más de un billón de dólares; también lo más volátil."
+ },
+ {
+  "id": "crecimiento-emergentes",
+  "perfil": "Crecimiento",
+  "bloque": "Mercados emergentes",
+  "pct": 18,
+  "euros": 9000,
+  "razon": "Cotizan con fuerte descuento y el FMI les da el mayor crecimiento."
+ },
+ {
+  "id": "crecimiento-oro",
+  "perfil": "Crecimiento",
+  "bloque": "Oro",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "Seguro frente a deuda, inflación y geopolítica."
+ },
+ {
+  "id": "crecimiento-europa",
+  "perfil": "Crecimiento",
+  "bloque": "Bolsa europea y sectores poco expuestos a la IA",
+  "pct": 12,
+  "euros": 6000,
+  "razon": "Menos dependencia del ciclo de la IA, según Allianz."
+ }
+]

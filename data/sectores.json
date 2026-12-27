@@ -1,0 +1,106 @@
+[
+ {
+  "id": "saas",
+  "sector": "Software en la nube (SaaS)",
+  "direccion": "Presionado",
+  "dato": "El índice de SaaS llegó a caer casi un 40 % en el año; los agentes de IA abaratan lo que antes se vendía por licencia.",
+  "caida": -40,
+  "periodo": "en 2026, a 9 de abril"
+ },
+ {
+  "id": "servicenow",
+  "sector": "ServiceNow",
+  "direccion": "Presionado",
+  "dato": "Una de las mayores caídas entre las grandes del software.",
+  "caida": -50,
+  "periodo": "en doce meses, a febrero de 2026"
+ },
+ {
+  "id": "salesforce",
+  "sector": "Salesforce",
+  "direccion": "Presionado",
+  "dato": "Recortó casi la mitad de su plantilla de atención al cliente con agentes de IA.",
+  "caida": -42,
+  "periodo": "en doce meses, a febrero de 2026"
+ },
+ {
+  "id": "it_india",
+  "sector": "Servicios informáticos de la India (Nifty IT)",
+  "direccion": "Presionado",
+  "dato": "Peor sector indio de 2026; se estima que la IA resta entre un 2 % y un 3 % anual a los ingresos de servicios tradicionales.",
+  "caida": -25,
+  "periodo": "desde enero de 2026"
+ },
+ {
+  "id": "roberthalf",
+  "sector": "Robert Half (selección de personal)",
+  "direccion": "Presionado",
+  "dato": "Menos vacantes de oficina; el sector rebotó desde abril pero sigue lejos de sus máximos.",
+  "caida": -50,
+  "periodo": "a febrero de 2026"
+ },
+ {
+  "id": "manpower",
+  "sector": "ManpowerGroup (trabajo temporal)",
+  "direccion": "Presionado",
+  "dato": "Sin un solo año en positivo desde 2021.",
+  "caida": -30,
+  "periodo": "a febrero de 2026"
+ },
+ {
+  "id": "consultoras",
+  "sector": "Consultoras y agencias de publicidad",
+  "direccion": "Presionado",
+  "dato": "Figuran entre los valores del S&P 500 que perdieron más de un 40 % en 2026.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "legal",
+  "sector": "Servicios jurídicos y de datos",
+  "direccion": "Presionado",
+  "dato": "Thomson Reuters tocó mínimos de casi cinco años por el temor a la IA en su negocio jurídico.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "chips",
+  "sector": "Chips y memoria",
+  "direccion": "Beneficiado",
+  "dato": "Se espera que el beneficio de los fabricantes de chips emergentes crezca un 45 % en 2027 tras casi triplicarse.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "energia",
+  "sector": "Energía y redes eléctricas",
+  "direccion": "Beneficiado",
+  "dato": "GE Vernova tiene 197.000 millones de dólares en cartera de pedidos y prevé al menos 250.000 en 2027.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "refrigeracion",
+  "sector": "Refrigeración y centros de datos",
+  "direccion": "Beneficiado",
+  "dato": "Vertiv prevé ventas de 14.650 millones de dólares en 2026 y sus pedidos más que se duplicaron.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "ciber",
+  "sector": "Ciberseguridad",
+  "direccion": "Beneficiado",
+  "dato": "Los ataques con IA crecen: un modelo puntero superó 12 de 12 veces una red de prueba reforzada.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "robotica",
+  "sector": "Robótica y actuadores",
+  "direccion": "Beneficiado",
+  "dato": "Moog prevé ventas de 4.950 millones de dólares en su ejercicio 2027 y su cartera a 12 meses sube un 14 %.",
+  "caida": null,
+  "periodo": ""
+ }
+]

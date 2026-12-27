@@ -1,0 +1,272 @@
+[
+ {
+  "id": "c01",
+  "fecha": "2026-12-31",
+  "cuando": "31 dic 2026",
+  "titulo": "Cierra el año fiscal 2026",
+  "tipo": "Fiscalidad",
+  "porque": "Solo las ventas hechas hasta hoy compensan ganancias y pérdidas en la renta de 2026.",
+  "clave": "Sí",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c02",
+  "fecha": "2027-01-03",
+  "cuando": "3 ene",
+  "titulo": "Arranca el nuevo Congreso de EE. UU.",
+  "tipo": "Política y comercio",
+  "porque": "Cambia la mayoría; el estímulo fiscal que esperaba el mercado puede quedarse sin aprobar.",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c03",
+  "fecha": "2027-01-05",
+  "cuando": "En cualquier momento",
+  "titulo": "Firma o veto de la ley de chips contra China",
+  "tipo": "Política y comercio",
+  "porque": "Si Trump la firma, Pekín estudia responder restringiendo tierras raras e imanes.",
+  "clave": "Sí",
+  "fiabilidad": "Sin fecha"
+ },
+ {
+  "id": "c04",
+  "fecha": "2027-01-14",
+  "cuando": "14 ene",
+  "titulo": "Resultados de JPMorgan, Citi, Wells Fargo y Morgan Stanley",
+  "tipo": "Resultados",
+  "porque": "Abren la temporada; primera lectura del crédito y del consumidor.",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c05",
+  "fecha": "2027-01-27",
+  "cuando": "27 ene",
+  "titulo": "Decisión de la Reserva Federal",
+  "tipo": "Bancos centrales",
+  "porque": "Primera reunión tras la subida de diciembre; sus previsiones apuntan a más subidas en 2027.",
+  "clave": "Sí",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c06",
+  "fecha": "2027-01-27",
+  "cuando": "27 ene",
+  "titulo": "Resultados de ASML",
+  "tipo": "Resultados",
+  "porque": "Sus pedidos anticipan cuánta capacidad de chips se va a construir; China pesa cerca del 20 % de sus ventas.",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c07",
+  "fecha": "2027-01-29",
+  "cuando": "Finales de enero y primeros de febrero",
+  "titulo": "Resultados de Microsoft, Meta, Alphabet y Amazon",
+  "tipo": "Resultados",
+  "porque": "Dirán cuánto gastarán en centros de datos en 2027. Un recorte sería la señal más directa contra toda la cadena de la IA.",
+  "clave": "Sí",
+  "fiabilidad": "Aproximada"
+ },
+ {
+  "id": "c08",
+  "fecha": "2027-02-04",
+  "cuando": "4 feb",
+  "titulo": "Decisión del BCE",
+  "tipo": "Bancos centrales",
+  "porque": "Tras tres subidas en 2026; el mercado duda de si habrá más.",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c09",
+  "fecha": "2027-02-24",
+  "cuando": "Finales de febrero",
+  "titulo": "Resultados de Nvidia",
+  "tipo": "Resultados",
+  "porque": "Junto con Micron explica casi la mitad del crecimiento de beneficios esperado en el S&P 500.",
+  "clave": "Sí",
+  "fiabilidad": "Aproximada"
+ },
+ {
+  "id": "c10",
+  "fecha": "2027-03-05",
+  "cuando": "Primeros de marzo",
+  "titulo": "China fija su objetivo de crecimiento",
+  "tipo": "Política y comercio",
+  "porque": "Se espera en torno al 4,5 %; marcará cuánto estímulo hay para los emergentes.",
+  "clave": "No",
+  "fiabilidad": "Aproximada"
+ },
+ {
+  "id": "c11",
+  "fecha": "2027-03-17",
+  "cuando": "17 mar",
+  "titulo": "Reserva Federal, con nuevas previsiones",
+  "tipo": "Bancos centrales",
+  "porque": "Actualiza cuántas subidas ve para 2027.",
+  "clave": "Sí",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c12",
+  "fecha": "2027-03-18",
+  "cuando": "18 mar",
+  "titulo": "BCE, con nuevas previsiones",
+  "tipo": "Bancos centrales",
+  "porque": "Probablemente ya con Pablo Hernández de Cos como presidente.",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c13",
+  "fecha": "2027-04-11",
+  "cuando": "11 abr",
+  "titulo": "Elecciones presidenciales en Francia, primera vuelta",
+  "tipo": "Política y comercio",
+  "porque": "Riesgo para la deuda francesa y, por contagio, para la europea.",
+  "clave": "Sí",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c14",
+  "fecha": "2027-04-25",
+  "cuando": "25 abr",
+  "titulo": "Elecciones presidenciales en Francia, segunda vuelta",
+  "tipo": "Política y comercio",
+  "porque": "El resultado puede mover la prima de riesgo y el euro.",
+  "clave": "Sí",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c15",
+  "fecha": "2027-04-28",
+  "cuando": "28 abr",
+  "titulo": "Decisión de la Reserva Federal",
+  "tipo": "Bancos centrales",
+  "porque": "Coincide con los resultados del primer trimestre de las tecnológicas.",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c16",
+  "fecha": "2027-04-29",
+  "cuando": "29 abr",
+  "titulo": "Decisión del BCE",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c17",
+  "fecha": "2027-05-01",
+  "cuando": "Abril a junio",
+  "titulo": "Campaña de la renta de 2026 en España",
+  "tipo": "Fiscalidad",
+  "porque": "Aquí se liquidan las ganancias y pérdidas de las ventas de 2026.",
+  "clave": "No",
+  "fiabilidad": "Aproximada"
+ },
+ {
+  "id": "c18",
+  "fecha": "2027-06-09",
+  "cuando": "9 jun",
+  "titulo": "Reserva Federal, con nuevas previsiones",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c19",
+  "fecha": "2027-06-10",
+  "cuando": "10 jun",
+  "titulo": "Decisión del BCE",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c20",
+  "fecha": "2027-07-10",
+  "cuando": "10 jul",
+  "titulo": "Vence la tregua comercial entre EE. UU. y China",
+  "tipo": "Política y comercio",
+  "porque": "Sin prórroga volverían aranceles y controles sobre tierras raras: golpea a imanes, actuadores y chips.",
+  "clave": "Sí",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c21",
+  "fecha": "2027-07-22",
+  "cuando": "22 jul",
+  "titulo": "Decisión del BCE",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c22",
+  "fecha": "2027-07-28",
+  "cuando": "28 jul",
+  "titulo": "Decisión de la Reserva Federal",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c23",
+  "fecha": "2027-09-09",
+  "cuando": "9 sep",
+  "titulo": "Decisión del BCE",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c24",
+  "fecha": "2027-09-15",
+  "cuando": "15 sep",
+  "titulo": "Reserva Federal, con nuevas previsiones",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c25",
+  "fecha": "2027-10-28",
+  "cuando": "28 oct",
+  "titulo": "Decisión del BCE",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c26",
+  "fecha": "2027-11-17",
+  "cuando": "17 nov",
+  "titulo": "Última decisión del año de la Reserva Federal",
+  "tipo": "Bancos centrales",
+  "porque": "En 2027 no hay reunión en diciembre.",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ },
+ {
+  "id": "c27",
+  "fecha": "2027-12-16",
+  "cuando": "16 dic",
+  "titulo": "Última decisión del año del BCE",
+  "tipo": "Bancos centrales",
+  "porque": "",
+  "clave": "No",
+  "fiabilidad": "Confirmada"
+ }
+]

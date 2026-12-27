@@ -1,0 +1,82 @@
+[
+ {
+  "id": "sp500",
+  "indicador": "S&P 500, último cierre",
+  "valor": 7378.44,
+  "unidad": "puntos",
+  "fecha": "2026-12-23",
+  "nota": "Cierre del 23 de diciembre de 2026"
+ },
+ {
+  "id": "sp_mediana",
+  "indicador": "S&P 500, mediana de objetivos para fin de 2027",
+  "valor": 8550,
+  "unidad": "puntos",
+  "fecha": "2026-12-16",
+  "nota": "Mediana de 17 casas de análisis; rango de 7.700 a 9.000"
+ },
+ {
+  "id": "nasdaq",
+  "indicador": "Nasdaq Composite",
+  "valor": 25028.96,
+  "unidad": "puntos",
+  "fecha": "2026-12-23",
+  "nota": "Llegó a caer cerca de un 18 % desde el máximo del 6 de octubre"
+ },
+ {
+  "id": "us10y",
+  "indicador": "Bono de EE. UU. a 10 años",
+  "valor": 5.02,
+  "unidad": "%",
+  "fecha": "2026-12-23",
+  "nota": "Rentabilidad al cierre"
+ },
+ {
+  "id": "bund10y",
+  "indicador": "Bono alemán a 10 años",
+  "valor": 3.21,
+  "unidad": "%",
+  "fecha": "2026-12-21",
+  "nota": "Rentabilidad a las 17:20 CET"
+ },
+ {
+  "id": "letra12",
+  "indicador": "Letra del Tesoro a 12 meses",
+  "valor": 3.096,
+  "unidad": "%",
+  "fecha": "2026-12-01",
+  "nota": "Tipo marginal de la subasta del 1 de diciembre de 2026"
+ },
+ {
+  "id": "brent",
+  "indicador": "Petróleo Brent",
+  "valor": 90.65,
+  "unidad": "$ por barril",
+  "fecha": "2026-12-23",
+  "nota": "Liquidación de futuros; otra fuente da 88,45"
+ },
+ {
+  "id": "oro",
+  "indicador": "Oro",
+  "valor": 3583.39,
+  "unidad": "$ por onza",
+  "fecha": "2026-12-23",
+  "nota": "Tras superar 5.500 $ en enero de 2026"
+ },
+ {
+  "id": "eurusd",
+  "indicador": "Euro frente al dólar",
+  "valor": 1.069,
+  "unidad": "$ por €",
+  "fecha": "2026-12-23",
+  "nota": "Aproximado, entre 1,068 y 1,070"
+ },
+ {
+  "id": "usdjpy",
+  "indicador": "Dólar frente al yen",
+  "valor": 161.7,
+  "unidad": "¥ por $",
+  "fecha": "2026-12-23",
+  "nota": "Aproximado"
+ }
+]
