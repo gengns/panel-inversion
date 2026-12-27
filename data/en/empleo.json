@@ -1,0 +1,79 @@
+[
+ {
+  "id": "ia_2025",
+  "indicador": "Layoffs attributed to AI, January–November 2025",
+  "valor": 54694,
+  "unidad": "jobs",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "ia_2026",
+  "indicador": "Layoffs attributed to AI, January–November 2026",
+  "valor": 142393,
+  "unidad": "jobs",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "total_2026",
+  "indicador": "Total announced layoffs, January–November 2026",
+  "valor": 692510,
+  "unidad": "jobs",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "ia_nov",
+  "indicador": "Layoffs attributed to AI in November 2026",
+  "valor": 20992,
+  "unidad": "jobs",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "total_nov",
+  "indicador": "Layoffs announced in November 2026",
+  "valor": 75321,
+  "unidad": "jobs",
+  "fuente": "Challenger, Gray & Christmas"
+ },
+ {
+  "id": "joven_expuesto",
+  "indicador": "Employment at ages 22 to 25 in the occupations most exposed to AI",
+  "valor": -11,
+  "unidad": "% from Nov 2022 to Jun 2026",
+  "fuente": "Stanford Digital Economy Lab with ADP data"
+ },
+ {
+  "id": "joven_no_expuesto",
+  "indicador": "Employment at ages 22 to 25 in the least exposed occupations",
+  "valor": 10,
+  "unidad": "% from Nov 2022 to Jun 2026",
+  "fuente": "Stanford Digital Economy Lab with ADP data"
+ },
+ {
+  "id": "paro_grad",
+  "indicador": "Unemployment among recent US graduates",
+  "valor": 5.7,
+  "unidad": "%, June 2026",
+  "fuente": "Federal Reserve Bank of New York"
+ },
+ {
+  "id": "paro_total",
+  "indicador": "Overall US unemployment",
+  "valor": 4.1,
+  "unidad": "%, June 2026",
+  "fuente": "Federal Reserve Bank of New York"
+ },
+ {
+  "id": "wef_nuevos",
+  "indicador": "New jobs expected worldwide",
+  "valor": 170,
+  "unidad": "million",
+  "fuente": "World Economic Forum"
+ },
+ {
+  "id": "wef_perdidos",
+  "indicador": "Displaced jobs expected worldwide",
+  "valor": 92,
+  "unidad": "million",
+  "fuente": "World Economic Forum"
+ }
+]

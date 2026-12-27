@@ -1,0 +1,72 @@
+[
+ {
+  "id": "em_2026",
+  "indicador": "MSCI Emerging Markets in 2026",
+  "valor": 13.4,
+  "unidad": "%",
+  "nota": "To December 21; it was up as much as 26% by May"
+ },
+ {
+  "id": "sp_2026",
+  "indicador": "S&P 500 in 2026",
+  "valor": 13.9,
+  "unidad": "%",
+  "nota": "To December 21"
+ },
+ {
+  "id": "per_em",
+  "indicador": "Emerging markets",
+  "valor": 7.9,
+  "unidad": "times earnings",
+  "nota": "Forward P/E according to Redwheel; Aberdeen calculates a smaller discount, close to 40%"
+ },
+ {
+  "id": "per_em_media",
+  "indicador": "Emerging markets, historical average",
+  "valor": 11.5,
+  "unidad": "times earnings",
+  "nota": "Long-term average according to Redwheel"
+ },
+ {
+  "id": "per_world",
+  "indicador": "MSCI World (developed markets)",
+  "valor": 16.8,
+  "unidad": "times earnings",
+  "nota": "Forward P/E according to Redwheel"
+ },
+ {
+  "id": "bpa_2026",
+  "indicador": "Emerging-market earnings growth in 2026",
+  "valor": 72,
+  "unidad": "%",
+  "nota": "Driven by memory chips"
+ },
+ {
+  "id": "bpa_2027",
+  "indicador": "Emerging-market earnings growth expected for 2027",
+  "valor": 45,
+  "unidad": "%",
+  "nota": "Analyst consensus"
+ },
+ {
+  "id": "india_salidas",
+  "indicador": "India: net selling by foreign investors, January–October",
+  "valor": -29,
+  "unidad": "$ billion",
+  "nota": "The Nifty 50 is 1.5% away from recovering its losses for the year"
+ },
+ {
+  "id": "india_entradas",
+  "indicador": "India: net buying by foreign investors since November 1",
+  "valor": 17.3,
+  "unidad": "$ billion",
+  "nota": "Its low exposure to AI helps while AI stocks correct"
+ },
+ {
+  "id": "china_obj",
+  "indicador": "China: growth target expected for 2027",
+  "valor": 4.5,
+  "unidad": "%",
+  "nota": "To be announced in March; Beijing puts stability ahead of stimulus"
+ }
+]

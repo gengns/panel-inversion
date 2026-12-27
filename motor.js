@@ -1,14 +1,71 @@
 // Motor mínimo: carga los datos de la carpeta data/, guarda carteras y alarmas
-// en este navegador y redibuja la página. No hace falta tocarlo para cambiar datos o textos.
+// en este navegador, aplica el idioma y redibuja la página. No hace falta tocarlo para cambiar datos o textos.
 (function () {
   var DATOS = ["analisis", "ano2026", "bancos", "cadena", "calendario", "demografia", "emergentes", "empleo", "expertos", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "supuestos", "tendencias"];
-  var datos = {}, calcs = {}, draws = {}, cache = {}, hechos = new Map();
+  var COMPARTIDOS = ["objetivos", "supuestos"]; // solo números y nombres propios: valen para todos los idiomas
+  var IDIOMAS = ["es", "en"]; // el primero lee data/; los demás, data/<idioma>/
+  var datos = {}, textos = {}, piezas = new Map(), calcs = {}, draws = {}, cache = {}, hechos = new Map();
   var CLAVE = 'panel-inversion:';
   function leeGuardado(col) {
     try { return JSON.parse(localStorage.getItem(CLAVE + col) || '[]'); } catch (e) { return []; }
   }
   function escribeGuardado(col, filas) { localStorage.setItem(CLAVE + col, JSON.stringify(filas)); }
+  function t(clave, valores) {
+    if (!(clave in textos)) { console.error('Falta el texto ' + clave); return clave; }
+    return textos[clave].replace(/\{(\w+)\}/g, function (todo, k) { return valores && k in valores ? valores[k] : todo; });
+  }
+  // Pone los textos de index.html. {1}, {2}… son los elementos hijos, en su orden original.
+  function aplicaTextos() {
+    document.documentElement.lang = dash.idioma;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      if (!piezas.has(el)) piezas.set(el, Array.from(el.children));
+      var hijos = piezas.get(el);
+      el.replaceChildren.apply(el, t(el.dataset.i18n).split(/\{(\d+)\}/).map(function (p, i) { return i % 2 ? hijos[p - 1] : p; }));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var b = el.closest('[data-b]');
+      el.setAttribute('aria-label', t(el.dataset.i18nAria, b ? {bloque: t('bloque.' + b.dataset.b)} : null));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    document.querySelectorAll('[data-idioma]').forEach(function (b) {
+      b.textContent = b.dataset.idioma.toUpperCase(); b.lang = b.dataset.idioma;
+      b.setAttribute('aria-pressed', b.dataset.idioma === dash.idioma ? 'true' : 'false');
+    });
+  }
+  function enUrl(idioma) {
+    try { var u = new URL(location.href); u.searchParams.set('lang', idioma); history.replaceState(null, '', u); } catch (e) { /* sin historial */ }
+  }
+  // Orden: enlace (?lang=), elección guardada, idioma del navegador; inglés si no es español.
+  function idiomaInicial() {
+    var pedido = new URLSearchParams(location.search).get('lang'), guardado = null;
+    if (IDIOMAS.indexOf(pedido) >= 0) return pedido;
+    try { guardado = localStorage.getItem(CLAVE + 'idioma'); } catch (e) { /* sin almacenamiento */ }
+    if (IDIOMAS.indexOf(guardado) >= 0) { enUrl(guardado); return guardado; }
+    return /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  }
+  function lee(ruta) {
+    return fetch(ruta).then(function (r) { if (!r.ok) throw new Error(ruta); return r.json(); });
+  }
+  var turno = 0;
+  function carga(idioma) {
+    var mio = ++turno, nuevos = {};
+    return lee('i18n/' + idioma + '.json').then(function (tx) {
+      if (mio !== turno) return false;
+      if (!Object.keys(textos).length) { textos = tx; dash.idioma = idioma; aplicaTextos(); }
+      return Promise.all(DATOS.map(function (n) {
+        var propio = idioma !== IDIOMAS[0] && COMPARTIDOS.indexOf(n) < 0;
+        return lee('data/' + (propio ? idioma + '/' : '') + n + '.json').then(function (j) { nuevos[n] = j; });
+      })).then(function () {
+        if (mio !== turno) return false;
+        textos = tx; datos = nuevos; cache = {}; hechos = new Map(); dash.idioma = idioma;
+        aplicaTextos();
+        return true;
+      });
+    });
+  }
   var dash = {
+    idioma: IDIOMAS[0],
+    t: t,
     colors: ['#3b6fd4', '#d97706', '#2e9e6b', '#b0489a', '#7a6ad8', '#c0504d', '#3aa0a8'],
     data: function (id) {
       if (id === 'carteras' || id === 'alarmas') return {status: 'ok', data: leeGuardado(id)};
@@ -47,17 +104,33 @@
     }});
     return Promise.resolve(null);
   }};
-  Promise.all(DATOS.map(function (n) {
-    return fetch('data/' + n + '.json').then(function (r) { if (!r.ok) throw new Error(n); return r.json(); }).then(function (j) { datos[n] = j; });
-  })).then(function () {
+  function fallo(e) {
+    // Único texto escrito aquí: hace falta cuando ni siquiera se ha podido leer i18n/.
+    var hay = Object.keys(textos).length;
+    var aviso = hay ? t('error.datos', {archivo: e.message}) : 'No se ha podido cargar la página; lee el README. / The page could not be loaded; see the README.';
+    document.querySelectorAll('.p27-carga').forEach(function (el) { el.textContent = aviso; el.hidden = false; });
+  }
+  var arrancada = false;
+  function pinta() {
+    document.querySelectorAll('.p27-carga').forEach(function (e) { e.hidden = true; });
+    if (arrancada) { dash.todo(); return; }
+    arrancada = true;
     var s = document.createElement('script'); s.src = 'app.js';
     s.onload = function () {
-      document.querySelectorAll('.p27-carga').forEach(function (e) { e.remove(); });
       dash.todo();
-      var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(dash.todo, 150); });
+      var r; window.addEventListener('resize', function () { clearTimeout(r); r = setTimeout(dash.todo, 150); });
     };
     document.body.appendChild(s);
-  }).catch(function (e) {
-    document.querySelectorAll('.p27-carga').forEach(function (el) { el.textContent = 'No se han podido cargar los datos (' + e.message + '). Si has abierto el archivo con doble clic, sírvelo desde un servidor web: lee el README.'; });
+  }
+  document.querySelectorAll('[data-idioma]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      carga(b.dataset.idioma).then(function (listo) {
+        if (!listo) return;
+        try { localStorage.setItem(CLAVE + 'idioma', b.dataset.idioma); } catch (e) { /* sin almacenamiento */ }
+        enUrl(b.dataset.idioma);
+        pinta();
+      }).catch(fallo);
+    });
   });
+  carga(idiomaInicial()).then(function (listo) { if (listo) pinta(); }).catch(fallo);
 })();

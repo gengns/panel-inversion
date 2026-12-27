@@ -1,0 +1,272 @@
+[
+ {
+  "id": "c01",
+  "fecha": "2026-12-31",
+  "cuando": "Dec 31, 2026",
+  "titulo": "The 2026 tax year ends in Spain",
+  "tipo": "fiscalidad",
+  "porque": "Only sales made by this date can offset gains and losses on the 2026 Spanish income tax return.",
+  "clave": "si",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c02",
+  "fecha": "2027-01-03",
+  "cuando": "Jan 3",
+  "titulo": "The new US Congress begins",
+  "tipo": "politica",
+  "porque": "The majority changes; the fiscal stimulus the market was expecting may not be passed.",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c03",
+  "fecha": "2027-01-05",
+  "cuando": "At any time",
+  "titulo": "Signing or veto of the chip bill against China",
+  "tipo": "politica",
+  "porque": "If Trump signs it, Beijing is considering a response restricting rare earths and magnets.",
+  "clave": "si",
+  "fiabilidad": "sin_fecha"
+ },
+ {
+  "id": "c04",
+  "fecha": "2027-01-14",
+  "cuando": "Jan 14",
+  "titulo": "Earnings from JPMorgan, Citi, Wells Fargo and Morgan Stanley",
+  "tipo": "resultados",
+  "porque": "They open the season; first reading on credit and consumers.",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c05",
+  "fecha": "2027-01-27",
+  "cuando": "Jan 27",
+  "titulo": "Federal Reserve decision",
+  "tipo": "bancos",
+  "porque": "First meeting after the December rise; its projections point to more rises in 2027.",
+  "clave": "si",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c06",
+  "fecha": "2027-01-27",
+  "cuando": "Jan 27",
+  "titulo": "ASML earnings",
+  "tipo": "resultados",
+  "porque": "Its orders show in advance how much chip capacity will be built; China accounts for about 20% of its sales.",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c07",
+  "fecha": "2027-01-29",
+  "cuando": "Late January and early February",
+  "titulo": "Earnings from Microsoft, Meta, Alphabet and Amazon",
+  "tipo": "resultados",
+  "porque": "They will say how much they will spend on data centers in 2027. A cut would be the most direct signal against the whole AI chain.",
+  "clave": "si",
+  "fiabilidad": "aproximada"
+ },
+ {
+  "id": "c08",
+  "fecha": "2027-02-04",
+  "cuando": "Feb 4",
+  "titulo": "ECB decision",
+  "tipo": "bancos",
+  "porque": "After three rises in 2026; the market is unsure whether there will be more.",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c09",
+  "fecha": "2027-02-24",
+  "cuando": "Late February",
+  "titulo": "Nvidia earnings",
+  "tipo": "resultados",
+  "porque": "Together with Micron it explains almost half of the earnings growth expected in the S&P 500.",
+  "clave": "si",
+  "fiabilidad": "aproximada"
+ },
+ {
+  "id": "c10",
+  "fecha": "2027-03-05",
+  "cuando": "Early March",
+  "titulo": "China sets its growth target",
+  "tipo": "politica",
+  "porque": "Expected to be around 4.5%; it will determine how much stimulus there is for emerging markets.",
+  "clave": "no",
+  "fiabilidad": "aproximada"
+ },
+ {
+  "id": "c11",
+  "fecha": "2027-03-17",
+  "cuando": "Mar 17",
+  "titulo": "Federal Reserve, with new projections",
+  "tipo": "bancos",
+  "porque": "It updates how many rises it sees for 2027.",
+  "clave": "si",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c12",
+  "fecha": "2027-03-18",
+  "cuando": "Mar 18",
+  "titulo": "ECB, with new projections",
+  "tipo": "bancos",
+  "porque": "Probably with Pablo Hernández de Cos already as president.",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c13",
+  "fecha": "2027-04-11",
+  "cuando": "Apr 11",
+  "titulo": "French presidential election, first round",
+  "tipo": "politica",
+  "porque": "A risk for French debt and, by contagion, for European debt.",
+  "clave": "si",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c14",
+  "fecha": "2027-04-25",
+  "cuando": "Apr 25",
+  "titulo": "French presidential election, second round",
+  "tipo": "politica",
+  "porque": "The result may move the risk premium and the euro.",
+  "clave": "si",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c15",
+  "fecha": "2027-04-28",
+  "cuando": "Apr 28",
+  "titulo": "Federal Reserve decision",
+  "tipo": "bancos",
+  "porque": "It coincides with first-quarter earnings from the tech companies.",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c16",
+  "fecha": "2027-04-29",
+  "cuando": "Apr 29",
+  "titulo": "ECB decision",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c17",
+  "fecha": "2027-05-01",
+  "cuando": "April to June",
+  "titulo": "Filing season for 2026 income tax in Spain",
+  "tipo": "fiscalidad",
+  "porque": "This is when gains and losses from 2026 sales are settled.",
+  "clave": "no",
+  "fiabilidad": "aproximada"
+ },
+ {
+  "id": "c18",
+  "fecha": "2027-06-09",
+  "cuando": "Jun 9",
+  "titulo": "Federal Reserve, with new projections",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c19",
+  "fecha": "2027-06-10",
+  "cuando": "Jun 10",
+  "titulo": "ECB decision",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c20",
+  "fecha": "2027-07-10",
+  "cuando": "Jul 10",
+  "titulo": "The trade truce between the US and China expires",
+  "tipo": "politica",
+  "porque": "Without an extension, tariffs and controls on rare earths would return: a blow to magnets, actuators and chips.",
+  "clave": "si",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c21",
+  "fecha": "2027-07-22",
+  "cuando": "Jul 22",
+  "titulo": "ECB decision",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c22",
+  "fecha": "2027-07-28",
+  "cuando": "Jul 28",
+  "titulo": "Federal Reserve decision",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c23",
+  "fecha": "2027-09-09",
+  "cuando": "Sep 9",
+  "titulo": "ECB decision",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c24",
+  "fecha": "2027-09-15",
+  "cuando": "Sep 15",
+  "titulo": "Federal Reserve, with new projections",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c25",
+  "fecha": "2027-10-28",
+  "cuando": "Oct 28",
+  "titulo": "ECB decision",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c26",
+  "fecha": "2027-11-17",
+  "cuando": "Nov 17",
+  "titulo": "Last Federal Reserve decision of the year",
+  "tipo": "bancos",
+  "porque": "In 2027 there is no December meeting.",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ },
+ {
+  "id": "c27",
+  "fecha": "2027-12-16",
+  "cuando": "Dec 16",
+  "titulo": "Last ECB decision of the year",
+  "tipo": "bancos",
+  "porque": "",
+  "clave": "no",
+  "fiabilidad": "confirmada"
+ }
+]

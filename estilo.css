@@ -124,3 +124,5 @@
  @keyframes p27pulse{50%{opacity:.35}}
 }
 @media print{.p27-bar0,.p27-tabs,.p27-blk button,.p27-btn{display:none}}
+.p27-idioma{justify-content:flex-end;margin-bottom:var(--cds-gap-sm)}
+.p27-more[hidden]{display:none}

@@ -2,7 +2,6 @@
  {
   "id": "ia_sigue-liquidez",
   "escenario_id": "ia_sigue",
-  "escenario": "La IA sigue tirando",
   "bloque_id": "liquidez",
   "a2027": 3,
   "a2028": 3,
@@ -14,7 +13,6 @@
  {
   "id": "ia_sigue-bonos",
   "escenario_id": "ia_sigue",
-  "escenario": "La IA sigue tirando",
   "bloque_id": "bonos",
   "a2027": 3,
   "a2028": 3,
@@ -26,7 +24,6 @@
  {
   "id": "ia_sigue-global",
   "escenario_id": "ia_sigue",
-  "escenario": "La IA sigue tirando",
   "bloque_id": "global",
   "a2027": 12,
   "a2028": 9,
@@ -38,7 +35,6 @@
  {
   "id": "ia_sigue-ia",
   "escenario_id": "ia_sigue",
-  "escenario": "La IA sigue tirando",
   "bloque_id": "ia",
   "a2027": 25,
   "a2028": 15,
@@ -50,7 +46,6 @@
  {
   "id": "ia_sigue-emergentes",
   "escenario_id": "ia_sigue",
-  "escenario": "La IA sigue tirando",
   "bloque_id": "emergentes",
   "a2027": 15,
   "a2028": 10,
@@ -62,7 +57,6 @@
  {
   "id": "ia_sigue-oro",
   "escenario_id": "ia_sigue",
-  "escenario": "La IA sigue tirando",
   "bloque_id": "oro",
   "a2027": 0,
   "a2028": 2,
@@ -74,7 +68,6 @@
  {
   "id": "ia_sigue-europa",
   "escenario_id": "ia_sigue",
-  "escenario": "La IA sigue tirando",
   "bloque_id": "europa",
   "a2027": 8,
   "a2028": 7,
@@ -86,7 +79,6 @@
  {
   "id": "aterrizaje-liquidez",
   "escenario_id": "aterrizaje",
-  "escenario": "Aterrizaje lento",
   "bloque_id": "liquidez",
   "a2027": 3,
   "a2028": 3,
@@ -98,7 +90,6 @@
  {
   "id": "aterrizaje-bonos",
   "escenario_id": "aterrizaje",
-  "escenario": "Aterrizaje lento",
   "bloque_id": "bonos",
   "a2027": 4,
   "a2028": 4,
@@ -110,7 +101,6 @@
  {
   "id": "aterrizaje-global",
   "escenario_id": "aterrizaje",
-  "escenario": "Aterrizaje lento",
   "bloque_id": "global",
   "a2027": 5,
   "a2028": 6,
@@ -122,7 +112,6 @@
  {
   "id": "aterrizaje-ia",
   "escenario_id": "aterrizaje",
-  "escenario": "Aterrizaje lento",
   "bloque_id": "ia",
   "a2027": 0,
   "a2028": 8,
@@ -134,7 +123,6 @@
  {
   "id": "aterrizaje-emergentes",
   "escenario_id": "aterrizaje",
-  "escenario": "Aterrizaje lento",
   "bloque_id": "emergentes",
   "a2027": 6,
   "a2028": 7,
@@ -146,7 +134,6 @@
  {
   "id": "aterrizaje-oro",
   "escenario_id": "aterrizaje",
-  "escenario": "Aterrizaje lento",
   "bloque_id": "oro",
   "a2027": 6,
   "a2028": 4,
@@ -158,7 +145,6 @@
  {
   "id": "aterrizaje-europa",
   "escenario_id": "aterrizaje",
-  "escenario": "Aterrizaje lento",
   "bloque_id": "europa",
   "a2027": 6,
   "a2028": 6,
@@ -170,7 +156,6 @@
  {
   "id": "manada-liquidez",
   "escenario_id": "manada",
-  "escenario": "Efecto manada",
   "bloque_id": "liquidez",
   "a2027": 3,
   "a2028": 3,
@@ -182,7 +167,6 @@
  {
   "id": "manada-bonos",
   "escenario_id": "manada",
-  "escenario": "Efecto manada",
   "bloque_id": "bonos",
   "a2027": 2,
   "a2028": 5,
@@ -194,7 +178,6 @@
  {
   "id": "manada-global",
   "escenario_id": "manada",
-  "escenario": "Efecto manada",
   "bloque_id": "global",
   "a2027": 10,
   "a2028": -12,
@@ -206,7 +189,6 @@
  {
   "id": "manada-ia",
   "escenario_id": "manada",
-  "escenario": "Efecto manada",
   "bloque_id": "ia",
   "a2027": 30,
   "a2028": -35,
@@ -218,7 +200,6 @@
  {
   "id": "manada-emergentes",
   "escenario_id": "manada",
-  "escenario": "Efecto manada",
   "bloque_id": "emergentes",
   "a2027": 18,
   "a2028": -20,
@@ -230,7 +211,6 @@
  {
   "id": "manada-oro",
   "escenario_id": "manada",
-  "escenario": "Efecto manada",
   "bloque_id": "oro",
   "a2027": 10,
   "a2028": -8,
@@ -242,7 +222,6 @@
  {
   "id": "manada-europa",
   "escenario_id": "manada",
-  "escenario": "Efecto manada",
   "bloque_id": "europa",
   "a2027": 6,
   "a2028": -8,
@@ -254,7 +233,6 @@
  {
   "id": "estanflacion-liquidez",
   "escenario_id": "estanflacion",
-  "escenario": "Deuda e inflación",
   "bloque_id": "liquidez",
   "a2027": 3.5,
   "a2028": 4,
@@ -266,7 +244,6 @@
  {
   "id": "estanflacion-bonos",
   "escenario_id": "estanflacion",
-  "escenario": "Deuda e inflación",
   "bloque_id": "bonos",
   "a2027": -6,
   "a2028": -3,
@@ -278,7 +255,6 @@
  {
   "id": "estanflacion-global",
   "escenario_id": "estanflacion",
-  "escenario": "Deuda e inflación",
   "bloque_id": "global",
   "a2027": -8,
   "a2028": -4,
@@ -290,7 +266,6 @@
  {
   "id": "estanflacion-ia",
   "escenario_id": "estanflacion",
-  "escenario": "Deuda e inflación",
   "bloque_id": "ia",
   "a2027": -12,
   "a2028": -5,
@@ -302,7 +277,6 @@
  {
   "id": "estanflacion-emergentes",
   "escenario_id": "estanflacion",
-  "escenario": "Deuda e inflación",
   "bloque_id": "emergentes",
   "a2027": -10,
   "a2028": 0,
@@ -314,7 +288,6 @@
  {
   "id": "estanflacion-oro",
   "escenario_id": "estanflacion",
-  "escenario": "Deuda e inflación",
   "bloque_id": "oro",
   "a2027": 20,
   "a2028": 12,
@@ -326,7 +299,6 @@
  {
   "id": "estanflacion-europa",
   "escenario_id": "estanflacion",
-  "escenario": "Deuda e inflación",
   "bloque_id": "europa",
   "a2027": -6,
   "a2028": -2,
@@ -338,7 +310,6 @@
  {
   "id": "pinchazo-liquidez",
   "escenario_id": "pinchazo",
-  "escenario": "Pinchazo de la IA",
   "bloque_id": "liquidez",
   "a2027": 3,
   "a2028": 2.5,
@@ -350,7 +321,6 @@
  {
   "id": "pinchazo-bonos",
   "escenario_id": "pinchazo",
-  "escenario": "Pinchazo de la IA",
   "bloque_id": "bonos",
   "a2027": 8,
   "a2028": 5,
@@ -362,7 +332,6 @@
  {
   "id": "pinchazo-global",
   "escenario_id": "pinchazo",
-  "escenario": "Pinchazo de la IA",
   "bloque_id": "global",
   "a2027": -22,
   "a2028": -8,
@@ -374,7 +343,6 @@
  {
   "id": "pinchazo-ia",
   "escenario_id": "pinchazo",
-  "escenario": "Pinchazo de la IA",
   "bloque_id": "ia",
   "a2027": -45,
   "a2028": -15,
@@ -386,7 +354,6 @@
  {
   "id": "pinchazo-emergentes",
   "escenario_id": "pinchazo",
-  "escenario": "Pinchazo de la IA",
   "bloque_id": "emergentes",
   "a2027": -25,
   "a2028": -5,
@@ -398,7 +365,6 @@
  {
   "id": "pinchazo-oro",
   "escenario_id": "pinchazo",
-  "escenario": "Pinchazo de la IA",
   "bloque_id": "oro",
   "a2027": 15,
   "a2028": 8,
@@ -410,7 +376,6 @@
  {
   "id": "pinchazo-europa",
   "escenario_id": "pinchazo",
-  "escenario": "Pinchazo de la IA",
   "bloque_id": "europa",
   "a2027": -15,
   "a2028": -3,

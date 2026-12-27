@@ -1,0 +1,62 @@
+[
+ {
+  "id": "t1",
+  "tendencia": "Spending on AI data centers",
+  "dato": "More than $1 trillion expected in 2027",
+  "lectura": "It supports chips, energy and cooling; the risk is that AI revenue does not justify it."
+ },
+ {
+  "id": "t2",
+  "tendencia": "Rising interest rates",
+  "dato": "The Fed, the ECB and the Bank of Japan raised rates in December",
+  "lectura": "Cash and short-term debt pay again; it puts pressure on the highest valuations."
+ },
+ {
+  "id": "t3",
+  "tendencia": "Expensive government debt",
+  "dato": "10-year US Treasury above 5%; federal debt of more than $40 trillion",
+  "lectura": "It is Dalio’s central argument for gold and for diversifying currencies."
+ },
+ {
+  "id": "t4",
+  "tendencia": "Energy and the Strait of Hormuz",
+  "dato": "Brent around $90; crude passing through Hormuz fell to about 60% of its pre-war level",
+  "lectura": "It keeps inflation high in Europe and constrains the ECB."
+ },
+ {
+  "id": "t5",
+  "tendencia": "AI correction in the stock market",
+  "dato": "Third Nasdaq correction of 2026, down about 18% since October",
+  "lectura": "The market already separates winners from losers; concentration in a few stocks continues."
+ },
+ {
+  "id": "t6",
+  "tendencia": "AI and office jobs",
+  "dato": "AI is already the second most cited reason for layoffs in the US",
+  "lectura": "It mainly affects junior roles in software, support and administration."
+ },
+ {
+  "id": "t7",
+  "tendencia": "AI-powered cyberattacks",
+  "dato": "Dozens of companies and public bodies with networks down in late 2026",
+  "lectura": "More spending on cybersecurity and a risk of a regulatory brake on AI."
+ },
+ {
+  "id": "t8",
+  "tendencia": "US and China",
+  "dato": "Trade truce extended to July 10, 2027",
+  "lectura": "The chip bill is still waiting to be signed and Beijing is considering a response using rare earths."
+ },
+ {
+  "id": "t9",
+  "tendencia": "Gold",
+  "dato": "Fell 16% to November after setting a record in January",
+  "lectura": "Central banks keep buying; it works as insurance if the economy worsens."
+ },
+ {
+  "id": "t10",
+  "tendencia": "Aging",
+  "dato": "People over 65 will go from 10% to 24% of the world population in 2100",
+  "lectura": "Less labor in China and Europe; more in India and Africa; it drives automation."
+ }
+]

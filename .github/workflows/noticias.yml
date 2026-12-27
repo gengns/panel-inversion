@@ -10,13 +10,13 @@ on:
 permissions: {}
 
 jobs:
-  # Lee los canales y guarda data/noticias.json si cambia. Con un push no hace falta.
+  # Lee los canales y guarda los titulares de cada idioma si cambian. Con un push no hace falta.
   actualizar:
     if: github.ref == 'refs/heads/main' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write # para guardar data/noticias.json
+      contents: write # para guardar los titulares
     concurrency:
       group: noticias
     outputs:
@@ -30,7 +30,7 @@ jobs:
       - name: Guardar si hay cambios
         id: guardar
         run: |
-          git add data/noticias.json
+          git add data/noticias.json data/en/noticias.json
           if git diff --cached --quiet; then
             echo "Sin cambios"
             exit 0
@@ -63,10 +63,12 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Comprobar los textos en español e inglés
+        run: node scripts/idiomas.mjs
       - name: Reunir los archivos de la página
         run: |
           mkdir _site
-          cp -r index.html favicon.svg app.js motor.js base.css estilo.css data vendor _site/
+          cp -r index.html favicon.svg app.js motor.js base.css estilo.css data i18n vendor _site/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site

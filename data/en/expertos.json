@@ -1,0 +1,86 @@
+[
+ {
+  "id": "dalio",
+  "experto": "Ray Dalio (Bridgewater)",
+  "postura": "pesimista",
+  "tesis": "Believes heavily indebted countries will not default but will devalue their currencies; puts new net US debt in 2027 at about $4.4 trillion and still defends gold.",
+  "fecha": "Dec 16, 2026"
+ },
+ {
+  "id": "rosenberg",
+  "experto": "David Rosenberg (Rosenberg Research)",
+  "postura": "pesimista",
+  "tesis": "Sees a “very significant” US recession as possible in 2027 as fiscal stimulus runs out and AI spending peaks.",
+  "fecha": "2026, no exact date"
+ },
+ {
+  "id": "jpm",
+  "experto": "JPMorgan",
+  "postura": "cauto",
+  "tesis": "Cut its S&P 500 target to 7,700 from 8,200 and warns that Nvidia and Micron would contribute almost half of the index’s earnings growth.",
+  "fecha": "Dec 2026"
+ },
+ {
+  "id": "allianz",
+  "experto": "Allianz Research",
+  "postura": "cauto",
+  "tesis": "World GDP growth of 2.8% in 2027; the contribution of AI to growth halves; stocks positive but with narrower gains, with Europe better placed because of its low exposure to AI.",
+  "fecha": "Dec 16, 2026"
+ },
+ {
+  "id": "capeco",
+  "experto": "Capital Economics",
+  "postura": "cauto",
+  "tesis": "Expects growth to slow, above all in the US and in exporting Asia, as the AI boom loses momentum.",
+  "fecha": "Dec 2026"
+ },
+ {
+  "id": "cfr",
+  "experto": "Lindsay and Patterson (Council on Foreign Relations)",
+  "postura": "cauto",
+  "tesis": "Their biggest risks for 2027: inflation that turns into a fiscal crisis, an AI bust, AI-powered cyberattacks, a new war with Iran and a trade clash with China.",
+  "fecha": "Dec 2026"
+ },
+ {
+  "id": "wgc",
+  "experto": "World Gold Council",
+  "postura": "cauto",
+  "tesis": "Gold moves sideways if nothing changes and rebounds by 10% to 20% if the economy worsens; central bank purchases above 700 tonnes.",
+  "fecha": "Dec 10, 2026"
+ },
+ {
+  "id": "dolan",
+  "experto": "Mike Dolan (Reuters)",
+  "postura": "cauto",
+  "tesis": "Considers the Wall Street consensus for 2027 worryingly optimistic.",
+  "fecha": "Dec 2026"
+ },
+ {
+  "id": "fmi",
+  "experto": "International Monetary Fund",
+  "postura": "constructivo",
+  "tesis": "World growth of 3.4% in 2027 against 3.1% in 2026; its risks include a stock market correction linked to AI and fiscal and trade tensions.",
+  "fecha": "Oct 2026"
+ },
+ {
+  "id": "roubini",
+  "experto": "Nouriel Roubini",
+  "postura": "constructivo",
+  "tesis": "Gives the good scenario a higher probability: AI investment acts as a favorable supply shock and inflation eases. His risks: Hormuz, debt and an AI bubble.",
+  "fecha": "2026, no exact date"
+ },
+ {
+  "id": "goldman",
+  "experto": "Goldman Sachs",
+  "postura": "constructivo",
+  "tesis": "Target of 8,700 for the S&P 500, although it lowered its US GDP forecast for 2027 from 2.3% to 2.0%.",
+  "fecha": "Dec 2026"
+ },
+ {
+  "id": "deutsche",
+  "experto": "Deutsche Bank",
+  "postura": "constructivo",
+  "tesis": "The highest Wall Street target for the S&P 500 in 2027: 9,000 points.",
+  "fecha": "Dec 2026"
+ }
+]

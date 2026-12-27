@@ -1,0 +1,42 @@
+[
+ {
+  "id": "fed",
+  "banco": "Federal Reserve (US)",
+  "tipo": 4.125,
+  "detalle": "Midpoint of the 4.00–4.25% range",
+  "movimiento": "Raised by 0.25 points",
+  "fecha": "2026-12-09",
+  "previsto2027": 4.6,
+  "origen_prevision": "Median of the Fed's own projections for the end of 2027"
+ },
+ {
+  "id": "bce",
+  "banco": "European Central Bank",
+  "tipo": 2.75,
+  "detalle": "Deposit rate",
+  "movimiento": "Raised by 0.25 points, the third time this year",
+  "fecha": "2026-12-17",
+  "previsto2027": null,
+  "origen_prevision": "No consensus figure: Allianz expects more rises and ING is betting against them"
+ },
+ {
+  "id": "boj",
+  "banco": "Bank of Japan",
+  "tipo": 1.5,
+  "detalle": "Policy rate, the highest since 1995",
+  "movimiento": "Raised by 0.25 points, the third time this year",
+  "fecha": "2026-12-18",
+  "previsto2027": 2.0,
+  "origen_prevision": "Reuters survey: 2% before 2028"
+ },
+ {
+  "id": "pboc",
+  "banco": "People's Bank of China",
+  "tipo": 3.0,
+  "detalle": "One-year loan prime rate",
+  "movimiento": "Unchanged for 19 months",
+  "fecha": "2026-12-20",
+  "previsto2027": 2.9,
+  "origen_prevision": "Barclays expects a cut of 0.10 points in 2027"
+ }
+]

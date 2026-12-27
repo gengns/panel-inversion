@@ -4,244 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Dónde invertir según tu plazo: de 1 a 10 años</title>
+<title data-i18n="titulo"></title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <div id="dash-root">
-<p class="p27-carga">Cargando datos…</p>
+<p class="p27-carga" data-i18n="cargando"></p>
 <div class="p27">
 
 <header id="cabecera">
-  <h1 class="p27-title" id="titulo">Dónde invertir según tu plazo: de 1 a 10 años</h1>
-  <p class="p27-lead" id="resumen">Las casas de análisis sitúan el S&amp;P 500 en una mediana de <b data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp_mediana">—</b> puntos para finales de 2027, un <b data-draw="num" data-fmt="spct" data-source="potencial">—</b> sobre el último cierre de <b data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=sp500">—</b>. Pero la Reserva Federal, el BCE y el Banco de Japón subieron tipos a la vez en diciembre, el bono de EE. UU. a 10 años paga un <b data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</b> y los expertos están divididos sobre si el auge de la IA aguanta otro año.</p>
+  <div class="p27-seg p27-idioma" role="group" data-i18n-aria="idioma.aria">
+    <button type="button" class="p27-segb" data-idioma="es" data-i18n-aria="idioma.es"></button>
+    <button type="button" class="p27-segb" data-idioma="en" data-i18n-aria="idioma.en"></button>
+  </div>
+  <h1 class="p27-title" id="titulo" data-i18n="titulo"></h1>
+  <p class="p27-lead" id="resumen" data-i18n="resumen"><b data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp_mediana">—</b><b data-draw="num" data-fmt="spct" data-source="potencial">—</b><b data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=sp500">—</b><b data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</b></p>
 </header>
 
-<aside class="p27-warn" id="aviso">
-  <strong>Esto es información, no asesoramiento.</strong> Claude no es un asesor financiero autorizado. Las plantillas y las rentabilidades de cada escenario son supuestos de Claude para comparar historias, no previsiones; no tienen en cuenta tu situación, tus impuestos ni lo que ya tienes invertido. El resto de cifras proceden de fuentes públicas consultadas el 27 de diciembre de 2026 y pueden haber cambiado.
-</aside>
+<aside class="p27-warn" id="aviso" data-i18n="aviso.texto"><strong data-i18n="aviso.titulo"></strong></aside>
 
 <div class="p27-bar0" id="plazo-bar">
-  <div class="p27-ctl"><span class="p27-k">¿Para cuántos años?</span>
-    <div class="p27-seg" role="group" aria-label="Plazo">
+  <div class="p27-ctl"><span class="p27-k" data-i18n="plazo.pregunta"></span>
+    <div class="p27-seg" role="group" data-i18n-aria="plazo.aria">
       <button type="button" class="p27-segb p27-plz" data-plazo="1">1</button>
       <button type="button" class="p27-segb p27-plz" data-plazo="3">3</button>
       <button type="button" class="p27-segb p27-plz" data-plazo="5">5</button>
       <button type="button" class="p27-segb p27-plz" data-plazo="10">10</button>
-      <input type="range" class="p27-rng p27-plz-r" id="plazo-r" min="1" max="10" step="1" value="5" aria-label="Plazo en años">
+      <input type="range" class="p27-rng p27-plz-r" id="plazo-r" min="1" max="10" step="1" value="5" data-i18n-aria="plazo.aria.anos">
       <output class="p27-plz-o" data-draw="plazo-txt">—</output>
     </div></div>
-  <label class="p27-ctl"><span class="p27-k">Importe, en euros</span>
+  <label class="p27-ctl"><span class="p27-k" data-i18n="importe"></span>
     <input class="p27-input" id="sim-importe" type="number" min="100" step="1000" value="50000" inputmode="numeric"></label>
 </div>
 
-<div class="p27-tabs" role="tablist" aria-label="Partes de la herramienta" id="pestanas">
-  <button type="button" role="tab" class="p27-tab" data-tab="cartera" aria-selected="true">Mi cartera</button>
-  <button type="button" role="tab" class="p27-tab" data-tab="plazo" aria-selected="false">Qué rinde a ese plazo</button>
-  <button type="button" role="tab" class="p27-tab" data-tab="hoy" aria-selected="false">Qué está pasando</button>
-  <button type="button" role="tab" class="p27-tab" data-tab="fondo" aria-selected="false">A fondo</button>
+<div class="p27-tabs" role="tablist" data-i18n-aria="pestana.aria" id="pestanas">
+  <button type="button" role="tab" class="p27-tab" data-tab="cartera" aria-selected="true" data-i18n="pestana.cartera"></button>
+  <button type="button" role="tab" class="p27-tab" data-tab="plazo" aria-selected="false" data-i18n="pestana.plazo"></button>
+  <button type="button" role="tab" class="p27-tab" data-tab="hoy" aria-selected="false" data-i18n="pestana.hoy"></button>
+  <button type="button" role="tab" class="p27-tab" data-tab="fondo" aria-selected="false" data-i18n="pestana.fondo"></button>
 </div>
 
 <section class="p27-sec p27-panel" id="cartera" data-panel="cartera">
-  <h2 id="h-cartera">Reparte el dinero y mira qué pasaría</h2>
+  <h2 id="h-cartera" data-i18n="cartera.titulo"></h2>
   <div class="p27-two">
     <div class="p27-card" id="constructor">
-      <h3 id="h-constructor">Tu reparto</h3>
-      <div class="p27-seg" role="group" aria-label="Empezar desde una plantilla">
-        <button type="button" class="p27-segb" data-plantilla="Defensivo">Defensivo</button>
-        <button type="button" class="p27-segb" data-plantilla="Equilibrado">Equilibrado</button>
-        <button type="button" class="p27-segb" data-plantilla="Crecimiento">Crecimiento</button>
-        <button type="button" class="p27-segb" data-plantilla="@iguales">A partes iguales</button>
-        <button type="button" class="p27-segb" data-plantilla="@cien">Ajustar a 100 %</button>
+      <h3 id="h-constructor" data-i18n="cartera.reparto"></h3>
+      <div class="p27-seg" role="group" data-i18n-aria="plantilla.aria">
+        <button type="button" class="p27-segb" data-plantilla="defensivo" data-i18n="perfil.defensivo"></button>
+        <button type="button" class="p27-segb" data-plantilla="equilibrado" data-i18n="perfil.equilibrado"></button>
+        <button type="button" class="p27-segb" data-plantilla="crecimiento" data-i18n="perfil.crecimiento"></button>
+        <button type="button" class="p27-segb" data-plantilla="@iguales" data-i18n="plantilla.iguales"></button>
+        <button type="button" class="p27-segb" data-plantilla="@cien" data-i18n="plantilla.cien"></button>
       </div>
       <div class="p27-blks">
       <div class="p27-blk" data-b="liquidez">
-        <span class="p27-blk-n">Liquidez y Letras del Tesoro</span>
-        <button type="button" class="p27-mini" data-paso="-5" aria-label="Quitar 5 puntos a Liquidez y Letras del Tesoro">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" aria-label="Peso de Liquidez y Letras del Tesoro">
-        <button type="button" class="p27-mini" data-paso="5" aria-label="Añadir 5 puntos a Liquidez y Letras del Tesoro">+</button>
+        <span class="p27-blk-n" data-i18n="bloque.liquidez"></span>
+        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
         <output class="p27-blk-v" data-draw="peso" data-b="liquidez">—</output>
-        <button type="button" class="p27-link" data-quitar>Quitar</button>
+        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
       </div>
       <div class="p27-blk" data-b="bonos">
-        <span class="p27-blk-n">Deuda pública europea a medio plazo</span>
-        <button type="button" class="p27-mini" data-paso="-5" aria-label="Quitar 5 puntos a Deuda pública europea a medio plazo">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" aria-label="Peso de Deuda pública europea a medio plazo">
-        <button type="button" class="p27-mini" data-paso="5" aria-label="Añadir 5 puntos a Deuda pública europea a medio plazo">+</button>
+        <span class="p27-blk-n" data-i18n="bloque.bonos"></span>
+        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
         <output class="p27-blk-v" data-draw="peso" data-b="bonos">—</output>
-        <button type="button" class="p27-link" data-quitar>Quitar</button>
+        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
       </div>
       <div class="p27-blk" data-b="global">
-        <span class="p27-blk-n">Bolsa mundial diversificada</span>
-        <button type="button" class="p27-mini" data-paso="-5" aria-label="Quitar 5 puntos a Bolsa mundial diversificada">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" aria-label="Peso de Bolsa mundial diversificada">
-        <button type="button" class="p27-mini" data-paso="5" aria-label="Añadir 5 puntos a Bolsa mundial diversificada">+</button>
+        <span class="p27-blk-n" data-i18n="bloque.global"></span>
+        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
         <output class="p27-blk-v" data-draw="peso" data-b="global">—</output>
-        <button type="button" class="p27-link" data-quitar>Quitar</button>
+        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
       </div>
       <div class="p27-blk" data-b="ia">
-        <span class="p27-blk-n">Infraestructura de IA: chips, energía y refrigeración</span>
-        <button type="button" class="p27-mini" data-paso="-5" aria-label="Quitar 5 puntos a Infraestructura de IA: chips, energía y refrigeración">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" aria-label="Peso de Infraestructura de IA: chips, energía y refrigeración">
-        <button type="button" class="p27-mini" data-paso="5" aria-label="Añadir 5 puntos a Infraestructura de IA: chips, energía y refrigeración">+</button>
+        <span class="p27-blk-n" data-i18n="bloque.ia"></span>
+        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
         <output class="p27-blk-v" data-draw="peso" data-b="ia">—</output>
-        <button type="button" class="p27-link" data-quitar>Quitar</button>
+        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
       </div>
       <div class="p27-blk" data-b="emergentes">
-        <span class="p27-blk-n">Mercados emergentes</span>
-        <button type="button" class="p27-mini" data-paso="-5" aria-label="Quitar 5 puntos a Mercados emergentes">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" aria-label="Peso de Mercados emergentes">
-        <button type="button" class="p27-mini" data-paso="5" aria-label="Añadir 5 puntos a Mercados emergentes">+</button>
+        <span class="p27-blk-n" data-i18n="bloque.emergentes"></span>
+        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
         <output class="p27-blk-v" data-draw="peso" data-b="emergentes">—</output>
-        <button type="button" class="p27-link" data-quitar>Quitar</button>
+        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
       </div>
       <div class="p27-blk" data-b="oro">
-        <span class="p27-blk-n">Oro</span>
-        <button type="button" class="p27-mini" data-paso="-5" aria-label="Quitar 5 puntos a Oro">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" aria-label="Peso de Oro">
-        <button type="button" class="p27-mini" data-paso="5" aria-label="Añadir 5 puntos a Oro">+</button>
+        <span class="p27-blk-n" data-i18n="bloque.oro"></span>
+        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
         <output class="p27-blk-v" data-draw="peso" data-b="oro">—</output>
-        <button type="button" class="p27-link" data-quitar>Quitar</button>
+        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
       </div>
       <div class="p27-blk" data-b="europa">
-        <span class="p27-blk-n">Bolsa europea y sectores poco expuestos a la IA</span>
-        <button type="button" class="p27-mini" data-paso="-5" aria-label="Quitar 5 puntos a Bolsa europea y sectores poco expuestos a la IA">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" aria-label="Peso de Bolsa europea y sectores poco expuestos a la IA">
-        <button type="button" class="p27-mini" data-paso="5" aria-label="Añadir 5 puntos a Bolsa europea y sectores poco expuestos a la IA">+</button>
+        <span class="p27-blk-n" data-i18n="bloque.europa"></span>
+        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
         <output class="p27-blk-v" data-draw="peso" data-b="europa">—</output>
-        <button type="button" class="p27-link" data-quitar>Quitar</button>
+        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
       </div>
       </div>
       <p class="p27-k" data-draw="suma">—</p>
       <details class="p27-more" id="guardar">
-        <summary>Guardar esta cartera o abrir otra</summary>
+        <summary data-i18n="guardar.titulo"></summary>
         <div class="p27-controls">
-          <label class="p27-ctl"><span class="p27-k">Nombre</span><input class="p27-input p27-nombre" id="cartera-nombre" type="text" maxlength="40" placeholder="Mi cartera a 5 años"></label>
-          <button type="button" class="p27-btn" id="cartera-guardar">Guardar</button>
+          <label class="p27-ctl"><span class="p27-k" data-i18n="guardar.nombre"></span><input class="p27-input p27-nombre" id="cartera-nombre" type="text" maxlength="40" data-i18n-placeholder="guardar.ejemplo"></label>
+          <button type="button" class="p27-btn" id="cartera-guardar" data-i18n="guardar.boton"></button>
         </div>
-        <p class="p27-bad p27-unsaved" hidden>No se ha podido guardar en este navegador.</p>
+        <p class="p27-bad p27-unsaved" hidden data-i18n="guardar.error"></p>
         <div class="p27-chips" data-draw="carteras" data-source="carteras">—</div>
-        <p class="p27-k">Las carteras se guardan en este navegador: no se comparten ni se sincronizan con otros dispositivos.</p>
+        <p class="p27-k" data-i18n="guardar.nota"></p>
       </details>
     </div>
     <div class="p27-card" id="resultado" data-embeddable>
-      <h3 id="h-resultado">Qué pasaría en cada escenario</h3>
+      <h3 id="h-resultado" data-i18n="resultado.titulo"></h3>
       <p class="p27-res" data-draw="res-titular" data-source="supuestos">—</p>
       <div class="p27-chart" data-draw="res-barras" data-source="supuestos"></div>
       <p class="p27-k" data-draw="res-peor" data-source="supuestos">—</p>
       <details class="p27-more" id="camino">
-        <summary>Ver el camino año a año</summary>
+        <summary data-i18n="resultado.camino"></summary>
         <div class="p27-line" data-draw="res-linea" data-source="supuestos">—</div>
       </details>
       <details class="p27-more" id="que-escenarios">
-        <summary>Qué significa cada escenario</summary><p class="p27-note"><b>La IA sigue tirando.</b> El gasto en centros de datos se mantiene, los beneficios llegan y la bolsa sube con chips, energía y emergentes al frente. Es la lectura de Roubini, el FMI y Goldman Sachs.</p><p class="p27-note"><b>Aterrizaje lento.</b> La IA deja de acelerar, 2027 es plano para sus valores y el resto crece poco a poco. Es la lectura de Allianz y JPMorgan.</p><p class="p27-note"><b>Efecto manada.</b> Todo el mundo compra lo mismo a principios de 2027, los precios suben de más y en 2028 llega la estampida de salida.</p><p class="p27-note"><b>Deuda e inflación.</b> Los tipos siguen subiendo, los bonos pierden valor, la bolsa sufre dos años y el oro hace de refugio. Es la lectura de Dalio.</p><p class="p27-note"><b>Pinchazo de la IA.</b> El gasto se recorta en 2027 y los valores de IA caen como las puntocom en 2000; después hay recuperación. Es la lectura de Rosenberg.</p>
+        <summary data-i18n="resultado.escenarios"></summary><p class="p27-note" data-i18n="escnota.ia_sigue"><b data-i18n="escnota.ia_sigue.titulo"></b></p><p class="p27-note" data-i18n="escnota.aterrizaje"><b data-i18n="escnota.aterrizaje.titulo"></b></p><p class="p27-note" data-i18n="escnota.manada"><b data-i18n="escnota.manada.titulo"></b></p><p class="p27-note" data-i18n="escnota.estanflacion"><b data-i18n="escnota.estanflacion.titulo"></b></p><p class="p27-note" data-i18n="escnota.pinchazo"><b data-i18n="escnota.pinchazo.titulo"></b></p>
       </details>
     </div>
   </div>
   <div class="p27-card" id="alarmas-card">
-    <h3 id="h-alarmas">Alarmas</h3>
-    <p class="p27-note">Elige un indicador y un nivel. Cada vez que abras el panel verás cuáles han saltado con el último dato cargado.</p>
+    <h3 id="h-alarmas" data-i18n="alarma.titulo"></h3>
+    <p class="p27-note" data-i18n="alarma.nota"></p>
     <div class="p27-controls">
-      <label class="p27-ctl"><span class="p27-k">Indicador</span>
-        <select class="dash-select" id="al-ind" aria-label="Indicador">
-          <option value="sp500">S&amp;P 500</option><option value="nasdaq">Nasdaq Composite</option><option value="us10y">Bono de EE. UU. a 10 años</option><option value="bund10y">Bono alemán a 10 años</option><option value="letra12">Letra del Tesoro a 12 meses</option><option value="brent">Petróleo Brent</option><option value="oro">Oro</option><option value="eurusd">Euro frente al dólar</option>
+      <label class="p27-ctl"><span class="p27-k" data-i18n="alarma.indicador"></span>
+        <select class="dash-select" id="al-ind" data-i18n-aria="alarma.indicador">
+          <option value="sp500" data-i18n="ind.sp500"></option><option value="nasdaq" data-i18n="ind.nasdaq"></option><option value="us10y" data-i18n="ind.us10y"></option><option value="bund10y" data-i18n="ind.bund10y"></option><option value="letra12" data-i18n="ind.letra12"></option><option value="brent" data-i18n="ind.brent"></option><option value="oro" data-i18n="ind.oro"></option><option value="eurusd" data-i18n="ind.eurusd"></option>
         </select></label>
-      <label class="p27-ctl"><span class="p27-k">Avísame si</span>
-        <select class="dash-select" id="al-cond" aria-label="Condición"><option value="sube">sube por encima de</option><option value="baja">baja por debajo de</option></select></label>
-      <label class="p27-ctl"><span class="p27-k">Nivel</span><input class="p27-input" id="al-nivel" type="number" step="any" inputmode="decimal"></label>
-      <button type="button" class="p27-btn" id="al-add">Añadir alarma</button>
+      <label class="p27-ctl"><span class="p27-k" data-i18n="alarma.si"></span>
+        <select class="dash-select" id="al-cond" data-i18n-aria="alarma.condicion"><option value="sube" data-i18n="alarma.sube"></option><option value="baja" data-i18n="alarma.baja"></option></select></label>
+      <label class="p27-ctl"><span class="p27-k" data-i18n="alarma.nivel"></span><input class="p27-input" id="al-nivel" type="number" step="any" inputmode="decimal"></label>
+      <button type="button" class="p27-btn" id="al-add" data-i18n="alarma.anadir"></button>
     </div>
-    <p class="p27-bad p27-unsaved" hidden>No se ha podido guardar.</p>
+    <p class="p27-bad p27-unsaved" hidden data-i18n="alarma.error"></p>
     <div class="p27-als" data-draw="alarmas" data-source="alarmas mercado">—</div>
   </div>
 </section>
 
 <section class="p27-sec p27-panel" id="plazo" data-panel="plazo" hidden>
-  <h2 id="h-plazo">Qué sería de 100 € en cada bloque al plazo elegido</h2>
+  <h2 id="h-plazo" data-i18n="plazo.titulo"></h2>
   <div class="p27-card" id="c-rango-card" data-embeddable>
-    <h3 id="h-rango">Del peor al mejor escenario</h3>
+    <h3 id="h-rango" data-i18n="rango.titulo"></h3>
     <div class="p27-chart" data-draw="c-rango" data-source="indices reparto">—</div>
-    <p class="p27-k">Cada barra va del peor al mejor de los cinco escenarios. La línea discontinua son los 100 € de partida: lo que queda a su izquierda es perder dinero. Cuanto más larga la barra, más depende ese bloque de qué historia se cumpla.</p>
+    <p class="p27-k" data-i18n="rango.nota"></p>
   </div>
   <div class="p27-card" id="t-heat-card" data-embeddable>
-    <h3 id="h-heat">Las tres plantillas en los cinco escenarios</h3>
+    <h3 id="h-heat" data-i18n="heat.titulo"></h3>
     <div class="p27-tablewrap">
       <table class="p27-table p27-wide p27-heat" id="t-heat" data-source="simulacion">
-        <thead><tr><th>Plantilla</th><th class="p27-r">La IA sigue tirando</th><th class="p27-r">Aterrizaje lento</th><th class="p27-r">Efecto manada</th><th class="p27-r">Deuda e inflación</th><th class="p27-r">Pinchazo de la IA</th></tr></thead>
+        <thead><tr><th data-i18n="heat.plantilla"></th><th class="p27-r" data-i18n="esc.ia_sigue"></th><th class="p27-r" data-i18n="esc.aterrizaje"></th><th class="p27-r" data-i18n="esc.manada"></th><th class="p27-r" data-i18n="esc.estanflacion"></th><th class="p27-r" data-i18n="esc.pinchazo"></th></tr></thead>
         <tbody data-draw="heat"></tbody>
       </table>
     </div>
-    <p class="p27-k">Toca una casilla para cargar esa plantilla en «Mi cartera».</p>
+    <p class="p27-k" data-i18n="heat.nota"></p>
   </div>
   <details class="p27-more p27-card" id="bloques-det">
-    <summary>Ver cada bloque año a año en un escenario</summary>
-    <label class="p27-ctl"><span class="p27-k">Escenario</span><select class="dash-select p27-esc" id="sim-esc" aria-label="Escenario"><option value="ia_sigue">La IA sigue tirando</option><option value="aterrizaje">Aterrizaje lento</option><option value="manada">Efecto manada</option><option value="estanflacion">Deuda e inflación</option><option value="pinchazo">Pinchazo de la IA</option></select></label>
+    <summary data-i18n="bloques.ver"></summary>
+    <label class="p27-ctl"><span class="p27-k" data-i18n="bloques.escenario"></span><select class="dash-select p27-esc" id="sim-esc" data-i18n-aria="bloques.escenario"><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
     <div class="p27-line" data-draw="c-bloques" data-source="indices reparto">—</div>
   </details>
 </section>
 
 <section class="p27-sec p27-panel" id="hoy" data-panel="hoy" hidden>
-  <h2 id="h-hoy">Lo que mueve el mercado ahora</h2>
-  <section class="p27-grid" id="mercados" aria-label="Mercados hoy">
-  <div class="p27-card" id="k-sp500" data-embeddable><span class="p27-k">S&amp;P 500</span><span class="p27-v" data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp500">—</span><span class="p27-k">cierre del <span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=sp500">—</span></span></div>
-  <div class="p27-card" id="k-us10y" data-embeddable><span class="p27-k">Bono EE. UU. a 10 años</span><span class="p27-v" data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=us10y">—</span></span></div>
-  <div class="p27-card" id="k-bund" data-embeddable><span class="p27-k">Bono alemán a 10 años</span><span class="p27-v" data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=bund10y">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=bund10y">—</span></span></div>
-  <div class="p27-card" id="k-letra" data-embeddable><span class="p27-k">Letra del Tesoro a 12 meses</span><span class="p27-v" data-draw="num" data-fmt="pct3" data-source="mercado" data-field="valor" data-where="id=letra12">—</span><span class="p27-k">subasta del <span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=letra12">—</span></span></div>
-  <div class="p27-card" id="k-brent" data-embeddable><span class="p27-k">Petróleo Brent, $ por barril</span><span class="p27-v" data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=brent">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=brent">—</span></span></div>
-  <div class="p27-card" id="k-oro" data-embeddable><span class="p27-k">Oro, $ por onza</span><span class="p27-v" data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=oro">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=oro">—</span></span></div>
+  <h2 id="h-hoy" data-i18n="hoy.titulo"></h2>
+  <section class="p27-grid" id="mercados" data-i18n-aria="hoy.aria">
+  <div class="p27-card" id="k-sp500" data-embeddable><span class="p27-k" data-i18n="ind.sp500"></span><span class="p27-v" data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp500">—</span><span class="p27-k" data-i18n="hoy.cierre"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=sp500">—</span></span></div>
+  <div class="p27-card" id="k-us10y" data-embeddable><span class="p27-k" data-i18n="hoy.us10y"></span><span class="p27-v" data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=us10y">—</span></span></div>
+  <div class="p27-card" id="k-bund" data-embeddable><span class="p27-k" data-i18n="ind.bund10y"></span><span class="p27-v" data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=bund10y">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=bund10y">—</span></span></div>
+  <div class="p27-card" id="k-letra" data-embeddable><span class="p27-k" data-i18n="ind.letra12"></span><span class="p27-v" data-draw="num" data-fmt="pct3" data-source="mercado" data-field="valor" data-where="id=letra12">—</span><span class="p27-k" data-i18n="hoy.subasta"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=letra12">—</span></span></div>
+  <div class="p27-card" id="k-brent" data-embeddable><span class="p27-k" data-i18n="hoy.brent"></span><span class="p27-v" data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=brent">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=brent">—</span></span></div>
+  <div class="p27-card" id="k-oro" data-embeddable><span class="p27-k" data-i18n="hoy.oro"></span><span class="p27-v" data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=oro">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=oro">—</span></span></div>
 </section>
   <div class="p27-two">
     <div class="p27-card" id="noticias-card">
-      <h3 id="h-analisis">Análisis</h3>
-      <p class="p27-k">Noticias elegidas y comentadas a mano; no se actualizan solas.</p>
+      <h3 id="h-analisis" data-i18n="analisis.titulo"></h3>
+      <p class="p27-k" data-i18n="analisis.nota"></p>
       <div class="p27-news" data-draw="noticias" data-hasta="4" data-source="analisis">—</div>
-      <details class="p27-more" id="mas-analisis"><summary>Ver más análisis</summary>
+      <details class="p27-more" id="mas-analisis"><summary data-i18n="analisis.mas"></summary>
         <div class="p27-news" data-draw="noticias" data-desde="4" data-source="analisis">—</div></details>
-      <h3 id="h-noticias">Últimos titulares</h3>
+      <h3 id="h-noticias" data-i18n="noticias.titulo"></h3>
       <div class="p27-news" data-draw="noticias" data-hasta="4" data-source="noticias">—</div>
-      <details class="p27-more" id="mas-noticias"><summary>Ver más titulares</summary>
+      <details class="p27-more" id="mas-noticias"><summary data-i18n="noticias.mas"></summary>
         <div class="p27-news" data-draw="noticias" data-desde="4" data-source="noticias">—</div></details>
-      <p class="p27-k">Titulares recogidos automáticamente de la prensa; el bloque al que afectan es orientativo. El más reciente es del <span data-draw="noticias-fecha" data-source="noticias">—</span>.</p>
+      <p class="p27-k" data-i18n="noticias.nota"><span data-draw="noticias-fecha" data-source="noticias">—</span></p>
     </div>
     <div class="p27-card" id="calendario">
-      <h3 id="h-cal">Próximas fechas</h3>
-  <div id="k-proxima"><span class="p27-k">Próxima fecha</span><span class="p27-v p27-v-sm" data-draw="cal-prox" data-source="calendario">—</span></div>
+      <h3 id="h-cal" data-i18n="cal.titulo"></h3>
+  <div id="k-proxima"><span class="p27-k" data-i18n="cal.proxima"></span><span class="p27-v p27-v-sm" data-draw="cal-prox" data-source="calendario">—</span></div>
   <div class="p27-controls">
-    <label class="p27-ctl"><span class="p27-k">Mostrar</span>
-      <select class="dash-select p27-tipo" id="cal-tipo" aria-label="Tipo de fecha">
-        <option value="clave">Solo las fechas decisivas</option>
-        <option value="">Todas</option>
-        <option value="Bancos centrales">Bancos centrales</option>
-        <option value="Resultados">Resultados de empresas</option>
-        <option value="Política y comercio">Política y comercio</option>
-        <option value="Fiscalidad">Fiscalidad</option>
+    <label class="p27-ctl"><span class="p27-k" data-i18n="cal.mostrar"></span>
+      <select class="dash-select p27-tipo" id="cal-tipo" data-i18n-aria="cal.aria">
+        <option value="clave" data-i18n="cal.clave"></option>
+        <option value="" data-i18n="cal.todas"></option>
+        <option value="bancos" data-i18n="tipo.bancos"></option>
+        <option value="resultados" data-i18n="cal.resultados"></option>
+        <option value="politica" data-i18n="tipo.politica"></option>
+        <option value="fiscalidad" data-i18n="tipo.fiscalidad"></option>
       </select></label>
   </div>
   <div id="cal-card">
     <div class="p27-cal" data-draw="cal" data-source="calendario">—</div>
-    <p class="p27-k">La estrella marca las fechas que Claude considera decisivas. Las de resultados de tecnológicas y Nvidia son aproximadas: las empresas aún no las han confirmado. Fed y BCE según sus calendarios oficiales.</p>
+    <p class="p27-k" data-i18n="cal.nota"></p>
   </div>
     </div>
   </div>
-  <details class="p27-acc" id="manada"><summary id="h-manada">Si todos preguntan lo mismo a la IA, llegar pronto no basta: importa cómo se sale</summary><div class="p27-sec">
+  <details class="p27-acc" id="manada"><summary id="h-manada" data-i18n="manada.titulo"></summary><div class="p27-sec">
   <div class="p27-grid">
-    <div class="p27-card" id="k-usan" data-embeddable><span class="p27-k">Inversores de EE. UU. que ya usan IA</span><span class="p27-v" data-draw="num" data-fmt="pct0" data-source="manada" data-field="valor" data-where="id=usan">—</span><span class="p27-k">encuesta de marzo de 2026</span></div>
-    <div class="p27-card" id="k-diez" data-embeddable><span class="p27-k">Recomendaciones de chatbots que caen en solo 10 valores</span><span class="p27-v" data-draw="num" data-fmt="pct0" data-source="manada" data-field="valor" data-where="id=diez">—</span><span class="p27-k">estudio de noviembre de 2026</span></div>
-    <div class="p27-card" id="k-atencion" data-embeddable><span class="p27-k">Atención extra que recibe un valor recomendado por un chatbot</span><span class="p27-v" data-draw="num" data-fmt="spct0" data-source="manada" data-field="valor" data-where="id=atencion">—</span><span class="p27-k">y aun así rindieron menos que los analistas</span></div>
+    <div class="p27-card" id="k-usan" data-embeddable><span class="p27-k" data-i18n="manada.usan"></span><span class="p27-v" data-draw="num" data-fmt="pct0" data-source="manada" data-field="valor" data-where="id=usan">—</span><span class="p27-k" data-i18n="manada.usan.nota"></span></div>
+    <div class="p27-card" id="k-diez" data-embeddable><span class="p27-k" data-i18n="manada.diez"></span><span class="p27-v" data-draw="num" data-fmt="pct0" data-source="manada" data-field="valor" data-where="id=diez">—</span><span class="p27-k" data-i18n="manada.diez.nota"></span></div>
+    <div class="p27-card" id="k-atencion" data-embeddable><span class="p27-k" data-i18n="manada.atencion"></span><span class="p27-v" data-draw="num" data-fmt="spct0" data-source="manada" data-field="valor" data-where="id=atencion">—</span><span class="p27-k" data-i18n="manada.atencion.nota"></span></div>
   </div>
   <div class="p27-two">
     <div class="p27-card" id="manada-texto">
-      <h3 id="h-manada-txt">Qué cambia cuando mucha gente recibe la misma respuesta</h3>
-      <p class="p27-note">Los estudios ya miden que, desde que existen los chatbots, los pequeños inversores compran y venden más a la vez. Eso tiene tres efectos. El primero: lo evidente se encarece pronto, porque quien llega después paga más por lo mismo. El segundo: las caídas son más bruscas, porque todos tienen la misma razón para vender el mismo día. El tercero: nadie sabe de antemano cuándo se da la vuelta, así que «salir antes que los demás» no es un plan, es una apuesta.</p>
-      <p class="p27-note">Por eso quien gestiona dinero no intenta adivinar el día. Usa reglas fijadas de antemano: entrar por tramos en vez de todo de golpe, limitar cuánto pesa lo que está de moda, reequilibrar por calendario y poner órdenes de venta automáticas. En el simulador puedes ver el efecto de una de ellas: mira en «Mi cartera» cómo cambia el escenario «Efecto manada» al bajar el peso de lo que está de moda.</p>
+      <h3 id="h-manada-txt" data-i18n="manada.cambia"></h3>
+      <p class="p27-note" data-i18n="manada.texto1"></p>
+      <p class="p27-note" data-i18n="manada.texto2"></p>
     </div>
     <div class="p27-card" id="t-senales-card">
-      <h3 id="h-senales">Ocho señales que avisan antes que el precio</h3>
+      <h3 id="h-senales" data-i18n="senales.titulo"></h3>
       <div class="p27-tablewrap">
         <table class="p27-table p27-wide" id="t-senales" data-source="senales" data-row-key="id">
-          <thead><tr><th data-field="senal">Señal</th><th data-field="hoy">Hoy</th><th data-field="mirar">Qué vigilar</th><th data-field="por_que">Por qué importa</th></tr></thead>
+          <thead><tr><th data-field="senal" data-i18n="senales.senal"></th><th data-field="hoy" data-i18n="senales.hoy"></th><th data-field="mirar" data-i18n="senales.mirar"></th><th data-field="por_que" data-i18n="senales.por_que"></th></tr></thead>
           <tbody data-draw="tabla"></tbody>
         </table>
       </div>
@@ -251,147 +253,147 @@
 </section>
 
 <section class="p27-sec p27-panel" id="fondo" data-panel="fondo" hidden>
-  <h2 id="h-fondo">El análisis completo, por temas</h2>
-  <details class="p27-acc" id="cadena"><summary id="h-cadena">La cadena que sostiene la IA: de la mina al robot</summary><div class="p27-sec">
-  <p class="p27-note">Cada eslabón depende del anterior. Si uno se atasca, se frenan los que vienen detrás; si el gasto del eslabón 5 se recorta, se quedan sin pedidos los que van delante.</p>
+  <h2 id="h-fondo" data-i18n="fondo.titulo"></h2>
+  <details class="p27-acc" id="cadena"><summary id="h-cadena" data-i18n="cadena.titulo"></summary><div class="p27-sec">
+  <p class="p27-note" data-i18n="cadena.nota"></p>
   <div class="p27-chain" data-draw="cadena" data-source="cadena">—</div>
   <div class="p27-card" id="c-2026-card" data-embeddable>
-    <h3 id="h-2026">Lo que hizo cada pieza en 2026</h3>
+    <h3 id="h-2026" data-i18n="ano.titulo"></h3>
     <div class="p27-chart" data-draw="c-2026" data-source="ano2026">—</div>
-    <p class="p27-k">Cada cifra cubre un periodo distinto, que aparece al pasar el cursor. El oro y la plata no forman parte de la cadena: se usan como refugio, y en 2026 cayeron con la subida de tipos.</p>
+    <p class="p27-k" data-i18n="ano.nota"></p>
   </div>
 </div></details>
-  <details class="p27-acc" id="bancos"><summary id="h-bancos">Tres grandes bancos centrales subieron tipos en diciembre; China sigue quieta</summary><div class="p27-sec">
+  <details class="p27-acc" id="bancos"><summary id="h-bancos" data-i18n="bancos.titulo"></summary><div class="p27-sec">
   <div class="p27-two">
     <div class="p27-card" id="c-bancos-card" data-embeddable>
-      <h3 id="h-bancos-chart">Tipo oficial hoy y previsto para 2027</h3>
-      <div class="p27-legend"><span><i class="p27-sw" data-sw="0"></i>Hoy</span><span><i class="p27-sw" data-sw="1"></i>Previsto 2027</span></div>
+      <h3 id="h-bancos-chart" data-i18n="bancos.grafico"></h3>
+      <div class="p27-legend"><span data-i18n="bancos.hoy"><i class="p27-sw" data-sw="0"></i></span><span data-i18n="bancos.previsto"><i class="p27-sw" data-sw="1"></i></span></div>
       <div class="p27-chart" data-draw="c-bancos" data-source="bancos">—</div>
-      <p class="p27-k">«s. d.» significa que no hay una cifra de consenso publicada.</p>
+      <p class="p27-k" data-i18n="bancos.nota"></p>
     </div>
     <div class="p27-card" id="t-bancos-card">
-      <h3 id="h-bancos-tabla">Último movimiento</h3>
+      <h3 id="h-bancos-tabla" data-i18n="bancos.ultimo"></h3>
       <div class="p27-tablewrap">
         <table class="p27-table" id="t-bancos" data-source="bancos" data-row-key="id">
-          <thead><tr><th data-field="banco">Banco</th><th data-field="movimiento">Movimiento</th><th data-field="fecha" data-fmt="date">Fecha</th><th data-field="origen_prevision">De dónde sale la previsión</th></tr></thead>
+          <thead><tr><th data-field="banco" data-i18n="bancos.banco"></th><th data-field="movimiento" data-i18n="bancos.movimiento"></th><th data-field="fecha" data-fmt="date" data-i18n="comun.fecha"></th><th data-field="origen_prevision" data-i18n="bancos.origen"></th></tr></thead>
           <tbody data-draw="tabla"></tbody>
         </table>
       </div>
     </div>
   </div>
 </div></details>
-  <details class="p27-acc" id="macro"><summary id="h-macro">Los emergentes aceleran en 2027 y las economías avanzadas se frenan</summary><div class="p27-sec">
+  <details class="p27-acc" id="macro"><summary id="h-macro" data-i18n="macro.titulo"></summary><div class="p27-sec">
   <div class="p27-two">
     <div class="p27-card" id="c-pib-card" data-embeddable>
-      <h3 id="h-pib">Crecimiento del PIB previsto</h3>
+      <h3 id="h-pib" data-i18n="macro.pib"></h3>
       <div class="p27-legend"><span><i class="p27-sw" data-sw="0"></i>2026</span><span><i class="p27-sw" data-sw="1"></i>2027</span></div>
       <div class="p27-chart" data-draw="c-pib" data-source="macro">—</div>
-      <p class="p27-k">FMI, octubre de 2026; zona euro según el BCE. Allianz es más prudente y da un 2,8 % mundial para 2027.</p>
+      <p class="p27-k" data-i18n="macro.pib.nota"></p>
     </div>
     <div class="p27-card" id="c-infl-card" data-embeddable>
-      <h3 id="h-infl">Inflación prevista</h3>
+      <h3 id="h-infl" data-i18n="macro.inflacion"></h3>
       <div class="p27-legend"><span><i class="p27-sw" data-sw="0"></i>2026</span><span><i class="p27-sw" data-sw="1"></i>2027</span></div>
       <div class="p27-chart" data-draw="c-infl" data-source="macro">—</div>
-      <p class="p27-k">La zona euro no baja en 2027 por la energía, y por eso el BCE sigue subiendo.</p>
+      <p class="p27-k" data-i18n="macro.inflacion.nota"></p>
     </div>
   </div>
 </div></details>
-  <details class="p27-acc" id="expertos"><summary id="h-expertos">Los expertos no coinciden: del aviso de recesión al objetivo de 9.000 puntos</summary><div class="p27-sec">
+  <details class="p27-acc" id="expertos"><summary id="h-expertos" data-i18n="expertos.titulo"></summary><div class="p27-sec">
   <div class="p27-two">
     <div class="p27-card" id="c-objetivos-card" data-embeddable>
-      <h3 id="h-objetivos">Objetivos del S&amp;P 500 para finales de 2027</h3>
+      <h3 id="h-objetivos" data-i18n="expertos.objetivos"></h3>
       <div class="p27-chart" data-draw="c-objetivos" data-source="objetivos mercado">—</div>
-      <p class="p27-k">La línea discontinua marca el último cierre, <span data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=sp500">—</span>. Se muestran 13 de las 17 casas de la mediana.</p>
+      <p class="p27-k" data-i18n="expertos.objetivos.nota"><span data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=sp500">—</span></p>
     </div>
     <div class="p27-card" id="t-expertos-card">
-      <h3 id="h-expertos-tabla">Qué dice cada uno</h3>
+      <h3 id="h-expertos-tabla" data-i18n="expertos.tabla"></h3>
       <div class="p27-tablewrap">
         <table class="p27-table p27-wide" id="t-expertos" data-source="expertos" data-row-key="id">
-          <thead><tr><th data-field="experto">Quién</th><th data-field="postura">Postura</th><th data-field="tesis">Tesis</th><th data-field="fecha">Cuándo</th></tr></thead>
+          <thead><tr><th data-field="experto" data-i18n="expertos.quien"></th><th data-field="postura" data-i18n="expertos.postura"></th><th data-field="tesis" data-i18n="expertos.tesis"></th><th data-field="fecha" data-i18n="expertos.cuando"></th></tr></thead>
           <tbody data-draw="tabla"></tbody>
         </table>
       </div>
     </div>
   </div>
 </div></details>
-  <details class="p27-acc" id="empleo"><summary id="h-empleo">La IA ya explica uno de cada cinco despidos anunciados en EE. UU.</summary><div class="p27-sec">
+  <details class="p27-acc" id="empleo"><summary id="h-empleo" data-i18n="empleo.titulo"></summary><div class="p27-sec">
   <div class="p27-grid">
-    <div class="p27-card" id="k-ia2026" data-embeddable><span class="p27-k">Despidos atribuidos a la IA, ene–nov 2026</span><span class="p27-v" data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=ia_2026">—</span><span class="p27-k"><span data-draw="num" data-fmt="spct0" data-source="subida_ia">—</span> frente a ene–nov 2025</span></div>
-    <div class="p27-card" id="k-cuota" data-embeddable><span class="p27-k">Parte de todos los despidos anunciados</span><span class="p27-v" data-draw="num" data-fmt="pct" data-source="cuota_ia">—</span><span class="p27-k">enero–noviembre de 2026</span></div>
-    <div class="p27-card" id="k-joven" data-embeddable><span class="p27-k">Empleo de 22 a 25 años en profesiones muy expuestas</span><span class="p27-v" data-draw="num" data-fmt="spct0" data-source="empleo" data-field="valor" data-where="id=joven_expuesto">—</span><span class="p27-k">desde nov 2022; las menos expuestas, <span data-draw="num" data-fmt="spct0" data-source="empleo" data-field="valor" data-where="id=joven_no_expuesto">—</span></span></div>
-    <div class="p27-card" id="k-paro" data-embeddable><span class="p27-k">Paro de recién titulados en EE. UU.</span><span class="p27-v" data-draw="num" data-fmt="pct" data-source="empleo" data-field="valor" data-where="id=paro_grad">—</span><span class="p27-k">frente al <span data-draw="num" data-fmt="pct" data-source="empleo" data-field="valor" data-where="id=paro_total">—</span> general</span></div>
+    <div class="p27-card" id="k-ia2026" data-embeddable><span class="p27-k" data-i18n="empleo.ia"></span><span class="p27-v" data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=ia_2026">—</span><span class="p27-k" data-i18n="empleo.ia.nota"><span data-draw="num" data-fmt="spct0" data-source="subida_ia">—</span></span></div>
+    <div class="p27-card" id="k-cuota" data-embeddable><span class="p27-k" data-i18n="empleo.cuota"></span><span class="p27-v" data-draw="num" data-fmt="pct" data-source="cuota_ia">—</span><span class="p27-k" data-i18n="empleo.cuota.nota"></span></div>
+    <div class="p27-card" id="k-joven" data-embeddable><span class="p27-k" data-i18n="empleo.joven"></span><span class="p27-v" data-draw="num" data-fmt="spct0" data-source="empleo" data-field="valor" data-where="id=joven_expuesto">—</span><span class="p27-k" data-i18n="empleo.joven.nota"><span data-draw="num" data-fmt="spct0" data-source="empleo" data-field="valor" data-where="id=joven_no_expuesto">—</span></span></div>
+    <div class="p27-card" id="k-paro" data-embeddable><span class="p27-k" data-i18n="empleo.paro"></span><span class="p27-v" data-draw="num" data-fmt="pct" data-source="empleo" data-field="valor" data-where="id=paro_grad">—</span><span class="p27-k" data-i18n="empleo.paro.nota"><span data-draw="num" data-fmt="pct" data-source="empleo" data-field="valor" data-where="id=paro_total">—</span></span></div>
   </div>
   <div class="p27-card" id="c-despidos-card" data-embeddable>
-    <h3 id="h-despidos">Despidos en EE. UU. en los que la empresa citó la IA</h3>
+    <h3 id="h-despidos" data-i18n="empleo.grafico"></h3>
     <div class="p27-chart" data-draw="c-despidos" data-source="empleo">—</div>
-    <p class="p27-k">Son anuncios de empresas recogidos por Challenger, Gray &amp; Christmas, no pérdidas netas de empleo. Un estudio del IZA de octubre de 2026 no encuentra una subida clara del paro juvenil, y el Foro Económico Mundial prevé <span data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=wef_nuevos">—</span> millones de empleos nuevos frente a <span data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=wef_perdidos">—</span> millones desplazados.</p>
+    <p class="p27-k" data-i18n="empleo.nota"><span data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=wef_nuevos">—</span><span data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=wef_perdidos">—</span></p>
   </div>
 </div></details>
-  <details class="p27-acc" id="sectores"><summary id="h-sectores">El mercado castiga a quien vende horas de oficina y premia a quien construye la IA</summary><div class="p27-sec">
+  <details class="p27-acc" id="sectores"><summary id="h-sectores" data-i18n="sectores.titulo"></summary><div class="p27-sec">
   <div class="p27-card" id="c-caidas-card" data-embeddable>
-    <h3 id="h-caidas">Caídas en bolsa atribuidas al miedo a la IA</h3>
+    <h3 id="h-caidas" data-i18n="sectores.caidas"></h3>
     <div class="p27-chart" data-draw="c-caidas" data-source="sectores">—</div>
-    <p class="p27-k">Cada caída corresponde a un periodo distinto, que aparece al pasar el cursor y en Fuentes. No son comparables entre sí al céntimo.</p>
+    <p class="p27-k" data-i18n="sectores.caidas.nota"></p>
   </div>
   <div class="p27-two">
     <div class="p27-card" id="t-presionados-card">
-      <h3 id="h-presionados">Sectores y empresas presionados</h3>
+      <h3 id="h-presionados" data-i18n="sectores.presionados"></h3>
       <div class="p27-tablewrap">
         <table class="p27-table" id="t-presionados" data-source="sectores" data-row-key="id">
-          <thead><tr><th data-field="sector">Sector o empresa</th><th data-field="dato">Qué ha pasado</th></tr></thead>
-          <tbody data-draw="tabla" data-filter="direccion=Presionado"></tbody>
+          <thead><tr><th data-field="sector" data-i18n="sectores.empresa"></th><th data-field="dato" data-i18n="sectores.pasado"></th></tr></thead>
+          <tbody data-draw="tabla" data-filter="direccion=presionado"></tbody>
         </table>
       </div>
     </div>
     <div class="p27-card" id="t-beneficiados-card">
-      <h3 id="h-beneficiados">Oportunidades que citan las fuentes</h3>
+      <h3 id="h-beneficiados" data-i18n="sectores.beneficiados"></h3>
       <div class="p27-tablewrap">
         <table class="p27-table" id="t-beneficiados" data-source="sectores" data-row-key="id">
-          <thead><tr><th data-field="sector">Sector</th><th data-field="dato">Dato que lo apoya</th></tr></thead>
-          <tbody data-draw="tabla" data-filter="direccion=Beneficiado"></tbody>
+          <thead><tr><th data-field="sector" data-i18n="sectores.sector"></th><th data-field="dato" data-i18n="sectores.apoyo"></th></tr></thead>
+          <tbody data-draw="tabla" data-filter="direccion=beneficiado"></tbody>
         </table>
       </div>
     </div>
   </div>
 </div></details>
-  <details class="p27-acc" id="emergentes"><summary id="h-emergentes">Los emergentes cotizan a menos de la mitad que los mercados desarrollados</summary><div class="p27-sec">
+  <details class="p27-acc" id="emergentes"><summary id="h-emergentes" data-i18n="emergentes.titulo"></summary><div class="p27-sec">
   <div class="p27-two">
     <div class="p27-card" id="c-per-card" data-embeddable>
-      <h3 id="h-per">Precio en bolsa: veces el beneficio previsto</h3>
+      <h3 id="h-per" data-i18n="emergentes.per"></h3>
       <div class="p27-chart" data-draw="c-per" data-source="emergentes">—</div>
-      <p class="p27-k">Según Redwheel. Buena parte del beneficio emergente viene de tres fabricantes de chips (TSMC, SK Hynix y Samsung), así que comprar el índice es también una apuesta por la IA.</p>
+      <p class="p27-k" data-i18n="emergentes.per.nota"></p>
     </div>
     <div class="p27-card" id="t-emergentes-card">
-      <h3 id="h-emergentes-tabla">Datos clave</h3>
+      <h3 id="h-emergentes-tabla" data-i18n="emergentes.datos"></h3>
       <div class="p27-tablewrap">
         <table class="p27-table" id="t-emergentes" data-source="emergentes" data-row-key="id">
-          <thead><tr><th data-field="indicador">Indicador</th><th data-field="valor" data-fmt="d1" class="p27-r">Valor</th><th data-field="unidad">Unidad</th><th data-field="nota">Nota</th></tr></thead>
+          <thead><tr><th data-field="indicador" data-i18n="emergentes.indicador"></th><th data-field="valor" data-fmt="d1" class="p27-r" data-i18n="emergentes.valor"></th><th data-field="unidad" data-i18n="emergentes.unidad"></th><th data-field="nota" data-i18n="emergentes.nota"></th></tr></thead>
           <tbody data-draw="tabla"></tbody>
         </table>
       </div>
     </div>
   </div>
 </div></details>
-  <details class="p27-acc" id="poblacion"><summary id="h-poblacion">Europa envejece, China mengua y África e India aportan la población joven</summary><div class="p27-sec">
+  <details class="p27-acc" id="poblacion"><summary id="h-poblacion" data-i18n="poblacion.titulo"></summary><div class="p27-sec">
   <div class="p27-two">
     <div class="p27-card" id="c-edad-card" data-embeddable>
-      <h3 id="h-edad">Edad mediana hoy</h3>
+      <h3 id="h-edad" data-i18n="poblacion.edad"></h3>
       <div class="p27-chart" data-draw="c-edad" data-source="demografia">—</div>
-      <p class="p27-k">La edad mediana divide a la población en dos mitades iguales. Naciones Unidas, revisión de 2024, vía Pew Research.</p>
+      <p class="p27-k" data-i18n="poblacion.edad.nota"></p>
     </div>
     <div class="p27-card" id="c-pob-card" data-embeddable>
-      <h3 id="h-pob">Población hoy y en 2100, en millones</h3>
-      <div class="p27-legend"><span><i class="p27-sw" data-sw="0"></i>Hoy</span><span><i class="p27-sw" data-sw="1"></i>2100</span></div>
+      <h3 id="h-pob" data-i18n="poblacion.pob"></h3>
+      <div class="p27-legend"><span data-i18n="bancos.hoy"><i class="p27-sw" data-sw="0"></i></span><span><i class="p27-sw" data-sw="1"></i>2100</span></div>
       <div class="p27-chart" data-draw="c-pob" data-source="demografia">—</div>
-      <p class="p27-k">Los mayores de 65 años pasarán del <span data-draw="num" data-fmt="pct0" data-source="demografia" data-field="pob_hoy" data-where="id=mayores">—</span> al <span data-draw="num" data-fmt="pct0" data-source="demografia" data-field="pob_2100" data-where="id=mayores">—</span> de la población mundial.</p>
+      <p class="p27-k" data-i18n="poblacion.mayores"><span data-draw="num" data-fmt="pct0" data-source="demografia" data-field="pob_hoy" data-where="id=mayores">—</span><span data-draw="num" data-fmt="pct0" data-source="demografia" data-field="pob_2100" data-where="id=mayores">—</span></p>
     </div>
   </div>
 </div></details>
-  <details class="p27-acc" id="tendencias"><summary id="h-tendencias">Diez tendencias que marcan 2027</summary><div class="p27-sec">
+  <details class="p27-acc" id="tendencias"><summary id="h-tendencias" data-i18n="tendencias.titulo"></summary><div class="p27-sec">
   <div class="p27-card" id="t-tendencias-card">
     <div class="p27-tablewrap">
       <table class="p27-table p27-wide" id="t-tendencias" data-source="tendencias" data-row-key="id">
-        <thead><tr><th data-field="tendencia">Tendencia</th><th data-field="dato">Dato</th><th data-field="lectura">Qué implica</th></tr></thead>
+        <thead><tr><th data-field="tendencia" data-i18n="tendencias.tendencia"></th><th data-field="dato" data-i18n="tendencias.dato"></th><th data-field="lectura" data-i18n="tendencias.lectura"></th></tr></thead>
         <tbody data-draw="tabla"></tbody>
       </table>
     </div>
@@ -400,10 +402,10 @@
 </section>
 
 <details class="p27-det" id="notas">
-  <summary>Fuentes y límites de los datos</summary>
-  <p>Mercados: cierres del 23 de diciembre de 2026 según varios boletines de mercado; el Brent aparece como 90,65 en dos fuentes y 88,45 en una tercera. Bancos centrales: comunicados de la Reserva Federal, el BCE, el Banco de Japón y el Banco Popular de China de diciembre de 2026. Previsiones: FMI (octubre de 2026), BCE y Allianz Research (diciembre de 2026). Objetivos de bolsa: recopilación de Reuters de mediados de diciembre. Empleo: Challenger, Gray &amp; Christmas (3 de diciembre de 2026), Stanford Digital Economy Lab, Reserva Federal de Nueva York, IZA y Foro Económico Mundial. Emergentes: Redwheel, Aberdeen y prensa financiera india. Población: Naciones Unidas (revisión de 2024) vía Pew Research.</p>
-  <p>Claude no puede ver vídeos: las opiniones de expertos proceden de artículos, notas y resúmenes escritos de sus entrevistas. Las caídas de sectores corresponden a periodos distintos. Las plantillas y las rentabilidades de los cinco escenarios son ejemplos de Claude (a partir del sexto año se usa una rentabilidad fija de largo plazo), no datos: el simulador solo multiplica esos supuestos año a año, sin impuestos, comisiones ni inflación.</p>
-  <p>Calendario: Reserva Federal (calendario revisado el 12 de noviembre de 2026), BCE, Elíseo (23 de diciembre de 2026) y Tesoro de EE. UU. Efecto manada: CFA Institute, RMIT y encuesta de Investing.com. Cadena de la IA: Agencia Internacional de la Energía, S&amp;P Global y prensa de metales.</p>
+  <summary data-i18n="notas.titulo"></summary>
+  <p data-i18n="notas.1"></p>
+  <p data-i18n="notas.2"></p>
+  <p data-i18n="notas.3"></p>
 </details>
 
 </div>

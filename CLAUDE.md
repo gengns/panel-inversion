@@ -4,9 +4,11 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 
 ## Reglas
 
-- Todo en español de España, en lenguaje llano. Formato numérico español (1.234,5).
+- Todo texto nuevo se añade en español e inglés a la vez, en lenguaje llano. Español de España (1.234,5 €; 23 dic 2026) e inglés de EE. UU. (€1,234.5; Dec 23, 2026). README y documentación, en español.
+- `node scripts/idiomas.mjs` tiene que pasar: falla si falta una clave, un dato en un idioma o hay texto escrito en el código. El workflow lo ejecuta antes de publicar.
+- Los titulares automáticos no se traducen; «Análisis» sí, a mano.
 - No es asesoramiento financiero: no escribas recomendaciones de compra o venta ni quites el aviso de la cabecera.
-- Los supuestos (`data/supuestos.json`, `data/reparto.json`) son inventados y deben seguir presentándose como supuestos, nunca como previsiones.
+- Los supuestos (`data/supuestos.json`, `data/reparto.json`) son inventados y deben seguir presentándose como supuestos («assumptions» en inglés), nunca como previsiones.
 - Cada dato real nuevo lleva su fuente y su fecha en el propio archivo de datos. No inventes cifras de mercado: si no hay fuente, no entra.
 - Los enlaces de `noticias.json` deben empezar por `https://`.
 - No añadas datos personales de nadie (posiciones reales, órdenes, nombres).
@@ -14,20 +16,23 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 
 ## Arquitectura
 
-- `motor.js` define `dash` (datos, cálculos, dibujos) y un sustituto de `claude.use('db')` que guarda en `localStorage`. Carga `data/*.json` y después `app.js`.
-- `app.js` registra cálculos con `dash.calc` y dibujos con `dash.draw(nombre, fn)`. Cada elemento con `data-draw="nombre"` en `index.html` lo pinta su dibujo. El texto fijo vive en `index.html`; lo que depende de datos lo escribe el dibujo.
+- Los textos están en `i18n/es.json` e `i18n/en.json`. En `index.html` se ponen con `data-i18n`, `data-i18n-aria` y `data-i18n-placeholder`; `{1}`, `{2}` son los elementos hijos en orden. En `app.js`, con `T('clave', {valores})`.
+- Los datos en inglés están en `data/en/`, con los mismos ids, campos y números. Los de `COMPARTIDOS` (`motor.js`) valen para los dos. Los códigos (`tipo`, `postura`, `perfil`…) no se traducen: su texto está en `i18n/`.
+- `motor.js` elige el idioma (`?lang=`, elección guardada, navegador) y define `dash` (datos, cálculos, dibujos) y un sustituto de `claude.use('db')` que guarda en `localStorage`. Carga `data/*.json` y después `app.js`.
+- `app.js` registra cálculos con `dash.calc` y dibujos con `dash.draw(nombre, fn)`. Cada elemento con `data-draw="nombre"` en `index.html` lo pinta su dibujo. Lo que depende de datos lo escribe el dibujo.
 - Los siete bloques de la cartera están en `BLOQUES` (`app.js`), en las filas `.p27-blk` de `index.html` y en los `bloque_id` de `data/supuestos.json`: si añades o quitas uno, cambia los tres sitios.
-- Los cinco escenarios están en `ESCS` (`app.js`), en la cabecera de la tabla `#t-heat` y en `data/supuestos.json`.
+- Los cinco escenarios están en `ESCS` (`app.js`), en la cabecera de la tabla `#t-heat`, en las claves `esc.*` de `i18n/` y en `data/supuestos.json`.
 - Las claves de `data/mercado.json` que usan las alarmas están en el desplegable `#al-ind`.
 
 ## Forma de trabajar
 
 - Los cambios van directos a `main`: enseña el diff en local, espera el «vale» del propietario y entonces haz commit y push. Sin ramas ni pull requests salvo que los pida.
+- Cuando fusiones o descartes una rama, bórrala también en GitHub y en local (`git fetch --prune`).
 - Antes de subir, `git pull --rebase`: el workflow guarda noticias en `main` cada 30 minutos.
 - «Deshaz el último cambio» significa `git revert` y push, sin reescribir el historial. Se refiere al último cambio del propietario, no a los commits «Actualiza las noticias».
 - Si añades un archivo a la raíz que la página necesite, añádelo también a la lista que copian `.github/workflows/noticias.yml` y `.gitlab-ci.yml`.
 
 ## Antes de enseñar un cambio
 
-- `node --check app.js motor.js`
-- Abre la página en local y comprueba las cuatro pestañas, mover el plazo y guardar y borrar una cartera.
+- `node --check app.js motor.js` y `node scripts/idiomas.mjs`
+- Abre la página en local y comprueba, en los dos idiomas, las cuatro pestañas, mover el plazo y guardar y borrar una cartera.

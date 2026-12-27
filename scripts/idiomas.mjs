@@ -1,0 +1,69 @@
+// Comprueba que todo texto está en español y en inglés. Falla (salida 1) si falta algo.
+// Uso: node scripts/idiomas.mjs
+import {readFile, readdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+
+const raiz = fileURLToPath(new URL('..', import.meta.url));
+const lee = (r) => readFile(raiz + r, 'utf8');
+const json = async (r) => { try { return JSON.parse(await lee(r)); } catch (e) { mal(r + ': ' + (e.code === 'ENOENT' ? 'no existe' : e.message)); return null; } };
+const fallos = [];
+const mal = (t) => fallos.push(t);
+
+// Campos que son códigos internos o datos, no texto: deben ser idénticos en los dos idiomas.
+const COMUNES = new Set(['id', 'url', 'bloque_id', 'escenario_id', 'tipo', 'clave', 'fiabilidad', 'perfil', 'postura', 'direccion', 'medida']);
+const ES_FECHA = /^\d{4}-\d{2}-\d{2}$/;
+// Códigos cuyo texto se busca con una clave formada en el código: T('tipo.' + r.tipo), etc.
+const CON_CLAVE = {calendario: {tipo: 'tipo.', fiabilidad: 'fiabilidad.'}, expertos: {postura: 'postura.'}, reparto: {perfil: 'perfil.'}, supuestos: {bloque_id: 'bloque.', escenario_id: 'esc.'}};
+
+const es = await json('i18n/es.json') || {}, en = await json('i18n/en.json') || {};
+const html = await lee('index.html'), app = await lee('app.js'), motor = await lee('motor.js');
+
+// 1. Mismas claves, ninguna vacía y con los mismos huecos {…}.
+const huecos = (t) => [...new Set(String(t).match(/\{\w+\}/g) || [])].sort().join(' ');
+for (const k of new Set([...Object.keys(es), ...Object.keys(en)])) {
+  if (!(k in es)) mal('i18n/es.json: falta la clave ' + k);
+  else if (!(k in en)) mal('i18n/en.json: falta la clave ' + k);
+  else if (!es[k] || !en[k]) mal('i18n: la clave ' + k + ' está vacía');
+  else if (huecos(es[k]) !== huecos(en[k])) mal('i18n: la clave ' + k + ' no tiene los mismos huecos: ' + huecos(es[k]) + ' / ' + huecos(en[k]));
+}
+
+// 2. Las claves que usan la página y el código existen.
+const usadas = new Set();
+for (const m of html.matchAll(/data-i18n(?:-aria|-placeholder)?="([^"]+)"/g)) usadas.add(m[1]);
+for (const m of (app + motor).matchAll(/\b[Tt]\(([^;\n]*)/g)) for (const c of m[1].matchAll(/'([a-z0-9_]+(?:\.[a-z0-9_]+)*)'(?!\s*\+)/g)) if (c[1].includes('.')) usadas.add(c[1]);
+for (const k of usadas) if (!(k in es)) mal('la página usa la clave ' + k + ', que no está en i18n/');
+
+// 3. index.html y app.js no llevan texto escrito a fuego.
+const suelto = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, '\n').split('\n').map((l) => l.trim()).filter((l) => /\p{L}/u.test(l));
+suelto.forEach((l) => mal('index.html: texto sin clave: ' + l.slice(0, 60)));
+for (const m of html.matchAll(/\s(aria-label|placeholder|title|alt)="[^"]*\p{L}[^"]*"/gu)) mal('index.html: atributo sin clave:' + m[0].slice(0, 60));
+app.split('\n').forEach((l, i) => {
+  const codigo = l.replace(/^\s*\/\/.*$/, '');
+  for (const m of codigo.matchAll(/'((?:[^'\\]|\\.)*)'/g)) if (/[áéíóúñü¿¡«»]/i.test(m[1])) mal('app.js:' + (i + 1) + ': texto sin clave: ' + m[1].slice(0, 60));
+});
+
+// 4. Cada archivo de datos con texto tiene su versión inglesa: mismos ids, campos y números.
+const lista = (n) => JSON.parse((motor.match(new RegExp('var ' + n + ' = (\\[[^\\]]*\\])')) || [])[1] || '[]');
+const compartidos = lista('COMPARTIDOS');
+for (const n of lista('DATOS')) {
+  const a = await json('data/' + n + '.json');
+  if (!a) continue;
+  for (const [campo, prefijo] of Object.entries(CON_CLAVE[n] || {})) for (const x of a) if (!(prefijo + x[campo] in es)) mal('data/' + n + '.json, ' + x.id + ': falta el texto ' + prefijo + x[campo]);
+  if (compartidos.includes(n)) continue;
+  const b = await json('data/en/' + n + '.json');
+  if (!b || n === 'noticias') continue; // los titulares salen de fuentes distintas en cada idioma
+  if (a.map((x) => x.id).join() !== b.map((x) => x.id).join()) { mal('data/en/' + n + '.json: no tiene los mismos ids, o no en el mismo orden'); continue; }
+  a.forEach((x, i) => {
+    const y = b[i], donde = 'data/en/' + n + '.json, ' + x.id;
+    if (Object.keys(x).join() !== Object.keys(y).join()) { mal(donde + ': no tiene los mismos campos'); return; }
+    for (const c of Object.keys(x)) {
+      const igual = typeof x[c] !== 'string' || COMUNES.has(c) || ES_FECHA.test(x[c]);
+      if (igual ? JSON.stringify(x[c]) !== JSON.stringify(y[c]) : typeof y[c] !== 'string' || !x[c] !== !y[c]) mal(donde + ': ' + c + (igual ? ' debe ser igual que en español' : ' está sin traducir o sobra'));
+    }
+  });
+}
+const sobran = (await readdir(raiz + 'data/en')).filter((f) => f.endsWith('.json') && f !== 'fuentes.json' && (!lista('DATOS').includes(f.slice(0, -5)) || compartidos.includes(f.slice(0, -5))));
+sobran.forEach((f) => mal('data/en/' + f + ': sobra, la página no lo carga'));
+
+if (fallos.length) { console.error(fallos.map((f) => 'FALTA  ' + f).join('\n') + '\n' + fallos.length + ' problemas.'); process.exit(1); }
+console.log('Español e inglés completos: ' + Object.keys(es).length + ' textos y ' + lista('DATOS').length + ' archivos de datos.');

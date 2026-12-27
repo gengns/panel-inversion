@@ -2,84 +2,84 @@
  {
   "id": "dalio",
   "experto": "Ray Dalio (Bridgewater)",
-  "postura": "Pesimista",
+  "postura": "pesimista",
   "tesis": "Cree que los países muy endeudados no impagarán sino que devaluarán su moneda; calcula unos 4,4 billones de dólares de deuda neta nueva de EE. UU. en 2027 y sigue defendiendo el oro.",
   "fecha": "16 dic 2026"
  },
  {
   "id": "rosenberg",
   "experto": "David Rosenberg (Rosenberg Research)",
-  "postura": "Pesimista",
+  "postura": "pesimista",
   "tesis": "Ve posible una recesión «muy significativa» en EE. UU. en 2027 al agotarse el estímulo fiscal y tocar techo el gasto en IA.",
   "fecha": "2026, sin fecha exacta"
  },
  {
   "id": "jpm",
   "experto": "JPMorgan",
-  "postura": "Cauto",
+  "postura": "cauto",
   "tesis": "Recortó su objetivo del S&P 500 a 7.700 desde 8.200 y avisa de que Nvidia y Micron aportarían casi la mitad del crecimiento del beneficio del índice.",
   "fecha": "dic 2026"
  },
  {
   "id": "allianz",
   "experto": "Allianz Research",
-  "postura": "Cauto",
+  "postura": "cauto",
   "tesis": "PIB mundial del 2,8 % en 2027; la aportación de la IA al crecimiento se reduce a la mitad; bolsa positiva pero más estrecha, con Europa mejor situada por su baja exposición a la IA.",
   "fecha": "16 dic 2026"
  },
  {
   "id": "capeco",
   "experto": "Capital Economics",
-  "postura": "Cauto",
+  "postura": "cauto",
   "tesis": "Espera que el crecimiento se frene, sobre todo en EE. UU. y en la Asia exportadora, a medida que el auge de la IA pierde impulso.",
   "fecha": "dic 2026"
  },
  {
   "id": "cfr",
   "experto": "Lindsay y Patterson (Council on Foreign Relations)",
-  "postura": "Cauto",
+  "postura": "cauto",
   "tesis": "Sus mayores riesgos para 2027: inflación que derive en crisis fiscal, pinchazo de la IA, ciberataques con IA, nueva guerra con Irán y choque comercial con China.",
   "fecha": "dic 2026"
  },
  {
   "id": "wgc",
   "experto": "World Gold Council",
-  "postura": "Cauto",
+  "postura": "cauto",
   "tesis": "Oro lateral si nada cambia y rebote del 10 % al 20 % si la economía se deteriora; compras de bancos centrales por encima de 700 toneladas.",
   "fecha": "10 dic 2026"
  },
  {
   "id": "dolan",
   "experto": "Mike Dolan (Reuters)",
-  "postura": "Cauto",
+  "postura": "cauto",
   "tesis": "Considera que el consenso de Wall Street para 2027 es preocupantemente optimista.",
   "fecha": "dic 2026"
  },
  {
   "id": "fmi",
   "experto": "Fondo Monetario Internacional",
-  "postura": "Constructivo",
+  "postura": "constructivo",
   "tesis": "Crecimiento mundial del 3,4 % en 2027 frente al 3,1 % de 2026; entre sus riesgos, una corrección bursátil ligada a la IA y las tensiones fiscales y comerciales.",
   "fecha": "oct 2026"
  },
  {
   "id": "roubini",
   "experto": "Nouriel Roubini",
-  "postura": "Constructivo",
+  "postura": "constructivo",
   "tesis": "Da más probabilidad al escenario bueno: la inversión en IA actúa como un choque de oferta favorable y la inflación cede. Sus riesgos: Ormuz, la deuda y una burbuja de IA.",
   "fecha": "2026, sin fecha exacta"
  },
  {
   "id": "goldman",
   "experto": "Goldman Sachs",
-  "postura": "Constructivo",
+  "postura": "constructivo",
   "tesis": "Objetivo de 8.700 para el S&P 500, aunque rebajó su previsión de PIB de EE. UU. para 2027 del 2,3 % al 2,0 %.",
   "fecha": "dic 2026"
  },
  {
   "id": "deutsche",
   "experto": "Deutsche Bank",
-  "postura": "Constructivo",
+  "postura": "constructivo",
   "tesis": "El objetivo más alto de Wall Street para el S&P 500 en 2027: 9.000 puntos.",
   "fecha": "dic 2026"
  }

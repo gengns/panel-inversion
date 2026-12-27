@@ -1,0 +1,74 @@
+[
+ {
+  "id": "pib_mundo",
+  "medida": "pib",
+  "zona": "World",
+  "a2026": 3.1,
+  "a2027": 3.4,
+  "fuente": "IMF, October 2026"
+ },
+ {
+  "id": "pib_emerg",
+  "medida": "pib",
+  "zona": "Emerging and developing",
+  "a2026": 3.7,
+  "a2027": 4.4,
+  "fuente": "IMF, October 2026"
+ },
+ {
+  "id": "pib_china",
+  "medida": "pib",
+  "zona": "China",
+  "a2026": 4.5,
+  "a2027": 4.0,
+  "fuente": "IMF, October 2026"
+ },
+ {
+  "id": "pib_eeuu",
+  "medida": "pib",
+  "zona": "United States",
+  "a2026": 2.3,
+  "a2027": 2.3,
+  "fuente": "IMF, October 2026"
+ },
+ {
+  "id": "pib_avanz",
+  "medida": "pib",
+  "zona": "Advanced economies",
+  "a2026": 2.1,
+  "a2027": 1.8,
+  "fuente": "IMF, October 2026"
+ },
+ {
+  "id": "pib_euro",
+  "medida": "pib",
+  "zona": "Euro area",
+  "a2026": 1.1,
+  "a2027": 1.4,
+  "fuente": "ECB, December 2026"
+ },
+ {
+  "id": "inf_mundo",
+  "medida": "inflacion",
+  "zona": "World",
+  "a2026": 4.7,
+  "a2027": 4.1,
+  "fuente": "IMF, October 2026"
+ },
+ {
+  "id": "inf_eeuu",
+  "medida": "inflacion",
+  "zona": "United States (PCE)",
+  "a2026": 3.7,
+  "a2027": 2.4,
+  "fuente": "Federal Reserve, December 2026"
+ },
+ {
+  "id": "inf_euro",
+  "medida": "inflacion",
+  "zona": "Euro area",
+  "a2026": 3.1,
+  "a2027": 3.1,
+  "fuente": "ECB, December 2026"
+ }
+]

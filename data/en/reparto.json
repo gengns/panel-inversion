@@ -1,0 +1,170 @@
+[
+ {
+  "id": "defensivo-liquidez",
+  "perfil": "defensivo",
+  "bloque": "Cash and short-term government bills",
+  "pct": 30,
+  "euros": 15000,
+  "razon": "Pays around 3% over one year without stock market risk; it is the reserve for buying if prices fall."
+ },
+ {
+  "id": "defensivo-bonos",
+  "perfil": "defensivo",
+  "bloque": "Medium-term European government bonds",
+  "pct": 25,
+  "euros": 12500,
+  "razon": "The 10-year German bond yields around 3.2%; it gains value if a recession comes and rates fall."
+ },
+ {
+  "id": "defensivo-global",
+  "perfil": "defensivo",
+  "bloque": "Diversified global equities",
+  "pct": 15,
+  "euros": 7500,
+  "razon": "Shares in the rises without depending on a few stocks."
+ },
+ {
+  "id": "defensivo-ia",
+  "perfil": "defensivo",
+  "bloque": "AI infrastructure: chips, energy and cooling",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "Where more than a trillion dollars of spending is going; also the most volatile."
+ },
+ {
+  "id": "defensivo-emergentes",
+  "perfil": "defensivo",
+  "bloque": "Emerging markets",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "They trade at a steep discount and the IMF gives them the highest growth."
+ },
+ {
+  "id": "defensivo-oro",
+  "perfil": "defensivo",
+  "bloque": "Gold",
+  "pct": 12,
+  "euros": 6000,
+  "razon": "Insurance against debt, inflation and geopolitics."
+ },
+ {
+  "id": "defensivo-europa",
+  "perfil": "defensivo",
+  "bloque": "European equities and sectors with little AI exposure",
+  "pct": 8,
+  "euros": 4000,
+  "razon": "Less dependent on the AI cycle, according to Allianz."
+ },
+ {
+  "id": "equilibrado-liquidez",
+  "perfil": "equilibrado",
+  "bloque": "Cash and short-term government bills",
+  "pct": 15,
+  "euros": 7500,
+  "razon": "Pays around 3% over one year without stock market risk; it is the reserve for buying if prices fall."
+ },
+ {
+  "id": "equilibrado-bonos",
+  "perfil": "equilibrado",
+  "bloque": "Medium-term European government bonds",
+  "pct": 15,
+  "euros": 7500,
+  "razon": "The 10-year German bond yields around 3.2%; it gains value if a recession comes and rates fall."
+ },
+ {
+  "id": "equilibrado-global",
+  "perfil": "equilibrado",
+  "bloque": "Diversified global equities",
+  "pct": 25,
+  "euros": 12500,
+  "razon": "Shares in the rises without depending on a few stocks."
+ },
+ {
+  "id": "equilibrado-ia",
+  "perfil": "equilibrado",
+  "bloque": "AI infrastructure: chips, energy and cooling",
+  "pct": 12,
+  "euros": 6000,
+  "razon": "Where more than a trillion dollars of spending is going; also the most volatile."
+ },
+ {
+  "id": "equilibrado-emergentes",
+  "perfil": "equilibrado",
+  "bloque": "Emerging markets",
+  "pct": 12,
+  "euros": 6000,
+  "razon": "They trade at a steep discount and the IMF gives them the highest growth."
+ },
+ {
+  "id": "equilibrado-oro",
+  "perfil": "equilibrado",
+  "bloque": "Gold",
+  "pct": 8,
+  "euros": 4000,
+  "razon": "Insurance against debt, inflation and geopolitics."
+ },
+ {
+  "id": "equilibrado-europa",
+  "perfil": "equilibrado",
+  "bloque": "European equities and sectors with little AI exposure",
+  "pct": 13,
+  "euros": 6500,
+  "razon": "Less dependent on the AI cycle, according to Allianz."
+ },
+ {
+  "id": "crecimiento-liquidez",
+  "perfil": "crecimiento",
+  "bloque": "Cash and short-term government bills",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "Pays around 3% over one year without stock market risk; it is the reserve for buying if prices fall."
+ },
+ {
+  "id": "crecimiento-bonos",
+  "perfil": "crecimiento",
+  "bloque": "Medium-term European government bonds",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "The 10-year German bond yields around 3.2%; it gains value if a recession comes and rates fall."
+ },
+ {
+  "id": "crecimiento-global",
+  "perfil": "crecimiento",
+  "bloque": "Diversified global equities",
+  "pct": 30,
+  "euros": 15000,
+  "razon": "Shares in the rises without depending on a few stocks."
+ },
+ {
+  "id": "crecimiento-ia",
+  "perfil": "crecimiento",
+  "bloque": "AI infrastructure: chips, energy and cooling",
+  "pct": 25,
+  "euros": 12500,
+  "razon": "Where more than a trillion dollars of spending is going; also the most volatile."
+ },
+ {
+  "id": "crecimiento-emergentes",
+  "perfil": "crecimiento",
+  "bloque": "Emerging markets",
+  "pct": 18,
+  "euros": 9000,
+  "razon": "They trade at a steep discount and the IMF gives them the highest growth."
+ },
+ {
+  "id": "crecimiento-oro",
+  "perfil": "crecimiento",
+  "bloque": "Gold",
+  "pct": 5,
+  "euros": 2500,
+  "razon": "Insurance against debt, inflation and geopolitics."
+ },
+ {
+  "id": "crecimiento-europa",
+  "perfil": "crecimiento",
+  "bloque": "European equities and sectors with little AI exposure",
+  "pct": 12,
+  "euros": 6000,
+  "razon": "Less dependent on the AI cycle, according to Allianz."
+ }
+]

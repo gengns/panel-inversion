@@ -3,7 +3,7 @@ pages:
   stage: deploy
   script:
     - mkdir public
-    - cp -r index.html favicon.svg app.js motor.js base.css estilo.css data vendor public/
+    - cp -r index.html favicon.svg app.js motor.js base.css estilo.css data i18n vendor public/
   artifacts:
     paths:
       - public

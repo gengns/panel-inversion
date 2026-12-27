@@ -1,0 +1,92 @@
+[
+ {
+  "id": "n01",
+  "fecha": "2026-12-23",
+  "titular": "US and China extend their trade truce until July 10, 2027",
+  "por_que": "It keeps tariffs low and rare earths flowing, but the chip bill is still pending.",
+  "afecta": "AI infrastructure and emerging markets",
+  "fuente": "AP",
+  "url": "https://www.wfsb.com/2026/12/23/us-china-agree-extend-trade-truce-6-months/?outputType=amp"
+ },
+ {
+  "id": "n02",
+  "fecha": "2026-12-23",
+  "titular": "France brings its presidential election forward to April 11 and 25",
+  "por_que": "A possible source of stress for European debt and stocks.",
+  "afecta": "Government bonds and European equities",
+  "fuente": "Élysée",
+  "url": "https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1"
+ },
+ {
+  "id": "n03",
+  "fecha": "2026-12-19",
+  "titular": "Iranian attacks again reduce the flow of crude through Hormuz",
+  "por_que": "Expensive oil keeps inflation high and central banks raising rates.",
+  "afecta": "Government bonds and cash",
+  "fuente": "Iran International",
+  "url": "https://www.iranintl.com/en/202612197211"
+ },
+ {
+  "id": "n04",
+  "fecha": "2026-12-16",
+  "titular": "Allianz: 2027 will be the year that separates AI winners from losers",
+  "por_que": "It sees the contribution of AI to growth cut in half and prefers European stocks.",
+  "afecta": "Global and European equities",
+  "fuente": "Allianz Research",
+  "url": "https://www.allianz.com/en/economic_research/insights/publications/specials_fmo/261216-economic-outlook-2027.html"
+ },
+ {
+  "id": "n05",
+  "fecha": "2026-12-16",
+  "titular": "Dalio: heavily indebted countries will devalue their currencies rather than default",
+  "por_que": "It is the argument for gold and for not holding everything in long-term debt.",
+  "afecta": "Gold and government bonds",
+  "fuente": "Fortune",
+  "url": "https://fortune.com/2026/12/16/ray-dalio-says-heavily-indebted-countries-like-the-u-s-wont-default-instead-theyll-devalue-their-currency-as-inflation-runs-rampant/"
+ },
+ {
+  "id": "n06",
+  "fecha": "2026-12-11",
+  "titular": "The Hang Seng falls 13% in 2026, with Tencent, Alibaba and BYD losing about 41%",
+  "por_que": "Cheap Chinese stocks kept getting cheaper: a discount does not guarantee a rise.",
+  "afecta": "Emerging markets",
+  "fuente": "Dr Wealth",
+  "url": "https://drwealth.com/the-hang-seng-fell-13-in-2026-biotech-banks-and-landlords-still-made-money/"
+ },
+ {
+  "id": "n07",
+  "fecha": "2026-12-10",
+  "titular": "The World Gold Council sees a rebound of 10% to 20% if the economy worsens",
+  "por_que": "After falling 16% in the year, gold works as insurance again.",
+  "afecta": "Gold",
+  "fuente": "World Gold Council",
+  "url": "https://www.gold.org/news-and-events/press-releases/golds-2027-outlook-upside-potential-outweighs-downside-risks"
+ },
+ {
+  "id": "n08",
+  "fecha": "2026-12-03",
+  "titular": "AI is once again the second most common reason for layoffs in the US",
+  "por_que": "20,992 layoffs attributed to AI in November; it puts pressure on software, consulting and services.",
+  "afecta": "Sectors under pressure",
+  "fuente": "CFO Dive",
+  "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/"
+ },
+ {
+  "id": "n09",
+  "fecha": "2026-11-19",
+  "titular": "The IEA expects data center electricity use to double by around 2030",
+  "por_que": "Turbines, transformers and grid connections are in short supply: this is the AI bottleneck.",
+  "afecta": "AI infrastructure",
+  "fuente": "S&P Global",
+  "url": "https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/111926-ai-boom-set-to-double-data-center-power-demand-by-2030-iea"
+ },
+ {
+  "id": "n10",
+  "fecha": "2026-11-15",
+  "titular": "Half of ChatGPT and Gemini recommendations fall on just ten stocks",
+  "por_que": "If many people follow the same answer, rises and falls are amplified.",
+  "afecta": "AI infrastructure",
+  "fuente": "Crypto Briefing",
+  "url": "https://cryptobriefing.com/chatgpt-gemini-stock-picks-concentrated-10-stocks/"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "fuente": "Federal Reserve",
+  "canal": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+  "dominio": "federalreserve.gov"
+ },
+ {
+  "fuente": "ECB",
+  "canal": "https://www.ecb.europa.eu/rss/press.html",
+  "dominio": "ecb.europa.eu"
+ },
+ {
+  "fuente": "Bank of England",
+  "canal": "https://www.bankofengland.co.uk/rss/news",
+  "dominio": "bankofengland.co.uk"
+ },
+ {
+  "fuente": "BEA",
+  "canal": "https://www.bea.gov/rss/rss.xml",
+  "dominio": "bea.gov"
+ }
+]

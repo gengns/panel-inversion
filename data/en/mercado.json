@@ -1,0 +1,82 @@
+[
+ {
+  "id": "sp500",
+  "indicador": "S&P 500, last close",
+  "valor": 7378.44,
+  "unidad": "points",
+  "fecha": "2026-12-23",
+  "nota": "Close on December 23, 2026"
+ },
+ {
+  "id": "sp_mediana",
+  "indicador": "S&P 500, median of targets for the end of 2027",
+  "valor": 8550,
+  "unidad": "points",
+  "fecha": "2026-12-16",
+  "nota": "Median of 17 analyst firms; range from 7,700 to 9,000"
+ },
+ {
+  "id": "nasdaq",
+  "indicador": "Nasdaq Composite",
+  "valor": 25028.96,
+  "unidad": "points",
+  "fecha": "2026-12-23",
+  "nota": "It fell as much as about 18% from its October 6 peak"
+ },
+ {
+  "id": "us10y",
+  "indicador": "10-year US Treasury",
+  "valor": 5.02,
+  "unidad": "%",
+  "fecha": "2026-12-23",
+  "nota": "Yield at the close"
+ },
+ {
+  "id": "bund10y",
+  "indicador": "10-year German bond",
+  "valor": 3.21,
+  "unidad": "%",
+  "fecha": "2026-12-21",
+  "nota": "Yield at 17:20 CET"
+ },
+ {
+  "id": "letra12",
+  "indicador": "12-month Spanish Treasury bill",
+  "valor": 3.096,
+  "unidad": "%",
+  "fecha": "2026-12-01",
+  "nota": "Marginal rate at the December 1, 2026 auction"
+ },
+ {
+  "id": "brent",
+  "indicador": "Brent crude oil",
+  "valor": 90.65,
+  "unidad": "$ per barrel",
+  "fecha": "2026-12-23",
+  "nota": "Futures settlement; another source gives 88.45"
+ },
+ {
+  "id": "oro",
+  "indicador": "Gold",
+  "valor": 3583.39,
+  "unidad": "$ per ounce",
+  "fecha": "2026-12-23",
+  "nota": "After passing $5,500 in January 2026"
+ },
+ {
+  "id": "eurusd",
+  "indicador": "Euro against the dollar",
+  "valor": 1.069,
+  "unidad": "$ per €",
+  "fecha": "2026-12-23",
+  "nota": "Approximate, between 1.068 and 1.070"
+ },
+ {
+  "id": "usdjpy",
+  "indicador": "Dollar against the yen",
+  "valor": 161.7,
+  "unidad": "¥ per $",
+  "fecha": "2026-12-23",
+  "nota": "Approximate"
+ }
+]

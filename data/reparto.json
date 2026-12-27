@@ -1,7 +1,7 @@
 [
  {
   "id": "defensivo-liquidez",
-  "perfil": "Defensivo",
+  "perfil": "defensivo",
   "bloque": "Liquidez y Letras del Tesoro",
   "pct": 30,
   "euros": 15000,
@@ -9,7 +9,7 @@
  },
  {
   "id": "defensivo-bonos",
-  "perfil": "Defensivo",
+  "perfil": "defensivo",
   "bloque": "Deuda pública europea a medio plazo",
   "pct": 25,
   "euros": 12500,
@@ -17,7 +17,7 @@
  },
  {
   "id": "defensivo-global",
-  "perfil": "Defensivo",
+  "perfil": "defensivo",
   "bloque": "Bolsa mundial diversificada",
   "pct": 15,
   "euros": 7500,
@@ -25,7 +25,7 @@
  },
  {
   "id": "defensivo-ia",
-  "perfil": "Defensivo",
+  "perfil": "defensivo",
   "bloque": "Infraestructura de IA: chips, energía y refrigeración",
   "pct": 5,
   "euros": 2500,
@@ -33,7 +33,7 @@
  },
  {
   "id": "defensivo-emergentes",
-  "perfil": "Defensivo",
+  "perfil": "defensivo",
   "bloque": "Mercados emergentes",
   "pct": 5,
   "euros": 2500,
@@ -41,7 +41,7 @@
  },
  {
   "id": "defensivo-oro",
-  "perfil": "Defensivo",
+  "perfil": "defensivo",
   "bloque": "Oro",
   "pct": 12,
   "euros": 6000,
@@ -49,7 +49,7 @@
  },
  {
   "id": "defensivo-europa",
-  "perfil": "Defensivo",
+  "perfil": "defensivo",
   "bloque": "Bolsa europea y sectores poco expuestos a la IA",
   "pct": 8,
   "euros": 4000,
@@ -57,7 +57,7 @@
  },
  {
   "id": "equilibrado-liquidez",
-  "perfil": "Equilibrado",
+  "perfil": "equilibrado",
   "bloque": "Liquidez y Letras del Tesoro",
   "pct": 15,
   "euros": 7500,
@@ -65,7 +65,7 @@
  },
  {
   "id": "equilibrado-bonos",
-  "perfil": "Equilibrado",
+  "perfil": "equilibrado",
   "bloque": "Deuda pública europea a medio plazo",
   "pct": 15,
   "euros": 7500,
@@ -73,7 +73,7 @@
  },
  {
   "id": "equilibrado-global",
-  "perfil": "Equilibrado",
+  "perfil": "equilibrado",
   "bloque": "Bolsa mundial diversificada",
   "pct": 25,
   "euros": 12500,
@@ -81,7 +81,7 @@
  },
  {
   "id": "equilibrado-ia",
-  "perfil": "Equilibrado",
+  "perfil": "equilibrado",
   "bloque": "Infraestructura de IA: chips, energía y refrigeración",
   "pct": 12,
   "euros": 6000,
@@ -89,7 +89,7 @@
  },
  {
   "id": "equilibrado-emergentes",
-  "perfil": "Equilibrado",
+  "perfil": "equilibrado",
   "bloque": "Mercados emergentes",
   "pct": 12,
   "euros": 6000,
@@ -97,7 +97,7 @@
  },
  {
   "id": "equilibrado-oro",
-  "perfil": "Equilibrado",
+  "perfil": "equilibrado",
   "bloque": "Oro",
   "pct": 8,
   "euros": 4000,
@@ -105,7 +105,7 @@
  },
  {
   "id": "equilibrado-europa",
-  "perfil": "Equilibrado",
+  "perfil": "equilibrado",
   "bloque": "Bolsa europea y sectores poco expuestos a la IA",
   "pct": 13,
   "euros": 6500,
@@ -113,7 +113,7 @@
  },
  {
   "id": "crecimiento-liquidez",
-  "perfil": "Crecimiento",
+  "perfil": "crecimiento",
   "bloque": "Liquidez y Letras del Tesoro",
   "pct": 5,
   "euros": 2500,
@@ -121,7 +121,7 @@
  },
  {
   "id": "crecimiento-bonos",
-  "perfil": "Crecimiento",
+  "perfil": "crecimiento",
   "bloque": "Deuda pública europea a medio plazo",
   "pct": 5,
   "euros": 2500,
@@ -129,7 +129,7 @@
  },
  {
   "id": "crecimiento-global",
-  "perfil": "Crecimiento",
+  "perfil": "crecimiento",
   "bloque": "Bolsa mundial diversificada",
   "pct": 30,
   "euros": 15000,
@@ -137,7 +137,7 @@
  },
  {
   "id": "crecimiento-ia",
-  "perfil": "Crecimiento",
+  "perfil": "crecimiento",
   "bloque": "Infraestructura de IA: chips, energía y refrigeración",
   "pct": 25,
   "euros": 12500,
@@ -145,7 +145,7 @@
  },
  {
   "id": "crecimiento-emergentes",
-  "perfil": "Crecimiento",
+  "perfil": "crecimiento",
   "bloque": "Mercados emergentes",
   "pct": 18,
   "euros": 9000,
@@ -153,7 +153,7 @@
  },
  {
   "id": "crecimiento-oro",
-  "perfil": "Crecimiento",
+  "perfil": "crecimiento",
   "bloque": "Oro",
   "pct": 5,
   "euros": 2500,
@@ -161,7 +161,7 @@
  },
  {
   "id": "crecimiento-europa",
-  "perfil": "Crecimiento",
+  "perfil": "crecimiento",
   "bloque": "Bolsa europea y sectores poco expuestos a la IA",
   "pct": 12,
   "euros": 6000,

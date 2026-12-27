@@ -1,0 +1,106 @@
+[
+ {
+  "id": "saas",
+  "sector": "Cloud software (SaaS)",
+  "direccion": "presionado",
+  "dato": "The SaaS index was down almost 40% at one point in the year; AI agents make cheaper what used to be sold by license.",
+  "caida": -40,
+  "periodo": "in 2026, to April 9"
+ },
+ {
+  "id": "servicenow",
+  "sector": "ServiceNow",
+  "direccion": "presionado",
+  "dato": "One of the biggest falls among large software companies.",
+  "caida": -50,
+  "periodo": "over twelve months, to February 2026"
+ },
+ {
+  "id": "salesforce",
+  "sector": "Salesforce",
+  "direccion": "presionado",
+  "dato": "Cut almost half of its customer service staff by using AI agents.",
+  "caida": -42,
+  "periodo": "over twelve months, to February 2026"
+ },
+ {
+  "id": "it_india",
+  "sector": "Indian IT services (Nifty IT)",
+  "direccion": "presionado",
+  "dato": "Worst Indian sector of 2026; AI is estimated to take between 2% and 3% a year off revenue from traditional services.",
+  "caida": -25,
+  "periodo": "since January 2026"
+ },
+ {
+  "id": "roberthalf",
+  "sector": "Robert Half (recruitment)",
+  "direccion": "presionado",
+  "dato": "Fewer office vacancies; the sector has rebounded since April but is still far from its highs.",
+  "caida": -50,
+  "periodo": "to February 2026"
+ },
+ {
+  "id": "manpower",
+  "sector": "ManpowerGroup (temporary work)",
+  "direccion": "presionado",
+  "dato": "Not a single positive year since 2021.",
+  "caida": -30,
+  "periodo": "to February 2026"
+ },
+ {
+  "id": "consultoras",
+  "sector": "Consulting firms and advertising agencies",
+  "direccion": "presionado",
+  "dato": "They are among the S&P 500 stocks that lost more than 40% in 2026.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "legal",
+  "sector": "Legal and data services",
+  "direccion": "presionado",
+  "dato": "Thomson Reuters hit its lowest level in almost five years on fears about AI in its legal business.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "chips",
+  "sector": "Chips and memory",
+  "direccion": "beneficiado",
+  "dato": "Earnings of emerging-market chipmakers are expected to grow 45% in 2027 after almost tripling.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "energia",
+  "sector": "Energy and power grids",
+  "direccion": "beneficiado",
+  "dato": "GE Vernova has an order backlog of $197 billion and expects at least $250 billion in 2027.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "refrigeracion",
+  "sector": "Cooling and data centers",
+  "direccion": "beneficiado",
+  "dato": "Vertiv expects sales of $14.65 billion in 2026 and its orders more than doubled.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "ciber",
+  "sector": "Cybersecurity",
+  "direccion": "beneficiado",
+  "dato": "AI-powered attacks are growing: a leading model beat a hardened test network 12 times out of 12.",
+  "caida": null,
+  "periodo": ""
+ },
+ {
+  "id": "robotica",
+  "sector": "Robotics and actuators",
+  "direccion": "beneficiado",
+  "dato": "Moog expects sales of $4.95 billion in its 2027 fiscal year and its 12-month backlog is up 14%.",
+  "caida": null,
+  "periodo": ""
+ }
+]

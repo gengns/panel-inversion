@@ -1,0 +1,29 @@
+[
+ {
+  "id": "n0a11a822f0",
+  "fecha": "2026-12-23",
+  "titular": "Personal Income and Outlays, November 2026",
+  "por_que": "",
+  "afecta": "Government bonds",
+  "fuente": "BEA",
+  "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+ },
+ {
+  "id": "n2744eb3292",
+  "fecha": "2026-12-21",
+  "titular": "Minutes of the Money Market Committee meeting – December 2026",
+  "por_que": "",
+  "afecta": "Cash",
+  "fuente": "Bank of England",
+  "url": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026"
+ },
+ {
+  "id": "nff1d6936be",
+  "fecha": "2026-12-21",
+  "titular": "Philip R. Lane: The December 2026 monetary policy decision",
+  "por_que": "",
+  "afecta": "Cash",
+  "fuente": "ECB",
+  "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf"
+ }
+]

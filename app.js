@@ -1,22 +1,28 @@
-const loc = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['', '\u00a0€'], minus: '-'});
-const f0 = loc.format(',.0f'), f1 = loc.format(',.1f'), f2 = loc.format(',.2f'), f3 = loc.format(',.3f');
-const s0 = loc.format('+,.0f'), s1 = loc.format('+,.1f');
-const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+// Textos en i18n/*.json (T) y formatos según el idioma activo.
+const T = dash.t;
+const _formatos = {};
+const L = () => _formatos[dash.idioma] || (_formatos[dash.idioma] = (() => {
+  const loc = d3.formatLocale({decimal: T('formato.decimal'), thousands: T('formato.miles'), grouping: [3], currency: ['', ''], minus: '-'});
+  const f = (e) => loc.format(e);
+  return {f0: f(',.0f'), f1: f(',.1f'), f2: f(',.2f'), f3: f(',.3f'), s0: f('+,.0f'), s1: f('+,.1f'), meses: T('formato.meses').split(',')};
+})());
+const f2 = (v) => L().f2(v);
+const pc = (t) => T('formato.porcentaje', {v: t});
 const F = {
-  int: f0, d1: f1, d2: f2, d3: f3,
-  pct0: (v) => f0(v) + '\u00a0%',
-  pct: (v) => f1(v) + '\u00a0%',
-  pct2: (v) => f2(v) + '\u00a0%',
-  pct3: (v) => f3(v) + '\u00a0%',
-  spct: (v) => s1(v) + '\u00a0%',
-  spct0: (v) => s0(v) + '\u00a0%',
-  eur: (v) => f0(v) + '\u00a0€',
-  veces: (v) => f1(v) + '×',
-  anos: (v) => f0(v) + ' años',
-  mill: (v) => f0(v) + ' M',
+  int: (v) => L().f0(v), d1: (v) => L().f1(v), d2: f2, d3: (v) => L().f3(v),
+  pct0: (v) => pc(L().f0(v)),
+  pct: (v) => pc(L().f1(v)),
+  pct2: (v) => pc(L().f2(v)),
+  pct3: (v) => pc(L().f3(v)),
+  spct: (v) => pc(L().s1(v)),
+  spct0: (v) => pc(L().s0(v)),
+  eur: (v) => { const t = L().f0(Math.abs(v)); return (v < 0 && /[1-9]/.test(t) ? '-' : '') + T('formato.euros', {v: t}); },
+  veces: (v) => L().f1(v) + '×',
+  anos: (v) => T('formato.anos', {v: L().f0(v)}),
+  mill: (v) => T('formato.millones', {v: L().f0(v)}),
   date: (v) => {
     const d = new Date(String(v) + 'T00:00:00Z');
-    return isNaN(d) ? String(v) : d.getUTCDate() + ' ' + MES[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+    return isNaN(d) ? String(v) : T('formato.fecha', {d: d.getUTCDate(), m: L().meses[d.getUTCMonth()], a: d.getUTCFullYear()});
   },
 };
 const show = (fmt, v) => {
@@ -36,8 +42,7 @@ const C = (i) => dash.colors[i % dash.colors.length];
 
 dash.calc('potencial', {
   inputs: ['mercado'],
-  title: 'Recorrido hasta la mediana de objetivos del S&P 500',
-  description: 'Mediana de objetivos para finales de 2027 dividida entre el último cierre, menos 1, en porcentaje.',
+  // Mediana de objetivos para finales de 2027 dividida entre el último cierre, menos 1, en porcentaje.
   fn: (mercado) => {
     const cierre = mercado.find((r) => r.id === 'sp500');
     const mediana = mercado.find((r) => r.id === 'sp_mediana');
@@ -46,8 +51,7 @@ dash.calc('potencial', {
 });
 dash.calc('cuota_ia', {
   inputs: ['empleo'],
-  title: 'Parte de los despidos anunciados que citan la IA',
-  description: 'Despidos atribuidos a la IA entre enero y noviembre de 2026 divididos entre todos los anunciados, en porcentaje.',
+  // Despidos atribuidos a la IA entre enero y noviembre de 2026 divididos entre todos los anunciados, en porcentaje.
   fn: (empleo) => {
     const ia = empleo.find((r) => r.id === 'ia_2026');
     const total = empleo.find((r) => r.id === 'total_2026');
@@ -56,8 +60,7 @@ dash.calc('cuota_ia', {
 });
 dash.calc('subida_ia', {
   inputs: ['empleo'],
-  title: 'Aumento de los despidos atribuidos a la IA',
-  description: 'Despidos atribuidos a la IA de enero a noviembre de 2026 frente al mismo periodo de 2025, en porcentaje.',
+  // Despidos atribuidos a la IA de enero a noviembre de 2026 frente al mismo periodo de 2025, en porcentaje.
   fn: (empleo) => {
     const ahora = empleo.find((r) => r.id === 'ia_2026');
     const antes = empleo.find((r) => r.id === 'ia_2025');
@@ -77,7 +80,7 @@ dash.draw('num', (el) => {
   el.textContent = show(el.dataset.fmt, v);
 });
 
-const CHIP = {Pesimista: 'p27-bad', Presionado: 'p27-bad', Cauto: 'p27-mid', Constructivo: 'p27-ok', Beneficiado: 'p27-ok'};
+const CHIP = {pesimista: 'p27-bad', cauto: 'p27-mid', constructivo: 'p27-ok'};
 
 dash.draw('tabla', (body) => {
   const table = body.closest('table');
@@ -88,7 +91,7 @@ dash.draw('tabla', (body) => {
   if (g.status !== 'ok') {
     if (g.status === 'error') {
       const tr = document.createElement('tr'), td = document.createElement('td');
-      td.colSpan = cols.length || 1; td.className = 'p27-err'; td.textContent = 'No se han podido cargar estos datos.';
+      td.colSpan = cols.length || 1; td.className = 'p27-err'; td.textContent = T('error.tabla');
       tr.append(td); body.append(tr);
     }
     return;
@@ -98,8 +101,7 @@ dash.draw('tabla', (body) => {
   if (flt) {
     const i = flt.indexOf('=');
     const col = flt.slice(0, i);
-    let val = flt.slice(i + 1);
-    if (val === '@perfil') val = state.perfil;
+    const val = flt.slice(i + 1);
     rows = rows.filter((r) => String(r[col]) === val);
   }
   rows.forEach((r) => {
@@ -109,9 +111,9 @@ dash.draw('tabla', (body) => {
       const td = document.createElement('td');
       if (c.right) td.className = 'p27-r';
       const v = r[c.field];
-      if (CHIP[v] && (c.field === 'postura' || c.field === 'direccion')) {
+      if (c.field === 'postura') {
         const s = document.createElement('span');
-        s.className = 'p27-chip ' + CHIP[v]; s.textContent = v; td.append(s);
+        s.className = 'p27-chip ' + (CHIP[v] || ''); s.textContent = T('postura.' + v); td.append(s);
       } else td.textContent = show(c.fmt, v);
       tr.append(td);
     });
@@ -126,7 +128,7 @@ function listo(el, sources) {
   el.replaceChildren();
   if (gs.some((g) => g.status === 'error')) {
     const s = document.createElement('span');
-    s.className = 'p27-err'; s.textContent = 'No se ha podido cargar este gráfico.'; el.append(s);
+    s.className = 'p27-err'; s.textContent = T('error.grafico'); el.append(s);
   } else el.textContent = '—';
   return null;
 }
@@ -150,9 +152,9 @@ function barras(el, items, o) {
       else { const ancho = (Math.abs(x.v) / max) * 100 + '%'; b.style.background = x.color; if (el.dataset.visto || !ANIMA) b.style.width = ancho; else { b.style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = ancho; })); } }
       track.append(b);
       const s = document.createElement('div');
-      s.textContent = x.v == null ? 's. d.' : o.fmt(x.v);
+      s.textContent = x.v == null ? T('sin_dato.corto') : o.fmt(x.v);
       val.append(s);
-      lines.push((x.name ? x.name + ': ' : '') + (x.v == null ? 'sin dato' : o.fmt(x.v)));
+      lines.push((x.name ? x.name + ': ' : '') + (x.v == null ? T('sin_dato') : o.fmt(x.v)));
     });
     if (o.ref != null) {
       const r = document.createElement('div'); r.className = 'p27-ref';
@@ -187,76 +189,75 @@ function barras(el, items, o) {
 
 dash.draw('c-bancos', (el) => {
   const d = listo(el, ['bancos']); if (!d) return;
-  barras(el, d[0].map((r) => ({label: r.banco, values: [{v: r.tipo, color: C(0), name: 'Hoy'}, {v: r.previsto2027, color: C(1), name: 'Previsto 2027'}], note: r.detalle})),
-    {fmt: F.pct2, aria: 'Tipo oficial de cuatro bancos centrales, hoy y previsto para 2027'});
+  barras(el, d[0].map((r) => ({label: r.banco, values: [{v: r.tipo, color: C(0), name: T('comun.hoy')}, {v: r.previsto2027, color: C(1), name: T('bancos.previsto_nombre')}], note: r.detalle})),
+    {fmt: F.pct2, aria: T('bancos.aria')});
 });
 
-const dosAnos = (medida, aria) => (el) => {
+const dosAnos = (medida, claveAria) => (el) => {
   const d = listo(el, ['macro']); if (!d) return;
   const rows = d[0].filter((r) => r.medida === medida);
   barras(el, rows.map((r) => ({label: r.zona, values: [{v: r.a2026, color: C(0), name: '2026'}, {v: r.a2027, color: C(1), name: '2027'}], note: r.fuente})),
-    {fmt: F.pct, aria: aria});
+    {fmt: F.pct, aria: T(claveAria)});
 };
-dash.draw('c-pib', dosAnos('PIB', 'Crecimiento del PIB previsto para 2026 y 2027 por zonas'));
-dash.draw('c-infl', dosAnos('Inflación', 'Inflación prevista para 2026 y 2027 por zonas'));
+dash.draw('c-pib', dosAnos('pib', 'macro.pib.aria'));
+dash.draw('c-infl', dosAnos('inflacion', 'macro.inflacion.aria'));
 
 dash.draw('c-objetivos', (el) => {
   const d = listo(el, ['objetivos', 'mercado']); if (!d) return;
   const cierre = d[1].find((r) => r.id === 'sp500');
   const rows = d[0].slice().sort((a, b) => a.objetivo - b.objetivo);
-  barras(el, rows.map((r) => ({label: r.casa, values: [{v: r.objetivo, color: C(0), name: 'Objetivo 2027'}], note: cierre ? 'Frente al último cierre: ' + F.spct((r.objetivo / cierre.valor - 1) * 100) : ''})),
-    {fmt: F.int, ref: cierre ? cierre.valor : null, aria: 'Objetivos del S&P 500 para finales de 2027 por casa de análisis'});
+  barras(el, rows.map((r) => ({label: r.casa, values: [{v: r.objetivo, color: C(0), name: T('expertos.objetivo')}], note: cierre ? T('expertos.frente', {v: F.spct((r.objetivo / cierre.valor - 1) * 100)}) : ''})),
+    {fmt: F.int, ref: cierre ? cierre.valor : null, aria: T('expertos.aria')});
 });
 
 dash.draw('c-despidos', (el) => {
   const d = listo(el, ['empleo']); if (!d) return;
   const rows = ['ia_2025', 'ia_2026'].map((id) => d[0].find((r) => r.id === id)).filter(Boolean);
-  const nombres = {ia_2025: 'Enero–noviembre de 2025', ia_2026: 'Enero–noviembre de 2026'};
-  barras(el, rows.map((r) => ({label: nombres[r.id], values: [{v: r.valor, color: C(0), name: 'Despidos'}], note: r.fuente})),
-    {fmt: F.int, aria: 'Despidos atribuidos a la IA en Estados Unidos, 2025 frente a 2026'});
+  barras(el, rows.map((r) => ({label: T('empleo.' + r.id), values: [{v: r.valor, color: C(0), name: T('empleo.despidos')}], note: r.fuente})),
+    {fmt: F.int, aria: T('empleo.aria')});
 });
 
 dash.draw('c-caidas', (el) => {
   const d = listo(el, ['sectores']); if (!d) return;
   const rows = d[0].filter((r) => r.caida != null).sort((a, b) => a.caida - b.caida);
-  barras(el, rows.map((r) => ({label: r.sector, values: [{v: r.caida, color: 'var(--cds-chart-status-critical)', name: 'Caída'}], note: r.periodo})),
-    {fmt: F.pct0, aria: 'Caídas en bolsa de sectores y empresas presionados por la IA'});
+  barras(el, rows.map((r) => ({label: r.sector, values: [{v: r.caida, color: 'var(--cds-chart-status-critical)', name: T('sectores.caida')}], note: r.periodo})),
+    {fmt: F.pct0, aria: T('sectores.aria')});
 });
 
 dash.draw('c-per', (el) => {
   const d = listo(el, ['emergentes']); if (!d) return;
   const rows = ['per_em', 'per_em_media', 'per_world'].map((id) => d[0].find((r) => r.id === id)).filter(Boolean);
-  barras(el, rows.map((r) => ({label: r.indicador, values: [{v: r.valor, color: r.id === 'per_em' ? C(0) : 'var(--cds-chart-muted)', name: 'PER previsto'}], note: r.nota})),
-    {fmt: F.veces, aria: 'Precio sobre beneficio previsto de emergentes frente a su media y a los mercados desarrollados'});
+  barras(el, rows.map((r) => ({label: r.indicador, values: [{v: r.valor, color: r.id === 'per_em' ? C(0) : 'var(--cds-chart-muted)', name: T('emergentes.per_nombre')}], note: r.nota})),
+    {fmt: F.veces, aria: T('emergentes.aria')});
 });
 
 dash.draw('c-edad', (el) => {
   const d = listo(el, ['demografia']); if (!d) return;
   const rows = d[0].filter((r) => r.edad_mediana != null).sort((a, b) => a.edad_mediana - b.edad_mediana);
-  barras(el, rows.map((r) => ({label: r.zona, values: [{v: r.edad_mediana, color: C(0), name: 'Edad mediana'}], note: r.nota})),
-    {fmt: F.anos, aria: 'Edad mediana por región'});
+  barras(el, rows.map((r) => ({label: r.zona, values: [{v: r.edad_mediana, color: C(0), name: T('poblacion.edad_nombre')}], note: r.nota})),
+    {fmt: F.anos, aria: T('poblacion.edad.aria')});
 });
 
 dash.draw('c-pob', (el) => {
   const d = listo(el, ['demografia']); if (!d) return;
   const rows = ['india', 'china', 'eeuu'].map((id) => d[0].find((r) => r.id === id)).filter(Boolean);
-  barras(el, rows.map((r) => ({label: r.zona, values: [{v: r.pob_hoy, color: C(0), name: 'Hoy'}, {v: r.pob_2100, color: C(1), name: '2100'}], note: r.nota})),
-    {fmt: F.mill, aria: 'Población de India, China y Estados Unidos hoy y en 2100, en millones'});
+  barras(el, rows.map((r) => ({label: r.zona, values: [{v: r.pob_hoy, color: C(0), name: T('comun.hoy')}, {v: r.pob_2100, color: C(1), name: '2100'}], note: r.nota})),
+    {fmt: F.mill, aria: T('poblacion.pob.aria')});
 });
 
 
 
 const BLOQUES = ['liquidez', 'bonos', 'global', 'ia', 'emergentes', 'oro', 'europa'];
-const PERFILES = ['Defensivo', 'Equilibrado', 'Crecimiento'];
-const ESCS = [['ia_sigue', 'La IA sigue tirando'], ['aterrizaje', 'Aterrizaje lento'], ['manada', 'Efecto manada'], ['estanflacion', 'Deuda e inflación'], ['pinchazo', 'Pinchazo de la IA']];
-const ESC_NOMBRE = Object.fromEntries(ESCS);
+const PERFILES = ['defensivo', 'equilibrado', 'crecimiento'];
+const ESCS = ['ia_sigue', 'aterrizaje', 'manada', 'estanflacion', 'pinchazo'];
+const nomEsc = (id) => T('esc.' + id);
+const nomBloque = (id) => T('bloque.' + id);
 const MAX_ANOS = 10;
 const tasaDe = (fila, n) => (fila ? +(n <= 5 ? fila['a' + (2026 + n)] : fila.largo) || 0 : 0);
 
 dash.calc('simulacion', {
   inputs: ['reparto', 'supuestos'],
-  title: 'Las tres plantillas año a año',
-  description: 'Cada bloque de la plantilla se multiplica cada año por la rentabilidad supuesta de su escenario; desde el sexto año se usa la rentabilidad de largo plazo.',
+  // Cada bloque de la plantilla se multiplica cada año por la rentabilidad supuesta de su escenario; desde el sexto año se usa la rentabilidad de largo plazo.
   fn: (reparto, supuestos) => {
     const tasa = {};
     supuestos.forEach((s) => { tasa[s.escenario_id + '|' + s.bloque_id] = s; });
@@ -281,8 +282,7 @@ dash.calc('simulacion', {
 
 dash.calc('indices', {
   inputs: ['supuestos'],
-  title: 'Cada bloque por separado, base 100',
-  description: 'Lo que valdrían 100 € de cada bloque tras cada año con la rentabilidad supuesta de su escenario.',
+  // Lo que valdrían 100 € de cada bloque tras cada año con la rentabilidad supuesta de su escenario.
   fn: (supuestos) => {
     const filas = [];
     supuestos.forEach((s) => {
@@ -341,7 +341,7 @@ function lineas(el, series, o) {
     xs.forEach((v, i) => { const dd = Math.abs(x(v) - px); if (dd < best) { best = dd; k = i; } });
     regla.attr('x1', x(xs[k])).attr('x2', x(xs[k])).style('display', null);
     tip.replaceChildren();
-    const hd = document.createElement('div'); hd.className = 'p27-tip-h'; hd.textContent = (o.titulo || '') + xs[k]; tip.append(hd);
+    const hd = document.createElement('div'); hd.className = 'p27-tip-h'; hd.textContent = o.titulo ? o.titulo(xs[k]) : xs[k]; tip.append(hd);
     series.map((s) => ({n: s.name, v: s.values[k].y})).sort((a, b) => b.v - a.v).forEach((q) => { const p = document.createElement('div'); p.textContent = q.n + ': ' + o.fmt(q.v); tip.append(p); });
     tip.hidden = false;
     const er = el.getBoundingClientRect();
@@ -369,10 +369,10 @@ function camino(supuestos, esc) {
 function caminos() {
   const g = dash.data('supuestos');
   if (g.status !== 'ok') return null;
-  const r = ESCS.map((e) => ({id: e[0], nombre: e[1], valores: camino(g.data, e[0])}));
+  const r = ESCS.map((e) => ({id: e, nombre: nomEsc(e), valores: camino(g.data, e)}));
   return r[0].valores ? r : [];
 }
-const anosTxt = (n) => n + (n === 1 ? ' año' : ' años');
+const anosTxt = (n) => T(n === 1 ? 'anos.uno' : 'anos.varios', {n: n});
 
 dash.draw('plazo-txt', (el) => { el.textContent = anosTxt(state.plazo); });
 dash.draw('peso', (el) => {
@@ -382,28 +382,28 @@ dash.draw('peso', (el) => {
 dash.draw('suma', (el) => {
   const t = suma();
   el.classList.toggle('p27-mid', t !== 100);
-  el.textContent = t === 100 ? 'Repartido: 100 %.' : t === 0 ? 'Aún no has repartido nada: sube algún bloque.' : 'Repartido: ' + F.pct0(t) + '. El cálculo reparte todo el importe en esas proporciones; pulsa «Ajustar a 100 %» para cuadrarlo.';
+  el.textContent = t === 100 ? T('suma.cien') : t === 0 ? T('suma.cero') : T('suma.otra', {v: F.pct0(t)});
 });
 dash.draw('res-titular', (el) => {
   const c = caminos();
   el.classList.toggle('dash-skeleton', c === null);
-  if (!c || !c.length) { el.textContent = c ? 'Reparte algo de dinero para ver el resultado.' : '—'; return; }
+  if (!c || !c.length) { el.textContent = c ? T('resultado.vacio') : '—'; return; }
   const fin = c.map((x) => x.valores[x.valores.length - 1].y);
-  el.textContent = 'En ' + anosTxt(state.plazo) + ', ' + F.eur(state.importe) + ' quedarían entre ' + F.eur(d3.min(fin)) + ' y ' + F.eur(d3.max(fin)) + ', según qué escenario se cumpla.';
+  el.textContent = T('resultado.titular', {plazo: anosTxt(state.plazo), importe: F.eur(state.importe), min: F.eur(d3.min(fin)), max: F.eur(d3.max(fin))});
 });
 dash.draw('res-peor', (el) => {
   const c = caminos();
   if (!c || !c.length) { el.textContent = '—'; return; }
   let peor = null;
   c.forEach((x) => x.valores.forEach((v) => { if (!peor || v.y < peor.y) peor = {y: v.y, x: v.x, n: x.nombre}; }));
-  el.textContent = peor.y < state.importe ? 'El peor momento por el camino: ' + F.eur(peor.y) + ' en ' + peor.x + ' con «' + peor.n + '», un ' + F.pct((1 - peor.y / state.importe) * 100) + ' por debajo de lo invertido.' : 'En ningún escenario bajaría de lo invertido al cierre de un año.';
+  el.textContent = peor.y < state.importe ? T('resultado.peor', {valor: F.eur(peor.y), ano: peor.x, escenario: peor.n, caida: F.pct((1 - peor.y / state.importe) * 100)}) : T('resultado.sin_perdida');
 });
 dash.draw('res-barras', {
   mount: (el) => {
-    el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Valor final de la cartera en cada escenario');
+    el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('resultado.aria'));
     return ESCS.map((e) => {
       const row = document.createElement('div'); row.className = 'p27-row';
-      const lab = document.createElement('div'); lab.className = 'p27-lab'; lab.textContent = e[1];
+      const lab = document.createElement('div'); lab.className = 'p27-lab'; lab.textContent = nomEsc(e);
       const track = document.createElement('div'); track.className = 'p27-track';
       const bar = document.createElement('div'); bar.className = 'p27-bar'; bar.style.width = '0%';
       const ref = document.createElement('div'); ref.className = 'p27-ref';
@@ -411,7 +411,7 @@ dash.draw('res-barras', {
       const val = document.createElement('div'); val.className = 'p27-val';
       const v1 = document.createElement('div'), v2 = document.createElement('div'); val.append(v1, v2);
       row.append(lab, track, val); el.append(row);
-      return {id: e[0], bar: bar, ref: ref, v1: v1, v2: v2};
+      return {id: e, bar: bar, ref: ref, v1: v1, v2: v2};
     });
   },
   update: (el, filas) => {
@@ -432,33 +432,32 @@ dash.draw('res-linea', (el) => {
   const c = caminos();
   if (!c || !c.length) { el.textContent = '—'; return; }
   lineas(el, c.map((x, i) => ({name: x.nombre, color: C(i), dash: i >= dash.colors.length, values: x.valores})),
-    {fmt: F.eur, tick: F.eur, base: state.importe, titulo: 'Final de ', aria: 'Evolución de la cartera en los cinco escenarios durante ' + anosTxt(state.plazo)});
+    {fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}), aria: T('resultado.linea.aria', {plazo: anosTxt(state.plazo)})});
 });
 
 dash.draw('c-rango', (el) => {
-  const d = listo(el, ['indices', 'reparto']); if (!d) return;
+  const d = listo(el, ['indices']); if (!d) return;
   const rows = (Array.isArray(d[0]) ? d[0] : []).filter((r) => r.anos === state.plazo);
   if (!rows.length) { el.textContent = '—'; return; }
-  const nombre = {}; d[1].forEach((r) => { nombre[String(r.id).split('-')[1]] = r.bloque; });
   const items = BLOQUES.map((b) => { const rs = rows.filter((r) => r.bloque_id === b); return {b: b, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs}; }).sort((a, c) => c.min - a.min);
   const tope = Math.max(110, d3.max(items, (i) => i.max)) * 1.03;
-  el.replaceChildren(); el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Rango de resultados de 100 euros por bloque a ' + anosTxt(state.plazo));
+  el.replaceChildren(); el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {plazo: anosTxt(state.plazo)}));
   const tip = document.createElement('div'); tip.className = 'p27-tip'; tip.hidden = true;
   items.forEach((it) => {
     const row = document.createElement('div'); row.className = 'p27-row';
-    const lab = document.createElement('div'); lab.className = 'p27-lab'; lab.textContent = nombre[it.b] || it.b;
+    const lab = document.createElement('div'); lab.className = 'p27-lab'; lab.textContent = nomBloque(it.b);
     const track = document.createElement('div'); track.className = 'p27-track p27-track1';
     const bar = document.createElement('div'); bar.className = 'p27-bar p27-span';
     bar.style.left = (it.min / tope) * 100 + '%'; bar.style.width = Math.max(0.8, ((it.max - it.min) / tope) * 100) + '%';
     bar.style.background = it.min >= 100 ? 'var(--color-ok)' : it.max < 100 ? 'var(--color-bad)' : C(0);
     const ref = document.createElement('div'); ref.className = 'p27-ref'; ref.style.left = (100 / tope) * 100 + '%';
     track.append(bar, ref);
-    const val = document.createElement('div'); val.className = 'p27-val'; const v = document.createElement('div'); v.textContent = F.eur(it.min) + ' a ' + F.eur(it.max); val.append(v);
+    const val = document.createElement('div'); val.className = 'p27-val'; const v = document.createElement('div'); v.textContent = T('rango.valores', {min: F.eur(it.min), max: F.eur(it.max)}); val.append(v);
     row.append(lab, track, val);
     row.addEventListener('pointerenter', () => {
       tip.replaceChildren();
-      const h = document.createElement('div'); h.className = 'p27-tip-h'; h.textContent = nombre[it.b] || it.b; tip.append(h);
-      it.rs.slice().sort((a, c) => c.indice - a.indice).forEach((r) => { const p = document.createElement('div'); p.textContent = ESC_NOMBRE[r.escenario_id] + ': ' + F.eur(r.indice); tip.append(p); });
+      const h = document.createElement('div'); h.className = 'p27-tip-h'; h.textContent = nomBloque(it.b); tip.append(h);
+      it.rs.slice().sort((a, c) => c.indice - a.indice).forEach((r) => { const p = document.createElement('div'); p.textContent = nomEsc(r.escenario_id) + ': ' + F.eur(r.indice); tip.append(p); });
       tip.hidden = false;
     });
     row.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); let x = e.clientX - r.left + 12; const tw = tip.offsetWidth; if (x + tw > r.width) x = Math.max(0, r.width - tw); tip.style.left = x + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; });
@@ -475,11 +474,11 @@ dash.draw('heat', (body) => {
   const rows = g.data.filter((r) => r.anos === state.plazo);
   PERFILES.forEach((p) => {
     const tr = document.createElement('tr');
-    const th = document.createElement('td'); th.textContent = p; th.className = 'p27-ev-t'; tr.append(th);
+    const th = document.createElement('td'); th.textContent = T('perfil.' + p); th.className = 'p27-ev-t'; tr.append(th);
     ESCS.forEach((e) => {
       const td = document.createElement('td'); td.className = 'p27-r';
-      const r = rows.find((x) => x.perfil === p && x.escenario_id === e[0]);
-      const ini = g.data.find((x) => x.perfil === p && x.escenario_id === e[0] && x.anos === 0);
+      const r = rows.find((x) => x.perfil === p && x.escenario_id === e);
+      const ini = g.data.find((x) => x.perfil === p && x.escenario_id === e && x.anos === 0);
       if (r && ini) {
         const k = r.valor / ini.valor;
         const b = document.createElement('span'); b.textContent = F.eur(state.importe * k); b.className = k >= 1 ? 'p27-ok' : 'p27-bad';
@@ -494,23 +493,24 @@ dash.draw('heat', (body) => {
 });
 
 dash.draw('c-bloques', (el) => {
-  const d = listo(el, ['indices', 'reparto']); if (!d) return;
+  const d = listo(el, ['indices']); if (!d) return;
   const rows = Array.isArray(d[0]) ? d[0].filter((r) => r.escenario_id === state.esc && r.anos <= state.plazo) : [];
-  const nombre = {}; d[1].forEach((r) => { nombre[String(r.id).split('-')[1]] = r.bloque; });
   if (!rows.length) { el.textContent = '—'; return; }
-  const series = BLOQUES.map((b, i) => ({name: nombre[b] || b, color: C(i), dash: i >= dash.colors.length, values: rows.filter((r) => r.bloque_id === b).sort((a, c) => a.anos - c.anos).map((r) => ({x: 2026 + r.anos, y: r.indice}))}));
-  lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: 'Final de ', aria: 'Evolución de 100 euros en cada bloque en el escenario ' + ESC_NOMBRE[state.esc]});
+  const series = BLOQUES.map((b, i) => ({name: nomBloque(b), color: C(i), dash: i >= dash.colors.length, values: rows.filter((r) => r.bloque_id === b).sort((a, c) => a.anos - c.anos).map((r) => ({x: 2026 + r.anos, y: r.indice}))}));
+  lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
 });
 
 dash.draw('noticias', (el) => {
   const d = listo(el, [el.dataset.source || 'noticias']); if (!d) return;
   el.replaceChildren();
+  if (!d[0].length && !el.dataset.desde) { el.textContent = T('noticias.vacio'); return; }
   const rows = d[0].slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).slice(+el.dataset.desde || 0, el.dataset.hasta ? +el.dataset.hasta : undefined);
+  if (el.dataset.desde) el.closest('details').hidden = !rows.length;
   rows.forEach((r) => {
     const it = document.createElement('div'); it.className = 'p27-new';
     const t = document.createElement(/^https:\/\//.test(String(r.url || '')) ? 'a' : 'div'); t.className = 'p27-ev-t'; t.textContent = r.titular;
     if (t.tagName === 'A') { t.href = r.url; t.target = '_blank'; t.rel = 'noopener noreferrer'; }
-    const m = document.createElement('div'); m.className = 'p27-k'; m.textContent = F.date(r.fecha) + ' · ' + r.fuente + ' · Afecta a: ' + r.afecta;
+    const m = document.createElement('div'); m.className = 'p27-k'; m.textContent = F.date(r.fecha) + ' · ' + r.fuente + ' · ' + T('noticias.afecta', {v: r.afecta});
     it.append(t);
     if (r.por_que) { const p = document.createElement('div'); p.textContent = r.por_que; it.append(p); }
     it.append(m); el.append(it);
@@ -525,10 +525,10 @@ const guardadas = (id) => { const g = dash.data(id); return g.status === 'ok' &&
 dash.draw('carteras', (el) => {
   const rows = guardadas('carteras');
   el.replaceChildren();
-  if (!rows.length) { el.textContent = 'Aún no has guardado ninguna cartera.'; return; }
+  if (!rows.length) { el.textContent = T('guardar.vacio'); return; }
   rows.forEach((r) => {
     const chip = document.createElement('span'); chip.className = 'p27-chipb'; if (state.cartera === r.id) chip.classList.add('p27-on');
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'p27-link'; b.textContent = (r.nombre || 'Sin nombre') + ' · ' + anosTxt(+r.plazo || 5);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'p27-link'; b.textContent = (r.nombre || T('guardar.sin_nombre')) + ' · ' + anosTxt(+r.plazo || 5);
     b.addEventListener('click', () => {
       BLOQUES.forEach((k) => { state.pesos[k] = +r['w_' + k] || 0; });
       state.plazo = Math.min(10, Math.max(1, +r.plazo || 5)); state.importe = +r.importe || state.importe; state.cartera = r.id;
@@ -536,7 +536,7 @@ dash.draw('carteras', (el) => {
       document.querySelectorAll('#sim-importe').forEach((i) => { i.value = state.importe; });
       sincroniza(); redibuja();
     });
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'p27-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Borrar la cartera ' + (r.nombre || ''));
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'p27-x'; x.textContent = '×'; x.setAttribute('aria-label', T('guardar.borrar', {nombre: r.nombre || ''}));
     x.addEventListener('click', () => { if (state.cartera === r.id) state.cartera = null; borra('carteras', r.id); });
     chip.append(b, x); el.append(chip);
   });
@@ -545,22 +545,21 @@ dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
   const m = dash.data('mercado');
   el.replaceChildren();
-  if (!rows.length) { el.textContent = 'No tienes alarmas. Añade la primera arriba.'; return; }
+  if (!rows.length) { el.textContent = T('alarma.vacio'); return; }
   rows.forEach((r) => {
     const ind = m.status === 'ok' ? m.data.find((x) => x.id === r.indicador) : null;
     const salta = ind && (r.condicion === 'sube' ? +ind.valor > +r.nivel : +ind.valor < +r.nivel);
     const it = document.createElement('div'); it.className = 'p27-al'; if (salta) it.classList.add('p27-al-on');
-    const chip = document.createElement('span'); chip.className = 'p27-chip ' + (salta ? 'p27-bad' : 'p27-ok'); chip.textContent = salta ? 'Ha saltado' : 'En espera';
+    const chip = document.createElement('span'); chip.className = 'p27-chip ' + (salta ? 'p27-bad' : 'p27-ok'); chip.textContent = T(salta ? 'alarma.salta' : 'alarma.espera');
     const t = document.createElement('div');
-    t.textContent = (ind ? ind.indicador : r.indicador) + (r.condicion === 'sube' ? ' por encima de ' : ' por debajo de ') + f2(+r.nivel) + (ind ? ' · ahora ' + f2(+ind.valor) + ' (' + F.date(ind.fecha) + ')' : '');
-    const x = document.createElement('button'); x.type = 'button'; x.className = 'p27-x'; x.textContent = '×'; x.setAttribute('aria-label', 'Borrar alarma');
+    t.textContent = T(r.condicion === 'sube' ? 'alarma.encima' : 'alarma.debajo', {indicador: ind ? ind.indicador : r.indicador, nivel: f2(+r.nivel)}) + (ind ? ' · ' + T('alarma.ahora', {valor: f2(+ind.valor), fecha: F.date(ind.fecha)}) : '');
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'p27-x'; x.textContent = '×'; x.setAttribute('aria-label', T('alarma.borrar'));
     x.addEventListener('click', () => borra('alarmas', r.id));
     it.append(chip, t, x); el.append(it);
   });
 });
 
-const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-const TIPOS = ['Bancos centrales', 'Resultados', 'Política y comercio', 'Fiscalidad'];
+const TIPOS = ['bancos', 'resultados', 'politica', 'fiscalidad'];
 const hoyISO = () => new Date().toISOString().slice(0, 10);
 
 dash.draw('cal', (el) => {
@@ -568,25 +567,25 @@ dash.draw('cal', (el) => {
   el.replaceChildren();
   const hoy = hoyISO();
   let rows = d[0].slice().sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
-  if (state.tipo === 'clave') rows = rows.filter((r) => r.clave === 'Sí');
+  if (state.tipo === 'clave') rows = rows.filter((r) => r.clave === 'si');
   else if (state.tipo) rows = rows.filter((r) => r.tipo === state.tipo);
-  if (!rows.length) { el.textContent = 'No hay fechas de este tipo.'; return; }
+  if (!rows.length) { el.textContent = T('cal.vacio'); return; }
   let mes = '';
   rows.forEach((r) => {
     const m = String(r.fecha).slice(0, 7);
     if (m !== mes) {
       mes = m;
       const hd = document.createElement('div'); hd.className = 'p27-mes';
-      hd.textContent = MESES[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); el.append(hd);
+      hd.textContent = T('cal.mes', {mes: T('cal.meses').split(',')[+m.slice(5, 7) - 1], ano: m.slice(0, 4)}); el.append(hd);
     }
     const ev = document.createElement('div'); ev.className = 'p27-ev';
     if (String(r.fecha) < hoy) ev.classList.add('p27-past');
     const dot = document.createElement('span'); dot.className = 'p27-dot'; dot.style.background = C(Math.max(0, TIPOS.indexOf(r.tipo)));
     const f = document.createElement('span'); f.className = 'p27-ev-f'; f.textContent = r.cuando;
     const box = document.createElement('div');
-    const t = document.createElement('div'); t.className = 'p27-ev-t'; t.textContent = (r.clave === 'Sí' && state.tipo !== 'clave' ? '★ ' : '') + r.titulo;
+    const t = document.createElement('div'); t.className = 'p27-ev-t'; t.textContent = (r.clave === 'si' && state.tipo !== 'clave' ? '★ ' : '') + r.titulo;
     const p = document.createElement('div'); p.className = 'p27-ev-p';
-    p.textContent = r.tipo + (r.fiabilidad && r.fiabilidad !== 'Confirmada' ? ' · fecha ' + String(r.fiabilidad).toLowerCase() : '') + (r.porque ? ' · ' + r.porque : '');
+    p.textContent = T('tipo.' + r.tipo) + (r.fiabilidad && r.fiabilidad !== 'confirmada' ? ' · ' + T('fiabilidad.' + r.fiabilidad) : '') + (r.porque ? ' · ' + r.porque : '');
     box.append(t, p); ev.append(dot, f, box); el.append(ev);
   });
 });
@@ -596,8 +595,8 @@ dash.draw('cal-prox', (el) => {
   el.classList.toggle('dash-skeleton', g.status === 'loading');
   if (g.status !== 'ok') { el.textContent = '—'; return; }
   const hoy = hoyISO();
-  const r = g.data.filter((x) => x.clave === 'Sí' && String(x.fecha) >= hoy).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)))[0];
-  el.textContent = r ? r.cuando + ': ' + r.titulo : 'No quedan fechas en el calendario.';
+  const r = g.data.filter((x) => x.clave === 'si' && String(x.fecha) >= hoy).sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)))[0];
+  el.textContent = r ? r.cuando + ': ' + r.titulo : T('cal.fin');
 });
 
 dash.draw('cadena', (el) => {
@@ -609,9 +608,9 @@ dash.draw('cadena', (el) => {
     const n = document.createElement('span'); n.className = 'p27-step-n'; n.textContent = r.orden;
     h.append(n, document.createTextNode(r.eslabon));
     const a = document.createElement('p'); a.textContent = r.que_es;
-    const b = document.createElement('p'); b.className = 'p27-cuello'; b.textContent = 'Cuello de botella: ' + r.cuello;
+    const b = document.createElement('p'); b.className = 'p27-cuello'; b.textContent = T('cadena.cuello', {v: r.cuello});
     const e = document.createElement('p'); e.textContent = r.dato;
-    const k = document.createElement('p'); k.className = 'p27-k'; k.textContent = 'En la cartera: ' + r.bloque;
+    const k = document.createElement('p'); k.className = 'p27-k'; k.textContent = T('cadena.bloque', {v: r.bloque});
     c.append(h, a, b, e, k); el.append(c);
   });
 });
@@ -619,8 +618,8 @@ dash.draw('cadena', (el) => {
 dash.draw('c-2026', (el) => {
   const d = listo(el, ['ano2026']); if (!d) return;
   const rows = d[0].slice().sort((a, b) => b.cambio - a.cambio);
-  barras(el, rows.map((r) => ({label: r.activo, values: [{v: r.cambio, color: r.cambio < 0 ? 'var(--cds-chart-status-critical)' : C(0), name: 'Variación'}], note: r.periodo + ' · ' + r.eslabon})),
-    {fmt: F.spct0, aria: 'Variación en 2026 de materias primas, bolsas y sectores ligados a la IA'});
+  barras(el, rows.map((r) => ({label: r.activo, values: [{v: r.cambio, color: r.cambio < 0 ? 'var(--cds-chart-status-critical)' : C(0), name: T('ano.variacion')}], note: r.periodo + ' · ' + r.eslabon})),
+    {fmt: F.spct0, aria: T('ano.aria')});
 });
 
 
@@ -700,7 +699,7 @@ document.querySelectorAll('#cartera-guardar').forEach((btn) => {
   btn.addEventListener('click', () => {
     let nombre = ''; document.querySelectorAll('.p27-nombre').forEach((i) => { nombre = i.value.trim().slice(0, 40); });
     const id = state.cartera || 'c' + Date.now();
-    const row = {nombre: nombre || 'Mi cartera', plazo: state.plazo, importe: state.importe, creado: new Date().toISOString()};
+    const row = {nombre: nombre || T('guardar.defecto'), plazo: state.plazo, importe: state.importe, creado: new Date().toISOString()};
     BLOQUES.forEach((b) => { row['w_' + b] = state.pesos[b] || 0; });
     state.cartera = id; guarda('carteras', id, row);
   });
