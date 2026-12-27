@@ -58,14 +58,7 @@ El País y Cinco Días rechazan las visitas automáticas (error 403), así que s
 
 - Reserva Federal y BCE: fuera de `fuentes.json` por ahora porque sus canales llegan en inglés.
 - Ejecución cada 30 minutos: `.github/workflows/noticias.yml` solo se lanza a mano (`workflow_dispatch`).
-- Clave de despliegue: sin configurar. Hasta entonces, el workflow lee los canales pero falla al guardar si hay cambios.
-
-Cuando se decida activarlo, para que pueda escribir en `main` protegida:
-
-1. Crea un par de claves solo para esto: `ssh-keygen -t ed25519 -N "" -C noticias -f noticias_key`.
-2. En *Settings > Deploy keys*, añade `noticias_key.pub` con *Allow write access*.
-3. En *Settings > Environments*, crea `noticias`, limítalo a la rama `main` y guarda la clave privada como secreto `NOTICIAS_DEPLOY_KEY`. Borra después los dos archivos de tu ordenador.
-4. Protege `main` con un conjunto de reglas (*Settings > Rules > Rulesets*) y pon *Deploy keys* en la lista de excepciones. La excepción vale para todas las claves de despliegue con escritura del repositorio: no añadas otras.
+- Publicación: si GitHub Pages publica desde la rama, los commits del workflow no la relanzan; los titulares se verán con el siguiente commit hecho a mano.
 
 ## Cómo proponer un cambio
 

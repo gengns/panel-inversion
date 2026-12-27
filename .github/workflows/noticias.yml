@@ -3,9 +3,9 @@ name: Noticias
 on:
   workflow_dispatch: # de momento, solo a mano; la programación está pendiente (ver README)
 
-# El token automático solo lee. Para escribir se usa una clave de despliegue (ver README).
+# Único permiso: escribir en el repositorio, para guardar data/noticias.json.
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: noticias
@@ -15,11 +15,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment: noticias
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ssh-key: ${{ secrets.NOTICIAS_DEPLOY_KEY }}
       - name: Leer los canales
         run: node scripts/noticias.mjs
       - name: Guardar si hay cambios
