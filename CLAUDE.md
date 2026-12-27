@@ -20,7 +20,12 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Los cinco escenarios están en `ESCS` (`app.js`), en la cabecera de la tabla `#t-heat` y en `data/supuestos.json`.
 - Las claves de `data/mercado.json` que usan las alarmas están en el desplegable `#al-ind`.
 
-## Antes de proponer un cambio
+## Forma de trabajar
+
+- Los cambios van directos a `main`: enseña el diff en local, espera el «vale» del propietario y entonces haz commit y push. Sin ramas ni pull requests salvo que los pida.
+- «Deshaz el último cambio» significa `git revert` y push, sin reescribir el historial.
+
+## Antes de enseñar un cambio
 
 - `node --check app.js motor.js`
 - Abre la página en local y comprueba las cuatro pestañas, mover el plazo y guardar y borrar una cartera.

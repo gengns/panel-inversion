@@ -34,10 +34,12 @@ Lo más habitual es tocar solo `data/`:
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
 
-## Cómo proponer un cambio
+## Cómo se hace un cambio
 
-1. Crea una rama, haz el cambio y pruébalo en local.
-2. Abre una propuesta de cambio (pull request o merge request) explicando qué cambia y de dónde sale el dato.
-3. Se publica cuando el propietario la aprueba.
+1. Se prepara y se prueba en local.
+2. El propietario revisa el diff y da el visto bueno.
+3. Se sube directamente a `main`. Ramas y pull requests, solo si el propietario los pide.
+
+Para deshacer el último cambio: `git revert HEAD` y `git push`.
 
 Las carteras y alarmas que cada persona guarda se quedan en su navegador; no van al repositorio.
