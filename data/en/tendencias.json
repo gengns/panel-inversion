@@ -14,13 +14,13 @@
  {
   "id": "t3",
   "tendencia": "Expensive government debt",
-  "dato": "10-year US Treasury above 5%; federal debt of more than $40 trillion",
+  "dato": "10-year US Treasury at {us10y}; federal debt of more than $40 trillion",
   "lectura": "It is Dalio’s central argument for gold and for diversifying currencies."
  },
  {
   "id": "t4",
   "tendencia": "Energy and the Strait of Hormuz",
-  "dato": "Brent around $90; crude passing through Hormuz fell to about 60% of its pre-war level",
+  "dato": "Brent at ${brent}; crude passing through Hormuz fell to about 60% of its pre-war level",
   "lectura": "It keeps inflation high in Europe and constrains the ECB."
  },
  {

@@ -5,15 +5,21 @@
   "valor": 7378.44,
   "unidad": "puntos",
   "fecha": "2026-12-23",
-  "nota": "Cierre del 23 de diciembre de 2026"
+  "modo": "manual",
+  "fuente": "S&P Dow Jones Indices, vía FRED",
+  "url": "https://fred.stlouisfed.org/series/SP500",
+  "nota": "Cierre de la sesión"
  },
  {
   "id": "sp_mediana",
   "indicador": "S&P 500, mediana de objetivos para fin de 2027",
-  "valor": 8550,
+  "valor": 8500,
   "unidad": "puntos",
-  "fecha": "2026-12-16",
-  "nota": "Mediana de 17 casas de análisis; rango de 7.700 a 9.000"
+  "fecha": "2026-12-15",
+  "modo": "manual",
+  "fuente": "Reuters, en Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/world-indices/articles/factbox-major-brokerages-expect-p-093505993.html",
+  "nota": "Cálculo propio: mediana de las 15 casas de la lista que dan una sola cifra; van de 7.700 a 9.000"
  },
  {
   "id": "nasdaq",
@@ -21,23 +27,32 @@
   "valor": 25028.96,
   "unidad": "puntos",
   "fecha": "2026-12-23",
-  "nota": "Llegó a caer cerca de un 18 % desde el máximo del 6 de octubre"
+  "modo": "manual",
+  "fuente": "Nasdaq, vía FRED",
+  "url": "https://fred.stlouisfed.org/series/NASDAQCOM",
+  "nota": "Cierre de la sesión"
  },
  {
   "id": "us10y",
   "indicador": "Bono de EE. UU. a 10 años",
-  "valor": 5.02,
+  "valor": 5.04,
   "unidad": "%",
-  "fecha": "2026-12-23",
-  "nota": "Rentabilidad al cierre"
+  "fecha": "2026-12-24",
+  "modo": "auto",
+  "fuente": "Tesoro de EE. UU.",
+  "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+  "nota": "Tipo calculado por el Tesoro a partir de precios de mercado"
  },
  {
   "id": "bund10y",
   "indicador": "Bono alemán a 10 años",
-  "valor": 3.21,
+  "valor": 3.24,
   "unidad": "%",
-  "fecha": "2026-12-21",
-  "nota": "Rentabilidad a las 17:20 CET"
+  "fecha": "2026-12-23",
+  "modo": "auto",
+  "fuente": "Bundesbank",
+  "url": "https://statistiken.bundesbank.de/statistiken-de/zeitreihen/BBSSY/D.REN.EUR.A630.000000WT1010.A",
+  "nota": "Rentabilidad del bono a 10 años más reciente"
  },
  {
   "id": "letra12",
@@ -45,38 +60,53 @@
   "valor": 3.096,
   "unidad": "%",
   "fecha": "2026-12-01",
-  "nota": "Tipo marginal de la subasta del 1 de diciembre de 2026"
+  "modo": "auto",
+  "fuente": "BOE",
+  "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26232",
+  "nota": "Tipo marginal de la subasta de esa fecha; el BOE lo publica unas dos semanas después"
  },
  {
   "id": "brent",
-  "indicador": "Petróleo Brent",
-  "valor": 90.65,
+  "indicador": "Petróleo Brent, al contado (dato semanal)",
+  "valor": 93.05,
   "unidad": "$ por barril",
-  "fecha": "2026-12-23",
-  "nota": "Liquidación de futuros; otra fuente da 88,45"
+  "fecha": "2026-12-22",
+  "modo": "auto",
+  "fuente": "EIA (EE. UU.)",
+  "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D",
+  "nota": "Precio al contado; la EIA lo publica una vez por semana"
  },
  {
   "id": "oro",
   "indicador": "Oro",
-  "valor": 3583.39,
+  "valor": 3607.3,
   "unidad": "$ por onza",
   "fecha": "2026-12-23",
-  "nota": "Tras superar 5.500 $ en enero de 2026"
+  "modo": "manual",
+  "fuente": "CNBC",
+  "url": "https://www.cnbc.com/2026/12/23/gold-price-today-federal-reserve-metals.html",
+  "nota": "Precio al contado durante la sesión"
  },
  {
   "id": "eurusd",
   "indicador": "Euro frente al dólar",
-  "valor": 1.069,
+  "valor": 1.0695,
   "unidad": "$ por €",
-  "fecha": "2026-12-23",
-  "nota": "Aproximado, entre 1,068 y 1,070"
+  "fecha": "2026-12-24",
+  "modo": "auto",
+  "fuente": "BCE",
+  "url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A",
+  "nota": "Tipo de cambio de referencia"
  },
  {
   "id": "usdjpy",
   "indicador": "Dólar frente al yen",
-  "valor": 161.7,
+  "valor": 161.95,
   "unidad": "¥ por $",
-  "fecha": "2026-12-23",
-  "nota": "Aproximado"
+  "fecha": "2026-12-24",
+  "modo": "auto",
+  "fuente": "Cálculo propio a partir de los tipos del BCE",
+  "url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.JPY.EUR.SP00.A",
+  "nota": "Yenes por euro entre dólares por euro, del mismo día"
  }
 ]

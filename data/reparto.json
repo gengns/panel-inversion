@@ -13,7 +13,7 @@
   "bloque": "Deuda pública europea a medio plazo",
   "pct": 25,
   "euros": 12500,
-  "razon": "El bono alemán a 10 años ronda el 3,2 %; gana valor si llega una recesión y bajan los tipos."
+  "razon": "El bono alemán a 10 años paga un {bund10y}; gana valor si llega una recesión y bajan los tipos."
  },
  {
   "id": "defensivo-global",
@@ -69,7 +69,7 @@
   "bloque": "Deuda pública europea a medio plazo",
   "pct": 15,
   "euros": 7500,
-  "razon": "El bono alemán a 10 años ronda el 3,2 %; gana valor si llega una recesión y bajan los tipos."
+  "razon": "El bono alemán a 10 años paga un {bund10y}; gana valor si llega una recesión y bajan los tipos."
  },
  {
   "id": "equilibrado-global",
@@ -125,7 +125,7 @@
   "bloque": "Deuda pública europea a medio plazo",
   "pct": 5,
   "euros": 2500,
-  "razon": "El bono alemán a 10 años ronda el 3,2 %; gana valor si llega una recesión y bajan los tipos."
+  "razon": "El bono alemán a 10 años paga un {bund10y}; gana valor si llega una recesión y bajan los tipos."
  },
  {
   "id": "crecimiento-global",

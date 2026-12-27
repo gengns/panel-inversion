@@ -186,14 +186,8 @@
 
 <section class="p27-sec p27-panel" id="hoy" data-panel="hoy" hidden>
   <h2 id="h-hoy" data-i18n="hoy.titulo"></h2>
-  <section class="p27-grid" id="mercados" data-i18n-aria="hoy.aria">
-  <div class="p27-card" id="k-sp500" data-embeddable><span class="p27-k" data-i18n="ind.sp500"></span><span class="p27-v" data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp500">—</span><span class="p27-k" data-i18n="hoy.cierre"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=sp500">—</span></span></div>
-  <div class="p27-card" id="k-us10y" data-embeddable><span class="p27-k" data-i18n="hoy.us10y"></span><span class="p27-v" data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=us10y">—</span></span></div>
-  <div class="p27-card" id="k-bund" data-embeddable><span class="p27-k" data-i18n="ind.bund10y"></span><span class="p27-v" data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=bund10y">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=bund10y">—</span></span></div>
-  <div class="p27-card" id="k-letra" data-embeddable><span class="p27-k" data-i18n="ind.letra12"></span><span class="p27-v" data-draw="num" data-fmt="pct3" data-source="mercado" data-field="valor" data-where="id=letra12">—</span><span class="p27-k" data-i18n="hoy.subasta"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=letra12">—</span></span></div>
-  <div class="p27-card" id="k-brent" data-embeddable><span class="p27-k" data-i18n="hoy.brent"></span><span class="p27-v" data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=brent">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=brent">—</span></span></div>
-  <div class="p27-card" id="k-oro" data-embeddable><span class="p27-k" data-i18n="hoy.oro"></span><span class="p27-v" data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=oro">—</span><span class="p27-k"><span data-draw="num" data-fmt="date" data-source="mercado" data-field="fecha" data-where="id=oro">—</span></span></div>
-</section>
+  <section class="p27-grid" id="mercados" data-i18n-aria="hoy.aria" data-draw="mercados"></section>
+  <p class="p27-k" data-i18n="mercado.nota"></p>
   <div class="p27-two">
     <div class="p27-card" id="noticias-card">
       <h3 id="h-analisis" data-i18n="analisis.titulo"></h3>

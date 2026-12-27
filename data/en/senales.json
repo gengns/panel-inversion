@@ -9,7 +9,7 @@
  {
   "id": "s2",
   "senal": "10-year US Treasury",
-  "hoy": "5.02%",
+  "hoy": "{us10y}",
   "mirar": "Sustained rises",
   "por_que": "The more safe debt pays, the less investors pay for distant profits."
  },
@@ -44,7 +44,7 @@
  {
   "id": "s7",
   "senal": "Oil and the Strait of Hormuz",
-  "hoy": "Brent at $90.65",
+  "hoy": "Brent at ${brent}",
   "mirar": "A return above 100",
   "por_que": "It revives inflation and forces rates up."
  },

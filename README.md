@@ -6,7 +6,7 @@ Página pública: <https://gengns.github.io/panel-inversion/>
 
 Herramienta para comparar cómo quedaría un reparto de dinero a 1–10 años en cinco escenarios, con calendario, noticias y análisis de fondo.
 
-**No es asesoramiento financiero.** Las plantillas y las rentabilidades de los escenarios son supuestos inventados para comparar historias, no previsiones. Los datos de mercado son una foto del 23–27 de diciembre de 2026 y no se actualizan solos.
+**No es asesoramiento financiero.** Las plantillas y las rentabilidades de los escenarios son supuestos inventados para comparar historias, no previsiones. Seis datos de mercado se actualizan solos una vez al día; el resto de cifras son una foto del 23–27 de diciembre de 2026.
 
 ## Verlo en tu ordenador
 
@@ -32,7 +32,7 @@ y abre <http://localhost:8000>.
 
 Lo más habitual es tocar solo `data/`:
 
-- `mercado.json`: precios y tipos (también alimentan las alarmas)
+- `mercado.json`: precios y tipos, con su fuente y su fecha (también alimentan las alarmas); ver «Datos de mercado»
 - `analisis.json`: noticias elegidas y comentadas a mano, con fecha, fuente y enlace; el script no lo toca
 - `noticias.json`: titulares automáticos; lo escribe `scripts/noticias.mjs`, no lo edites a mano
 - `fuentes.json`: canales RSS de los que salen las noticias; los de inglés están en `data/en/fuentes.json`
@@ -44,13 +44,45 @@ Los cambios de texto o de datos se hacen a la vez en español y en inglés. `nod
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
 
+## Datos de mercado
+
+Cada dato de `mercado.json` lleva `fuente`, `url`, `fecha` y `modo`. La página los enseña todos y marca como «dato antiguo» los manuales con más de 7 días.
+
+| Dato | Modo | Fuente |
+|---|---|---|
+| Euro/dólar | automático | BCE, tipo de referencia |
+| Dólar/yen | automático | cálculo propio: yenes por euro entre dólares por euro, los dos del BCE |
+| Bono de EE. UU. a 10 años | automático | Tesoro de EE. UU., curva diaria |
+| Bono alemán a 10 años | automático | Bundesbank, bono a 10 años más reciente |
+| Letra a 12 meses | automático | BOE, tipo marginal; se publica unas dos semanas después de la subasta |
+| Brent | automático | EIA, precio al contado; se publica una vez por semana |
+| S&P 500, Nasdaq, oro y mediana de objetivos | manual | la que indique cada dato |
+
+`node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada día a las 5:22 UTC y también al lanzarlo a mano. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
+
+Para cambiar un dato manual, edita `valor`, `fecha` y, si hace falta, `fuente` y `url` en los dos archivos.
+
+En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actual de ese dato: no copies cifras de mercado a mano.
+
+### Condiciones de uso de cada fuente
+
+| Fuente | Condiciones | Estado |
+|---|---|---|
+| BCE y Bundesbank | [Reutilización de estadísticas del SEBC](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html): libre, citando la fuente y sin modificar los datos | leído el 27 dic 2026 |
+| BOE | [Aviso legal](https://www.boe.es/informacion/aviso_legal/index.php): permite reutilizar, también con fines comerciales | leído el 27 dic 2026 |
+| EIA | [Copyrights and reuse](https://www.eia.gov/about/copyrights_reuse.php): dominio público, citando la fuente y la fecha | leído el 27 dic 2026 |
+| Tesoro de EE. UU. | [Avisos del sitio](https://home.treasury.gov/subfooter/site-policies-and-notices): no dice nada expreso; es un dato del Gobierno federal | sin revisar |
+| S&P 500 | [Aviso de S&P Dow Jones Indices en FRED](https://fred.stlouisfed.org/series/SP500): prohíbe reproducirlo sin permiso escrito | sin revisar |
+| Nasdaq Composite | [Aviso de Nasdaq en FRED](https://fred.stlouisfed.org/series/NASDAQCOM): exige permiso previo | sin revisar |
+| Oro (CNBC) y mediana de objetivos (Reuters, en Yahoo Finance) | Cifras sueltas citadas de una noticia | sin revisar |
+
 ## Noticias automáticas
 
 `node scripts/noticias.mjs` (Node 20 o posterior, sin instalar nada) lee los canales de cada idioma (`data/fuentes.json` y `data/en/fuentes.json`) y reescribe `data/noticias.json` y `data/en/noticias.json` con los titulares de los últimos 7 días que encajan en algún bloque de la cartera, 10 por medio como máximo. Si un canal falla, sigue con los demás y conserva lo que ya había.
 
 Los titulares no se traducen: en español salen de prensa económica y en inglés, de organismos oficiales. Solo se publican titular, medio, fecha y enlace. La descripción que manda el medio se usa para clasificar y no se guarda. «Afecta a» sale de una tabla de palabras clave que está al principio del script: es orientativo.
 
-En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda los titulares en `main` si cambian y publica la página. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
+En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda en `main` los titulares (y los datos de mercado, una vez al día) si cambian y publica la página. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 
 ### Condiciones de uso de cada medio
 
@@ -74,6 +106,6 @@ El País y Cinco Días rechazan las visitas automáticas (error 403), así que s
 2. El propietario revisa el diff y da el visto bueno.
 3. Se trae lo último (`git pull --rebase`, porque las noticias se guardan solas) y se sube directamente a `main`. Ramas y pull requests, solo si el propietario los pide.
 
-Para deshacer un cambio: `git revert <commit>` y `git push`. El último commit puede ser de las noticias automáticas: míralo antes con `git log`.
+Para deshacer un cambio: `git revert <commit>` y `git push`. El último commit puede ser de las noticias o los datos automáticos: míralo antes con `git log`.
 
 Las carteras y alarmas que cada persona guarda se quedan en su navegador; no van al repositorio.

@@ -10,10 +10,10 @@ const fallos = [];
 const mal = (t) => fallos.push(t);
 
 // Campos que son códigos internos o datos, no texto: deben ser idénticos en los dos idiomas.
-const COMUNES = new Set(['id', 'url', 'bloque_id', 'escenario_id', 'tipo', 'clave', 'fiabilidad', 'perfil', 'postura', 'direccion', 'medida']);
+const COMUNES = new Set(['id', 'url', 'bloque_id', 'escenario_id', 'tipo', 'clave', 'fiabilidad', 'perfil', 'postura', 'direccion', 'medida', 'modo']);
 const ES_FECHA = /^\d{4}-\d{2}-\d{2}$/;
 // Códigos cuyo texto se busca con una clave formada en el código: T('tipo.' + r.tipo), etc.
-const CON_CLAVE = {calendario: {tipo: 'tipo.', fiabilidad: 'fiabilidad.'}, expertos: {postura: 'postura.'}, reparto: {perfil: 'perfil.'}, supuestos: {bloque_id: 'bloque.', escenario_id: 'esc.'}};
+const CON_CLAVE = {calendario: {tipo: 'tipo.', fiabilidad: 'fiabilidad.'}, expertos: {postura: 'postura.'}, mercado: {modo: 'modo.'}, reparto: {perfil: 'perfil.'}, supuestos: {bloque_id: 'bloque.', escenario_id: 'esc.'}};
 
 const es = await json('i18n/es.json') || {}, en = await json('i18n/en.json') || {};
 const html = await lee('index.html'), app = await lee('app.js'), motor = await lee('motor.js');
@@ -45,6 +45,8 @@ app.split('\n').forEach((l, i) => {
 // 4. Cada archivo de datos con texto tiene su versión inglesa: mismos ids, campos y números.
 const lista = (n) => JSON.parse((motor.match(new RegExp('var ' + n + ' = (\\[[^\\]]*\\])')) || [])[1] || '[]');
 const compartidos = lista('COMPARTIDOS');
+const mercado = await json('data/mercado.json') || [];
+for (const x of mercado) if (!Number.isFinite(x.valor) || !x.fuente || !ES_FECHA.test(x.fecha) || !/^https:\/\//.test(x.url)) mal('data/mercado.json, ' + x.id + ': falta el valor, la fuente, la fecha o el enlace https');
 for (const n of lista('DATOS')) {
   const a = await json('data/' + n + '.json');
   if (!a) continue;
@@ -59,6 +61,9 @@ for (const n of lista('DATOS')) {
     for (const c of Object.keys(x)) {
       const igual = typeof x[c] !== 'string' || COMUNES.has(c) || ES_FECHA.test(x[c]);
       if (igual ? JSON.stringify(x[c]) !== JSON.stringify(y[c]) : typeof y[c] !== 'string' || !x[c] !== !y[c]) mal(donde + ': ' + c + (igual ? ' debe ser igual que en español' : ' está sin traducir o sobra'));
+      // {id} en un texto es el valor de ese dato de mercado.json.
+      else if (!igual && huecos(x[c]) !== huecos(y[c])) mal(donde + ': ' + c + ' no tiene los mismos huecos: ' + huecos(x[c]) + ' / ' + huecos(y[c]));
+      else if (!igual) for (const h of huecos(x[c]).split(' ').filter(Boolean)) if (!mercado.some((m) => '{' + m.id + '}' === h)) mal(donde + ': ' + c + ' usa ' + h + ', que no está en mercado.json');
     }
   });
 }

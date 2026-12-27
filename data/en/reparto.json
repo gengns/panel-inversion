@@ -13,7 +13,7 @@
   "bloque": "Medium-term European government bonds",
   "pct": 25,
   "euros": 12500,
-  "razon": "The 10-year German bond yields around 3.2%; it gains value if a recession comes and rates fall."
+  "razon": "The 10-year German bond yields {bund10y}; it gains value if a recession comes and rates fall."
  },
  {
   "id": "defensivo-global",
@@ -69,7 +69,7 @@
   "bloque": "Medium-term European government bonds",
   "pct": 15,
   "euros": 7500,
-  "razon": "The 10-year German bond yields around 3.2%; it gains value if a recession comes and rates fall."
+  "razon": "The 10-year German bond yields {bund10y}; it gains value if a recession comes and rates fall."
  },
  {
   "id": "equilibrado-global",
@@ -125,7 +125,7 @@
   "bloque": "Medium-term European government bonds",
   "pct": 5,
   "euros": 2500,
-  "razon": "The 10-year German bond yields around 3.2%; it gains value if a recession comes and rates fall."
+  "razon": "The 10-year German bond yields {bund10y}; it gains value if a recession comes and rates fall."
  },
  {
   "id": "crecimiento-global",

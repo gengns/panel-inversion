@@ -5,15 +5,21 @@
   "valor": 7378.44,
   "unidad": "points",
   "fecha": "2026-12-23",
-  "nota": "Close on December 23, 2026"
+  "modo": "manual",
+  "fuente": "S&P Dow Jones Indices, via FRED",
+  "url": "https://fred.stlouisfed.org/series/SP500",
+  "nota": "Closing level"
  },
  {
   "id": "sp_mediana",
   "indicador": "S&P 500, median of targets for the end of 2027",
-  "valor": 8550,
+  "valor": 8500,
   "unidad": "points",
-  "fecha": "2026-12-16",
-  "nota": "Median of 17 analyst firms; range from 7,700 to 9,000"
+  "fecha": "2026-12-15",
+  "modo": "manual",
+  "fuente": "Reuters, on Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/world-indices/articles/factbox-major-brokerages-expect-p-093505993.html",
+  "nota": "Own calculation: median of the 15 firms on the list that give a single figure; they range from 7,700 to 9,000"
  },
  {
   "id": "nasdaq",
@@ -21,23 +27,32 @@
   "valor": 25028.96,
   "unidad": "points",
   "fecha": "2026-12-23",
-  "nota": "It fell as much as about 18% from its October 6 peak"
+  "modo": "manual",
+  "fuente": "Nasdaq, via FRED",
+  "url": "https://fred.stlouisfed.org/series/NASDAQCOM",
+  "nota": "Closing level"
  },
  {
   "id": "us10y",
   "indicador": "10-year US Treasury",
-  "valor": 5.02,
+  "valor": 5.04,
   "unidad": "%",
-  "fecha": "2026-12-23",
-  "nota": "Yield at the close"
+  "fecha": "2026-12-24",
+  "modo": "auto",
+  "fuente": "US Treasury",
+  "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+  "nota": "Rate calculated by the Treasury from market prices"
  },
  {
   "id": "bund10y",
   "indicador": "10-year German bond",
-  "valor": 3.21,
+  "valor": 3.24,
   "unidad": "%",
-  "fecha": "2026-12-21",
-  "nota": "Yield at 17:20 CET"
+  "fecha": "2026-12-23",
+  "modo": "auto",
+  "fuente": "Bundesbank",
+  "url": "https://statistiken.bundesbank.de/statistiken-de/zeitreihen/BBSSY/D.REN.EUR.A630.000000WT1010.A",
+  "nota": "Yield on the most recent 10-year bond"
  },
  {
   "id": "letra12",
@@ -45,38 +60,53 @@
   "valor": 3.096,
   "unidad": "%",
   "fecha": "2026-12-01",
-  "nota": "Marginal rate at the December 1, 2026 auction"
+  "modo": "auto",
+  "fuente": "BOE (Spain's official gazette)",
+  "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26232",
+  "nota": "Marginal rate at the auction on that date; the gazette publishes it about two weeks later"
  },
  {
   "id": "brent",
-  "indicador": "Brent crude oil",
-  "valor": 90.65,
+  "indicador": "Brent crude oil, spot price (weekly data)",
+  "valor": 93.05,
   "unidad": "$ per barrel",
-  "fecha": "2026-12-23",
-  "nota": "Futures settlement; another source gives 88.45"
+  "fecha": "2026-12-22",
+  "modo": "auto",
+  "fuente": "EIA (US)",
+  "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D",
+  "nota": "Spot price; the EIA publishes it once a week"
  },
  {
   "id": "oro",
   "indicador": "Gold",
-  "valor": 3583.39,
+  "valor": 3607.3,
   "unidad": "$ per ounce",
   "fecha": "2026-12-23",
-  "nota": "After passing $5,500 in January 2026"
+  "modo": "manual",
+  "fuente": "CNBC",
+  "url": "https://www.cnbc.com/2026/12/23/gold-price-today-federal-reserve-metals.html",
+  "nota": "Spot price during the session"
  },
  {
   "id": "eurusd",
   "indicador": "Euro against the dollar",
-  "valor": 1.069,
+  "valor": 1.0695,
   "unidad": "$ per €",
-  "fecha": "2026-12-23",
-  "nota": "Approximate, between 1.068 and 1.070"
+  "fecha": "2026-12-24",
+  "modo": "auto",
+  "fuente": "ECB",
+  "url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A",
+  "nota": "Reference exchange rate"
  },
  {
   "id": "usdjpy",
   "indicador": "Dollar against the yen",
-  "valor": 161.7,
+  "valor": 161.95,
   "unidad": "¥ per $",
-  "fecha": "2026-12-23",
-  "nota": "Approximate"
+  "fecha": "2026-12-24",
+  "modo": "auto",
+  "fuente": "Own calculation from ECB rates",
+  "url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.JPY.EUR.SP00.A",
+  "nota": "Yen per euro divided by dollars per euro, same day"
  }
 ]

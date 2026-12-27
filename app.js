@@ -4,12 +4,12 @@ const _formatos = {};
 const L = () => _formatos[dash.idioma] || (_formatos[dash.idioma] = (() => {
   const loc = d3.formatLocale({decimal: T('formato.decimal'), thousands: T('formato.miles'), grouping: [3], currency: ['', ''], minus: '-'});
   const f = (e) => loc.format(e);
-  return {f0: f(',.0f'), f1: f(',.1f'), f2: f(',.2f'), f3: f(',.3f'), s0: f('+,.0f'), s1: f('+,.1f'), meses: T('formato.meses').split(',')};
+  return {f0: f(',.0f'), f1: f(',.1f'), f2: f(',.2f'), f3: f(',.3f'), f4: f(',.4f'), s0: f('+,.0f'), s1: f('+,.1f'), meses: T('formato.meses').split(',')};
 })());
 const f2 = (v) => L().f2(v);
 const pc = (t) => T('formato.porcentaje', {v: t});
 const F = {
-  int: (v) => L().f0(v), d1: (v) => L().f1(v), d2: f2, d3: (v) => L().f3(v),
+  int: (v) => L().f0(v), d1: (v) => L().f1(v), d2: f2, d3: (v) => L().f3(v), d4: (v) => L().f4(v),
   pct0: (v) => pc(L().f0(v)),
   pct: (v) => pc(L().f1(v)),
   pct2: (v) => pc(L().f2(v)),
@@ -80,6 +80,16 @@ dash.draw('num', (el) => {
   el.textContent = show(el.dataset.fmt, v);
 });
 
+// Formato de cada dato de mercado.json; los demás, con dos decimales.
+const FMT_MERCADO = {sp500: 'int', sp_mediana: 'int', nasdaq: 'int', oro: 'int', us10y: 'pct2', bund10y: 'pct2', letra12: 'pct3', eurusd: 'd4'};
+const DIAS_ANTIGUO = 7;
+const cifra = (r) => show(FMT_MERCADO[r.id] || 'd2', r.valor);
+// En los textos de data/, {id} es el valor actual de ese dato de mercado.json.
+const conMercado = (texto) => texto.replace(/\{(\w+)\}/g, (todo, id) => {
+  const r = dash.data('mercado').data.find((x) => x.id === id);
+  return r ? cifra(r) : todo;
+});
+
 const CHIP = {pesimista: 'p27-bad', cauto: 'p27-mid', constructivo: 'p27-ok'};
 
 dash.draw('tabla', (body) => {
@@ -114,7 +124,7 @@ dash.draw('tabla', (body) => {
       if (c.field === 'postura') {
         const s = document.createElement('span');
         s.className = 'p27-chip ' + (CHIP[v] || ''); s.textContent = T('postura.' + v); td.append(s);
-      } else td.textContent = show(c.fmt, v);
+      } else td.textContent = conMercado(show(c.fmt, v));
       tr.append(td);
     });
     body.append(tr);
@@ -498,6 +508,25 @@ dash.draw('c-bloques', (el) => {
   if (!rows.length) { el.textContent = '—'; return; }
   const series = BLOQUES.map((b, i) => ({name: nomBloque(b), color: C(i), dash: i >= dash.colors.length, values: rows.filter((r) => r.bloque_id === b).sort((a, c) => a.anos - c.anos).map((r) => ({x: 2026 + r.anos, y: r.indice}))}));
   lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
+});
+
+dash.draw('mercados', (el) => {
+  const d = listo(el, ['mercado']); if (!d) return;
+  const pieza = (tag, clase, texto) => { const e = document.createElement(tag); e.className = clase; e.textContent = texto; return e; };
+  el.replaceChildren(...d[0].map((r) => {
+    const card = pieza('div', 'p27-card', '');
+    const valor = pieza('span', 'p27-v', cifra(r));
+    if (r.unidad !== '%') valor.append(' ', pieza('small', 'p27-k', r.unidad));
+    const enlace = pieza(/^https:\/\//.test(r.url) ? 'a' : 'span', '', r.fuente);
+    if (enlace.tagName === 'A') { enlace.href = r.url; enlace.target = '_blank'; enlace.rel = 'noopener noreferrer'; }
+    const fuente = pieza('span', 'p27-k', '');
+    fuente.append(...T('mercado.fuente', {fecha: F.date(r.fecha)}).split('{1}').flatMap((t, i) => (i ? [enlace, t] : [t])));
+    const chips = pieza('span', 'p27-chips', '');
+    chips.append(pieza('span', 'p27-chip', T('modo.' + r.modo)));
+    if (r.modo === 'manual' && (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > DIAS_ANTIGUO) chips.append(pieza('span', 'p27-chip p27-mid', T('mercado.antiguo')));
+    card.append(pieza('span', 'p27-k', r.indicador), valor, fuente, pieza('span', 'p27-k', r.nota), chips);
+    return card;
+  }));
 });
 
 dash.draw('noticias', (el) => {

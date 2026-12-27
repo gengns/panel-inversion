@@ -9,7 +9,7 @@
  {
   "id": "s2",
   "senal": "Bono de EE. UU. a 10 años",
-  "hoy": "5,02 %",
+  "hoy": "{us10y}",
   "mirar": "Subidas sostenidas",
   "por_que": "Cuanto más paga la deuda segura, menos se paga por beneficios lejanos."
  },
@@ -44,7 +44,7 @@
  {
   "id": "s7",
   "senal": "Petróleo y estrecho de Ormuz",
-  "hoy": "Brent a 90,65 dólares",
+  "hoy": "Brent a {brent} dólares",
   "mirar": "Vuelta por encima de 100",
   "por_que": "Reaviva la inflación y obliga a subir tipos."
  },

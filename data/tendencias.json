@@ -14,13 +14,13 @@
  {
   "id": "t3",
   "tendencia": "Deuda pública cara",
-  "dato": "Bono de EE. UU. a 10 años por encima del 5 %; deuda federal de más de 40 billones de dólares",
+  "dato": "Bono de EE. UU. a 10 años al {us10y}; deuda federal de más de 40 billones de dólares",
   "lectura": "Es el argumento central de Dalio a favor del oro y de diversificar divisas."
  },
  {
   "id": "t4",
   "tendencia": "Energía y estrecho de Ormuz",
-  "dato": "Brent en torno a 90 dólares; el crudo por Ormuz cayó a cerca del 60 % del nivel previo a la guerra",
+  "dato": "Brent a {brent} dólares; el crudo por Ormuz cayó a cerca del 60 % del nivel previo a la guerra",
   "lectura": "Mantiene la inflación alta en Europa y condiciona al BCE."
  },
  {

@@ -4,19 +4,20 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '7,37 * * * *' # cada 30 minutos, fuera de las horas en punto
+    - cron: '7,37 * * * *' # noticias: cada 30 minutos, fuera de las horas en punto
+    - cron: '22 5 * * *' # datos de mercado: una vez al día, con los del día anterior ya publicados
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  # Lee los canales y guarda los titulares de cada idioma si cambian. Con un push no hace falta.
+  # Lee los canales (y una vez al día los datos de mercado) y los guarda si cambian. Con un push no hace falta.
   actualizar:
     if: github.ref == 'refs/heads/main' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write # para guardar los titulares
+      contents: write # para guardar titulares y datos
     concurrency:
       group: noticias
     outputs:
@@ -27,21 +28,29 @@ jobs:
           ref: main
       - name: Leer los canales
         run: node scripts/noticias.mjs
+      - name: Leer los datos de mercado
+        if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '22 5 * * *') }}
+        run: node scripts/mercado.mjs
       - name: Guardar si hay cambios
         id: guardar
+        if: ${{ !cancelled() }} # si falla una de las dos lecturas, se guarda la otra
         run: |
-          git add data/noticias.json data/en/noticias.json
+          git add data/noticias.json data/en/noticias.json data/mercado.json data/en/mercado.json
           if git diff --cached --quiet; then
             echo "Sin cambios"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Actualiza las noticias"
+          if git diff --cached --name-only | grep -q mercado; then
+            git commit -m "Actualiza los datos de mercado"
+          else
+            git commit -m "Actualiza las noticias"
+          fi
           git push origin HEAD:main
           echo "cambio=si" >> "$GITHUB_OUTPUT"
 
-  # Publica la última versión de main: tras un push, si hay noticias nuevas o al lanzarlo a mano.
+  # Publica la última versión de main: tras un push, si hay noticias o datos nuevos o al lanzarlo a mano.
   publicar:
     needs: actualizar
     if: >-
