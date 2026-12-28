@@ -181,11 +181,11 @@ const ACTIVOS = [
 ];
 
 const red = (v) => Math.round(v * 10) / 10;
-// Lo que quedaría de 100 €, descontada la inflación, en cada periodo de n años que empieza en `ini` o después.
-function periodos(s, n, ini) {
+// Lo que quedaría de 100 € en cada periodo de n años que empieza en `ini` o después, descontada la inflación o sin descontar.
+function periodos(s, n, ini, sin) {
   const out = [];
   for (let m = ini; m + n * 12 <= fin; m++) {
-    const v = 100 * (s.get(m + n * 12) / s.get(m)) * (precios.get(m) / precios.get(m + n * 12));
+    const v = 100 * (s.get(m + n * 12) / s.get(m)) * (sin ? 1 : precios.get(m) / precios.get(m + n * 12));
     if (!Number.isFinite(v)) throw new Error('falta algún dato entre ' + texto(m) + ' y ' + texto(m + n * 12));
     out.push({v, m});
   }
@@ -194,14 +194,16 @@ function periodos(s, n, ini) {
 const mediana = (p) => (p[(p.length - 1) >> 1].v + p[p.length >> 1].v) / 2;
 const peor = (p, n) => ({peor: red(p[0].v), peor_de: texto(p[0].m), peor_a: texto(p[0].m + n * 12)});
 
+// Lo mismo sin descontar la inflación, en campos `sin_`: el peor periodo puede ser otro, así que no se deduce de los de arriba.
+const conSin = (f) => ({...f(false), ...Object.fromEntries(Object.entries(f(true)).map(([k, v]) => ['sin_' + k, v]))});
 const hoy = new Date().toISOString().slice(0, 10);
 const nuevo = ACTIVOS.map((a) => ({
   id: a.id, ...FUENTES[a.fuente], fecha: hoy, desde: DESDE + '-01', hasta: texto(fin),
-  plazos: PLAZOS.map((n) => { const p = periodos(a.serie, n, mes(DESDE, 1)); return {anos: n, periodos: p.length, ...peor(p, n), tipico: red(mediana(p)), mejor: red(p[p.length - 1].v)}; }),
+  plazos: PLAZOS.map((n) => ({anos: n, periodos: periodos(a.serie, n, mes(DESDE, 1)).length, ...conSin((sin) => { const p = periodos(a.serie, n, mes(DESDE, 1), sin); return {...peor(p, n), tipico: red(mediana(p)), mejor: red(p[p.length - 1].v)}; })})),
   // Toda la serie, para los activos con más años que la base común.
-  largo: a.largo ? {desde: texto(primero(a.serie)), plazos: PLAZOS.map((n) => ({anos: n, ...peor(periodos(a.serie, n, primero(a.serie)), n)}))} : null,
+  largo: a.largo ? {desde: texto(primero(a.serie)), plazos: PLAZOS.map((n) => ({anos: n, ...conSin((sin) => peor(periodos(a.serie, n, primero(a.serie), sin), n))}))} : null,
 }));
-for (const a of nuevo) for (const p of a.plazos) if (!(p.peor > 0 && p.peor <= p.tipico && p.tipico <= p.mejor && p.mejor < 5000)) throw new Error(a.id + ' a ' + p.anos + ' años: resultado imposible, no se guarda nada');
+for (const a of nuevo) for (const p of a.plazos) if (![p, {peor: p.sin_peor, tipico: p.sin_tipico, mejor: p.sin_mejor}].every((x) => x.peor > 0 && x.peor <= x.tipico && x.tipico <= x.mejor && x.mejor < 5000)) throw new Error(a.id + ' a ' + p.anos + ' años: resultado imposible, no se guarda nada');
 
 // Enseña lo que cambia respecto a lo publicado, para revisarlo antes de subirlo.
 let antes = []; try { antes = JSON.parse(await readFile(SALIDA, 'utf8')); } catch { /* primera vez */ }

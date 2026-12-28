@@ -36,7 +36,8 @@ const pick = (rows, expr) => {
   const col = expr.slice(0, i), val = decodeURIComponent(expr.slice(i + 1));
   return rows.find((r) => String(r[col]) === val) || null;
 };
-const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null};
+const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
+const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -286,9 +287,14 @@ const PERFILES = ['defensivo', 'equilibrado', 'crecimiento'];
 const ESCS = ['ia_sigue', 'aterrizaje', 'manada', 'estanflacion', 'pinchazo'];
 const nomEsc = (id) => T('esc.' + id);
 const MAX_ANOS = 10;
-// Para comparar con el histórico, a los escenarios se les descuenta esta inflación supuesta, en % al año.
+// Con «Descontar la inflación», a los escenarios se les quita esta inflación supuesta, en % al año, y quedan en euros de hoy.
 const INFLACION = 2;
-const real = (v, n) => v / Math.pow(1 + INFLACION / 100, n);
+const real = (v, n) => (state.real ? v / Math.pow(1 + INFLACION / 100, n) : v);
+// En qué euros está lo que se ve; va junto a las cifras.
+const moneda = () => T(state.real ? 'moneda.hoy' : 'moneda.sin');
+dash.draw('moneda', (el) => { el.textContent = moneda(); });
+dash.draw('nota', (el) => { el.textContent = T(el.dataset.nota + (state.real ? '.hoy' : '.sin'), {plazo: anosTxt(state.plazo), inflacion: F.pct0(INFLACION)}); });
+dash.draw('real', (el) => { el.checked = state.real; });
 const tasaDe = (fila, n) => (fila ? +(n <= 5 ? fila['a' + (2026 + n)] : fila.largo) || 0 : 0);
 
 dash.calc('simulacion', {
@@ -511,7 +517,7 @@ dash.draw('catalogo', (el) => {
       const c = desdeMolde('molde-tarjeta', a), rs = finales.filter((r) => r.bloque_id === a.id), dentro = a.id in state.pesos;
       ponNombre(c.querySelector('h4'), a);
       c.querySelector('.p27-que').textContent = a.que_es;
-      c.querySelector('.p27-activo-r').textContent = T('activo.rango', {plazo: anosTxt(state.plazo), min: F.eur(d3.min(rs, (r) => r.indice)), max: F.eur(d3.max(rs, (r) => r.indice))});
+      c.querySelector('.p27-activo-r').textContent = T('activo.rango', {plazo: anosTxt(state.plazo), moneda: moneda(), min: F.eur(real(d3.min(rs, (r) => r.indice), state.plazo)), max: F.eur(real(d3.max(rs, (r) => r.indice), state.plazo))});
       c.querySelector('[data-anade]').hidden = dentro;
       c.querySelectorAll('[data-dentro], [data-quitar]').forEach((x) => { x.hidden = !dentro; });
       c.querySelector('[data-borra]').hidden = g !== 'propio';
@@ -531,7 +537,7 @@ function camino(supuestos, esc) {
   const out = [{x: 2026, y: state.importe}];
   for (let n = 1; n <= state.plazo; n++) {
     porBloque = porBloque.map((x, i) => x * (1 + tasaDe(filas[i], n) / 100));
-    out.push({x: 2026 + n, y: d3.sum(porBloque)});
+    out.push({x: 2026 + n, y: real(d3.sum(porBloque), n)});
   }
   return out;
 }
@@ -558,11 +564,12 @@ dash.draw('res-hero', (el) => {
   const v = pon('span', 'p27-hero-v');
   v.append(frente(m[0], state.importe, F.eur(m[0])), pon('small', '', T('hero.y')), frente(m[1], state.importe, F.eur(m[1])));
   const k = pon('span', 'p27-hero-k', T('hero.cartera', {plazo: anosTxt(state.plazo), importe: F.eur(state.importe)}));
-  el.replaceChildren(k, v, pon('span', 'p27-k', T('hero.escenario')));
+  v.append(pon('span', 'p27-chip p27-moneda', moneda()));
+  el.replaceChildren(k, v, pon('span', 'p27-k', T(state.real ? 'hero.escenario.hoy' : 'hero.escenario.sin', {inflacion: F.pct0(INFLACION)})));
 });
 dash.draw('mini-rango', (el) => {
   const m = extremos(); if (!m) { el.textContent = ''; return; }
-  el.replaceChildren(frente(m[0], state.importe, F.eur(m[0])), ' ' + T('hero.y') + ' ', frente(m[1], state.importe, F.eur(m[1])));
+  el.replaceChildren(frente(m[0], state.importe, F.eur(m[0])), ' ' + T('hero.y') + ' ', frente(m[1], state.importe, F.eur(m[1])), ' ' + moneda());
 });
 // Anillo del reparto: un arco por activo, que pasa de los pesos anteriores a los nuevos.
 dash.draw('anillo', (el) => {
@@ -605,7 +612,7 @@ dash.draw('res-peor', (el) => {
   if (!c || !c.length) { el.textContent = '—'; return; }
   let peor = null;
   c.forEach((x) => x.valores.forEach((v) => { if (!peor || v.y < peor.y) peor = {y: v.y, x: v.x, n: x.nombre}; }));
-  el.textContent = peor.y < state.importe ? T('resultado.peor', {valor: F.eur(peor.y), ano: peor.x, escenario: peor.n, caida: F.pct((1 - peor.y / state.importe) * 100)}) : T('resultado.sin_perdida');
+  el.textContent = peor.y < state.importe ? T('resultado.peor', {moneda: moneda(), valor: F.eur(peor.y), ano: peor.x, escenario: peor.n, caida: F.pct((1 - peor.y / state.importe) * 100)}) : T('resultado.sin_perdida');
 });
 function resalta(esc) {
   document.querySelectorAll('[data-draw="res-linea"]').forEach((el) => {
@@ -642,7 +649,7 @@ dash.draw('res-barras', {
       const v = fin[f.id];
       f.bar.style.width = (v / max) * 100 + '%';
       f.bar.classList.toggle('p27-perdida', v < state.importe); f.bar.style.background = v < state.importe ? '' : 'var(--color-ok)';
-      f.row.setAttribute('aria-label', nomEsc(f.id) + ': ' + F.eur(v) + ', ' + F.spct((v / state.importe - 1) * 100));
+      f.row.setAttribute('aria-label', nomEsc(f.id) + ': ' + F.eur(v) + ' (' + moneda() + '), ' + F.spct((v / state.importe - 1) * 100));
       f.ref.style.left = (state.importe / max) * 100 + '%';
       f.v1.textContent = F.eur(v); f.v2.replaceChildren(frente(v, state.importe, F.spct((v / state.importe - 1) * 100)));
     });
@@ -652,10 +659,10 @@ dash.draw('res-linea', (el) => {
   const c = caminos();
   if (!c || !c.length) { el.textContent = '—'; return; }
   lineas(el, c.map((x, i) => ({id: x.id, name: x.nombre, color: C(i), values: x.valores})),
-    {leyendaAbajo: true, fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}), aria: T('resultado.linea.aria', {plazo: anosTxt(state.plazo)})});
+    {leyendaAbajo: true, fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('resultado.linea.aria', {plazo: anosTxt(state.plazo)})});
 });
 
-// Peor y mejor resultado de 100 € en cada activo al plazo elegido, descontada la inflación supuesta.
+// Peor y mejor resultado de 100 € en cada activo al plazo elegido.
 function rangos() {
   const rows = dash.data('indices').data.filter((r) => r.anos === state.plazo).map((r) => ({...r, indice: real(r.indice, r.anos)}));
   return catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {a: a, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs, h: historico(a.id)}; });
@@ -663,7 +670,9 @@ function rangos() {
 // Lo que pasó de verdad con ese activo al plazo elegido (data/historico.json), o null si no hay serie de 20 años.
 function historico(id) {
   const s = dash.data('historico').data.find((x) => x.id === id), p = s && s.plazos.find((x) => x.anos === state.plazo);
-  return p ? {s: s, p: p, largo: s.largo && {desde: s.largo.desde, ...s.largo.plazos.find((x) => x.anos === state.plazo)}} : null;
+  // Sin descontar la inflación valen los campos `sin_`: el peor periodo puede ser otro.
+  const ver = (x) => (state.real ? x : {...x, ...Object.fromEntries(Object.entries(x).filter(([k]) => k.startsWith('sin_')).map(([k, v]) => [k.slice(4), v]))});
+  return p ? {s: s, p: ver(p), largo: s.largo && {desde: s.largo.desde, ...ver(s.largo.plazos.find((x) => x.anos === state.plazo))}} : null;
 }
 const ano = (mes) => mes.slice(0, 4);
 const entre = (p) => T('hist.anos', {de: ano(p.peor_de), a: ano(p.peor_a)});
@@ -723,13 +732,13 @@ dash.draw('filtros', (el) => {
 });
 dash.draw('hero-plazo', (el) => {
   const rs = rangos(), corto = d3.least(rs, amplitud), largo = d3.greatest(rs, amplitud);
-  el.textContent = T('plazo.rangos', {plazo: anosTxt(state.plazo), estrecho: nomActivo(corto.a), min1: F.eur(corto.min), max1: F.eur(corto.max), ancho: nomActivo(largo.a), min2: F.eur(largo.min), max2: F.eur(largo.max)});
+  el.textContent = T('plazo.rangos', {moneda: moneda(), plazo: anosTxt(state.plazo), estrecho: nomActivo(corto.a), min1: F.eur(corto.min), max1: F.eur(corto.max), ancho: nomActivo(largo.a), min2: F.eur(largo.min), max2: F.eur(largo.max)});
 });
 dash.draw('c-rango', (el) => {
   // La escala sale de todos los activos, para que no salte al filtrar.
   const todos = rangos(), items = todos.filter((r) => !state.filtro || r.a.grupo === state.filtro).sort(ORDENES[state.orden]);
   const tope = Math.max(110, d3.max(todos, (i) => Math.max(i.max, i.h ? i.h.p.mejor : 0))) * 1.03;
-  el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {plazo: anosTxt(state.plazo)}));
+  el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {moneda: moneda(), plazo: anosTxt(state.plazo)}));
   // Se reutiliza cada ficha para que siga abierta al mover el plazo.
   const foco = el.contains(document.activeElement) ? document.activeElement : null; // al recolocar las fichas se perdería
   const fichas = new Map(Array.from(el.querySelectorAll('.p27-ficha'), (d) => [d.dataset.b, d]));
@@ -751,7 +760,7 @@ dash.draw('c-rango', (el) => {
     if (elegido) { const m = pon('div', 'p27-marca-esc'); m.style.left = (elegido.indice / tope) * 100 + '%'; track.append(m); }
     v.append(frente(it.min, 100, T('rango.peor', {v: F.eur(it.min)})), frente(it.max, 100, T('rango.mejor', {v: F.eur(it.max)})));
     const n = pon('span', 'p27-ficha-n'); n.append(icono(it.a), nomActivo(it.a));
-    s.append(n, pon('div', 'p27-ficha-k', T('rango.escenarios')), track, v);
+    s.append(n, pon('div', 'p27-ficha-k', T('rango.escenarios') + ' · ' + moneda()), track, v);
     if (elegido) { const e = pon('div', 'p27-ficha-l', '◆ ' + nomEsc(state.marca) + ': '); e.append(frente(elegido.indice, 100, F.eur(elegido.indice))); s.append(e); }
     const extra = [];
     if (it.h) {
@@ -759,7 +768,7 @@ dash.draw('c-rango', (el) => {
       const m = pon('div', 'p27-tipico'); m.style.left = (p.tipico / tope) * 100 + '%';
       tramos(th, p.peor, p.mejor, 'p27-hist'); th.append(cien(), m);
       vh.append(frente(p.peor, 100, T('rango.peor', {v: F.eur(p.peor)})), pon('span', '', T('hist.tipico', {v: F.eur(p.tipico)})), frente(p.mejor, 100, T('rango.mejor', {v: F.eur(p.mejor)})));
-      s.append(pon('div', 'p27-ficha-k', T('hist.titulo', {desde: ano(serie.desde), hasta: ano(serie.hasta)})), th, vh);
+      s.append(pon('div', 'p27-ficha-k', T('hist.titulo', {desde: ano(serie.desde), hasta: ano(serie.hasta)}) + ' · ' + moneda()), th, vh);
       if (largo) s.append(pon('div', 'p27-ficha-l', largo.peor < p.peor ? T('hist.largo', {desde: ano(largo.desde), v: F.eur(largo.peor), anos: entre(largo)}) : T('hist.largo.igual', {desde: ano(largo.desde), anos: entre(largo)})));
       avisosHist(it).forEach(([t, principal]) => s.append(pon('div', 'p27-ficha-a' + (principal ? ' p27-principal' : ''), '⚠ ' + t)));
       extra.push(pon('p', 'p27-k', T('hist.que_mide', {serie: it.a.historico, anos: entre(p)})));
@@ -773,7 +782,7 @@ dash.draw('c-rango', (el) => {
 // --- Gráfico histórico: series largas en euros, a base 100 al empezar el periodo elegido.
 const FAMILIAS = ['metales', 'dinero', 'precios', 'bolsa', 'deuda'];
 const GRAF_DESDE = 1950;
-const grafInicial = () => ({series: ['oro', 'bund', 'ipc_de', 'bolsa_USA', 'bolsa_DEU'], desde: 1970, hasta: null, log: false, real: false});
+const grafInicial = () => ({series: ['oro', 'bund', 'ipc_de', 'bolsa_USA', 'bolsa_DEU'], desde: 1970, hasta: null, log: false});
 state.graf = grafInicial();
 const mesN = (t) => +t.slice(0, 4) * 12 + +t.slice(5, 7) - 1;
 const anoDe = (m) => Math.floor(m / 12);
@@ -794,10 +803,10 @@ function trazadas() {
   const inf = new Map(dash.data('largas').data.find((s) => s.familia === 'ajuste').pts.map((p) => [p.m, p.v]));
   return {ini: ini, fin: fin, series: dibujables().filter((s) => g.series.includes(s.id)).map((s) => {
     const pts = s.pts.filter((p) => p.m >= ini && p.m <= fin), b = pts.find((p) => p.v != null);
-    const nivel = (p) => (p.v == null ? null : (100 * p.v) / b.v * (g.real ? inf.get(b.m) / inf.get(p.m) : 1));
+    const nivel = (p) => (p.v == null ? null : (100 * p.v) / b.v * (state.real ? inf.get(b.m) / inf.get(p.m) : 1));
     const vals = b ? pts.map((p) => ({m: p.m, y: nivel(p)})) : [], con = vals.filter((p) => p.y != null);
     // Un solo punto no es una línea; y los precios, al descontar la inflación, son lo que se descuenta.
-    const vale = con.length > 1 && !(g.real && s.familia === 'precios');
+    const vale = con.length > 1 && !(state.real && s.familia === 'precios');
     return {s: s, vals: vals, primero: vale ? con[0] : null, ultimo: vale ? con[con.length - 1] : null, ...colorSerie(s)};
   })};
 }
@@ -828,7 +837,7 @@ dash.draw('graf', (el) => {
   if (!con.length) { el.textContent = T(series.length ? 'graf.fuera' : 'graf.vacio'); return; }
   const w = el.clientWidth, h = w < 600 ? 360 : 460, mr = 14, mb = 26;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0)
-    .attr('aria-label', T('graf.aria', {desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + F.int(x.ultimo.y)).join('; ')}));
+    .attr('aria-label', T('graf.aria', {moneda: moneda(), desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + F.int(x.ultimo.y)).join('; ')}));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
   const ys = con.flatMap((x) => x.vals.filter((p) => p.y != null).map((p) => p.y)), [y0, y1] = d3.extent(ys.concat(100));
   let y = g.log ? d3.scaleLog().domain([y0 * 0.92, y1 * 1.08]) : d3.scaleLinear().domain([Math.min(y0, 0), y1 * 1.04]);
@@ -878,7 +887,7 @@ dash.draw('graf', (el) => {
   const muestra = (m) => {
     k = Math.max(ini, Math.min(fin, m));
     regla.attr('x1', x(k)).attr('x2', x(k)).style('display', null);
-    tip.replaceChildren(pon('div', 'p27-tip-h', mesTxt(k)), ...con.map((q) => ({q: q, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map(({q, p}) => pon('div', '', nomSerie(q.s) + ': ' + (p ? F.int(p.y) + (q.s.anual ? ' (' + T('graf.cierre', {a: anoDe(p.m)}) + ')' : '') : T('sin_dato')))));
+    tip.replaceChildren(pon('div', 'p27-tip-h', mesTxt(k) + ' · ' + moneda()), ...con.map((q) => ({q: q, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map(({q, p}) => pon('div', '', nomSerie(q.s) + ': ' + (p ? F.int(p.y) + (q.s.anual ? ' (' + T('graf.cierre', {a: anoDe(p.m)}) + ')' : '') : T('sin_dato')))));
     tip.hidden = false; tip.style.left = '0';
     const tw = tip.offsetWidth; let tx = x(k) + 14; if (tx + tw > w) tx = Math.max(0, x(k) - tw - 14);
     tip.style.left = tx + 'px'; tip.style.top = svg.node().offsetTop + mt + 'px';
@@ -896,7 +905,7 @@ dash.draw('graf-leyenda', (el) => {
     const li = pon('li'); li.dataset.serie = q.s.id;
     d3.select(li).append('svg').attr('width', 26).attr('height', 8).attr('aria-hidden', 'true').append('line').attr('x2', 26).attr('y1', 4).attr('y2', 4).style('stroke', q.color).style('stroke-width', 3).style('stroke-dasharray', q.dash);
     const t = pon('span', '', nomSerie(q.s) + ': ');
-    if (!q.ultimo) t.append(T(state.graf.real && q.s.familia === 'precios' ? 'graf.descontada' : 'graf.sin_periodo'));
+    if (!q.ultimo) t.append(T(state.real && q.s.familia === 'precios' ? 'graf.descontada' : 'graf.sin_periodo'));
     else {
       t.append(frente(q.ultimo.y, 100, F.int(q.ultimo.y)), ' ' + T('graf.en', {mes: mesTxt(q.ultimo.m)}));
       if (q.primero.m > ini + 1) t.append(' · ', pon('b', '', T('graf.empieza', {mes: mesTxt(q.primero.m)})));
@@ -1014,9 +1023,9 @@ dash.draw('heat', (body) => {
       const r = rows.find((x) => x.perfil === p && x.escenario_id === e);
       const ini = g.data.find((x) => x.perfil === p && x.escenario_id === e && x.anos === 0);
       if (r && ini) {
-        const k = r.valor / ini.valor;
+        const k = real(r.valor / ini.valor, state.plazo);
         const b = pon('button', 'p27-celda'); b.type = 'button';
-        b.setAttribute('aria-label', T('heat.cargar', {plantilla: T('perfil.' + p), valor: F.eur(state.importe * k), escenario: nomEsc(e)}));
+        b.setAttribute('aria-label', T('heat.cargar', {plantilla: T('perfil.' + p), valor: F.eur(state.importe * k) + ' (' + moneda() + ')', escenario: nomEsc(e)}));
         b.append(frente(k, 1, F.eur(state.importe * k)), pon('small', '', F.spct((k - 1) * 100)));
         td.append(b);
         b.addEventListener('click', () => { plantilla(p); abre('cartera'); document.getElementById('tab-cartera').focus(); });
@@ -1031,8 +1040,8 @@ dash.draw('c-bloques', (el) => {
   const d = listo(el, ['indices']); if (!d) return;
   const rows = Array.isArray(d[0]) ? d[0].filter((r) => r.escenario_id === state.esc && r.anos <= state.plazo) : [];
   if (!rows.length) { el.textContent = '—'; return; }
-  const series = catalogo().map((a) => ({name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: r.indice}))}));
-  lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
+  const series = catalogo().map((a) => ({name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: real(r.indice, r.anos)}))}));
+  lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
 });
 
 dash.draw('mercados', (el) => {
@@ -1225,7 +1234,7 @@ function sincroniza() {
   document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -1233,11 +1242,12 @@ const CLAVE_SESION = 'panel-inversion:sesion';
 let _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
   let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
   if (!s || typeof s !== 'object') return;
+  if (typeof s.real === 'boolean') state.real = s.real;
   if (Number.isInteger(s.plazo) && s.plazo >= 1 && s.plazo <= MAX_ANOS) state.plazo = s.plazo;
   if (Number.isFinite(s.importe) && s.importe > 0) state.importe = s.importe;
   if (PESTANAS.includes(s.tab)) state.tab = s.tab;
@@ -1253,7 +1263,7 @@ function recupera() {
     if (Array.isArray(g.series)) state.graf.series = dibujables().map((x) => x.id).filter((id) => g.series.includes(id));
     if (Number.isInteger(g.desde) && g.desde >= GRAF_DESDE && g.desde < u) state.graf.desde = g.desde;
     if (Number.isInteger(g.hasta) && g.hasta > state.graf.desde && g.hasta < u) state.graf.hasta = g.hasta;
-    state.graf.log = g.log === true; state.graf.real = g.real === true;
+    state.graf.log = g.log === true;
   }
   if (s.pesos && !Array.isArray(s.pesos) && typeof s.pesos === 'object' && !Object.keys(s.pesos).length) state.pesos = {}; // la dejó vacía
   else if (s.pesos && typeof s.pesos === 'object' && ponReparto(s.pesos, true)) {
@@ -1285,7 +1295,7 @@ document.querySelectorAll('.p27-tab').forEach((b, i, todas) => {
   });
 });
 document.getElementById('restablecer').addEventListener('click', () => {
-  state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); ponImporte(); plantilla('equilibrado'); abre('cartera');
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); ponImporte(); plantilla('equilibrado'); abre('cartera');
 });
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
@@ -1327,6 +1337,7 @@ document.querySelectorAll('.p27-esc').forEach((sel) => { sel.addEventListener('c
 document.querySelectorAll('#sim-importe').forEach((inp) => {
   inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (isFinite(v) && v > 0) { state.importe = v; redibuja(); } });
 });
+document.getElementById('real').addEventListener('change', (e) => { state.real = e.target.checked; redibuja(); });
 const corCambia = () => { COR.forEach((n) => dash.draw(n)); recuerda(); };
 document.getElementById('cor-vista').addEventListener('click', (e) => {
   const b = e.target.closest('[data-vista]'); if (!b) return;

@@ -212,6 +212,9 @@
 .p27-serie,.p27-leg2 [data-serie]{transition:opacity .15s}
 .p27-resaltando .p27-serie:not(.p27-elegida),.p27-resaltando .p27-leg2 [data-serie]:not(.p27-elegida){opacity:.25}
 .p27-resaltando .p27-elegida path{stroke-width:4!important}
+.p27-moneda{font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted)}
+.p27-hero-v .p27-moneda{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:0 8px;margin:0 0 0 6px;vertical-align:middle}
+.p27-real{padding:0;font-size:var(--cds-font-size-caption)}
 .p27-familias{gap:10px 22px}
 .p27-casilla{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}
 .p27-casilla input{width:18px;height:18px;margin:0;accent-color:var(--color-fg)}

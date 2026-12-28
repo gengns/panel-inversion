@@ -30,6 +30,7 @@
 <div class="p27-cab">
   <div class="p27-idioma">
     <button type="button" class="p27-link" id="restablecer" data-i18n="restablecer" data-i18n-aria="restablecer.aria"></button>
+    <label class="p27-casilla p27-real"><input type="checkbox" role="switch" id="real" data-draw="real"><span data-i18n="real"></span></label>
     <div class="p27-seg" role="group" data-i18n-aria="tema.aria">
       <button type="button" class="p27-segb" data-tema-b="claro" data-i18n="tema.claro"></button>
       <button type="button" class="p27-segb" data-tema-b="oscuro" data-i18n="tema.oscuro"></button>
@@ -104,12 +105,12 @@
         <div class="p27-anillo" data-draw="anillo"></div>
         <div class="p27-anillo-g" data-draw="anillo-grupos">—</div>
       </div>
-      <h3 id="h-resultado"><span data-i18n="resultado.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h3>
+      <h3 id="h-resultado"><span data-i18n="resultado.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
       <div class="p27-chart" data-draw="res-barras" data-source="supuestos"></div>
       <details class="p27-more" id="camino" open>
         <summary data-i18n="resultado.camino"></summary>
         <div class="p27-line" data-draw="res-linea" data-source="supuestos">—</div>
-        <p class="p27-k" data-i18n="resultado.resalta"></p>
+        <p class="p27-k"><span class="p27-chip p27-moneda" data-draw="moneda"></span> <span data-i18n="resultado.resalta"></span></p>
       </details>
       <p class="p27-k" data-draw="res-peor" data-source="supuestos">—</p>
       <ul class="p27-leyenda" id="leyenda-cartera" data-i18n-aria="leyenda.aria">
@@ -120,7 +121,7 @@
       </ul>
       <details class="p27-more" id="lo-peor">
         <summary data-i18n="peor.titulo"></summary>
-        <p class="p27-note" data-i18n="peor.nota"><b data-i18n="peor.no_sumes"></b><span data-draw="plazo-txt">—</span></p>
+        <p class="p27-note"><span class="p27-chip p27-moneda" data-draw="moneda"></span> <span data-draw="nota" data-nota="peor.nota"></span> <b data-i18n="peor.no_sumes"></b></p>
         <ul class="p27-peor" data-draw="lo-peor">—</ul>
         <p class="p27-k" data-i18n="hist.no_predice"></p>
       </details>
@@ -154,7 +155,7 @@
       <button type="button" class="p27-btn" id="catalogo-cerrar" data-i18n="catalogo.cerrar"></button>
       <p class="p27-tope" data-draw="tope" role="status"></p>
     </div>
-    <p class="p27-k" data-i18n="catalogo.nota"></p>
+    <p class="p27-k" data-draw="nota" data-nota="catalogo.nota"></p>
     <div data-draw="catalogo">—</div>
     <form class="p27-card" id="propio" data-g="propio" novalidate>
       <h3 id="h-propio" data-i18n="propio.titulo"></h3>
@@ -201,8 +202,8 @@
 <section class="p27-sec p27-panel" id="plazo" data-panel="plazo" role="tabpanel" aria-labelledby="tab-plazo" hidden>
   <h2 id="h-plazo" data-i18n="plazo.titulo"></h2>
   <p class="p27-note" data-draw="hero-plazo">—</p>
-  <h3 id="h-rango" class="p27-h3"><span data-i18n="rango.titulo"></span></h3>
-  <p class="p27-k" data-i18n="rango.nota"></p>
+  <h3 id="h-rango" class="p27-h3"><span data-i18n="rango.titulo"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
+  <p class="p27-k" data-draw="nota" data-nota="rango.nota"></p>
   <div class="p27-warn p27-conclusion" data-draw="hist-aviso" role="status"></div>
   <p class="p27-k" data-draw="hist-nota">—</p>
   <div class="p27-controls" id="rango-controles">
@@ -230,19 +231,19 @@
   </details>
   <div class="p27-rejilla">
   <div class="p27-card p27-ancha" id="t-heat-card" data-embeddable>
-    <h3 id="h-heat"><span data-i18n="heat.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h3>
+    <h3 id="h-heat"><span data-i18n="heat.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
     <div class="p27-tablewrap">
       <table class="p27-table p27-wide p27-heat" id="t-heat" data-source="simulacion">
         <thead><tr><th data-i18n="heat.plantilla"></th><th class="p27-r" data-i18n="esc.ia_sigue"></th><th class="p27-r" data-i18n="esc.aterrizaje"></th><th class="p27-r" data-i18n="esc.manada"></th><th class="p27-r" data-i18n="esc.estanflacion"></th><th class="p27-r" data-i18n="esc.pinchazo"></th></tr></thead>
         <tbody data-draw="heat"></tbody>
       </table>
     </div>
-    <p class="p27-k" data-i18n="heat.nota"></p>
+    <p class="p27-k" data-draw="nota" data-nota="heat.nota"></p>
   </div>
   <details class="p27-more p27-card p27-abre" id="bloques-det">
     <summary data-i18n="bloques.ver"></summary>
     <label class="p27-ctl"><span class="p27-k" data-i18n="bloques.escenario"></span><select class="dash-select p27-esc" id="sim-esc" data-i18n-aria="bloques.escenario"><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
-    <p class="p27-k" data-i18n="bloques.nota"></p>
+    <p class="p27-k"><span class="p27-chip p27-moneda" data-draw="moneda"></span> <span data-draw="nota" data-nota="bloques.nota"></span></p>
     <div class="p27-line" data-draw="c-bloques">—</div>
   </details>
   </div>
@@ -250,16 +251,16 @@
 
 <section class="p27-sec p27-panel" id="historico" data-panel="historico" role="tabpanel" aria-labelledby="tab-historico" hidden>
   <h2 id="h-historico" data-i18n="graf.titulo"></h2>
-  <p class="p27-note" data-i18n="graf.nota"><b data-i18n="hist.no_predice"></b></p>
+  <p class="p27-note"><span data-draw="nota" data-nota="graf.nota"></span> <b data-i18n="hist.no_predice"></b></p>
   <div class="p27-controls p27-familias" id="graf-series" data-draw="graf-series"></div>
   <div class="p27-controls" id="graf-ajustes" data-draw="graf-ajustes">
     <label class="p27-ctl"><span class="p27-k" data-i18n="graf.desde"></span><select class="dash-select" id="graf-desde" data-que="desde" data-draw="graf-anos"></select></label>
     <label class="p27-ctl"><span class="p27-k" data-i18n="graf.hasta"></span><select class="dash-select" id="graf-hasta" data-que="hasta" data-draw="graf-anos"></select></label>
-    <label class="p27-casilla"><input type="checkbox" name="real"><span data-i18n="graf.real"></span></label>
     <label class="p27-casilla"><input type="checkbox" name="log"><span data-i18n="graf.log"></span></label>
   </div>
   <div class="p27-warn p27-conclusion" data-draw="graf-aviso" hidden><strong data-i18n="graf.aviso.titulo"></strong><span data-i18n="graf.aviso"></span></div>
   <div class="p27-card">
+    <div><span class="p27-chip p27-moneda" data-draw="moneda"></span></div>
     <div class="p27-line" id="graf" data-draw="graf">—</div>
     <ul class="p27-leyenda" id="graf-leyenda" data-draw="graf-leyenda"></ul>
     <p class="p27-k" data-i18n="graf.lectura"></p>

@@ -31,6 +31,8 @@ for (const k of new Set([...Object.keys(es), ...Object.keys(en)])) {
 const usadas = new Set();
 for (const m of html.matchAll(/data-i18n(?:-aria|-placeholder)?="([^"]+)"/g)) usadas.add(m[1]);
 for (const m of (app + motor).matchAll(/\b[Tt]\(([^;\n]*)/g)) for (const c of m[1].matchAll(/'([a-z0-9_]+(?:\.[a-z0-9_]+)*)'(?!\s*\+)/g)) if (c[1].includes('.')) usadas.add(c[1]);
+// Las notas que cambian con «Descontar la inflación» tienen dos versiones.
+for (const m of html.matchAll(/data-nota="([^"]+)"/g)) usadas.add(m[1] + '.hoy').add(m[1] + '.sin');
 for (const k of usadas) if (!(k in es)) mal('la página usa la clave ' + k + ', que no está en i18n/');
 
 // 3. index.html y app.js no llevan texto escrito a fuego.
@@ -69,7 +71,8 @@ for (const x of await json('data/historico.json') || []) {
   if (!x.fuente || !ES_FECHA.test(x.fecha) || !/^https:\/\//.test(x.url)) mal('data/historico.json, ' + x.id + ': falta la fuente, la fecha o el enlace https');
   for (let n = 1; n <= 10; n++) {
     const p = (x.plazos || []).find((y) => y.anos === n), l = x.largo && x.largo.plazos.find((y) => y.anos === n);
-    if (!p || !(p.peor <= p.tipico && p.tipico <= p.mejor) || (x.largo && !(l && l.peor <= p.peor))) mal('data/historico.json, ' + x.id + ': falta el plazo de ' + n + ' años o no cuadra');
+    // Con la inflación descontada y, en los campos `sin_`, sin descontar.
+    if (!p || !['', 'sin_'].every((c) => p[c + 'peor'] <= p[c + 'tipico'] && p[c + 'tipico'] <= p[c + 'mejor'] && (!x.largo || (l && l[c + 'peor'] <= p[c + 'peor'])))) mal('data/historico.json, ' + x.id + ': falta el plazo de ' + n + ' años o no cuadra');
   }
 }
 // El gráfico: cada serie y cada país con su nombre, su fuente y su fecha; JST, además, con su cita y su licencia.

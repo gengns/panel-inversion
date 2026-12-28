@@ -109,7 +109,11 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 
 ## Histórico
 
-La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros y descontada la inflación. A los escenarios se les descuenta un 2 % al año (`INFLACION`, en `app.js`), que es un supuesto. Para la liquidez, la deuda y los metales se añade lo peor de toda la serie. El pasado no predice el futuro, y la página lo dice.
+La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros.
+
+El interruptor «Descontar la inflación» de la cabecera vale para «Mi cartera», la pestaña del plazo y el gráfico «Histórico». Activado (así empieza la página), todo va en euros de hoy: a los escenarios se les descuenta un 2 % al año (`INFLACION`, en `app.js`), que es un supuesto, y al histórico, la inflación que hubo. Desactivado, nada se descuenta. `historico.json` guarda las dos versiones, porque el peor periodo puede ser otro (campos `sin_`). Las correlaciones van siempre sin descontar.
+
+Para la liquidez, la deuda y los metales se añade lo peor de toda la serie. El pasado no predice el futuro, y la página lo dice.
 
 | Activo | Serie | Desde |
 |---|---|---|
