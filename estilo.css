@@ -220,7 +220,8 @@
 .p27-leyenda .p27-l-tipico{width:4px;height:16px;margin:0 5px;background:var(--color-fg)}
 #resultado>*{flex-shrink:0}
 .p27-serie,.p27-leg2 [data-serie]{transition:opacity .15s}
-.p27-resaltando .p27-serie:not(.p27-elegida),.p27-resaltando .p27-leg2 [data-serie]:not(.p27-elegida){opacity:.25}
+.p27-resaltando .p27-serie:not(.p27-elegida){opacity:.25}
+.p27-resaltando .p27-leg2 [data-serie]:not(.p27-elegida){opacity:.6}
 /* Botones de las series: raya de su color y trazo; elegida, fondo suave, borde de su color y ✓. */
 .p27-serie-b{display:inline-flex;align-items:center;gap:7px;min-height:30px}
 .p27-serie-b{background:var(--color-panel)}
@@ -244,6 +245,22 @@
 .p27-graf-leyenda .p27-oculta .p27-ok,.p27-graf-leyenda .p27-oculta .p27-bad{color:inherit}
 .p27-graf-leyenda .p27-elegida .p27-graf-l{background:var(--color-bg)}
 .p27-resaltando .p27-elegida path{stroke-width:4!important}
+.p27-resaltando .p27-elegida .p27-abanico-tipico{stroke-width:6!important;stroke-dasharray:0 9}
+.p27-resaltando .p27-abanico-b path{stroke-width:1!important}
+/* Negrita simulada: la de verdad cambia el ancho, la leyenda salta de línea y el gráfico se mueve bajo el cursor. */
+.p27-resaltando .p27-leg2 .p27-elegida,.p27-row.p27-elegida .p27-lab{color:var(--color-fg);text-shadow:0 0 .7px currentColor}
+.p27-comp-b.p27-elegida,.p27-abanico-series .p27-segb.p27-elegida{box-shadow:0 0 0 2px var(--color-panel),0 0 0 4px var(--serie)}
+.p27-row.p27-elegida{border-radius:4px;background:var(--color-bg);box-shadow:0 0 0 4px var(--color-bg)}
+.p27-leg2 .p27-fijada{text-decoration:underline;text-underline-offset:3px}
+/* Recuadro de valores: cada serie con su raya; la resaltada, la primera y en negrita. */
+.p27-tip-f{display:flex;align-items:baseline;gap:7px}
+.p27-line .p27-tip-f svg{flex:none;max-width:none}
+.p27-tip-on{color:var(--color-fg);font-weight:700}
+.p27-tip-min{padding:4px 6px;font-size:11px;line-height:1.3}
+.p27-line .p27-tip-min.p27-tip-muchas{max-width:min(660px,100%);display:grid;grid-template-columns:auto auto;column-gap:14px}
+.p27-tip-min.p27-tip-muchas .p27-tip-h{grid-column:1/-1}
+.p27-line .p27-tip.p27-tip-sola{display:block}
+.p27-tip-sola>div:not(.p27-tip-h):not(.p27-tip-on){display:none}
 .p27-moneda{font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted)}
 .p27-hero-v .p27-moneda{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:0 8px;margin:0 0 0 6px;vertical-align:middle}
 .p27-real{padding:0;font-size:var(--cds-font-size-caption)}

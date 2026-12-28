@@ -361,6 +361,95 @@ function altoDe(caja, normal, otros = 0) {
   const llena = caja.closest('.p27-llena'); caja.style.setProperty('--otros', otros + 'px');
   return llena ? Math.max(200, caja.clientHeight - otros) : normal;
 }
+const trazo = (s, ancho = 26) => { const g = d3.create('svg').attr('width', ancho).attr('height', 8).attr('aria-hidden', 'true'); g.append('line').attr('x2', ancho).attr('y1', 4).attr('y2', 4).style('stroke', s.color).style('stroke-width', 3).style('stroke-dasharray', s.dash || null); return g.node(); };
+// --- Resaltar una línea. En cada gráfico (`n`, su dibujo) se resalta la que está más cerca del cursor o del dedo, la señalada en sus botones o en su leyenda, o la elegida con las flechas.
+// Con un clic queda fijada (`fija`) y manda sobre lo que se señale (`pasa`), hasta otro clic en ella, en otra línea o fuera.
+// Cada dibujo deja en ponVista() su svg, su recuadro de valores, los puntos de sus líneas en píxeles, `lee(px)`, `relee()`, `calla()` y `orden()`: las series de arriba abajo en el punto que se lee.
+const CERCA = 20, CERCA_DEDO = 36; // píxeles
+const MANDOS = {graf: ['graf-series', 'graf-leyenda'], 'res-linea': ['res-barras'], 'comp-linea': ['comp-lista'], 'part-linea': ['part-lista'], abanico: ['abanico-series']}; // sus botones y su leyenda
+const _luces = {}, _conLuz = new WeakSet();
+const luz = (n) => _luces[n] || (_luces[n] = {fija: null, pasa: null, ve: null, raton: null, baja: null, v: null});
+const mandosDe = (n) => (MANDOS[n] || []).map((id) => document.getElementById(id)).filter(Boolean);
+const serieDe = (e) => { const x = e.target.closest('[data-serie], [data-serie-b]'); return x ? x.dataset.serie || x.dataset.serieB : null; };
+const luzDe = (n) => { const l = luz(n), hay = (id) => id != null && !!l.v && l.v.curvas.some((c) => c.id === id); return hay(l.fija) ? l.fija : hay(l.pasa) ? l.pasa : null; };
+function alumbra(n) {
+  const l = luz(n), id = luzDe(n), cambia = id !== l.ve; l.ve = id; if (!l.v) return;
+  l.v.caja.classList.toggle('p27-resaltando', id != null);
+  [l.v.caja, ...mandosDe(n)].forEach((z) => z.querySelectorAll('[data-serie], [data-serie-b]').forEach((x) => { const si = id != null && (x.dataset.serie || x.dataset.serieB) === id; x.classList.toggle('p27-elegida', si); x.classList.toggle('p27-fijada', si && id === l.fija); }));
+  if (cambia && !l.v.tip.hidden && !l.v.caja.classList.contains('p27-arrastrando')) l.v.relee();
+}
+const senala = (n, id) => { luz(n).pasa = id; alumbra(n); };
+function aLinea(ps, x, y, tope) { // distancia a una línea; un punto nulo es un hueco
+  let m = Infinity;
+  ps.forEach((b, i) => {
+    const a = ps[i - 1] || b; if (!b || Math.max(a[0], b[0]) < x - tope || Math.min(a[0], b[0]) > x + tope) return;
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]], f = dx || dy ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy))) : 0;
+    m = Math.min(m, Math.hypot(a[0] + f * dx - x, a[1] + f * dy - y));
+  });
+  return m;
+}
+function masCerca(n, x, y, tope) {
+  const l = luz(n), ds = l.v.curvas.map((c) => ({id: c.id, d: aLinea(c.ps, x, y, tope)})), g = d3.least(ds, (c) => c.d), antes = ds.find((c) => c.id === l.ve);
+  if (!g || g.d > tope) return null;
+  return antes && antes.d <= g.d + 1 ? antes.id : g.id; // donde dos se tocan, no parpadea
+}
+function ponVista(n, v) {
+  const l = luz(n), caja = v.caja; l.v = v; alumbra(n);
+  if (_conLuz.has(caja)) return; _conLuz.add(caja);
+  const lugar = (e) => { const r = l.v.svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, dentro = (e) => !!l.v && l.v.svg.contains(e.target);
+  // En captura, para que el recuadro de valores se escriba ya con la serie resaltada.
+  ['pointerdown', 'pointermove'].forEach((t) => caja.addEventListener(t, (e) => {
+    if (!dentro(e) || caja.classList.contains('p27-arrastrando') || (n === 'graf' && _grafBase != null)) return;
+    const p = lugar(e); if (t === 'pointerdown') l.baja = p;
+    l.raton = p; senala(n, masCerca(n, ...p, e.pointerType === 'touch' ? CERCA_DEDO : CERCA));
+  }, true));
+  caja.addEventListener('pointerleave', () => { l.raton = null; senala(n, null); });
+  caja.addEventListener('pointerover', (e) => { if (!dentro(e)) senala(n, serieDe(e)); }); // la leyenda que va en la misma caja
+  caja.addEventListener('focusout', () => senala(n, null));
+  caja.addEventListener('click', (e) => {
+    if (!dentro(e)) return;
+    const p = lugar(e), dedo = e.pointerType === 'touch'; if (l.baja && Math.hypot(p[0] - l.baja[0], p[1] - l.baja[1]) > 6) return; // era un arrastre
+    const id = masCerca(n, ...p, dedo ? CERCA_DEDO : CERCA); l.fija = id === l.fija ? null : id; alumbra(n);
+    if (dedo) { l.raton = p; if (l.fija != null) l.v.lee(p[0]); else l.v.calla(); } // al levantar el dedo, la lectura de la línea fijada se queda
+  });
+  caja.addEventListener('keydown', (e) => {
+    if (!l.v || e.target !== l.v.svg || e.ctrlKey || e.metaKey || e.altKey) return;
+    const paso = {ArrowDown: 1, ArrowUp: -1}[e.key], ids = l.v.orden(), id = luzDe(n), i = ids.indexOf(id);
+    if (paso && ids.length > 1) { const otra = ids[i < 0 ? (paso > 0 ? 0 : ids.length - 1) : (i + paso + ids.length) % ids.length]; if (l.fija != null) l.fija = otra; else l.pasa = otra; }
+    else if ((e.key === 'Enter' || e.key === ' ') && id != null) { l.fija = l.fija === id ? null : id; l.pasa = id; }
+    else return;
+    e.preventDefault(); l.raton = null; alumbra(n);
+  });
+}
+// Un clic fuera del gráfico y de sus mandos suelta la línea fijada.
+document.addEventListener('click', (e) => { Object.keys(_luces).forEach((n) => { const l = _luces[n]; if (l.fija == null || !l.v || !e.target.isConnected) return; const z = l.v.caja.closest('.p27-pantalla') || l.v.caja; if (z.contains(e.target) || mandosDe(n).some((m) => m.contains(e.target))) return; l.fija = null; alumbra(n); if (l.v.svg !== document.activeElement) l.v.calla(); }); });
+// Las filas del recuadro de valores: `{id, s: {color, dash}, t}`; la resaltada, la primera y en negrita.
+function filasTip(n, filas) {
+  const id = luzDe(n);
+  return filas.filter((f) => f.id === id).concat(filas.filter((f) => f.id !== id)).map((f) => { const d = pon('div', 'p27-tip-f' + (f.id === id ? ' p27-tip-on' : '')); d.append(trazo(f.s, 22), pon('span', '', f.t)); return d; });
+}
+// El recuadro va al lado contrario del cursor, dentro del gráfico y donde no tape la línea resaltada. Si no cabe sin taparla, se hace más pequeño y, si tampoco, enseña solo esa serie.
+function ponTip(n, tip, px, m) { // m: {w, ml, mr, y0, y1}, el sitio que hay dentro del dibujo
+  const l = luz(n), v = l.v, r = v.svg.getBoundingClientRect(), c = v.caja.getBoundingClientRect(), id = luzDe(n), linea = id == null ? null : v.curvas.find((x) => x.id === id).ps;
+  const [x, y] = l.raton || [px, null], puntos = [];
+  if (linea) linea.forEach((b, i) => { const a = linea[i - 1]; if (!b) return; if (!a) { puntos.push(b); return; } const k = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5)); for (let j = 1; j <= k; j++) puntos.push([a[0] + ((b[0] - a[0]) * j) / k, a[1] + ((b[1] - a[1]) * j) / k]); });
+  let mejor = null;
+  tip.classList.toggle('p27-tip-muchas', tip.querySelectorAll('.p27-tip-f').length > 6 && m.w >= 600);
+  for (const modo of linea ? ['', 'p27-tip-min', 'p27-tip-sola'] : ['', 'p27-tip-min']) {
+    tip.classList.remove('p27-tip-min', 'p27-tip-sola'); if (modo) tip.classList.add('p27-tip-min', modo);
+    tip.style.left = '0'; tip.style.width = ''; const tw = Math.ceil(tip.getBoundingClientRect().width), th = tip.offsetHeight, izq = [x - 16 - tw, m.ml + 2], der = [x + 16, m.w - m.mr - tw], arriba = m.y0 + 2, abajo = Math.max(arriba, m.y1 - th - 2);
+    const pasos = (a, b, k) => d3.range(k + 1).map((i) => a + ((b - a) * i) / k), lados = x < (m.ml + m.w - m.mr) / 2 ? der.concat(izq) : izq.concat(der), xs = linea ? lados.concat(pasos(0, m.w - tw, 6)) : lados;
+    const ys = !linea ? [arriba] : (y != null && y < (m.y0 + m.y1) / 2 ? [abajo, arriba] : [arriba, abajo]).concat(pasos(0, Math.max(0, m.y1 + 20 - th), 8));
+    const sitios = ys.flatMap((b) => xs.map((a) => ({x: Math.max(0, Math.min(m.w - tw, a)), y: b}))).map((s) => {
+      const en = (p, aire) => p[0] > s.x - aire && p[0] < s.x + tw + aire && p[1] > s.y - aire && p[1] < s.y + th + aire;
+      return {...s, modo: modo, ancho: tw, mal: (s.y + th > m.y1 + 24 ? 1e3 : 0) + puntos.filter((p) => en(p, 4)).length + (en([x, y == null ? s.y : y], 6) ? 1e4 : 0)};
+    });
+    const s = d3.least(sitios, (q) => q.mal); if (!mejor || s.mal < mejor.mal) mejor = s;
+    if (!mejor.mal) break;
+  }
+  tip.classList.toggle('p27-tip-min', !!mejor.modo); tip.classList.toggle('p27-tip-sola', mejor.modo === 'p27-tip-sola');
+  tip.style.width = mejor.ancho + 'px'; tip.style.left = r.left - c.left + mejor.x + 'px'; tip.style.top = r.top - c.top + mejor.y + 'px';
+}
 const HABIA = (el) => { const a = document.activeElement; return a instanceof SVGElement && el.contains(a); }; // el foco estaba en el dibujo que se va a rehacer
 const _leidos = {}; // el punto que se estaba leyendo en cada gráfico, para no perderlo al redibujar
 function lineas(el, series, o) {
@@ -369,7 +458,7 @@ function lineas(el, series, o) {
   const leg = document.createElement('div'); leg.className = 'p27-leg2';
   series.forEach((s) => {
     const sp = document.createElement('span'); if (s.on) sp.className = 'p27-on'; if (s.id) sp.dataset.serie = s.id;
-    d3.select(sp).append('svg').attr('width', 26).attr('height', 8).attr('aria-hidden', 'true').append('line').attr('x2', 26).attr('y1', 4).attr('y2', 4).style('stroke', s.color).style('stroke-width', 3).style('stroke-dasharray', s.dash || null);
+    sp.append(trazo(s));
     const ult = s.values[s.values.length - 1];
     if (s.icono) sp.append(s.icono);
     sp.append(document.createTextNode(s.name + ': ' + o.fmt(ult.y)));
@@ -409,30 +498,22 @@ function lineas(el, series, o) {
     s.values.forEach((v) => { gs.append('circle').attr('cx', x(v.x)).attr('cy', y(v.y)).attr('r', s.on ? 3.5 : 2.5).style('fill', s.color); });
   });
   // Marcas sobre la línea: los años en que se cambió el reparto. Al comparar partidas, del color de cada una.
-  (o.marcas || []).forEach((m) => { g.append('path').attr('class', 'p27-hito').attr('d', d3.symbol(d3.symbolDiamond, 110)()).style('fill', m.color || null).attr('transform', 'translate(' + x(m.x) + ',' + y(m.y) + ')'); });
+  (o.marcas || []).forEach((m) => { g.append('path').attr('class', 'p27-hito p27-serie').attr('data-serie', m.serie || series[0].id).attr('d', d3.symbol(d3.symbolDiamond, 110)()).style('fill', m.color || null).attr('transform', 'translate(' + x(m.x) + ',' + y(m.y) + ')'); });
   if (o.leyendaAbajo) el.append(leg);
   const regla = g.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
   const tip = document.createElement('div'); tip.className = 'p27-tip'; tip.hidden = true; el.append(tip);
-  const mueve = (e) => {
-    const px = e.clientX - svg.node().getBoundingClientRect().left;
-    muestra(d3.leastIndex(xs, (v) => Math.abs(x(v) - px)), px);
-  };
+  const lee = (px) => muestra(d3.leastIndex(xs, (v) => Math.abs(x(v) - px)), px), mueve = (e) => lee(e.clientX - svg.node().getBoundingClientRect().left);
   let k = Math.max(0, Math.min(xs.length - 1, _leidos[nombre] || 0));
   const muestra = (nuevo, px) => {
     k = _leidos[nombre] = nuevo;
-    const r = svg.node().getBoundingClientRect();
     regla.attr('x1', x(xs[k])).attr('x2', x(xs[k])).style('display', null);
     tip.replaceChildren();
     const hd = document.createElement('div'); hd.className = 'p27-tip-h'; hd.textContent = o.titulo ? o.titulo(xs[k]) : xs[k]; tip.append(hd);
-    const filas = series.filter((s) => s.values[k]).map((s) => ({n: s.name, v: s.values[k].y})); if (!o.sinOrden) filas.sort((a, b) => b.v - a.v);
-    filas.forEach((q) => { const p = document.createElement('div'); p.textContent = q.n + ': ' + o.fmt(q.v); tip.append(p); });
+    const filas = series.filter((s) => s.values[k]).map((s) => ({id: s.id, s: s, v: s.values[k].y, t: s.name + ': ' + o.fmt(s.values[k].y)})); if (!o.sinOrden) filas.sort((a, b) => b.v - a.v);
+    tip.append(...filasTip(nombre, filas));
     if (o.extra) o.extra(xs[k]).forEach((t) => tip.append(pon('div', '', t)));
     tip.hidden = false;
-    const er = el.getBoundingClientRect();
-    tip.style.left = '0'; // para medirlo sin que lo estreche el borde derecho
-    const cx = r.left - er.left + px; let tx = cx + 14; const tw = tip.offsetWidth;
-    if (tx + tw > er.width) tx = Math.max(0, cx - tw - 14);
-    tip.style.left = tx + 'px'; tip.style.top = (r.top - er.top + mt) + 'px';
+    ponTip(nombre, tip, px, {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
   };
   const calla = () => { tip.hidden = true; regla.style('display', 'none'); };
   svg.on('pointermove', mueve).on('pointerdown', mueve).on('pointerleave', calla);
@@ -441,6 +522,8 @@ function lineas(el, series, o) {
     const paso = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!paso) return;
     e.preventDefault(); const n = Math.max(0, Math.min(xs.length - 1, k + paso)); muestra(n, x(xs[n]));
   });
+  ponVista(nombre, {caja: el, svg: svg.node(), tip: tip, curvas: series.map((s) => ({id: s.id, ps: s.values.map((v) => [x(v.x), y(v.y)])})), lee: lee, relee: () => muestra(k, x(xs[k])), calla: calla,
+    orden: () => series.slice().sort((a, b) => (b.values[k] ? b.values[k].y : -Infinity) - (a.values[k] ? a.values[k].y : -Infinity)).map((s) => s.id)});
   if (habia) svg.node().focus({preventScroll: true});
 }
 
@@ -650,12 +733,6 @@ dash.draw('res-peor', (el) => {
   c.forEach((x) => x.valores.forEach((v) => { if (!peor || v.y < peor.y) peor = {y: v.y, x: v.x, n: x.nombre}; }));
   el.textContent = peor.y < state.importe ? T('resultado.peor', {moneda: moneda(), valor: F.eur(peor.y), ano: peor.x, escenario: peor.n, caida: F.pct((1 - peor.y / state.importe) * 100)}) : T('resultado.sin_perdida');
 });
-function resalta(esc) {
-  document.querySelectorAll('[data-draw="res-linea"]').forEach((el) => {
-    el.classList.toggle('p27-resaltando', !!esc);
-    el.querySelectorAll('[data-serie]').forEach((x) => { x.classList.toggle('p27-elegida', x.dataset.serie === esc); });
-  });
-}
 dash.draw('res-barras', {
   mount: (el) => {
     el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('resultado.aria'));
@@ -669,10 +746,7 @@ dash.draw('res-barras', {
       const val = document.createElement('div'); val.className = 'p27-val';
       const v1 = document.createElement('div'), v2 = document.createElement('div'); val.append(v1, v2);
       row.append(lab, track, val); el.append(row);
-      // Con el ratón, el teclado o el dedo: resalta este escenario en el gráfico año a año.
-      row.tabIndex = 0; row.setAttribute('role', 'img');
-      row.addEventListener('pointerenter', () => resalta(e)); row.addEventListener('pointerleave', () => resalta(row.matches(':focus') ? e : null));
-      row.addEventListener('focus', () => resalta(e)); row.addEventListener('blur', () => resalta(null));
+      row.dataset.serieB = e; row.tabIndex = 0; row.setAttribute('role', 'img'); // al señalarla, resalta este escenario en el gráfico año a año
       return {id: e, row: row, bar: bar, ref: ref, v1: v1, v2: v2};
     });
   },
@@ -821,7 +895,6 @@ const GRAF_DESDE = 1950;
 // Empieza en 1973 porque la deuda alemana, una de las series iniciales, tiene su primer dato en dic 1972: así no sale nada más abrir el aviso de fecha común.
 const grafInicial = () => ({series: ['oro', 'bund', 'ipc_de', 'bolsa_USA', 'bolsa_DEU'], desde: 1973, hasta: null, base: true, propio: false, log: false, lee: 'valor', ocultas: [], abanico: false, elegida: null});
 const MAX_GRAF = 8; // más líneas a la vez no se distinguen
-let _resaltada = null; // la serie señalada: al redibujar se vuelve a marcar
 const LECTURAS = ['valor', 'veces', 'anual'];
 state.graf = grafInicial();
 // --- Acercar y alejar un gráfico de líneas. El tramo son siempre años enteros: así las series mensuales y las anuales parten del mismo diciembre.
@@ -958,7 +1031,7 @@ const colorSerie = (s) => {
   if (a) return {color: colorActivo(a), dash: s.id === 'cobre' ? TRAZOS[4] : TRAZOS[puesto(a) % TRAZOS.length]}; // plata y cobre se parecen: distinto trazo
   return {color: 'var(--serie-' + s.id.toLowerCase() + ', var(--color-fg-muted))', dash: TRAZO_SERIE[s.familia]};
 };
-const muestraSerie = (s, ancho = 26) => { const q = colorSerie(s), g = d3.create('svg').attr('width', ancho).attr('height', 8).attr('aria-hidden', 'true'); g.append('line').attr('x2', ancho).attr('y1', 4).attr('y2', 4).style('stroke', q.color).style('stroke-width', 3).style('stroke-dasharray', q.dash); return g.node(); };
+const muestraSerie = (s, ancho) => trazo(colorSerie(s), ancho);
 const finGraf = () => d3.max(dibujables(), (s) => s.pts[s.pts.length - 1].m);
 let _grafBase = null; // mientras se arrastra, se pellizca o gira la rueda, el mes que valía 100 al empezar: se recalcula al soltar
 // Las series elegidas dentro del periodo, a base 100 y, si se pide, sin la inflación. Un valor nulo es un hueco: ahí se corta la línea.
@@ -1057,7 +1130,7 @@ dash.draw('graf', (el) => {
   if (!el.clientWidth) return; // pestaña oculta: no se conoce el ancho
   const datos = trazadas(), {ini, fin, comun, series} = datos, con = vistas(datos), g = state.graf, foco = !!_grafVista && document.activeElement === _grafVista.svg;
   el.replaceChildren(); _grafVista = null;
-  if (!con.length) { el.textContent = T(!series.length ? 'graf.vacio' : series.some((q) => q.ultimo) ? 'graf.ocultas' : 'graf.fuera'); return; }
+  if (!con.length) { luz('graf').v = null; el.classList.remove('p27-resaltando'); el.textContent = T(!series.length ? 'graf.vacio' : series.some((q) => q.ultimo) ? 'graf.ocultas' : 'graf.fuera'); return; }
   el.classList.toggle('p27-cerca', !grafZoom.lleno());
   const w = el.clientWidth, h = altoDe(el, w < 600 ? 360 : 460), mr = 14, mb = 26;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0)
@@ -1114,27 +1187,20 @@ dash.draw('graf', (el) => {
   let k = Math.max(ini, Math.min(fin, _grafMes == null ? fin : _grafMes));
   // El valor de cada serie en ese mes; de las anuales, su último dato, sin interpolar. Si no hay, se dice.
   const lee = (q, m) => { const p = q.s.anual ? q.vals.filter((v) => v.m <= m && v.m > m - 12).pop() : q.vals.find((v) => v.m === m); return p && p.y != null ? p : null; };
-  // La serie cuya línea pasa más cerca del cursor.
-  const cerca = (px, py) => { const v = con.map((q) => {
-      const m = Math.max(q.primero.m, Math.min(q.ultimo.m, x.invert(px))), i = q.vals.findIndex((p) => p.m >= m), b = q.vals[i], a = q.vals[i - 1] || b; // en los extremos, el punto final
-      if (a.y == null || b.y == null) return {id: q.s.id, d: 1e9};
-      const f = a === b ? 0 : (m - a.m) / (b.m - a.m); return {id: q.s.id, d: Math.hypot(x(m) - px, y(a.y) + f * (y(b.y) - y(a.y)) - py)};
-    }), c = d3.least(v, (c) => c.d); return c && c.d <= 14 && px >= ml && px <= w - mr ? c.id : null; };
   const muestra = (m) => {
     k = _grafMes = Math.max(ini, Math.min(fin, m));
     regla.attr('x1', x(k)).attr('x2', x(k)).style('display', null);
-    tip.replaceChildren(pon('div', 'p27-tip-h', mesTxt(k) + ' · ' + moneda()), ...con.map((q) => ({q: q, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map(({q, p}) => pon('div', '', nomSerie(q.s) + ': ' + (p ? grafLee(q, p, num) + (q.s.anual ? ' (' + T(esMedia(q.s, p.m) ? 'graf.cierre.media' : 'graf.cierre', {a: anoDe(p.m)}) + ')' : '') : T('sin_dato')))));
-    tip.hidden = false; tip.style.left = '0';
-    const tw = tip.offsetWidth; let tx = x(k) + 14; if (tx + tw > w) tx = Math.max(0, x(k) - tw - 14);
-    tip.style.left = tx + 'px'; tip.style.top = svg.node().offsetTop + mt + 'px';
+    tip.replaceChildren(pon('div', 'p27-tip-h', mesTxt(k) + ' · ' + moneda()), ...filasTip('graf', con.map((q) => ({q: q, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map(({q, p}) => ({id: q.s.id, s: q, t: nomSerie(q.s) + ': ' + (p ? grafLee(q, p, num) + (q.s.anual ? ' (' + T(esMedia(q.s, p.m) ? 'graf.cierre.media' : 'graf.cierre', {a: anoDe(p.m)}) + ')' : '') : T('sin_dato'))}))));
+    tip.hidden = false; ponTip('graf', tip, x(k), {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
   };
   const calla = () => { tip.hidden = true; regla.style('display', 'none'); };
   const mk = cajaMarca(svg, x, mt, h - mb, (a, b) => [a * 12 - 1, Math.min(fin, b * 12 + 11)], (a, b, px) => {
     regla.style('display', 'none'); tip.replaceChildren(pon('div', 'p27-tip-h', T('zoom.tramo', {desde: a, hasta: b})));
-    tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = svg.node().offsetTop + mt + 'px';
+    tip.classList.remove('p27-tip-min', 'p27-tip-sola'); tip.style.width = ''; tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = mt + 'px';
   });
-  _grafVista = {svg: svg.node(), cerca: cerca, x: x, w: w, ml: ml, mr: mr, ano: (m) => (m + 1) / 12, anoLeido: () => (k + 1) / 12, lee: (px) => muestra(Math.round(x.invert(px))), calla: calla, ...mk};
-  grafResalta(_resaltada);
+  _grafVista = {svg: svg.node(), x: x, w: w, ml: ml, mr: mr, ano: (m) => (m + 1) / 12, anoLeido: () => (k + 1) / 12, lee: (px) => muestra(Math.round(x.invert(px))), calla: calla, ...mk};
+  ponVista('graf', {caja: el, svg: svg.node(), tip: tip, curvas: con.map((q) => ({id: q.s.id, ps: q.vals.map((p) => (p.y == null ? null : [x(p.m), y(p.y)]))})), lee: _grafVista.lee, relee: () => muestra(k), calla: calla,
+    orden: () => con.map((q) => ({id: q.s.id, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map((q) => q.id)});
   if (foco) { svg.node().focus({preventScroll: true}); muestra(k); }
   svg.on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => {
     const s = {ArrowRight: 12, ArrowLeft: -12}[e.key]; if (!s) return;
@@ -1164,7 +1230,7 @@ dash.draw('graf-leyenda', (el) => {
     g.append('line').attr('class', 'p27-media').attr('x1', 2).attr('x2', 25).attr('y1', 5).attr('y2', 5).style('stroke', 'var(--color-fg)'); g.append('circle').attr('class', 'p27-hueco').attr('cx', 13).attr('cy', 5).attr('r', 3.5).style('stroke', 'var(--color-fg)');
     li.append(pon('span', '', T('graf.media', {lista: medias.map((q) => nomSerie(q.s) + ', ' + q.s.medias.map(([a, b]) => a + '–' + b).join(', ')).join('; ')}))); el.append(li);
   }
-  grafResalta(_resaltada);
+  alumbra('graf');
 });
 // Qué episodios recoge cada serie elegida: con dato mensual, solo con el dato del año o sin dato.
 dash.draw('graf-episodios', (el) => {
@@ -1214,8 +1280,8 @@ dash.draw('abanico', (el) => {
   en('anuales-txt').textContent = T('abanico.anuales', {lista: anuales.map((q) => T('abanico.parte', {serie: nomSerie(q.s), mes: mesTxt(q.u), desde: q.s.comprobado[0], hasta: q.s.comprobado[1]})).join('; ')});
   const lista = en('series'), foco = lista.contains(document.activeElement) ? document.activeElement.dataset.abanico : null;
   lista.replaceChildren(...qs.map((q) => {
-    const li = pon('li'), bt = pon('button', 'p27-segb', nomSerie(q.s)); bt.type = 'button'; bt.dataset.abanico = q.s.id; bt.disabled = !q.anos; bt.setAttribute('aria-pressed', q === sel ? 'true' : 'false');
-    d3.select(bt).insert('svg', ':first-child').attr('width', 22).attr('height', 8).attr('aria-hidden', 'true').append('line').attr('x2', 22).attr('y1', 4).attr('y2', 4).style('stroke', q.color).style('stroke-width', 3).style('stroke-dasharray', q.dash);
+    const li = pon('li'), bt = pon('button', 'p27-segb', nomSerie(q.s)); bt.type = 'button'; bt.dataset.abanico = q.s.id; bt.dataset.serieB = q.s.id; bt.style.setProperty('--serie', q.color); bt.disabled = !q.anos; bt.setAttribute('aria-pressed', q === sel ? 'true' : 'false');
+    bt.prepend(trazo(q, 22));
     const cuantos = q.casos ? T('abanico.periodos', {n: F.int(q.casos), sueltos: q.sueltos, desde: q.desde, hasta: q.hasta}) : T('abanico.ninguno');
     li.append(bt, pon('span', '', q.anos ? T('abanico.tipico', {v: F.eur(q.anos[n].p50)}) + ' · ' + cuantos : cuantos + (q.casos ? '. ' : ' ') + T('abanico.corto', {plazo: anosTxt(n), min: MIN_SIN_SOLAPAR}))); return li;
   }));
@@ -1238,11 +1304,12 @@ dash.draw('abanico', (el) => {
   const paso = (atras + n) * 34 > w - ml - mr ? 2 : 1;
   d3.range(-atras, n + 1).filter((t) => t % paso === 0).forEach((t) => { svg.append('text').attr('class', 'p27-tick').attr('x', x(t)).attr('y', h - 7).attr('text-anchor', 'middle').text(t > 0 ? '+' + t : t < 0 ? '−' + -t : '0'); });
   const area = d3.area().x((p) => x(p.t)).y0((p) => y(p.p10)).y1((p) => y(p.p90)), raya = (k) => d3.line().x((p) => x(p.t)).y((p) => y(p[k]));
-  svg.append('path').attr('class', 'p27-abanico-banda').attr('d', area(sel.anos)).style('fill', sel.color);
-  ['p10', 'p90'].forEach((k) => svg.append('path').attr('d', raya(k)(sel.anos)).style('fill', 'none').style('stroke', sel.color).style('stroke-width', 1));
+  const banda = svg.append('g').attr('class', 'p27-serie p27-abanico-b').attr('data-serie', sel.s.id); banda.append('path').attr('class', 'p27-abanico-banda').attr('d', area(sel.anos)).style('fill', sel.color);
+  ['p10', 'p90'].forEach((k) => banda.append('path').attr('d', raya(k)(sel.anos)).style('fill', 'none').style('stroke', sel.color).style('stroke-width', 1));
   con.filter((q) => q !== sel).concat(sel).forEach((q) => {
-    svg.append('path').attr('d', raya('y')(q.previo)).style('fill', 'none').style('stroke', q.color).style('stroke-width', q === sel ? 2.5 : 1.5).style('stroke-dasharray', q.dash);
-    svg.append('path').attr('class', 'p27-abanico-tipico').attr('d', raya('p50')(q.anos)).style('stroke', q.color).style('stroke-width', q === sel ? 4 : 2.5);
+    const g = svg.append('g').attr('class', 'p27-serie').attr('data-serie', q.s.id);
+    g.append('path').attr('d', raya('y')(q.previo)).style('fill', 'none').style('stroke', q.color).style('stroke-width', q === sel ? 2.5 : 1.5).style('stroke-dasharray', q.dash);
+    g.append('path').attr('class', 'p27-abanico-tipico').attr('d', raya('p50')(q.anos)).style('stroke', q.color).style('stroke-width', q === sel ? 4 : 2.5);
   });
   svg.append('line').attr('class', 'p27-abanico-corte').attr('x1', x(0)).attr('x2', x(0)).attr('y1', mt - 6).attr('y2', h - mb);
   svg.append('text').attr('class', 'p27-abanico-rotulo').attr('x', x(0) - 6).attr('y', mt - 12).attr('text-anchor', 'end').text(T('abanico.ultimo'));
@@ -1257,12 +1324,14 @@ dash.draw('abanico', (el) => {
     k = _abanicoAno = Math.max(-atras, Math.min(n, Math.round(t)));
     regla.attr('x1', x(k)).attr('x2', x(k)).style('display', null);
     const f = k > 0 ? sel.anos[k] : null, otras = con.filter((q) => q !== sel);
-    const pasado = (q) => { const p = q.previo.find((v) => Math.abs(v.t - k) < 1e-6); return pon('div', '', nomSerie(q.s) + ', ' + mesTxt(q.u + 12 * k) + ': ' + (p ? F.eur(p.y) : T('sin_dato'))); };
-    tip.replaceChildren(...(f ? [pon('div', 'p27-tip-h', nomSerie(sel.s) + ' · ' + moneda()), ...(k < n ? [pon('div', '', T('abanico.a_los', {t: anosTxt(k), bajo: F.eur(f.p10), alto: F.eur(f.p90), tipico: F.eur(f.p50)}))] : []), pon('div', '', abanicoFrase(sel, n)), ...otras.map((q) => pon('div', '', T('abanico.otra', {serie: nomSerie(q.s), v: F.eur(q.anos[k].p50)})))]
-      : [pon('div', 'p27-tip-h', (k ? T('abanico.antes', {t: anosTxt(-k)}) : T('abanico.ultimo')) + ' · ' + moneda()), ...[sel, ...otras].map(pasado)]));
-    tip.hidden = false; tip.style.left = '0'; const tw = tip.offsetWidth; tip.style.left = Math.max(0, x(k) + 14 + tw > w ? x(k) - tw - 14 : x(k) + 14) + 'px'; tip.style.top = mt + 'px';
+    const pasado = (q) => { const p = q.previo.find((v) => Math.abs(v.t - k) < 1e-6); return nomSerie(q.s) + ', ' + mesTxt(q.u + 12 * k) + ': ' + (p ? F.eur(p.y) : T('sin_dato')); };
+    const futuro = (q) => (q === sel ? T('abanico.tip.sel', {serie: nomSerie(q.s), bajo: F.eur(f.p10), alto: F.eur(f.p90), tipico: F.eur(f.p50)}) : T('abanico.otra', {serie: nomSerie(q.s), v: F.eur(q.anos[k].p50)}));
+    tip.replaceChildren(pon('div', 'p27-tip-h', (f ? T('abanico.tip', {t: anosTxt(k)}) : k ? T('abanico.antes', {t: anosTxt(-k)}) : T('abanico.ultimo')) + ' · ' + moneda()), ...filasTip('abanico', [sel, ...otras].map((q) => ({id: q.s.id, s: q, t: (f ? futuro : pasado)(q)}))));
+    tip.hidden = false; ponTip('abanico', tip, x(k), {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
   };
-  const calla = () => { tip.hidden = true; regla.style('display', 'none'); }, mueve = (e) => muestra(x.invert(e.clientX - svg.node().getBoundingClientRect().left));
+  const calla = () => { tip.hidden = true; regla.style('display', 'none'); }, lee = (px) => muestra(x.invert(px)), mueve = (e) => lee(e.clientX - svg.node().getBoundingClientRect().left);
+  const altura = (q) => { const p = k > 0 ? q.anos[k] : q.previo.find((v) => Math.abs(v.t - k) < 1e-6); return p ? (k > 0 ? p.p50 : p.y) : -1; };
+  ponVista('abanico', {caja: caja, svg: svg.node(), tip: tip, curvas: con.map((q) => ({id: q.s.id, ps: q.previo.map((p) => [x(p.t), y(p.y)]).concat([null], q.anos.map((p) => [x(p.t), y(p.p50)]))})), lee: lee, relee: () => muestra(k), calla: calla, orden: () => con.slice().sort((a, b) => altura(b) - altura(a)).map((q) => q.s.id)});
   if (habia) { svg.node().focus({preventScroll: true}); muestra(k); }
   svg.on('pointermove', mueve).on('pointerdown', mueve).on('pointerleave', calla).on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s); });
 });
@@ -1339,22 +1408,23 @@ dash.draw('cor-detalle', (el) => {
     const paso = [1, 2, 5, 10].find((q) => (ano(t1) - ano(t0)) / q <= w / 60) || 10, enX = (a) => x(mensual ? a * 12 - 1 : a);
     d3.range(Math.ceil(ano(t0) / paso) * paso, ano(t1) + 0.01, paso).forEach((a) => { svg.append('text').attr('class', 'p27-tick').attr('x', enX(a)).attr('y', h - 6).attr('text-anchor', enX(a) > w - 26 ? 'end' : 'middle').text(a); });
     // Un dibujo dentro del dibujo recorta la línea en los bordes del tramo.
-    svg.append('svg').attr('x', ml).attr('width', w - mr - ml).attr('height', h).attr('viewBox', [ml, 0, w - mr - ml, h].join(' ')).append('path').attr('class', 'p27-cor-linea').attr('d', d3.line().x((q) => x(q.t)).y((q) => y(q.v))(pts));
+    svg.append('svg').attr('x', ml).attr('width', w - mr - ml).attr('height', h).attr('viewBox', [ml, 0, w - mr - ml, h].join(' ')).append('g').attr('class', 'p27-serie').attr('data-serie', 'cor').append('path').attr('class', 'p27-cor-linea').attr('d', d3.line().x((q) => x(q.t)).y((q) => y(q.v))(pts));
     const punto = svg.append('circle').attr('r', 4).style('fill', 'var(--color-fg)').style('display', 'none'), tip = pon('div', 'p27-tip'); tip.hidden = true; caja.append(tip);
     const cerca = (t) => d3.leastIndex(vis, (q) => Math.abs(q.t - t));
     let k = cerca(leido);
     const muestra = (i) => {
       k = Math.max(0, Math.min(vis.length - 1, i)); const q = vis[k]; leido = q.t;
       punto.attr('cx', x(q.t)).attr('cy', y(q.v)).style('display', null);
-      tip.replaceChildren(pon('div', 'p27-tip-h', T('cor.hasta', {ventana: ventana, fecha: fecha(q.t)})), pon('div', '', F2(q.v)));
-      tip.hidden = false; tip.style.left = '0'; const tw = tip.offsetWidth; tip.style.left = Math.max(0, x(q.t) + 12 + tw > w ? x(q.t) - tw - 12 : x(q.t) + 12) + 'px'; tip.style.top = mt + 'px';
+      tip.replaceChildren(pon('div', 'p27-tip-h', T('cor.hasta', {ventana: ventana, fecha: fecha(q.t)})), ...filasTip('cor', [{id: 'cor', s: {color: 'var(--color-fg)'}, t: F2(q.v)}]));
+      tip.hidden = false; ponTip('cor', tip, x(q.t), {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
     };
     const calla = () => { tip.hidden = true; punto.style('display', 'none'); };
     const mk = cajaMarca(svg, x, mt, h - mb, (a, b) => (mensual ? [Math.max(t0, a * 12 - 1), Math.min(t1, b * 12 + 11)] : [a, b]), (a, b, px) => {
-      punto.style('display', 'none'); tip.replaceChildren(pon('div', 'p27-tip-h', T('zoom.tramo', {desde: a, hasta: b})));
+      punto.style('display', 'none'); tip.className = 'p27-tip'; tip.style.width = ''; tip.replaceChildren(pon('div', 'p27-tip-h', T('zoom.tramo', {desde: a, hasta: b})));
       tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = mt + 'px';
     });
     vista = {svg: svg.node(), x: x, w: w, ml: ml, mr: mr, ano: ano, anoLeido: () => ano(vis[k].t), lee: (px) => muestra(cerca(x.invert(px))), calla: calla, ...mk};
+    ponVista('cor', {caja: caja, svg: svg.node(), tip: tip, curvas: [{id: 'cor', ps: vis.map((q) => [x(q.t), y(q.v)])}], lee: vista.lee, relee: () => muestra(k), calla: calla, orden: () => ['cor']});
     if (foco) { svg.node().focus({preventScroll: true}); muestra(k); }
     svg.on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => {
       const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s);
@@ -1399,7 +1469,7 @@ dash.draw('c-bloques', (el) => {
   const d = listo(el, ['indices']); if (!d) return;
   const rows = Array.isArray(d[0]) ? d[0].filter((r) => r.escenario_id === state.esc && r.anos <= state.plazo) : [];
   if (!rows.length) { el.textContent = '—'; return; }
-  const series = catalogo().map((a) => ({name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: real(r.indice, r.anos, r.escenario_id)}))}));
+  const series = catalogo().map((a) => ({id: a.id, name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: real(r.indice, r.anos, r.escenario_id)}))}));
   lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
 });
 
@@ -1494,11 +1564,7 @@ function comparadas() {
     return {...c, caminos: van.length ? ESCS.map((e) => ({id: e, valores: camino(tasas, e, reparto)})) : null};
   }).filter((c) => c.caminos);
 }
-function muestraCartera(i) {
-  const s = d3.create('svg').attr('width', 26).attr('height', 8).attr('aria-hidden', 'true');
-  s.append('line').attr('x2', 26).attr('y1', 4).attr('y2', 4).style('stroke', colorCartera(i)).style('stroke-width', 3).style('stroke-dasharray', TRAZOS_CARTERA[i]);
-  return s.node();
-}
+const muestraCartera = (i) => trazo({color: colorCartera(i), dash: TRAZOS_CARTERA[i]});
 dash.draw('comp-lista', (el) => {
   const todas = carterasGuardadas(), foco = el.contains(document.activeElement) ? document.activeElement.dataset.comp : null;
   state.comp.puestos = state.comp.puestos.map((id) => (todas.some((c) => c.r.id === id) ? id : null)); // las borradas dejan su puesto libre
@@ -1506,7 +1572,7 @@ dash.draw('comp-lista', (el) => {
   el.replaceChildren(...todas.map((c) => {
     const i = state.comp.puestos.indexOf(c.r.id), b = pon('button', 'p27-segb p27-comp-b'); b.type = 'button'; b.dataset.comp = c.r.id;
     b.setAttribute('aria-pressed', i >= 0 ? 'true' : 'false'); b.disabled = i < 0 && lleno;
-    if (i >= 0) b.append(muestraCartera(i)); b.append(c.nombre);
+    if (i >= 0) { b.append(muestraCartera(i)); b.dataset.serieB = c.r.id; b.style.setProperty('--serie', colorCartera(i)); } b.append(c.nombre);
     return b;
   }));
   if (foco) { const b = Array.from(el.children).find((x) => x.dataset.comp === foco); if (b) b.focus({preventScroll: true}); }
@@ -1779,7 +1845,7 @@ dash.draw('part-lista', (el) => {
       f.append(c, ok, boton('p27-segb', 'cancela', id, T('part.renombra.no'))); li.append(f); return li;
     }
     const b = boton('p27-segb p27-comp-b', 'elige', id); b.setAttribute('aria-pressed', i >= 0 ? 'true' : 'false'); b.disabled = i < 0 && lleno;
-    if (i >= 0) b.append(muestraCartera(i)); b.append(p.nombre);
+    if (i >= 0) { b.append(muestraCartera(i)); b.dataset.serieB = id; b.style.setProperty('--serie', colorCartera(i)); } b.append(p.nombre);
     const datos = pon('span', 'p27-k', partidaDatos(p.r)), hace = pon('span', 'p27-part-hace'), repite = boton('p27-segb', 'repite', id, T('part.repite'), T('part.repite.aria', {nombre: p.nombre}));
     if (partidaAntigua(p.r)) datos.append(' ', pon('span', 'p27-chip p27-antiguo', T('part.antes')));
     if (!partidaRepetible(p.r)) { repite.disabled = true; datos.append(' ', T('part.repite.falta')); }
@@ -1804,7 +1870,7 @@ dash.draw('part-linea', (el) => {
   const cien = partidasBase(ps), fmt = cien ? F.d1 : F.eur, uni = cien ? T('part.base100', {moneda: moneda()}) : moneda();
   const series = ps.map((p) => ({id: p.r.id, name: p.nombre, color: colorCartera(p.puesto), dash: TRAZOS_CARTERA[p.puesto], cambios: juegoCambiosEn(p.r), values: partidaVe(p.r, 'total').map((v, n) => ({x: 2026 + n, y: cien ? (v / p.r.importe) * 100 : v}))}));
   lineas(el, series, {sinOrden: true, leyendaAbajo: true, xs: d3.range(d3.max(ps, (p) => p.r.plazo) + 1).map((n) => 2026 + n), fmt: fmt, tick: cien ? F.int : F.eur, base: cien ? 100 : ps[0].r.importe,
-    marcas: series.flatMap((s) => s.cambios.map((n) => ({...s.values[n], color: s.color}))), extra: (x) => series.filter((s) => s.cambios.includes(x - 2026)).map((s) => '◆ ' + T('part.cambio', {nombre: s.name})),
+    marcas: series.flatMap((s) => s.cambios.map((n) => ({...s.values[n], color: s.color, serie: s.id}))), extra: (x) => series.filter((s) => s.cambios.includes(x - 2026)).map((s) => '◆ ' + T('part.cambio', {nombre: s.name})),
     titulo: (a) => T('final_de', {ano: a}) + ' · ' + uni,
     aria: T('part.aria', {moneda: uni, lista: series.map((s) => T('part.aria.una', {nombre: s.name, total: fmt(s.values[s.values.length - 1].y), cambios: s.cambios.length ? s.cambios.map((n) => 2026 + n).join(', ') : T('juego.graf.ninguno')})).join(' ')})});
 });
@@ -2139,21 +2205,11 @@ conZoom(document.getElementById('graf'), grafZoom);
 document.getElementById('abanico-ver').addEventListener('change', (e) => { state.graf.abanico = e.target.checked; dash.draw('abanico'); recuerda(); });
 document.getElementById('abanico-series').addEventListener('click', (e) => { const b = e.target.closest('[data-abanico]'); if (b) { state.graf.elegida = b.dataset.abanico; dash.draw('abanico'); recuerda(); } });
 document.getElementById('graf-tramo').addEventListener('click', pulsaTramo(grafZoom));
-// Al señalar una serie en los botones, en la leyenda o en el propio gráfico, se resalta en los tres y se atenúan las demás líneas.
-function grafResalta(id) {
-  _resaltada = id;
-  const g = state.graf, si = id && g.series.includes(id) && !g.ocultas.includes(id) ? id : null, graf = document.getElementById('graf');
-  graf.classList.toggle('p27-resaltando', !!si && !!graf.querySelector('[data-serie="' + si + '"]'));
-  document.querySelectorAll('#graf [data-serie], #graf-leyenda [data-serie], #graf-series [data-serie-b]').forEach((x) => { x.classList.toggle('p27-elegida', !!si && (x.dataset.serie || x.dataset.serieB) === si); });
-}
-const serieDe = (e) => { const x = e.target.closest('[data-serie], [data-serie-b]'); return x ? x.dataset.serie || x.dataset.serieB : null; };
-['graf-series', 'graf-leyenda'].forEach((c) => {
-  const caja = document.getElementById(c);
-  ['pointerover', 'focusin'].forEach((t) => caja.addEventListener(t, (e) => grafResalta(serieDe(e))));
-  ['pointerleave', 'focusout'].forEach((t) => caja.addEventListener(t, () => grafResalta(null)));
-});
-document.getElementById('graf').addEventListener('pointermove', (e) => { const v = _grafVista; if (!v || _grafBase != null || e.pointerType === 'touch') return; const r = v.svg.getBoundingClientRect(); grafResalta(v.cerca(e.clientX - r.left, e.clientY - r.top)); });
-document.getElementById('graf').addEventListener('pointerleave', () => grafResalta(null));
+// Al señalar una serie en los botones o en la leyenda se resalta su línea, y al revés.
+Object.keys(MANDOS).forEach((n) => mandosDe(n).forEach((z) => {
+  ['pointerover', 'focusin'].forEach((t) => z.addEventListener(t, (e) => senala(n, serieDe(e))));
+  ['pointerleave', 'focusout'].forEach((t) => z.addEventListener(t, () => senala(n, null)));
+}));
 document.getElementById('orden').addEventListener('change', (e) => { state.orden = e.target.value; dash.draw('c-rango'); recuerda(); });
 document.getElementById('marca-esc').addEventListener('change', (e) => { state.marca = e.target.value; dash.draw('c-rango'); recuerda(); });
 document.getElementById('filtros').addEventListener('click', (e) => { const b = e.target.closest('[data-filtro]'); if (b) { state.filtro = b.dataset.filtro; dash.draw('filtros'); dash.draw('c-rango'); recuerda(); } });

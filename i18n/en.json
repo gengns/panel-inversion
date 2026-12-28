@@ -1,5 +1,4 @@
 {
- "abanico.a_los": "After {t}, in those same periods: between {bajo} and {alto}; typical result, {tipico}.",
  "abanico.antes": "{t} before the latest figure",
  "abanico.anuales": "{lista}. Years in which the source uses average prices, or that could not be checked, are left out.",
  "abanico.anuales.titulo": "Stocks and government debt by country do not run up to today, and only checked years are used.",
@@ -18,6 +17,8 @@
  "abanico.precios": "Price series have no fan: they measure how much the cost of living rises, not what invested money returns.",
  "abanico.que_es": "What would have happened to €100 in every period of the length you choose above, within the range of years shown on the chart.",
  "abanico.sin_series": "Choose at least one series above that is not a price series.",
+ "abanico.tip": "After {t}, in past periods",
+ "abanico.tip.sel": "{serie}: {bajo} to {alto} in 8 out of 10 cases; typical result, {tipico}",
  "abanico.tipico": "typical result, {v}",
  "abanico.titulo": "Fan of past results",
  "abanico.tramo": "Chosen range: from {desde} to {hasta}. Length: {plazo}. Choose which series is shaded:",
@@ -508,6 +509,7 @@
  "leyenda.perdida": "striped: below €100, a loss",
  "leyenda.supuesto": "made-up figure for comparing, not a forecast",
  "leyenda.tipico": "typical past result",
+ "luz.ayuda": "Move the pointer or your finger near a line to highlight it. Click it to keep it highlighted; click it again, or click elsewhere, to let go. With the keyboard: up and down arrows to change line, and Enter to keep it.",
  "macro.inflacion": "Expected inflation",
  "macro.inflacion.aria": "Expected inflation for 2026 and 2027 by region",
  "macro.inflacion.nota": "Euro area inflation does not fall in 2027 because of energy, which is why the ECB keeps raising rates.",

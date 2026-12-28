@@ -1,5 +1,4 @@
 {
- "abanico.a_los": "Al cabo de {t}, en esos mismos periodos: entre {bajo} y {alto}; lo típico, {tipico}.",
  "abanico.antes": "{t} antes del último dato",
  "abanico.anuales": "{lista}. Se dejan fuera los años en que la fuente usa precios medios o no se ha podido comprobar.",
  "abanico.anuales.titulo": "La bolsa y la deuda por países no llegan hasta hoy, y solo entran los años comprobados.",
@@ -18,6 +17,8 @@
  "abanico.precios": "Las series de precios no llevan abanico: miden cuánto se encarece la vida, no lo que rinde el dinero invertido.",
  "abanico.que_es": "Qué habría pasado con 100 € en todos los periodos del plazo que elijas arriba, dentro del tramo de años que tengas en el gráfico.",
  "abanico.sin_series": "Elige arriba al menos una serie que no sea de precios.",
+ "abanico.tip": "Al cabo de {t}, en los periodos pasados",
+ "abanico.tip.sel": "{serie}: de {bajo} a {alto} en 8 de cada 10 casos; lo típico, {tipico}",
  "abanico.tipico": "lo típico, {v}",
  "abanico.titulo": "Abanico del pasado",
  "abanico.tramo": "Tramo elegido: de {desde} a {hasta}. Plazo: {plazo}. Elige qué serie se sombrea:",
@@ -508,6 +509,7 @@
  "leyenda.perdida": "rayado: por debajo de los 100 €, se pierde",
  "leyenda.supuesto": "cifra inventada para comparar, no una previsión",
  "leyenda.tipico": "resultado típico del pasado",
+ "luz.ayuda": "Acerca el cursor o el dedo a una línea para resaltarla. Púlsala para dejarla fijada; púlsala otra vez, o pulsa fuera, para soltarla. Con el teclado: flechas arriba y abajo para cambiar de línea e Intro para fijarla.",
  "macro.inflacion": "Inflación prevista",
  "macro.inflacion.aria": "Inflación prevista para 2026 y 2027 por zonas",
  "macro.inflacion.nota": "La zona euro no baja en 2027 por la energía, y por eso el BCE sigue subiendo.",

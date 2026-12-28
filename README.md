@@ -213,7 +213,13 @@ No es automático a propósito: un mes más apenas cambia el resultado y convien
 | BCE | [Aviso legal](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): libre; si se hacen cálculos, hay que decirlo | leído el 28 dic 2026 |
 | Eurostat | [Copyright](https://ec.europa.eu/eurostat/help/copyright-notice): libre, también con fines comerciales, citando la fuente | leído el 28 dic 2026 |
 
-## Gráficos a pantalla completa
+## Leer los gráficos
+
+Al acercar el cursor o el dedo a una línea, se engrosa y las demás se atenúan; también se resaltan su botón y su leyenda. En el recuadro de valores sale la primera y en negrita. Un clic la deja fijada; otro clic en ella, o fuera, la suelta. Con el teclado, las flechas arriba y abajo cambian de línea, izquierda y derecha cambian de fecha e Intro la fija.
+
+Si el recuadro no cabe sin tapar la línea resaltada, se hace más pequeño y, si tampoco cabe, enseña solo esa serie.
+
+### Pantalla completa
 
 Cada gráfico de líneas tiene en la esquina un botón «Pantalla completa». El gráfico ocupa toda la pantalla con su leyenda, sus controles y sus avisos, y conserva el tramo y lo elegido. Se sale con el mismo botón, con Escape o con el gesto de atrás del móvil. Si el navegador no permite la pantalla completa real (por ejemplo, Safari en el iPhone), ocupa toda la ventana.
 
