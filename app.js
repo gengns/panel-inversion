@@ -37,7 +37,7 @@ const pick = (rows, expr) => {
   return rows.find((r) => String(r[col]) === val) || null;
 };
 const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
-const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null};
+const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -322,13 +322,14 @@ dash.calc('simulacion', {
   },
 });
 
+const tasasPropias = (propios) => propios.flatMap((p) => ESCS.map((e) => {
+  const v = +(e === 'ia_sigue' ? p.bien : e === 'aterrizaje' ? p.normal : p.mal) || 0;
+  return {id: e + '-' + p.id, escenario_id: e, bloque_id: p.id, a2027: v, a2028: v, a2029: v, a2030: v, a2031: v, largo: v};
+}));
 // Supuestos del catálogo más los de los activos propios: «bien», «normal» y «mal» según el escenario, igual todos los años.
 dash.calc('tasas', {
   inputs: ['supuestos', 'propios'],
-  fn: (supuestos, propios) => supuestos.concat(propios.flatMap((p) => ESCS.map((e) => {
-    const v = +(e === 'ia_sigue' ? p.bien : e === 'aterrizaje' ? p.normal : p.mal) || 0;
-    return {id: e + '-' + p.id, escenario_id: e, bloque_id: p.id, a2027: v, a2028: v, a2029: v, a2030: v, a2031: v, largo: v};
-  }))),
+  fn: (supuestos, propios) => supuestos.concat(tasasPropias(propios)),
 });
 dash.calc('indices', {
   inputs: ['tasas'],
@@ -398,7 +399,8 @@ function lineas(el, series, o) {
     regla.attr('x1', x(xs[k])).attr('x2', x(xs[k])).style('display', null);
     tip.replaceChildren();
     const hd = document.createElement('div'); hd.className = 'p27-tip-h'; hd.textContent = o.titulo ? o.titulo(xs[k]) : xs[k]; tip.append(hd);
-    series.map((s) => ({n: s.name, v: s.values[k].y})).sort((a, b) => b.v - a.v).forEach((q) => { const p = document.createElement('div'); p.textContent = q.n + ': ' + o.fmt(q.v); tip.append(p); });
+    const filas = series.map((s) => ({n: s.name, v: s.values[k].y})); if (!o.sinOrden) filas.sort((a, b) => b.v - a.v);
+    filas.forEach((q) => { const p = document.createElement('div'); p.textContent = q.n + ': ' + o.fmt(q.v); tip.append(p); });
     tip.hidden = false;
     const er = el.getBoundingClientRect();
     tip.style.left = '0'; // para medirlo sin que lo estreche el borde derecho
@@ -528,11 +530,11 @@ dash.draw('catalogo', (el) => {
   }));
   if (foco) { const c = el.querySelector('[data-b="' + foco.dataset.b + '"]'); (c ? c.querySelector('button:not([hidden])') : document.getElementById('catalogo-cerrar')).focus(); }
 });
-function camino(supuestos, esc) {
-  const total = suma();
+function camino(supuestos, esc, pesos) {
+  const total = d3.sum(Object.values(pesos));
   if (!total) return null;
-  const ids = Object.keys(state.pesos);
-  let porBloque = ids.map((b) => (state.importe * state.pesos[b]) / total);
+  const ids = Object.keys(pesos);
+  let porBloque = ids.map((b) => (state.importe * pesos[b]) / total);
   const filas = ids.map((b) => supuestos.find((s) => s.escenario_id === esc && s.bloque_id === b));
   const out = [{x: 2026, y: state.importe}];
   for (let n = 1; n <= state.plazo; n++) {
@@ -544,7 +546,7 @@ function camino(supuestos, esc) {
 function caminos() {
   const g = dash.data('tasas');
   if (g.status !== 'ok') return null;
-  const r = ESCS.map((e) => ({id: e, nombre: nomEsc(e), valores: camino(g.data, e)}));
+  const r = ESCS.map((e) => ({id: e, nombre: nomEsc(e), valores: camino(g.data, e, state.pesos)}));
   return r[0].valores ? r : [];
 }
 const anosTxt = (n) => T(n === 1 ? 'anos.uno' : 'anos.varios', {n: n});
@@ -1095,7 +1097,7 @@ dash.draw('carteras', (el) => {
     b.addEventListener('click', async () => {
       // La cartera lleva copia de sus activos propios: si se borraron del catálogo, vuelven.
       for (const p of r.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p);
-      if (!ponReparto(Object.fromEntries(Object.keys(r).filter((k) => k.startsWith('w_')).map((k) => [k.slice(2), r[k]])))) return;
+      if (!ponReparto(pesosDe(r))) return;
       state.plazo = Math.min(10, Math.max(1, +r.plazo || 5)); state.importe = +r.importe || state.importe; state.cartera = r.id;
       document.querySelectorAll('.p27-nombre').forEach((i) => { i.value = r.nombre || ''; });
       ponImporte();
@@ -1106,6 +1108,70 @@ dash.draw('carteras', (el) => {
     chip.append(b, x); el.append(chip);
   });
 });
+// --- Comparar carteras guardadas: hasta cuatro, en el orden en que se guardaron, nunca de mejor a peor.
+const MAX_COMP = 4;
+const compInicial = () => ({puestos: [], esc: 'ia_sigue'});
+state.comp = compInicial();
+// Cada cartera elegida ocupa un puesto (0-3), que fija su color y su trazo aunque se quiten otras.
+const colorCartera = (i) => 'var(--cartera-' + (i + 1) + ')';
+const TRAZOS_CARTERA = [null, '7 4', '2 3', '12 3 2 3'];
+const pesosDe = (r) => Object.fromEntries(Object.keys(r).filter((k) => k.startsWith('w_')).map((k) => [k.slice(2), r[k]]));
+// Las guardadas, por fecha de creación (va en el id). Si dos se llaman igual, se numeran.
+function carterasGuardadas() {
+  const veces = {};
+  return guardadas('carteras').slice().sort((a, b) => (a.id < b.id ? -1 : 1)).map((r) => {
+    const n = r.nombre || T('guardar.sin_nombre'); veces[n] = (veces[n] || 0) + 1;
+    return {r: r, nombre: veces[n] > 1 ? n + ' (' + veces[n] + ')' : n};
+  });
+}
+// Las elegidas, con su puesto y su camino en cada escenario. Los activos propios borrados del catálogo se leen de la copia que lleva la cartera.
+function comparadas() {
+  const cat = catalogo().map((a) => a.id);
+  return carterasGuardadas().map((c) => ({...c, puesto: state.comp.puestos.indexOf(c.r.id)})).filter((c) => c.puesto >= 0).map((c) => {
+    const suyos = (Array.isArray(c.r.propios) ? c.r.propios : []).filter((p) => !cat.includes(p.id)), pesos = pesosDe(c.r);
+    const van = Object.keys(pesos).filter((b) => +pesos[b] > 0 && (cat.includes(b) || suyos.some((p) => p.id === b)));
+    const tasas = dash.data('tasas').data.concat(tasasPropias(suyos)), reparto = van.length ? proporcion(van, pesos, 100) : {};
+    return {...c, caminos: van.length ? ESCS.map((e) => ({id: e, valores: camino(tasas, e, reparto)})) : null};
+  }).filter((c) => c.caminos);
+}
+function muestraCartera(i) {
+  const s = d3.create('svg').attr('width', 26).attr('height', 8).attr('aria-hidden', 'true');
+  s.append('line').attr('x2', 26).attr('y1', 4).attr('y2', 4).style('stroke', colorCartera(i)).style('stroke-width', 3).style('stroke-dasharray', TRAZOS_CARTERA[i]);
+  return s.node();
+}
+dash.draw('comp-lista', (el) => {
+  const todas = carterasGuardadas(), foco = el.contains(document.activeElement) ? document.activeElement.dataset.comp : null;
+  state.comp.puestos = state.comp.puestos.map((id) => (todas.some((c) => c.r.id === id) ? id : null)); // las borradas dejan su puesto libre
+  const lleno = state.comp.puestos.filter(Boolean).length >= MAX_COMP;
+  el.replaceChildren(...todas.map((c) => {
+    const i = state.comp.puestos.indexOf(c.r.id), b = pon('button', 'p27-segb p27-comp-b'); b.type = 'button'; b.dataset.comp = c.r.id;
+    b.setAttribute('aria-pressed', i >= 0 ? 'true' : 'false'); b.disabled = i < 0 && lleno;
+    if (i >= 0) b.append(muestraCartera(i)); b.append(c.nombre);
+    return b;
+  }));
+  if (foco) { const b = Array.from(el.children).find((x) => x.dataset.comp === foco); if (b) b.focus({preventScroll: true}); }
+});
+dash.draw('comp-estado', (el) => {
+  const n = guardadas('carteras').length, k = comparadas().length;
+  el.textContent = n < 2 ? T('comp.faltan') : !k ? T('comp.elige') : k >= MAX_COMP ? T('comp.lleno') : '';
+});
+dash.draw('comp-esc', (el) => { el.value = state.comp.esc; });
+dash.draw('comp-res', (el) => { el.hidden = !comparadas().length; });
+dash.draw('comp-mismo', (el) => { el.textContent = T('comp.mismo', {plazo: anosTxt(state.plazo), importe: F.eur(state.importe), escenario: nomEsc(state.comp.esc)}); });
+dash.draw('comp-linea', (el) => {
+  const cs = comparadas(); if (!cs.length || !el.clientWidth) { el.replaceChildren(); return; }
+  lineas(el, cs.map((c) => ({id: c.r.id, name: c.nombre, color: colorCartera(c.puesto), dash: TRAZOS_CARTERA[c.puesto], values: c.caminos.find((x) => x.id === state.comp.esc).valores})),
+    {sinOrden: true, fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('comp.aria', {escenario: nomEsc(state.comp.esc), plazo: anosTxt(state.plazo), moneda: moneda()})});
+});
+dash.draw('comp-tabla', (el) => {
+  el.replaceChildren(...comparadas().map((c) => {
+    const tr = pon('tr'), th = pon('th'), n = pon('span', 'p27-comp-n'); th.scope = 'row'; n.append(muestraCartera(c.puesto), c.nombre); th.append(n); tr.append(th);
+    const fin = c.caminos.map((x) => ({id: x.id, y: x.valores[x.valores.length - 1].y})).sort((a, b) => a.y - b.y);
+    [fin[0], fin[(fin.length - 1) / 2], fin[fin.length - 1]].forEach((f) => { const td = pon('td', 'p27-r'); td.append(frente(f.y, state.importe, F.eur(f.y)), pon('small', '', nomEsc(f.id))); tr.append(td); });
+    return tr;
+  }));
+});
+const COMP = ['comp-lista', 'comp-estado', 'comp-esc', 'comp-res', 'comp-mismo', 'comp-linea', 'comp-tabla'];
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
   const m = dash.data('mercado');
@@ -1234,7 +1300,7 @@ function sincroniza() {
   document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...COMP, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -1242,7 +1308,7 @@ const CLAVE_SESION = 'panel-inversion:sesion';
 let _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
   let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
@@ -1254,6 +1320,10 @@ function recupera() {
   if (Object.hasOwn(ORDENES, s.orden)) state.orden = s.orden;
   if (GRUPOS.includes(s.filtro)) state.filtro = s.filtro;
   if (ESCS.includes(s.marca)) state.marca = s.marca;
+  if (s.comp && typeof s.comp === 'object') {
+    if (ESCS.includes(s.comp.esc)) state.comp.esc = s.comp.esc;
+    if (Array.isArray(s.comp.puestos)) state.comp.puestos = s.comp.puestos.slice(0, MAX_COMP).map((id, i, todos) => (guardadas('carteras').some((r) => r.id === id) && todos.indexOf(id) === i ? id : null));
+  }
   if (s.cor && ['mensual', 'anual'].includes(s.cor.vista)) {
     state.cor.vista = s.cor.vista;
     const p = corPar(s.cor.a, s.cor.b); if (p) { state.cor.a = p.a; state.cor.b = p.b; }
@@ -1295,7 +1365,7 @@ document.querySelectorAll('.p27-tab').forEach((b, i, todas) => {
   });
 });
 document.getElementById('restablecer').addEventListener('click', () => {
-  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); ponImporte(); plantilla('equilibrado'); abre('cartera');
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); ponImporte(); plantilla('equilibrado'); abre('cartera');
 });
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
@@ -1338,6 +1408,15 @@ document.querySelectorAll('#sim-importe').forEach((inp) => {
   inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (isFinite(v) && v > 0) { state.importe = v; redibuja(); } });
 });
 document.getElementById('real').addEventListener('change', (e) => { state.real = e.target.checked; redibuja(); });
+const compCambia = () => { COMP.forEach((n) => dash.draw(n)); recuerda(); };
+document.getElementById('comp-lista').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-comp]'); if (!b) return;
+  const p = state.comp.puestos, id = b.dataset.comp, i = p.indexOf(id);
+  if (i >= 0) p[i] = null;
+  else { const libre = d3.range(MAX_COMP).find((n) => !p[n]); if (libre == null) return; p[libre] = id; }
+  compCambia();
+});
+document.getElementById('comp-esc').addEventListener('change', (e) => { state.comp.esc = e.target.value; compCambia(); });
 const corCambia = () => { COR.forEach((n) => dash.draw(n)); recuerda(); };
 document.getElementById('cor-vista').addEventListener('click', (e) => {
   const b = e.target.closest('[data-vista]'); if (!b) return;

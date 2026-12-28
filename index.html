@@ -130,6 +130,29 @@
       </details>
     </div>
   </div>
+  <div class="p27-card" id="comparar">
+    <h3 id="h-comparar"><span data-i18n="comp.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
+    <p class="p27-note" data-i18n="comp.nota"></p>
+    <div class="p27-seg" id="comp-lista" role="group" aria-labelledby="h-comparar" data-draw="comp-lista" data-source="carteras"></div>
+    <p class="p27-k" data-draw="comp-estado" role="status"></p>
+    <div id="comp-res" data-draw="comp-res" hidden>
+      <label class="p27-ctl"><span class="p27-k" data-i18n="bloques.escenario"></span><select class="dash-select" id="comp-esc" data-draw="comp-esc"><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
+      <div class="p27-comp-rejilla">
+        <div>
+          <p class="p27-k" data-draw="comp-mismo"></p>
+          <div class="p27-line" id="comp-linea" data-draw="comp-linea"></div>
+        </div>
+        <div>
+          <div class="p27-tablewrap"><table class="p27-table p27-heat p27-comp-tabla" id="t-comp" aria-labelledby="h-comparar">
+            <thead><tr><th data-i18n="comp.cartera"></th><th class="p27-r" data-i18n="comp.peor"></th><th class="p27-r" data-i18n="comp.tipico"></th><th class="p27-r" data-i18n="comp.mejor"></th></tr></thead>
+            <tbody data-draw="comp-tabla"></tbody>
+          </table></div>
+          <p class="p27-k" data-i18n="comp.tabla.nota"></p>
+          <p class="p27-k" data-draw="nota" data-nota="bloques.nota"></p>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="p27-card" id="alarmas-card">
     <h3 id="h-alarmas" data-i18n="alarma.titulo"></h3>
     <p class="p27-note" data-i18n="alarma.nota"></p>

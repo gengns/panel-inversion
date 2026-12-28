@@ -107,6 +107,10 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 | Nasdaq Composite | [Aviso de Nasdaq en FRED](https://fred.stlouisfed.org/series/NASDAQCOM): exige permiso previo | sin revisar |
 | Oro (CNBC) y mediana de objetivos (Reuters, en Yahoo Finance) | Cifras sueltas citadas de una noticia | sin revisar |
 
+## Comparar carteras
+
+En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese navegador: un gráfico año a año en el escenario que elijas y una tabla con el peor, el típico (el del medio) y el mejor de los cinco escenarios. Todas usan el plazo y el importe de la página, aunque se guardaran con otros. Van en el orden en que se guardaron, no de mejor a peor.
+
 ## Histórico
 
 La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros.
