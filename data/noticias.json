@@ -9,6 +9,78 @@
   "url": "https://www.expansion.com/mercados/fondos/2026/12/27/mejores-gestores-fondos-espanoles-ganan-40.html"
  },
  {
+  "id": "n27c6d1bc04",
+  "fecha": "2026-12-28",
+  "titular": "Vincent Rouget (Westfield): “España está en lo más alto de la lista de ventas en nuestros centros comerciales”",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/companias/2026-12-28/vincent-rouget-westfield-espana-esta-en-lo-mas-alto-de-la-lista-de-ventas-en-nuestros-centros-comerciales.html"
+ },
+ {
+  "id": "n4c1403438d",
+  "fecha": "2026-12-28",
+  "titular": "La IA de Anthropic fuerza a las compañías tradicionales de software a la concentración y la búsqueda de adquisiciones",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-28/la-ia-de-anthropic-fuerza-a-las-companias-tradicionales-de-software-a-la-concentracion-y-la-busqueda-de-adquisiciones.html"
+ },
+ {
+  "id": "n51fbee20dd",
+  "fecha": "2026-12-28",
+  "titular": "Cautela en las Bolsas europeas por las tensiones tecnológicas y el bombardeo de EE UU a Cuba",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-28/la-bolsa-y-el-ibex-35.html"
+ },
+ {
+  "id": "n70460ff13e",
+  "fecha": "2026-12-28",
+  "titular": "Indramind adquiere los activos de Graphext para ampliar sus capacidades en la IA agéntica y análisis de datos",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/noticia-indramind-adquiere-activos-graphext-ampliar-capacidades-ia-agentica-analisis-datos-20261228114130.html"
+ },
+ {
+  "id": "n77f2b84c18",
+  "fecha": "2026-12-28",
+  "titular": "Atarse al mástil en 2027",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/fondos-y-planes/2026-12-28/atarse-al-mastil-en-2027.html"
+ },
+ {
+  "id": "n9351592db5",
+  "fecha": "2026-12-28",
+  "titular": "Taiwán responde a Trump que \"no es parte de China\" y defiende su alianza con EEUU en semiconductores",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/internacional/noticia-taiwan-responde-trump-no-parte-china-defiende-alianza-eeuu-semiconductores-20261228064731.html"
+ },
+ {
+  "id": "nb406d57c51",
+  "fecha": "2026-12-28",
+  "titular": "El Ibex sube un 0,1% en la apertura y se sitúa en los 19.546 puntos tras el ataque de EEUU A Cuba",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-sube-01-apertura-situa-19546-puntos-ataque-eeuu-cuba-20261228091225.html"
+ },
+ {
+  "id": "nd282ff3624",
+  "fecha": "2026-12-28",
+  "titular": "El camino hacia la empresa autónoma desde una perspectiva empresarial",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/extras/2026-12-28/el-camino-hacia-la-empresa-autonoma-desde-una-perspectiva-empresarial.html"
+ },
+ {
   "id": "nf21347ad4f",
   "fecha": "2026-12-28",
   "titular": "Ferrovial agita Wall Street al relevar a Goldman Sachs por BofA como bróker",
@@ -234,24 +306,6 @@
   "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-anota-subida-035-sesion-consolida-encima-19500-puntos-20261224143058.html"
  },
  {
-  "id": "n51b93e29ff",
-  "fecha": "2026-12-24",
-  "titular": "Balance monetario 2026: entre la euforia tecnológica y la cautela de los bancos centrales",
-  "por_que": "",
-  "afecta": "Infraestructura de IA, Deuda pública y Liquidez",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/opinion/2026-12-24/balance-monetario-2026-entre-la-euforia-tecnologica-y-la-cautela-de-los-bancos-centrales.html"
- },
- {
-  "id": "n5f70925b96",
-  "fecha": "2026-12-24",
-  "titular": "Un año económico resumido en portadas",
-  "por_que": "",
-  "afecta": "Deuda pública",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/aniversario/48-a/2026-12-24/un-ano-economico-resumido-en-portadas.html"
- },
- {
   "id": "n658041991d",
   "fecha": "2026-12-24",
   "titular": "Sam Altman, CEO de OpenAI, pide a Washington crear una agencia que vele por la seguridad de la IA",
@@ -288,15 +342,6 @@
   "url": "https://www.expansion.com/mercados/2026/12/24/son-valores-espanoles-bolsa-baten-multinacionales-ibex.html"
  },
  {
-  "id": "nec3a6cfab5",
-  "fecha": "2026-12-24",
-  "titular": "El PP afronta la liquidación de Sareb, su propia creación, asumiendo 27.800 millones de deuda pública",
-  "por_que": "",
-  "afecta": "Deuda pública",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/companias/2026-12-24/el-pp-afronta-la-liquidacion-de-la-sareb-su-propia-creacion-asumiendo-27800-millones-de-deuda-publica.html"
- },
- {
   "id": "n09a83de493",
   "fecha": "2026-12-23",
   "titular": "Trump analiza si firmará los controles a la exportación de chips avalados por el Congreso",
@@ -322,15 +367,6 @@
   "afecta": "Infraestructura de IA y Emergentes",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/mercados/2026/12/23/regulacion-eeuu-amenaza-bolsa-chips-europeos.html"
- },
- {
-  "id": "n5c3fcfeca2",
-  "fecha": "2026-12-23",
-  "titular": "Los robots estadounidenses superarán a los chinos en 2027",
-  "por_que": "",
-  "afecta": "Emergentes",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/opinion/2026-12-23/los-robots-estadounidenses-superaran-a-los-chinos-en-2027.html"
  },
  {
   "id": "n284a0c9eb1",
