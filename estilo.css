@@ -163,6 +163,15 @@
 .p27-cab{display:grid;gap:var(--cds-gap-sm) var(--cds-gap-xl);align-items:start}
 .p27-cab .p27-idioma{grid-column:1/-1;margin:0}
 .p27-idioma #restablecer{margin-right:auto}
+/* Tema: solo iconos; el nombre (aria-label) sale al pasar el cursor o al llegar con el teclado. */
+.p27-temas{flex-wrap:nowrap}
+.p27-temas .p27-segb{position:relative;display:grid;place-items:center;width:32px;height:32px;padding:0}
+.p27-temas svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p27-temas .p27-medio{fill:currentColor;stroke:none}
+.p27-temas .p27-segb[aria-pressed="true"]{color:var(--color-bg);background:var(--color-fg)}
+.p27-temas .p27-segb::after{content:attr(aria-label);position:absolute;top:calc(100% + 6px);right:0;z-index:4;width:max-content;max-width:240px;padding:4px 8px;border:1px solid var(--cds-border);border-radius:var(--cds-radius);background:var(--cds-surface-popover);color:var(--color-fg);font-weight:400;box-shadow:var(--cds-shadow-popover);pointer-events:none;display:none}
+.p27-temas .p27-segb:focus-visible::after{display:block}
+@media (hover:hover){.p27-temas .p27-segb:hover::after{display:block}}
 .p27-h3{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
 .p27-hero{display:flex;flex-direction:column;gap:2px}
 .p27-hero-k{color:var(--color-fg-muted)}
