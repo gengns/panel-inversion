@@ -1206,6 +1206,7 @@ const corFecha = (t) => (t.length > 4 ? mesTxt(mesN(t)) : t);
 const corFlojo = (p) => Math.abs(p.r) < Math.max(0.2, 2 / Math.sqrt(p.n));
 dash.draw('cor-vista', (el) => { el.querySelectorAll('[data-vista]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vista === state.cor.vista ? 'true' : 'false')); });
 dash.draw('cor-nota', (el) => { el.textContent = T('cor.nota.' + state.cor.vista); });
+dash.draw('cor-desde', (el) => { el.hidden = state.cor.vista !== 'anual'; });
 dash.draw('cor-tabla', (el) => {
   const ids = corDatos().activos, cab = pon('tr'), thead = pon('thead'), cuerpo = pon('tbody');
   cab.append(pon('td'), ...ids.slice(0, -1).map((id) => { const th = pon('th', '', corTexto('nom', id)); th.scope = 'col'; return th; })); thead.append(cab);
@@ -1215,7 +1216,8 @@ dash.draw('cor-tabla', (el) => {
       const td = pon('td'); tr.append(td); if (j > i) return;
       const p = corPar(a, b), bt = pon('button', 'p27-cor', F2(p.r)); bt.type = 'button'; bt.dataset.a = a; bt.dataset.b = b;
       bt.style.setProperty('--cor', 'var(--cor-' + (p.r < 0 ? 'neg' : 'pos') + ')'); bt.style.setProperty('--fuerza', Math.round(Math.abs(p.r) * 100) + '%');
-      bt.setAttribute('aria-label', T('cor.casilla', {a: corTexto('nom', a), b: corTexto('nom', b), r: F2(p.r)}));
+      if (state.cor.vista === 'anual') bt.append(pon('small', '', p.desde)); // el primer año del par
+      bt.setAttribute('aria-label', T('cor.casilla', {a: corTexto('nom', a), b: corTexto('nom', b), r: F2(p.r)}) + '. ' + T('cor.periodo', {desde: corFecha(p.desde), hasta: corFecha(p.movil_hasta)}));
       bt.setAttribute('aria-pressed', a === state.cor.a && b === state.cor.b ? 'true' : 'false'); td.append(bt);
     });
     cuerpo.append(tr);
@@ -1281,7 +1283,7 @@ dash.draw('cor-fuentes', (el) => {
   const c = dash.data('correlaciones').data; el.replaceChildren();
   conEnlaces(el, T('cor.fuentes', {fecha: F.date(c.fecha)}) + c.fuentes.map((f, i) => (i ? ', ' : ' ') + '{' + (i + 1) + '}').join('') + '.', c.fuentes.map((f) => enlaceA(f.url, f.fuente)));
 });
-const COR = ['cor-vista', 'cor-nota', 'cor-tabla', 'cor-detalle'];
+const COR = ['cor-vista', 'cor-nota', 'cor-desde', 'cor-tabla', 'cor-detalle'];
 const GRAF = ['graf-series', 'graf-anos', 'graf-ajustes', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf', 'graf-leyenda', 'graf-episodios', 'abanico', ...COR];
 
 dash.draw('heat', (body) => {

@@ -288,16 +288,16 @@ function pares(cambios, ventana, paso, fecha) {
 const deMes = (f) => { const s = new Map(); for (let m = mes(DESDE, 1); m <= fin; m++) s.set(m, f(m)); return s; };
 const rendimiento = (s) => (m) => s.get(m) / s.get(m - 1) - 1;
 const mensuales = [['tipos', deMes((m) => bono5.get(m) - bono5.get(m - 1))], ...['liquidez', 'bonos', 'oro', 'plata', 'cobre', 'global', 'europa', 'emergentes'].map((id) => [id, deMes(rendimiento(serieDe(id)))])];
-// La bolsa entra solo en los años comprobados; en los demás usa la media del año o no se sabe, y no se pueden comparar.
-const CIERRES = Object.fromEntries(Object.entries(REVISADO).map(([iso, r]) => [iso, r.bolsa.comprobado])), ANUAL_DESDE = 1973;
+// La bolsa y la deuda entran solo en los años comprobados: en los demás el dato no es de cierre, no recoge los cambios de precio o no se sabe.
+const comprobado = (iso, campo) => REVISADO[iso]?.[campo]?.comprobado, ANUAL_DESDE = 1973;
 const deAno = (f, a0, a1) => { const s = new Map(); for (let a = Math.max(ANUAL_DESDE, a0); a <= a1; a++) s.set(a, f(a)); return s; };
 const finJst = 2020;
 const deDiciembre = (s) => deAno((a) => s.get(mes(a, 12)) / s.get(mes(a - 1, 12)) - 1, 0, finJst);
 const anuales = [
   ['tipos', deAno((a) => bono5.get(mes(a, 12)) - bono5.get(mes(a - 1, 12)), 0, finJst)],
   ...['bonos', 'oro', 'cobre'].map((id) => [id, deDiciembre(serieDe(id))]),
-  ...['bolsa', 'deuda'].flatMap((campo) => salidaJst.paises.filter((p) => campo === 'deuda' || CIERRES[p.pais]).map((p) => {
-    const {desde, valores} = p[campo], [a0, a1] = campo === 'bolsa' ? CIERRES[p.pais] : [0, finJst];
+  ...['bolsa', 'deuda'].flatMap((campo) => salidaJst.paises.filter((p) => comprobado(p.pais, campo)).map((p) => {
+    const {desde, valores} = p[campo], [a0, a1] = comprobado(p.pais, campo);
     return [campo + '_' + p.pais, deAno((a) => valores[a - desde] / valores[a - desde - 1] - 1, a0, Math.min(a1, desde + valores.length - 1))];
   })),
 ];

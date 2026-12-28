@@ -178,10 +178,10 @@ Debajo del gráfico, apagado por defecto. Con el tramo de años elegido y el pla
 La tabla de la misma pestaña dice qué activos se han movido a la vez y cuáles al revés, de −1 a 1. Solo se guardan los resultados: ninguna serie. Una correlación pasada no garantiza nada y no implica causa.
 
 - **Mes a mes, desde 1991:** los ocho activos con histórico y los tipos (cuánto sube o baja el de la deuda alemana a 5 años). La línea pequeña resume los 5 años anteriores a cada punto.
-- **Por países, año a año, de 1973 a 2020:** bolsa y deuda de JST con los tipos, el oro, los metales y la deuda alemana. La línea resume 15 años, porque 5 serían solo 5 datos. Solo entran años con precios de cierre comprobados (`comprobado` en `REVISADO`, en el script): EE. UU. hasta 2015, España desde 1993 y Alemania.
+- **Por países, año a año, de 1973 a 2020:** bolsa y deuda de JST con los tipos, el oro, los metales y la deuda alemana. La línea resume 15 años, porque 5 serían solo 5 datos. Solo entran los años comprobados (`comprobado` en `REVISADO`, en el script): la bolsa de EE. UU. hasta 2015, la de España desde 1993 y la deuda española desde 1991. La casilla lleva el primer año de cada par, y la página explica por qué.
 - Los metales son medias del mes y el resto, datos de fin de mes: su relación con lo demás sale más floja de lo que es (con la bolsa mundial, 0,26 mes a mes y 0,40 por trimestres).
 - La página dice «apenas ha habido relación» por debajo de 0,2, o de un límite mayor si hay pocos datos.
-- Si añades un país de JST, su bolsa no entra en la tabla hasta que compruebes qué años usan cierres y lo apuntes en `REVISADO`.
+- Si añades un país de JST, su bolsa y su deuda no entran en la tabla hasta que compruebes qué años usan cierres y lo apuntes en `REVISADO`; actualiza también los textos `cor.desde.*`.
 
 ### Actualizarlo, una vez al año
 
