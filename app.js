@@ -36,9 +36,12 @@ const pick = (rows, expr) => {
   const col = expr.slice(0, i), val = decodeURIComponent(expr.slice(i + 1));
   return rows.find((r) => String(r[col]) === val) || null;
 };
-const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, cartera: null, tocado: false};
+const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
+const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
+// Verde y ▲ si queda por encima de lo puesto; rojo y ▼ si queda por debajo.
+const frente = (v, base, texto) => pon('span', v >= base ? 'p27-ok' : 'p27-bad', (v >= base ? '▲ ' : '▼ ') + texto);
 
 dash.calc('potencial', {
   inputs: ['mercado'],
@@ -191,6 +194,9 @@ function barras(el, items, o) {
       tip.style.left = x + 'px'; tip.style.top = y + 'px';
     });
     row.addEventListener('pointerleave', () => { tip.hidden = true; });
+    row.tabIndex = 0; row.setAttribute('role', 'img'); row.setAttribute('aria-label', lines.join('. '));
+    row.addEventListener('focus', () => { row.dispatchEvent(new Event('pointerenter')); tip.style.left = '0'; tip.style.top = row.offsetTop + row.offsetHeight + 4 + 'px'; });
+    row.addEventListener('blur', () => { tip.hidden = true; });
     el.append(row);
   });
   el.append(tip);
@@ -257,10 +263,16 @@ dash.draw('c-pob', (el) => {
 
 
 
+const PESTANAS = ['cartera', 'plazo', 'hoy', 'fondo'];
 const GRUPOS = ['seguro', 'bolsa', 'apuestas', 'propio'];
 // El catálogo sale de data/activos.json; los activos propios, del navegador de cada persona.
 const catalogo = () => dash.data('activos').data.concat(guardadas('propios').map((p) => ({id: p.id, grupo: 'propio', nombre: p.nombre, que_es: T('propio.que_es', {bien: F.pct(p.bien), normal: F.pct(p.normal), mal: F.pct(p.mal)})})));
 const activo = (id) => catalogo().find((a) => a.id === id);
+// Cada activo, un tono del color de su grupo y un trazo propio, según su puesto dentro del grupo en el catálogo.
+const TONOS = [[100, 'panel'], [66, 'fg'], [70, 'panel'], [38, 'fg'], [52, 'panel']];
+const TRAZOS = [null, '7 4', '2 3', '12 3 2 3', '4 2'];
+const puesto = (a) => catalogo().filter((x) => x.grupo === a.grupo).findIndex((x) => x.id === a.id);
+const colorActivo = (a) => { const [p, con] = TONOS[puesto(a) % TONOS.length]; return 'color-mix(in srgb, var(--grupo-' + a.grupo + ') ' + p + '%, var(--color-' + con + '))'; };
 const nomActivo = (a) => a.nombre + (a.grupo === 'propio' ? ' (' + T('propio.marca') + ')' : '');
 const PERFILES = ['defensivo', 'equilibrado', 'crecimiento'];
 const ESCS = ['ia_sigue', 'aterrizaje', 'manada', 'estanflacion', 'pinchazo'];
@@ -320,9 +332,9 @@ function lineas(el, series, o) {
   const leg = document.createElement('div'); leg.className = 'p27-leg2';
   series.forEach((s) => {
     const sp = document.createElement('span'); if (s.on) sp.className = 'p27-on';
-    const i = document.createElement('i'); i.style.borderTopColor = s.color; if (s.dash) i.style.borderTopStyle = 'dashed';
+    d3.select(sp).append('svg').attr('width', 26).attr('height', 8).attr('aria-hidden', 'true').append('line').attr('x2', 26).attr('y1', 4).attr('y2', 4).style('stroke', s.color).style('stroke-width', 3).style('stroke-dasharray', s.dash || null);
     const ult = s.values[s.values.length - 1];
-    sp.append(i, document.createTextNode(s.name + ': ' + o.fmt(ult.y)));
+    sp.append(document.createTextNode(s.name + ': ' + o.fmt(ult.y)));
     leg.append(sp);
   });
   el.append(leg);
@@ -350,16 +362,19 @@ function lineas(el, series, o) {
   if (o.base != null) g.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(o.base)).attr('y2', y(o.base)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '5 4');
   const line = d3.line().x((d) => x(d.x)).y((d) => y(d.y));
   series.slice().sort((a, b) => (a.on ? 1 : 0) - (b.on ? 1 : 0)).forEach((s) => {
-    g.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.on ? 3.5 : 2).style('stroke-dasharray', s.dash ? '6 4' : null).style('opacity', s.on || !o.resalta ? 1 : 0.75);
+    g.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.on ? 3.5 : 2).style('stroke-dasharray', s.dash || null).style('opacity', s.on || !o.resalta ? 1 : 0.75);
     s.values.forEach((v) => { g.append('circle').attr('cx', x(v.x)).attr('cy', y(v.y)).attr('r', s.on ? 3.5 : 2.5).style('fill', s.color); });
   });
   const regla = g.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
   const tip = document.createElement('div'); tip.className = 'p27-tip'; tip.hidden = true; el.append(tip);
   const mueve = (e) => {
+    const px = e.clientX - svg.node().getBoundingClientRect().left;
+    muestra(d3.leastIndex(xs, (v) => Math.abs(x(v) - px)), px);
+  };
+  let k = 0;
+  const muestra = (nuevo, px) => {
+    k = nuevo;
     const r = svg.node().getBoundingClientRect();
-    const px = e.clientX - r.left;
-    let k = 0, best = Infinity;
-    xs.forEach((v, i) => { const dd = Math.abs(x(v) - px); if (dd < best) { best = dd; k = i; } });
     regla.attr('x1', x(xs[k])).attr('x2', x(xs[k])).style('display', null);
     tip.replaceChildren();
     const hd = document.createElement('div'); hd.className = 'p27-tip-h'; hd.textContent = o.titulo ? o.titulo(xs[k]) : xs[k]; tip.append(hd);
@@ -367,11 +382,17 @@ function lineas(el, series, o) {
     tip.hidden = false;
     const er = el.getBoundingClientRect();
     tip.style.left = '0'; // para medirlo sin que lo estreche el borde derecho
-    let tx = e.clientX - er.left + 14; const tw = tip.offsetWidth;
-    if (tx + tw > er.width) tx = Math.max(0, e.clientX - er.left - tw - 14);
+    const cx = r.left - er.left + px; let tx = cx + 14; const tw = tip.offsetWidth;
+    if (tx + tw > er.width) tx = Math.max(0, cx - tw - 14);
     tip.style.left = tx + 'px'; tip.style.top = (r.top - er.top + mt) + 'px';
   };
-  svg.on('pointermove', mueve).on('pointerdown', mueve).on('pointerleave', () => { tip.hidden = true; regla.style('display', 'none'); });
+  const calla = () => { tip.hidden = true; regla.style('display', 'none'); };
+  svg.on('pointermove', mueve).on('pointerdown', mueve).on('pointerleave', calla);
+  // Con el teclado: flechas para pasar de un año a otro.
+  svg.attr('tabindex', 0).on('focus', () => muestra(k, x(xs[k]))).on('blur', calla).on('keydown', (e) => {
+    const paso = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!paso) return;
+    e.preventDefault(); const n = Math.max(0, Math.min(xs.length - 1, k + paso)); muestra(n, x(xs[n]));
+  });
 }
 
 
@@ -417,9 +438,9 @@ function quitaActivo(id) {
 function tope(si) { state.tope = si; dash.draw('tope'); }
 dash.draw('tope', (el) => { el.textContent = state.tope ? T('reparto.tope') : ''; });
 // Cambia el reparto entero (plantilla o cartera guardada): solo activos que existen y con peso, a 100 y sin candados.
-function ponReparto(pesos) {
+function ponReparto(pesos, conCeros) {
   const ids = Object.keys(pesos).filter((b) => activo(b));
-  const conPeso = ids.filter((b) => +pesos[b] > 0), van = conPeso.length ? conPeso : ids;
+  const conPeso = ids.filter((b) => +pesos[b] > 0), van = conPeso.length && !conCeros ? conPeso : ids;
   if (!van.length) return false;
   state.pesos = proporcion(van, Object.fromEntries(van.map((b) => [b, Math.max(0, +pesos[b] || 0)])), 100);
   state.candados.clear(); partida = null; tope(false);
@@ -448,11 +469,13 @@ dash.draw('activos', (el) => {
     const s = document.createElement('summary'), n = document.createElement('span'), o = document.createElement('output');
     n.className = 'p27-punto'; n.textContent = T('grupo.' + g); o.dataset.draw = 'peso-grupo'; o.dataset.g = g;
     s.append(n, ' ', o);
-    d.append(s, ...suyos.map((a) => {
+    const filas = pon('div', 'p27-filas');
+    filas.append(...suyos.map((a) => {
       const f = desdeMolde('molde-fila', a);
-      ponNombre(f.querySelector('.p27-blk-n'), a); f.querySelector('output').dataset.b = a.id;
+      ponNombre(f.querySelector('.p27-blk-n'), a); f.style.setProperty('--activo', colorActivo(a)); f.querySelector('output').dataset.b = a.id;
       return f;
     }));
+    d.append(s, filas);
     return d;
   }));
   sincroniza(); dash.draw('peso'); dash.draw('peso-grupo');
@@ -507,12 +530,54 @@ dash.draw('peso', (el) => {
   el.textContent = F.pct0(w) + ' · ' + F.eur(t ? (state.importe * w) / t : 0);
 });
 dash.draw('peso-grupo', (el) => { el.textContent = F.pct0(d3.sum(catalogo().filter((a) => a.grupo === el.dataset.g), (a) => state.pesos[a.id] || 0)); });
-dash.draw('res-titular', (el) => {
-  const c = caminos();
-  el.classList.toggle('dash-skeleton', c === null);
-  if (!c || !c.length) { el.textContent = c ? T('resultado.vacio') : '—'; return; }
-  const fin = c.map((x) => x.valores[x.valores.length - 1].y);
-  el.textContent = T('resultado.titular', {plazo: anosTxt(state.plazo), importe: F.eur(state.importe), min: F.eur(d3.min(fin)), max: F.eur(d3.max(fin))});
+const extremos = () => {
+  const c = caminos(); if (!c || !c.length) return null;
+  return d3.extent(c, (x) => x.valores[x.valores.length - 1].y);
+};
+dash.draw('res-hero', (el) => {
+  const m = extremos(); if (!m) { el.textContent = T('resultado.vacio'); return; }
+  const v = pon('span', 'p27-hero-v');
+  v.append(frente(m[0], state.importe, F.eur(m[0])), pon('small', '', T('hero.y')), frente(m[1], state.importe, F.eur(m[1])));
+  const k = pon('span', 'p27-hero-k', T('hero.cartera', {plazo: anosTxt(state.plazo), importe: F.eur(state.importe)}));
+  el.replaceChildren(k, v, pon('span', 'p27-k', T('hero.escenario')));
+});
+dash.draw('mini-rango', (el) => {
+  const m = extremos(); if (!m) { el.textContent = '—'; return; }
+  el.replaceChildren(frente(m[0], state.importe, F.eur(m[0])), ' ' + T('hero.y') + ' ', frente(m[1], state.importe, F.eur(m[1])));
+});
+// Anillo del reparto: un arco por activo, que pasa de los pesos anteriores a los nuevos.
+dash.draw('anillo', (el) => {
+  const lista = porGrupo(catalogo().filter((a) => a.id in state.pesos)).flatMap((x) => x.lista);
+  const antes = el._pesos || {}, despues = {...state.pesos}, nombres = new Map(lista.map((a) => [a.id, a]));
+  if (!el.querySelector('svg')) {
+    const s = d3.select(el).append('svg').attr('viewBox', '-50 -50 100 100').attr('role', 'img').attr('width', '100%');
+    s.append('g'); s.append('text').attr('class', 'p27-anillo-n').attr('y', 4); s.append('text').attr('class', 'p27-anillo-t').attr('y', 18);
+  }
+  const svg = d3.select(el).select('svg').attr('aria-label', T('anillo.aria', {lista: lista.map((a) => nomActivo(a) + ' ' + F.pct0(despues[a.id])).join(', ')}));
+  svg.select('.p27-anillo-n').text(lista.length); svg.select('.p27-anillo-t').text(T(lista.length === 1 ? 'anillo.uno' : 'anillo.varios'));
+  const arco = d3.arc().innerRadius(33).outerRadius(49);
+  const pinta = (p) => {
+    el._pesos = Object.fromEntries(lista.map((a) => [a.id, (antes[a.id] || 0) + (despues[a.id] - (antes[a.id] || 0)) * p]));
+    const s = d3.sum(Object.values(el._pesos)) || 1; let ang = 0;
+    const datos = lista.map((a) => { const ini = ang; ang += (el._pesos[a.id] / s) * 2 * Math.PI; return {id: a.id, startAngle: ini, endAngle: ang}; });
+    svg.select('g').selectAll('path').data(datos, (d) => d.id).join((e) => { const c = e.append('path'); c.append('title'); return c; })
+      .style('fill', (d) => colorActivo(nombres.get(d.id))).style('display', (d) => (d.endAngle - d.startAngle < 1e-4 ? 'none' : null)).attr('d', arco);
+  };
+  const turno = el._turno = (el._turno || 0) + 1;
+  if (!ANIMA || JSON.stringify(antes) === JSON.stringify(despues)) pinta(1);
+  else {
+    const t0 = performance.now(); pinta(0);
+    const paso = (t) => { if (el._turno !== turno) return; const p = Math.min(1, Math.max(0, (t - t0) / 350)); pinta(d3.easeCubicOut(p)); if (p < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+  svg.selectAll('path').select('title').text((d) => nomActivo(nombres.get(d.id)) + ': ' + F.pct0(despues[d.id]));
+});
+dash.draw('anillo-grupos', (el) => {
+  el.replaceChildren(...porGrupo(catalogo().filter((a) => a.id in state.pesos)).map(({g, lista}) => {
+    const d = pon('div'); d.dataset.g = g;
+    d.append(pon('span', 'p27-punto', T('grupo.' + g)), pon('b', '', F.pct0(d3.sum(lista, (a) => state.pesos[a.id]))));
+    return d;
+  }));
 });
 dash.draw('res-peor', (el) => {
   const c = caminos();
@@ -547,47 +612,43 @@ dash.draw('res-barras', {
       f.bar.style.width = (v / max) * 100 + '%';
       f.bar.style.background = v >= state.importe ? 'var(--color-ok)' : 'var(--color-bad)';
       f.ref.style.left = (state.importe / max) * 100 + '%';
-      f.v1.textContent = F.eur(v); f.v2.textContent = F.spct((v / state.importe - 1) * 100);
+      f.v1.textContent = F.eur(v); f.v2.replaceChildren(frente(v, state.importe, F.spct((v / state.importe - 1) * 100)));
     });
   },
 });
 dash.draw('res-linea', (el) => {
   const c = caminos();
   if (!c || !c.length) { el.textContent = '—'; return; }
-  lineas(el, c.map((x, i) => ({name: x.nombre, color: C(i), dash: i >= dash.colors.length, values: x.valores})),
+  lineas(el, c.map((x, i) => ({name: x.nombre, color: C(i), values: x.valores})),
     {fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}), aria: T('resultado.linea.aria', {plazo: anosTxt(state.plazo)})});
 });
 
+// Peor y mejor resultado de 100 € en cada activo al plazo elegido.
+function rangos() {
+  const rows = dash.data('indices').data.filter((r) => r.anos === state.plazo);
+  return catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {a: a, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs}; });
+}
+dash.draw('hero-plazo', (el) => {
+  const m = d3.greatest(rangos(), (r) => r.max - r.min); if (!m) { el.textContent = '—'; return; }
+  el.replaceChildren(pon('span', 'p27-hero-k', T('hero.plazo')), pon('span', 'p27-hero-v', nomActivo(m.a)), pon('span', '', T('hero.plazo.rango', {plazo: anosTxt(state.plazo), min: F.eur(m.min), max: F.eur(m.max)})));
+});
 dash.draw('c-rango', (el) => {
-  const d = listo(el, ['indices']); if (!d) return;
-  const rows = (Array.isArray(d[0]) ? d[0] : []).filter((r) => r.anos === state.plazo);
-  if (!rows.length) { el.textContent = '—'; return; }
-  const items = catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {nombre: nomActivo(a), min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs}; }).sort((a, c) => c.min - a.min);
+  const items = rangos().sort((x, y) => y.min - x.min);
   const tope = Math.max(110, d3.max(items, (i) => i.max)) * 1.03;
-  el.replaceChildren(); el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {plazo: anosTxt(state.plazo)}));
-  const tip = document.createElement('div'); tip.className = 'p27-tip'; tip.hidden = true;
-  items.forEach((it) => {
-    const row = document.createElement('div'); row.className = 'p27-row';
-    const lab = document.createElement('div'); lab.className = 'p27-lab'; lab.textContent = it.nombre;
-    const track = document.createElement('div'); track.className = 'p27-track p27-track1';
-    const bar = document.createElement('div'); bar.className = 'p27-bar p27-span';
-    bar.style.left = (it.min / tope) * 100 + '%'; bar.style.width = Math.max(0.8, ((it.max - it.min) / tope) * 100) + '%';
-    bar.style.background = it.min >= 100 ? 'var(--color-ok)' : it.max < 100 ? 'var(--color-bad)' : C(0);
-    const ref = document.createElement('div'); ref.className = 'p27-ref'; ref.style.left = (100 / tope) * 100 + '%';
-    track.append(bar, ref);
-    const val = document.createElement('div'); val.className = 'p27-val'; const v = document.createElement('div'); v.textContent = T('rango.valores', {min: F.eur(it.min), max: F.eur(it.max)}); val.append(v);
-    row.append(lab, track, val);
-    row.addEventListener('pointerenter', () => {
-      tip.replaceChildren();
-      const h = document.createElement('div'); h.className = 'p27-tip-h'; h.textContent = it.nombre; tip.append(h);
-      it.rs.slice().sort((a, c) => c.indice - a.indice).forEach((r) => { const p = document.createElement('div'); p.textContent = nomEsc(r.escenario_id) + ': ' + F.eur(r.indice); tip.append(p); });
-      tip.hidden = false;
-    });
-    row.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); let x = e.clientX - r.left + 12; const tw = tip.offsetWidth; if (x + tw > r.width) x = Math.max(0, r.width - tw); tip.style.left = x + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; });
-    row.addEventListener('pointerleave', () => { tip.hidden = true; });
-    el.append(row);
-  });
-  el.append(tip);
+  el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {plazo: anosTxt(state.plazo)}));
+  // Se reutiliza cada ficha para que siga abierta al mover el plazo.
+  const fichas = new Map(Array.from(el.querySelectorAll('.p27-ficha'), (d) => [d.dataset.b, d]));
+  el.replaceChildren(...items.map((it) => {
+    const d = fichas.get(it.a.id) || pon('details', 'p27-ficha'); d.dataset.b = it.a.id; d.dataset.g = it.a.grupo;
+    const s = pon('summary'), track = pon('div', 'p27-track p27-track1'), v = pon('div', 'p27-ficha-v');
+    const tramo = (a, b, color) => { if (b <= a) return; const t = pon('div', 'p27-bar p27-span'); t.style.left = (a / tope) * 100 + '%'; t.style.width = ((b - a) / tope) * 100 + '%'; t.style.background = color; track.append(t); };
+    tramo(it.min, Math.min(100, it.max), 'var(--color-bad)'); tramo(Math.max(100, it.min), it.max, 'var(--color-ok)');
+    const ref = pon('div', 'p27-ref'); ref.style.left = (100 / tope) * 100 + '%'; track.append(ref);
+    v.append(frente(it.min, 100, T('rango.peor', {v: F.eur(it.min)})), frente(it.max, 100, T('rango.mejor', {v: F.eur(it.max)})));
+    s.append(pon('span', 'p27-ficha-n', nomActivo(it.a)), track, v);
+    d.replaceChildren(s, ...it.rs.slice().sort((x, y) => y.indice - x.indice).map((r) => { const f = pon('div', 'p27-ficha-d'); f.append(pon('span', '', nomEsc(r.escenario_id)), frente(r.indice, 100, F.eur(r.indice))); return f; }));
+    return d;
+  }));
 });
 
 dash.draw('heat', (body) => {
@@ -604,10 +665,11 @@ dash.draw('heat', (body) => {
       const ini = g.data.find((x) => x.perfil === p && x.escenario_id === e && x.anos === 0);
       if (r && ini) {
         const k = r.valor / ini.valor;
-        const b = document.createElement('span'); b.textContent = F.eur(state.importe * k); b.className = k >= 1 ? 'p27-ok' : 'p27-bad';
-        const sm = document.createElement('small'); sm.textContent = F.spct((k - 1) * 100);
-        td.append(b, sm); td.style.cursor = 'pointer';
-        td.addEventListener('click', () => { plantilla(p); abre('cartera'); });
+        const b = pon('button', 'p27-celda'); b.type = 'button';
+        b.setAttribute('aria-label', T('heat.cargar', {plantilla: T('perfil.' + p), valor: F.eur(state.importe * k), escenario: nomEsc(e)}));
+        b.append(frente(k, 1, F.eur(state.importe * k)), pon('small', '', F.spct((k - 1) * 100)));
+        td.append(b);
+        b.addEventListener('click', () => { plantilla(p); abre('cartera'); document.getElementById('tab-cartera').focus(); });
       } else td.textContent = '—';
       tr.append(td);
     });
@@ -619,25 +681,25 @@ dash.draw('c-bloques', (el) => {
   const d = listo(el, ['indices']); if (!d) return;
   const rows = Array.isArray(d[0]) ? d[0].filter((r) => r.escenario_id === state.esc && r.anos <= state.plazo) : [];
   if (!rows.length) { el.textContent = '—'; return; }
-  const series = catalogo().map((a, i) => ({name: nomActivo(a), color: C(i), dash: i >= dash.colors.length, values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: r.indice}))}));
+  const series = catalogo().map((a) => ({name: nomActivo(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: r.indice}))}));
   lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
 });
 
 dash.draw('mercados', (el) => {
   const d = listo(el, ['mercado']); if (!d) return;
-  const pieza = (tag, clase, texto) => { const e = document.createElement(tag); e.className = clase; e.textContent = texto; return e; };
   el.replaceChildren(...d[0].map((r) => {
-    const card = pieza('div', 'p27-card', '');
-    const valor = pieza('span', 'p27-v', cifra(r));
-    if (r.unidad !== '%') valor.append(' ', pieza('small', 'p27-k', r.unidad));
-    const enlace = pieza(/^https:\/\//.test(r.url) ? 'a' : 'span', '', r.fuente);
+    const card = pon('div', 'p27-card', '');
+    const valor = pon('span', 'p27-v', cifra(r));
+    if (r.unidad !== '%') valor.append(' ', pon('small', 'p27-k', r.unidad));
+    const enlace = pon(/^https:\/\//.test(r.url) ? 'a' : 'span', '', r.fuente);
     if (enlace.tagName === 'A') { enlace.href = r.url; enlace.target = '_blank'; enlace.rel = 'noopener noreferrer'; }
-    const fuente = pieza('span', 'p27-k', '');
+    const fuente = pon('span', 'p27-k', '');
     fuente.append(...T('mercado.fuente', {fecha: F.date(r.fecha)}).split('{1}').flatMap((t, i) => (i ? [enlace, t] : [t])));
-    const chips = pieza('span', 'p27-chips', '');
-    chips.append(pieza('span', 'p27-chip', T('modo.' + r.modo)));
-    if (r.modo === 'manual' && (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > DIAS_ANTIGUO) chips.append(pieza('span', 'p27-chip p27-mid', T('mercado.antiguo')));
-    card.append(pieza('span', 'p27-k', r.indicador), valor, fuente, pieza('span', 'p27-k', r.nota), chips);
+    const chips = pon('span', 'p27-chips', '');
+    chips.append(pon('span', 'p27-chip', T('modo.' + r.modo)));
+    if (r.modo === 'manual' && (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > DIAS_ANTIGUO) chips.append(pon('span', 'p27-chip p27-antiguo', T('mercado.antiguo')));
+    const mas = pon('details', 'p27-det'); mas.append(pon('summary', '', T('mercado.detalle')), pon('p', 'p27-k', r.nota));
+    card.append(pon('span', 'p27-k', r.indicador), valor, chips, fuente, mas);
     return card;
   }));
 });
@@ -677,7 +739,7 @@ dash.draw('carteras', (el) => {
       if (!ponReparto(Object.fromEntries(Object.keys(r).filter((k) => k.startsWith('w_')).map((k) => [k.slice(2), r[k]])))) return;
       state.plazo = Math.min(10, Math.max(1, +r.plazo || 5)); state.importe = +r.importe || state.importe; state.cartera = r.id;
       document.querySelectorAll('.p27-nombre').forEach((i) => { i.value = r.nombre || ''; });
-      document.querySelectorAll('#sim-importe').forEach((i) => { i.value = state.importe; });
+      ponImporte();
       sincroniza(); redibuja();
     });
     const x = document.createElement('button'); x.type = 'button'; x.className = 'p27-x'; x.textContent = '×'; x.setAttribute('aria-label', T('guardar.borrar', {nombre: r.nombre || ''}));
@@ -703,6 +765,7 @@ dash.draw('alarmas', (el) => {
   });
 });
 
+const FECHAS_VISIBLES = 4;
 const TIPOS = ['bancos', 'resultados', 'politica', 'fiscalidad'];
 const hoyISO = () => new Date().toISOString().slice(0, 10);
 
@@ -714,13 +777,15 @@ dash.draw('cal', (el) => {
   if (state.tipo === 'clave') rows = rows.filter((r) => r.clave === 'si');
   else if (state.tipo) rows = rows.filter((r) => r.tipo === state.tipo);
   if (!rows.length) { el.textContent = T('cal.vacio'); return; }
-  let mes = '';
-  rows.forEach((r) => {
+  // Las primeras fechas a la vista; el resto, plegado.
+  let mes = '', caja = el;
+  rows.forEach((r, i) => {
+    if (i === FECHAS_VISIBLES) { caja = pon('details', 'p27-more'); caja.append(pon('summary', '', T('cal.mas'))); el.append(caja); mes = ''; }
     const m = String(r.fecha).slice(0, 7);
     if (m !== mes) {
       mes = m;
       const hd = document.createElement('div'); hd.className = 'p27-mes';
-      hd.textContent = T('cal.mes', {mes: T('cal.meses').split(',')[+m.slice(5, 7) - 1], ano: m.slice(0, 4)}); el.append(hd);
+      hd.textContent = T('cal.mes', {mes: T('cal.meses').split(',')[+m.slice(5, 7) - 1], ano: m.slice(0, 4)}); caja.append(hd);
     }
     const ev = document.createElement('div'); ev.className = 'p27-ev';
     if (String(r.fecha) < hoy) ev.classList.add('p27-past');
@@ -730,7 +795,7 @@ dash.draw('cal', (el) => {
     const t = document.createElement('div'); t.className = 'p27-ev-t'; t.textContent = (r.clave === 'si' && state.tipo !== 'clave' ? '★ ' : '') + r.titulo;
     const p = document.createElement('div'); p.className = 'p27-ev-p';
     p.textContent = T('tipo.' + r.tipo) + (r.fiabilidad && r.fiabilidad !== 'confirmada' ? ' · ' + T('fiabilidad.' + r.fiabilidad) : '') + (r.porque ? ' · ' + r.porque : '');
-    box.append(t, p); ev.append(dot, f, box); el.append(ev);
+    box.append(t, p); ev.append(dot, f, box); caja.append(ev);
   });
 });
 
@@ -743,6 +808,12 @@ dash.draw('cal-prox', (el) => {
   el.textContent = r ? r.cuando + ': ' + r.titulo : T('cal.fin');
 });
 
+dash.draw('hero-expertos', (el) => {
+  const d = listo(el, ['expertos']); if (!d) return;
+  const v = pon('span', 'p27-hero-v p27-hero-t');
+  Object.keys(CHIP).reverse().forEach((p) => { const n = d[0].filter((r) => r.postura === p).length; if (n) v.append(pon('span', 'p27-chip ' + CHIP[p], T('hero.expertos.uno', {postura: T('postura.' + p), n: n}))); });
+  el.replaceChildren(pon('span', 'p27-hero-k', T('hero.expertos', {n: d[0].length})), v);
+});
 dash.draw('cadena', (el) => {
   const d = listo(el, ['cadena']); if (!d) return;
   el.replaceChildren();
@@ -803,8 +874,28 @@ function sincroniza() {
   document.querySelectorAll('.p27-esc').forEach((sel) => { sel.value = state.esc; });
 }
 function redibuja() {
-  ['activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'res-titular', 'res-barras', 'res-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras'].forEach((n) => dash.draw(n));
+  ['activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'res-barras', 'res-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras'].forEach((n) => dash.draw(n));
+  recuerda();
 }
+// Plazo, importe, pestaña y reparto en curso se recuerdan en este navegador.
+const CLAVE_SESION = 'panel-inversion:sesion';
+let _lista = false; // hasta recuperar lo guardado no se guarda nada
+function recuerda() {
+  if (!_lista) return;
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera})); } catch (e) { /* sin almacenamiento */ }
+}
+function recupera() {
+  let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
+  if (!s || typeof s !== 'object') return;
+  if (Number.isInteger(s.plazo) && s.plazo >= 1 && s.plazo <= MAX_ANOS) state.plazo = s.plazo;
+  if (Number.isFinite(s.importe) && s.importe > 0) state.importe = s.importe;
+  if (PESTANAS.includes(s.tab)) state.tab = s.tab;
+  if (s.pesos && typeof s.pesos === 'object' && ponReparto(s.pesos, true)) {
+    (Array.isArray(s.candados) ? s.candados : []).filter((b) => b in state.pesos).forEach((b) => state.candados.add(b));
+    if (guardadas('carteras').some((r) => r.id === s.cartera)) state.cartera = s.cartera;
+  }
+}
+const ponImporte = () => document.querySelectorAll('#sim-importe').forEach((i) => { i.value = state.importe; });
 function plantilla(nombre) {
   if (nombre === '@iguales') ponReparto(Object.fromEntries(Object.keys(state.pesos).map((b) => [b, 1])));
   else {
@@ -814,12 +905,22 @@ function plantilla(nombre) {
   state.cartera = null; sincroniza(); redibuja();
 }
 function abre(tab) {
+  state.tab = tab;
   document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
-  document.querySelectorAll('.p27-tab').forEach((b) => { b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); });
+  document.querySelectorAll('.p27-tab').forEach((b) => { b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
   try { dash.setLink(tab); } catch (e) { /* sin enlace */ }
   redibuja();
 }
-document.querySelectorAll('.p27-tab').forEach((b) => { b.addEventListener('click', () => abre(b.dataset.tab)); });
+document.querySelectorAll('.p27-tab').forEach((b, i, todas) => {
+  b.addEventListener('click', () => abre(b.dataset.tab));
+  b.addEventListener('keydown', (e) => {
+    const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: todas.length - 1}[e.key]; if (n == null) return;
+    e.preventDefault(); const t = todas[(n + todas.length) % todas.length]; abre(t.dataset.tab); t.focus();
+  });
+});
+document.getElementById('restablecer').addEventListener('click', () => {
+  state.plazo = 5; state.importe = 50000; ponImporte(); plantilla('equilibrado'); abre('cartera');
+});
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
   lista.addEventListener('input', (e) => { if (e.target.matches('.p27-rng')) mueveActivo(de(e), +e.target.value); });
@@ -829,7 +930,7 @@ document.querySelectorAll('.p27-blks').forEach((lista) => {
     if (btn.dataset.paso) mueveActivo(b, state.pesos[b] + +btn.dataset.paso);
     else if ('candado' in btn.dataset) {
       if (!state.candados.delete(b)) state.candados.add(b);
-      partida = null; tope(false); sincroniza();
+      partida = null; tope(false); sincroniza(); recuerda();
     } else if (quitaActivo(b)) document.getElementById('catalogo-abrir').focus({preventScroll: true});
   });
 });
@@ -896,5 +997,11 @@ window.addEventListener('afterprint', () => {
   _imp.ocultos.forEach((p) => { p.hidden = true; }); _imp.cerrados.forEach((d) => { d.open = false; }); _imp = null;
 });
 plantilla('equilibrado');
-const _hash = (typeof location !== 'undefined' ? location.hash : '').replace('#', '');
-if (['plazo', 'hoy', 'fondo'].indexOf(_hash) >= 0) abre(_hash);
+recupera(); _lista = true; ponImporte();
+const _hash = location.hash.slice(1); // el enlace manda sobre la pestaña recordada
+abre(PESTANAS.includes(_hash) ? _hash : state.tab);
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h)) abre(h); });
+// Un gráfico de líneas plegado no conoce su ancho: se dibuja otra vez al abrirlo.
+document.addEventListener('toggle', (e) => {
+  if (e.target.open && e.target.matches('.p27-more')) e.target.querySelectorAll('.p27-line').forEach((x) => dash.draw(x.dataset.draw));
+}, true);

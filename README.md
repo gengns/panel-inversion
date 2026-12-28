@@ -130,4 +130,4 @@ El País y Cinco Días rechazan las visitas automáticas (error 403), así que s
 
 Para deshacer un cambio: `git revert <commit>` y `git push`. El último commit puede ser de las noticias o los datos automáticos: míralo antes con `git log`.
 
-Las carteras, las alarmas y los activos propios que cada persona guarda se quedan en su navegador; no van al repositorio.
+Las carteras, las alarmas, los activos propios y el reparto en curso de cada persona se quedan en su navegador; no van al repositorio.

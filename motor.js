@@ -118,7 +118,11 @@
     var s = document.createElement('script'); s.src = 'app.js';
     s.onload = function () {
       dash.todo();
-      var r; window.addEventListener('resize', function () { clearTimeout(r); r = setTimeout(dash.todo, 150); });
+      var r, ancho = innerWidth;
+      window.addEventListener('resize', function () {
+        if (innerWidth === ancho) return; // en el móvil, la barra del navegador cambia solo el alto
+        ancho = innerWidth; clearTimeout(r); r = setTimeout(dash.todo, 150);
+      });
     };
     document.body.appendChild(s);
   }

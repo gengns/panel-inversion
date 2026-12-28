@@ -27,6 +27,9 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Los cinco escenarios están en `ESCS` (`app.js`), en la cabecera de la tabla `#t-heat`, en las claves `esc.*` de `i18n/` y en `data/supuestos.json`.
 - Las claves de `data/mercado.json` que usan las alarmas están en el desplegable `#al-ind`.
 - `scripts/mercado.mjs` actualiza cada día los datos con `modo: "auto"` en los dos idiomas y conserva el anterior si el nuevo no es fiable. Los de `modo: "manual"` se cambian a mano, con `fuente`, `url` y `fecha`.
+- Maquetación (al final de `estilo.css`): una columna en móvil, dos desde 700 px, tres desde 1100 y cuatro desde 1600 en `.p27-rejilla`; en «Mi cartera», el resultado queda fijo a la derecha desde 900 px.
+- El color siempre va con texto o icono: usa `frente` (`app.js`) para ▲ verde y ▼ rojo, `colorActivo` para cada activo y las marcas «Supuesto» y «Dato antiguo».
+- Plazo, importe, pestaña y reparto en curso se guardan en `panel-inversion:sesion` (`recuerda` y `recupera`).
 
 ## Forma de trabajar
 
@@ -39,4 +42,4 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 ## Antes de enseñar un cambio
 
 - `node --check app.js motor.js` y `node scripts/idiomas.mjs`
-- Abre la página en local y comprueba, en los dos idiomas, las cuatro pestañas, mover el plazo y guardar y borrar una cartera.
+- Abre la página en local y comprueba, en los dos idiomas, las cuatro pestañas, mover el plazo y guardar y borrar una cartera, a 380, 1366 y 1920 px.
