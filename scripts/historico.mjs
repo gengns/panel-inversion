@@ -1,11 +1,17 @@
-// Calcula lo peor, lo típico y lo mejor que ha pasado con 100 € en cada activo, a 1-10 años, y escribe data/historico.json.
+// Prepara los datos históricos de la página:
+// - data/historico.json: lo peor, lo típico y lo mejor que ha pasado con 100 € en cada activo, a 1-10 años.
+// - data/series.json: series mensuales para el gráfico, en euros y a base 100. Solo fuentes que permiten publicarlas.
+// - data/jst.json: bolsa y deuda por países, anuales. Aparte porque lleva su propia licencia, CC BY-NC-SA 4.0 (uso no comercial).
 // Uso, a mano y una vez al año (pasos en el README): node scripts/historico.mjs
-// Las series originales se leen en memoria y no se guardan: French no permite redistribuirlas y los metales tienen datos de terceros.
+// Las series de Kenneth French se leen en memoria y no se guardan nunca: no permite redistribuirlas.
 import {readFile, writeFile} from 'node:fs/promises';
 import {inflateRawSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 
-const SALIDA = fileURLToPath(new URL('../data/historico.json', import.meta.url));
+const ruta = (n) => fileURLToPath(new URL('../data/' + n + '.json', import.meta.url)), SALIDA = ruta('historico');
+// Países del gráfico. Para añadir otro de JST: su código aquí (GBR, FRA, ITA, JPN…) y su nombre en `pais.` de i18n/.
+const PAISES = ['USA', 'DEU', 'ESP'];
+const GRAFICO_DESDE = 1950;
 const DESDE = 1991; // base común a todos los activos
 const PLAZOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const MARCOS_POR_EURO = 1.95583; // tipo fijo oficial
@@ -84,20 +90,38 @@ async function french(archivo) {
   return s;
 }
 // Banco Mundial: precios mensuales en dólares. La dirección del archivo cambia cada año y se busca en su página.
+// Lee una hoja de un .xlsx: una lista de filas {columna: valor}.
+function hoja(zip, archivo, cadenas) {
+  return [...zip[archivo]().matchAll(/<row [\s\S]*?<\/row>/g)].map((fila) => {
+    const c = {};
+    for (const m of fila[0].matchAll(/<c r="([A-Z]+)\d+"([^>]*[^>\/])?>(?:(?!<\/c>)[\s\S])*?<v>([^<]*)<\/v>/g)) c[m[1]] = /t="s"/.test(m[2] || '') ? cadenas[+m[3]].trim() : m[3];
+    return c;
+  });
+}
+const textoPlano = (x) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+const cadenasDe = (zip) => [...zip['xl/sharedStrings.xml']().matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => textoPlano(m[1]));
+// JST (macrohistory.net): rentabilidad total anual de bolsa y deuda, en la moneda de cada país, y cambio con el dólar a fin de año.
+async function jst() {
+  const zip = abreZip(await baja('https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx'));
+  const [cab, ...filas] = hoja(zip, 'xl/worksheets/sheet1.xml', cadenasDe(zip)), col = Object.fromEntries(Object.entries(cab).map(([k, v]) => [v, k]));
+  const s = {};
+  for (const f of filas) {
+    const n = (c) => (f[col[c]] == null ? null : +f[col[c]]);
+    if (f[col.iso]) (s[f[col.iso]] ||= new Map()).set(n('year'), {bolsa: n('eq_tr'), deuda: n('bond_tr'), cambio: n('xrusd')});
+  }
+  return s;
+}
 async function metales() {
   const url = ((await baja(METALES)).toString().match(/https:[^"'\s]*CMO-Historical-Data-Monthly\.xlsx/) || [])[0];
   if (!url) throw new Error('no encuentro CMO-Historical-Data-Monthly.xlsx en ' + METALES);
   const zip = abreZip(await baja(url));
-  const plano = (x) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-  const cadenas = [...zip['xl/sharedStrings.xml']().matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => plano(m[1]));
+  const cadenas = cadenasDe(zip);
   const hojas = [...zip['xl/workbook.xml']().matchAll(/<sheet [^>]*name="([^"]+)"/g)].map((m) => m[1]);
-  const lee = (hoja, titulo) => {
-    const n = hojas.indexOf(hoja) + 1, s = new Map();
-    if (!n) throw new Error('Banco Mundial: no está la hoja ' + hoja);
+  const lee = (nombre, titulo) => {
+    const n = hojas.indexOf(nombre) + 1, s = new Map();
+    if (!n) throw new Error('Banco Mundial: no está la hoja ' + nombre);
     let col = null;
-    for (const fila of zip['xl/worksheets/sheet' + n + '.xml']().matchAll(/<row [\s\S]*?<\/row>/g)) {
-      const c = {};
-      for (const m of fila[0].matchAll(/<c r="([A-Z]+)\d+"([^>]*[^>\/])?>(?:(?!<\/c>)[\s\S])*?<v>([^<]*)<\/v>/g)) c[m[1]] = /t="s"/.test(m[2] || '') ? cadenas[+m[3]].trim() : m[3];
+    for (const c of hoja(zip, 'xl/worksheets/sheet' + n + '.xml', cadenas)) {
       if (!col) col = Object.keys(c).find((k) => titulo.test(c[k])) || null;
       const f = String(c.A || '').match(/^(\d{4})M(\d\d)$/);
       if (col && f && Number.isFinite(parseFloat(c[col]))) s.set(mes(+f[1], +f[2]), +c[col]);
@@ -105,10 +129,10 @@ async function metales() {
     if (!s.size) throw new Error('Banco Mundial: no encuentro ' + titulo);
     return s;
   };
-  return {oro: lee('Monthly Prices', /^gold$/i), plata: lee('Monthly Prices', /^silver$/i), cobre: lee('Monthly Indices', /^base metals/i)};
+  return {oro: lee('Monthly Prices', /^gold$/i), plata: lee('Monthly Prices', /^silver$/i), cobre: lee('Monthly Prices', /^copper$/i), preciosos: lee('Monthly Indices', /^precious metals$/i), basicos: lee('Monthly Indices', /^base metals/i)};
 }
 
-const [fr3, bono5, dolarDia, dolarMedia, ipcLargo, ipc, deposito, eurFin, eurMedia, hicp, mundo, europa, emergentes, metal] = await Promise.all([
+const [fr3, bono5, dolarDia, dolarMedia, ipcLargo, ipc, deposito, eurFin, eurMedia, hicp, mundo, europa, emergentes, metal, paises] = await Promise.all([
   bundesbank('BBIG1/M.D0.EUR.MMKT.GMFFM.M03.AVE.MA'), // dinero a 3 meses en Fráncfort, 1959-2012
   bundesbank('BBSIS/M.I.ZST.ZI.EUR.S1311.B.A604.R05XX.R.A.A._Z._Z.A'), // deuda federal a 5 años, cupón cero, fin de mes
   bundesbank('BBEX3/D.USD.DEM.AA.AC.000'), // marcos por dólar, diario
@@ -119,7 +143,7 @@ const [fr3, bono5, dolarDia, dolarMedia, ipcLargo, ipc, deposito, eurFin, eurMed
   bce('EXR/M.USD.EUR.SP00.E'), bce('EXR/M.USD.EUR.SP00.A'), // dólares por euro, fin de mes y media
   ipca(),
   french('Developed_3_Factors_CSV.zip'), french('Europe_3_Factors_CSV.zip'), french('Emerging_5_Factors_CSV.zip'),
-  metales(),
+  metales(), jst(),
 ]);
 
 // Precios: IPC alemán hasta 1990 (oeste), el de la Alemania unificada de 1991 a 1995 e IPCA de la zona euro desde 1996.
@@ -153,7 +177,7 @@ const ACTIVOS = [
   {id: 'global', fuente: 'french', serie: bolsa(mundo)},
   {id: 'europa', fuente: 'french', serie: bolsa(europa)},
   {id: 'emergentes', fuente: 'french', serie: bolsa(emergentes)},
-  {id: 'cobre', fuente: 'mundial', largo: true, serie: enEuros(metal.cobre)},
+  {id: 'cobre', fuente: 'mundial', largo: true, serie: enEuros(metal.basicos)},
 ];
 
 const red = (v) => Math.round(v * 10) / 10;
@@ -188,4 +212,52 @@ for (const a of nuevo) for (const n of [1, 5, 10]) {
   console.log(a.id.padEnd(11) + String(n).padStart(2) + ' años  ' + f(p) + (v ? '  (' + f(v) + ')' : '') + '  peor de ' + p.peor_de + ' a ' + p.peor_a + (l ? '; desde ' + a.largo.desde + ': ' + l.peor + ', de ' + l.peor_de + ' a ' + l.peor_a : ''));
 }
 // Una línea por plazo: así el diff de cada año se puede leer.
+
+// --- Series del gráfico: en euros, con la inflación sin descontar y a base 100 en su primer dato.
+const cinco = (v) => +v.toPrecision(5), G0 = mes(GRAFICO_DESDE - 1, 12); // el primer punto es el cierre del año anterior
+function publica(id, familia, s, f) {
+  const ini = Math.max(primero(s), G0), base = s.get(ini), valores = [];
+  for (let m = ini; m <= fin; m++) { if (!Number.isFinite(s.get(m))) throw new Error(id + ': falta ' + texto(m)); valores.push(cinco((100 * s.get(m)) / base)); }
+  return {id, familia, ...f, fecha: hoy, desde: texto(ini), valores};
+}
+const MUNDIAL = {...FUENTES.mundial, licencia: 'CC BY 4.0', licencia_url: 'https://creativecommons.org/licenses/by/4.0/'};
+const serieDe = (id) => ACTIVOS.find((a) => a.id === id).serie;
+const series = [
+  ...['oro', 'plata', 'cobre', 'preciosos', 'basicos'].map((id) => publica(id, 'metales', enEuros(metal[id]), MUNDIAL)),
+  publica('liquidez', 'dinero', serieDe('liquidez'), FUENTES.bce),
+  publica('bund', 'dinero', serieDe('bonos'), FUENTES.bundesbank),
+  publica('ipc_de', 'precios', ipcLargo, FUENTES.bundesbank),
+  publica('ipca', 'precios', hicp, {fuente: 'Eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr'}),
+  publica('inflacion', 'ajuste', precios, {fuente: 'Deutsche Bundesbank, Eurostat', url: FUENTES.bundesbank.url}), // la que se descuenta; no se dibuja
+];
+
+// --- JST: 100 al cierre del año anterior al primero. A euros: su cambio con el dólar y el del dólar con el marco (Bundesbank) o el euro (BCE).
+// El marco de JST no se usa: a finales de 1949 da 6,05 por dólar, cuando el cambio oficial ya era 4,20.
+function pais(iso, campo) {
+  const s = paises[iso], valores = [100];
+  if (!s) throw new Error('JST: no está ' + iso);
+  const porEuro = (a) => (iso === 'DEU' ? 1 : s.get(a)?.cambio * cambioFin.get(mes(a, 12)));
+  const ultimo = Math.max(...[...s].filter(([, x]) => x[campo] != null).map(([a]) => a));
+  let v = 100, roto = false;
+  for (let a = GRAFICO_DESDE; a <= ultimo; a++) {
+    v *= (1 + s.get(a)[campo]) * (porEuro(a - 1) / porEuro(a));
+    // Si falta un año no se sabe a qué nivel sigue la serie: se corta ahí, sin inventar el hueco.
+    if (s.get(a)[campo] == null || !Number.isFinite(v)) roto = true;
+    valores.push(roto ? null : cinco(v));
+  }
+  return {desde: GRAFICO_DESDE - 1, valores};
+}
+const salidaJst = {
+  fuente: 'Jordà-Schularick-Taylor Macrohistory Database (R6)', url: 'https://www.macrohistory.net/database/', fecha: hoy,
+  licencia: 'CC BY-NC-SA 4.0', licencia_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  cita: 'Òscar Jordà, Katharina Knoll, Dmitry Kuvshinov, Moritz Schularick, and Alan M. Taylor. 2019. “The Rate of Return on Everything, 1870–2015.” Quarterly Journal of Economics, 134(3), 1225-1298.',
+  cita_url: 'https://doi.org/10.1093/qje/qjz012',
+  cambios: 'Rentabilidades anuales encadenadas, convertidas a euros con los cambios de JST, el Bundesbank y el BCE, y a base 100. / Annual returns chained, converted to euros with exchange rates from JST, the Bundesbank and the ECB, and rebased to 100.',
+  paises: PAISES.map((iso) => ({pais: iso, bolsa: pais(iso, 'bolsa'), deuda: pais(iso, 'deuda')})),
+};
+const enLineas = (x) => JSON.stringify(x, null, 1).replace(/\[\s*((?:-?[\d.e+-]+|null)(?:,\s*(?:-?[\d.e+-]+|null))*)\s*\]/g, (_, v) => '[' + v.replace(/\s+/g, '') + ']') + '\n';
+// Se guarda todo al final: si algo falla antes, no cambia ningún archivo.
 await writeFile(SALIDA, JSON.stringify(nuevo, null, 1).replace(/\{\s*("anos"[^}]*?)\s*\}/g, (_, x) => '{' + x.replace(/\s*\n\s*/g, ' ') + '}') + '\n');
+await writeFile(ruta('series'), enLineas(series));
+await writeFile(ruta('jst'), enLineas(salidaJst));
+console.log('\nGráfico: ' + series.map((s) => s.id + ' ' + s.desde).join(', ') + '; JST: ' + salidaJst.paises.map((p) => p.pais + ' bolsa ×' + (p.bolsa.valores.at(-1) / 100).toFixed(1) + ', deuda ×' + (p.deuda.valores.at(-1) / 100).toFixed(1)).join('; ') + ' desde ' + GRAFICO_DESDE);

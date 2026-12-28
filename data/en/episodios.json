@@ -1,0 +1,65 @@
+[
+ {
+  "id": "petroleo1",
+  "mes": "1973-10",
+  "breve": "no",
+  "nombre": "Oil, 1973",
+  "que_paso": "Oil embargo by Arab producers.",
+  "fuente": "Federal Reserve History",
+  "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74"
+ },
+ {
+  "id": "petroleo2",
+  "mes": "1979-01",
+  "breve": "no",
+  "nombre": "Oil, 1979",
+  "que_paso": "Second oil shock, after the revolution in Iran.",
+  "fuente": "Federal Reserve History",
+  "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1978-79"
+ },
+ {
+  "id": "crac1987",
+  "mes": "1987-10",
+  "breve": "si",
+  "nombre": "1987 crash",
+  "que_paso": "The Dow Jones falls 22.6% on October 19.",
+  "fuente": "Federal Reserve History",
+  "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1987"
+ },
+ {
+  "id": "puntocom",
+  "mes": "2000-03",
+  "breve": "no",
+  "nombre": "Dot-com, 2000",
+  "que_paso": "The Nasdaq peaks on March 10 and the bubble bursts.",
+  "fuente": "Goldman Sachs",
+  "url": "https://www.goldmansachs.com/our-firm/history/moments/2000-dot-com-bubble"
+ },
+ {
+  "id": "crisis2008",
+  "mes": "2008-09",
+  "breve": "no",
+  "nombre": "2008 crisis",
+  "que_paso": "Lehman Brothers fails during the global recession.",
+  "fuente": "Federal Reserve History",
+  "url": "https://www.federalreservehistory.org/essays/great-recession-of-200709"
+ },
+ {
+  "id": "pandemia",
+  "mes": "2020-02",
+  "breve": "si",
+  "nombre": "Pandemic, 2020",
+  "que_paso": "The pandemic recession begins; it lasts two months in the US.",
+  "fuente": "NBER",
+  "url": "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions"
+ },
+ {
+  "id": "tipos2022",
+  "mes": "2022-07",
+  "breve": "no",
+  "nombre": "Rates, 2022",
+  "que_paso": "The ECB raises rates by half a point to curb inflation.",
+  "fuente": "ECB",
+  "url": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html"
+ }
+]

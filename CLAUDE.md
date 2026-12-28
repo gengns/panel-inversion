@@ -12,6 +12,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Cada dato real nuevo lleva su fuente y su fecha en el propio archivo de datos. No inventes cifras de mercado: si no hay fuente, no entra.
 - Los textos de `data/` no copian cifras de `mercado.json`: usan `{id}` (`{us10y}`, `{brent}`…), que la página cambia por el valor actual.
 - Los enlaces de `noticias.json` deben empezar por `https://`.
+- Mientras se use `data/jst.json` (CC BY-NC-SA 4.0), la web no puede tener uso comercial: ni publicidad, ni cobros, ni enlaces de afiliado. No quites su cita ni su licencia.
 - No añadas datos personales de nadie (posiciones reales, órdenes, nombres).
 - Los valores de los datos se pintan con `textContent`, nunca con `innerHTML`.
 
@@ -25,7 +26,8 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - `state.pesos` tiene solo los activos de la cartera y suma siempre 100 en puntos enteros, o está vacío: cámbialo con `mueveActivo`, `anadeActivo`, `quitaActivo` o `ponReparto` (`app.js`).
 - Los activos propios se guardan en el navegador (`propios`) y siempre se muestran como estimación del usuario.
 - Los cinco escenarios están en `ESCS` (`app.js`), en la cabecera de la tabla `#t-heat`, en las claves `esc.*` de `i18n/` y en `data/supuestos.json`.
-- `data/historico.json` lo escribe `scripts/historico.mjs`, a mano y una vez al año. Solo guarda resultados calculados: las series originales no se suben nunca (French no deja redistribuirlas). Todo lo que se compara con él va descontada la inflación (`real`, en `app.js`); el resto de la página, sin descontar y avisándolo.
+- `data/historico.json` lo escribe `scripts/historico.mjs`, a mano y una vez al año. Solo guarda resultados calculados: las series de French no se suben nunca, porque no deja redistribuirlas. Todo lo que se compara con él va descontada la inflación (`real`, en `app.js`); el resto de la página, sin descontar y avisándolo.
+- El mismo script escribe `data/series.json` y `data/jst.json`, las series del gráfico «Histórico» (`graf*`, en `app.js`): en euros y a base 100, nunca como precios. French no entra en el gráfico. Un valor `null` es un hueco y corta la línea: no lo interpoles. Los países están en `PAISES` (script) y `pais.*` (`i18n/`).
 - Las claves de `data/mercado.json` que usan las alarmas están en el desplegable `#al-ind`.
 - `scripts/mercado.mjs` actualiza cada día los datos con `modo: "auto"` en los dos idiomas y conserva el anterior si el nuevo no es fiable. Los de `modo: "manual"` se cambian a mano, con `fuente`, `url` y `fecha`.
 - Maquetación (al final de `estilo.css`): una columna en móvil, dos desde 700 px, tres desde 1100 y cuatro desde 1600 en `.p27-rejilla`; en «Mi cartera», el resultado queda fijo a la derecha desde 900 px.

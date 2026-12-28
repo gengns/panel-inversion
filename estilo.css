@@ -212,6 +212,20 @@
 .p27-serie,.p27-leg2 [data-serie]{transition:opacity .15s}
 .p27-resaltando .p27-serie:not(.p27-elegida),.p27-resaltando .p27-leg2 [data-serie]:not(.p27-elegida){opacity:.25}
 .p27-resaltando .p27-elegida path{stroke-width:4!important}
+.p27-familias{gap:10px 22px}
+.p27-casilla{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}
+.p27-casilla input{width:18px;height:18px;margin:0;accent-color:var(--color-fg)}
+#graf{position:relative}
+#graf svg{display:block;touch-action:pan-y}
+.p27-episodio line{stroke:var(--color-fg-muted);stroke-dasharray:3 3}
+.p27-episodio text{font-size:11px;fill:var(--color-fg)}
+.p27-sindatos rect{fill:var(--color-fg);opacity:.07}
+.p27-sindatos text{fill:var(--color-fg)}
+.p27-sindatos text,.p27-episodio text{paint-order:stroke;stroke:var(--color-panel);stroke-width:4px;stroke-linejoin:round}
+.p27-falta{color:var(--color-bad)}
+#t-episodios tbody th{vertical-align:top}
+.p27-fuentes{margin:0;padding-left:18px;font-size:var(--cds-font-size-caption)}
+.p27-fuentes li+li{margin-top:6px}
 .p27-hist{background:var(--cds-chart-muted)}
 .p27-tipico{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--color-fg)}
 .p27-conclusion{display:flex;flex-direction:column;gap:2px;font-size:var(--cds-font-size-body);border-color:var(--color-warn);border-left-width:6px}

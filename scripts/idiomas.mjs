@@ -10,7 +10,7 @@ const fallos = [];
 const mal = (t) => fallos.push(t);
 
 // Campos que son códigos internos o datos, no texto: deben ser idénticos en los dos idiomas.
-const COMUNES = new Set(['id', 'url', 'bloque_id', 'escenario_id', 'tipo', 'clave', 'fiabilidad', 'perfil', 'postura', 'direccion', 'medida', 'modo', 'grupo', 'icono']);
+const COMUNES = new Set(['id', 'url', 'bloque_id', 'escenario_id', 'tipo', 'clave', 'fiabilidad', 'perfil', 'postura', 'direccion', 'medida', 'modo', 'grupo', 'icono', 'mes', 'breve']);
 const ES_FECHA = /^\d{4}-\d{2}-\d{2}$/;
 // Códigos cuyo texto se busca con una clave formada en el código: T('tipo.' + r.tipo), etc.
 const CON_CLAVE = {calendario: {tipo: 'tipo.', fiabilidad: 'fiabilidad.'}, expertos: {postura: 'postura.'}, mercado: {modo: 'modo.'}, reparto: {perfil: 'perfil.'}, activos: {grupo: 'grupo.'}, supuestos: {escenario_id: 'esc.'}};
@@ -72,6 +72,17 @@ for (const x of await json('data/historico.json') || []) {
     if (!p || !(p.peor <= p.tipico && p.tipico <= p.mejor) || (x.largo && !(l && l.peor <= p.peor))) mal('data/historico.json, ' + x.id + ': falta el plazo de ' + n + ' años o no cuadra');
   }
 }
+// El gráfico: cada serie y cada país con su nombre, su fuente y su fecha; JST, además, con su cita y su licencia.
+const datado = (x, donde) => { if (!x.fuente || !ES_FECHA.test(x.fecha) || !/^https:\/\//.test(x.url)) mal(donde + ': falta la fuente, la fecha o el enlace https'); };
+for (const s of await json('data/series.json') || []) {
+  datado(s, 'data/series.json, ' + s.id);
+  if (s.familia !== 'ajuste') for (const k of ['serie.' + s.id, 'familia.' + s.familia]) if (!(k in es)) mal('data/series.json, ' + s.id + ': falta el texto ' + k);
+}
+const jst = await json('data/jst.json') || {paises: []};
+datado(jst, 'data/jst.json');
+if (!jst.cita || jst.licencia !== 'CC BY-NC-SA 4.0' || !/^https:\/\//.test(jst.licencia_url)) mal('data/jst.json: falta la cita o la licencia CC BY-NC-SA 4.0');
+for (const p of jst.paises) if (!('pais.' + p.pais in es)) mal('data/jst.json: falta el texto pais.' + p.pais);
+for (const e of await json('data/episodios.json') || []) if (!/^\d{4}-\d{2}$/.test(e.mes) || !/^https:\/\//.test(e.url)) mal('data/episodios.json, ' + e.id + ': falta el mes o el enlace https');
 for (const n of lista('DATOS')) {
   const a = await json('data/' + n + '.json');
   if (!a) continue;

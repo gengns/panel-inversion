@@ -66,6 +66,7 @@
 <div class="p27-tabs" role="tablist" data-i18n-aria="pestana.aria" id="pestanas">
   <button type="button" role="tab" class="p27-tab" id="tab-cartera" aria-controls="cartera" data-tab="cartera" aria-selected="true" data-i18n="pestana.cartera"></button>
   <button type="button" role="tab" class="p27-tab" id="tab-plazo" aria-controls="plazo" data-tab="plazo" aria-selected="false" data-i18n="pestana.plazo"></button>
+  <button type="button" role="tab" class="p27-tab" id="tab-historico" aria-controls="historico" data-tab="historico" aria-selected="false" data-i18n="pestana.historico"></button>
   <button type="button" role="tab" class="p27-tab" id="tab-hoy" aria-controls="hoy" data-tab="hoy" aria-selected="false" data-i18n="pestana.hoy"></button>
   <button type="button" role="tab" class="p27-tab" id="tab-fondo" aria-controls="fondo" data-tab="fondo" aria-selected="false" data-i18n="pestana.fondo"></button>
 </div>
@@ -244,6 +245,33 @@
     <p class="p27-k" data-i18n="bloques.nota"></p>
     <div class="p27-line" data-draw="c-bloques">—</div>
   </details>
+  </div>
+</section>
+
+<section class="p27-sec p27-panel" id="historico" data-panel="historico" role="tabpanel" aria-labelledby="tab-historico" hidden>
+  <h2 id="h-historico" data-i18n="graf.titulo"></h2>
+  <p class="p27-note" data-i18n="graf.nota"><b data-i18n="hist.no_predice"></b></p>
+  <div class="p27-controls p27-familias" id="graf-series" data-draw="graf-series"></div>
+  <div class="p27-controls" id="graf-ajustes" data-draw="graf-ajustes">
+    <label class="p27-ctl"><span class="p27-k" data-i18n="graf.desde"></span><select class="dash-select" id="graf-desde" data-que="desde" data-draw="graf-anos"></select></label>
+    <label class="p27-ctl"><span class="p27-k" data-i18n="graf.hasta"></span><select class="dash-select" id="graf-hasta" data-que="hasta" data-draw="graf-anos"></select></label>
+    <label class="p27-casilla"><input type="checkbox" name="real"><span data-i18n="graf.real"></span></label>
+    <label class="p27-casilla"><input type="checkbox" name="log"><span data-i18n="graf.log"></span></label>
+  </div>
+  <div class="p27-warn p27-conclusion" data-draw="graf-aviso" hidden><strong data-i18n="graf.aviso.titulo"></strong><span data-i18n="graf.aviso"></span></div>
+  <div class="p27-card">
+    <div class="p27-line" id="graf" data-draw="graf">—</div>
+    <ul class="p27-leyenda" id="graf-leyenda" data-draw="graf-leyenda"></ul>
+    <p class="p27-k" data-i18n="graf.lectura"></p>
+  </div>
+  <div class="p27-card">
+    <h3 id="h-episodios" data-i18n="graf.episodios"></h3>
+    <div class="p27-tablewrap"><table class="p27-table p27-wide" id="t-episodios" data-draw="graf-episodios" aria-labelledby="h-episodios"></table></div>
+  </div>
+  <div class="p27-card">
+    <h3 id="h-graf-fuentes" data-i18n="graf.fuentes"></h3>
+    <p class="p27-k" data-i18n="graf.calculo"></p>
+    <ul class="p27-fuentes" data-draw="graf-fuentes">—</ul>
   </div>
 </section>
 

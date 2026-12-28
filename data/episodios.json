@@ -1,0 +1,65 @@
+[
+ {
+  "id": "petroleo1",
+  "mes": "1973-10",
+  "breve": "no",
+  "nombre": "Petróleo, 1973",
+  "que_paso": "Embargo de petróleo de los productores árabes.",
+  "fuente": "Federal Reserve History",
+  "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1973-74"
+ },
+ {
+  "id": "petroleo2",
+  "mes": "1979-01",
+  "breve": "no",
+  "nombre": "Petróleo, 1979",
+  "que_paso": "Segunda crisis del petróleo, tras la revolución en Irán.",
+  "fuente": "Federal Reserve History",
+  "url": "https://www.federalreservehistory.org/essays/oil-shock-of-1978-79"
+ },
+ {
+  "id": "crac1987",
+  "mes": "1987-10",
+  "breve": "si",
+  "nombre": "Crac de 1987",
+  "que_paso": "El Dow Jones cae un 22,6 % el 19 de octubre.",
+  "fuente": "Federal Reserve History",
+  "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1987"
+ },
+ {
+  "id": "puntocom",
+  "mes": "2000-03",
+  "breve": "no",
+  "nombre": "Puntocom, 2000",
+  "que_paso": "El Nasdaq toca techo el 10 de marzo y estalla la burbuja.",
+  "fuente": "Goldman Sachs",
+  "url": "https://www.goldmansachs.com/our-firm/history/moments/2000-dot-com-bubble"
+ },
+ {
+  "id": "crisis2008",
+  "mes": "2008-09",
+  "breve": "no",
+  "nombre": "Crisis de 2008",
+  "que_paso": "Quiebra de Lehman Brothers en plena recesión mundial.",
+  "fuente": "Federal Reserve History",
+  "url": "https://www.federalreservehistory.org/essays/great-recession-of-200709"
+ },
+ {
+  "id": "pandemia",
+  "mes": "2020-02",
+  "breve": "si",
+  "nombre": "Pandemia, 2020",
+  "que_paso": "Empieza la recesión de la pandemia, que dura dos meses en EE. UU.",
+  "fuente": "NBER",
+  "url": "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions"
+ },
+ {
+  "id": "tipos2022",
+  "mes": "2022-07",
+  "breve": "no",
+  "nombre": "Tipos, 2022",
+  "que_paso": "El BCE sube los tipos medio punto para frenar la inflación.",
+  "fuente": "ECB",
+  "url": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html"
+ }
+]

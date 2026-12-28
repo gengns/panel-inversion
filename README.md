@@ -6,6 +6,8 @@ Página pública: <https://gengns.github.io/panel-inversion/>
 
 Herramienta para comparar cómo quedaría un reparto de dinero a 1–10 años en cinco escenarios, con calendario, noticias y análisis de fondo.
 
+**La página no puede tener uso comercial** mientras use los datos de bolsa y deuda por países de `data/jst.json`, que tienen licencia CC BY-NC-SA 4.0.
+
 **No es asesoramiento financiero.** Las plantillas y las rentabilidades de los escenarios son supuestos inventados para comparar historias, no previsiones. Seis datos de mercado se actualizan solos una vez al día; el resto de cifras son una foto del 23–27 de diciembre de 2026.
 
 ## Verlo en tu ordenador
@@ -42,8 +44,10 @@ Lo más habitual es tocar solo `data/`:
 - `supuestos.json`: rentabilidad supuesta de cada activo en cada escenario
 - `reparto.json`: las tres plantillas
 - `historico.json`: lo peor, lo típico y lo mejor que ha pasado con cada activo; lo escribe `scripts/historico.mjs`, no lo edites a mano
+- `series.json` y `jst.json`: las series del gráfico de la pestaña «Histórico»; los escribe el mismo script
+- `episodios.json`: las crisis marcadas en ese gráfico, con su mes y su fuente
 
-Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `objetivos.json`, `historico.json` e `iconos.json` valen para los dos idiomas.
+Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json` e `iconos.json` valen para los dos idiomas.
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
 
@@ -116,21 +120,39 @@ La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, e
 
 La inflación es la alemana del Bundesbank hasta 1995 y la de la zona euro de Eurostat desde 1996. Antes de 1999 se usa el marco convertido a euros a 1,95583. No se descuentan comisiones ni impuestos.
 
+### El gráfico
+
+La pestaña «Histórico» superpone series desde 1950, en euros y a base 100 al empezar el periodo elegido.
+
+| Series | Fuente | Periodo |
+|---|---|---|
+| Oro, plata, cobre e índices de metales preciosos y básicos | Banco Mundial | mensual, desde 1960 |
+| Liquidez y deuda alemana a 5 años | Bundesbank y BCE | mensual, desde 1959 y 1972 |
+| Precios en Alemania y en la zona euro | Bundesbank y Eurostat | mensual, desde 1950 y 1996 |
+| Bolsa y deuda pública de EE. UU., Alemania y España | JST | anual, de 1950 a 2020 |
+
+- La bolsa es anual y acaba en 2020: no muestra la caída de 2022, y de 1987 y 2020 solo se ve el resultado del año, no el desplome. La página lo avisa.
+- En la bolsa de EE. UU., de 2016 a 2020 JST usa el precio medio del año y no el de cierre, así que su valor de 2020 sale en torno a un 20 % más bajo que con cierres. En la de España pasa lo mismo al menos de 1987 a 1992 (por eso 1987 sale en positivo); antes de 1986 no se ha podido comprobar. Se ha visto comparando con Shiller y con los índices de la OCDE; la documentación de JST no lo dice. Los datos se dejan como los publica la fuente.
+- Si a una serie le falta un año, la línea se corta ahí: no se inventa el hueco.
+- **Metales:** se publican a base 100, no como precios en dólares. Los precios de origen son de terceros: si alguno reclama, se retiran.
+- **Para añadir un país de JST** (Reino Unido `GBR`, Francia `FRA`, Italia `ITA`, Japón `JPN`…): pon su código en `PAISES`, en `scripts/historico.mjs`; añade `pais.GBR` a `i18n/es.json` y `en.json`, y ejecuta el script.
+
 ### Actualizarlo, una vez al año
 
 No es automático a propósito: un mes más apenas cambia el resultado y conviene revisarlo.
 
-1. Relee las condiciones de Kenneth French y del Banco Mundial (tabla de abajo). Si ya no permiten publicar cálculos, no sigas y quita esos activos de `data/historico.json`.
+1. Relee las condiciones de Kenneth French, del Banco Mundial y de JST (tabla de abajo). Si ya no permiten publicar cálculos, no sigas y quita esos activos de `data/historico.json`.
 2. Ejecuta `node scripts/historico.mjs` (Node 20 o posterior, sin instalar nada). Tarda unos segundos y enseña cada cifra al lado de la publicada. Si una fuente falla o un resultado es imposible, no guarda nada.
 3. Revisa las diferencias: lo peor y lo mejor solo deberían cambiar si el último año fue extremo o la fuente ha corregido datos antiguos.
-4. Ejecuta `node scripts/idiomas.mjs`, mira la página en local y sube solo `data/historico.json`.
+4. Ejecuta `node scripts/idiomas.mjs`, mira la página en local y sube `data/historico.json`, `data/series.json` y `data/jst.json`.
 
-**No subas nunca las series originales**, ni al historial: el script las lee en memoria y no las guarda.
+**No subas nunca las series de Kenneth French**, ni al historial: el script las lee en memoria y no las guarda.
 
 | Fuente | Condiciones | Estado |
 |---|---|---|
 | Kenneth French | [Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html): permite publicar estadísticas y gráficos, prohíbe redistribuir los datos y avisa de que puede retirar el permiso | leído el 28 dic 2026 |
-| Banco Mundial | [Condiciones de los datos](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets): CC BY 4.0, salvo los datos de terceros que lo indiquen. Los precios vienen en parte de terceros: por prudencia, solo cálculos | leído el 28 dic 2026 |
+| Banco Mundial | [Condiciones de los datos](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets): CC BY 4.0, salvo los datos de terceros que lo indiquen. Los precios vienen en parte de terceros: se publican a base 100 y se retiran si alguien reclama | leído el 28 dic 2026 |
+| JST | [Base de datos](https://www.macrohistory.net/database/): CC BY-NC-SA 4.0. Obliga a citar el artículo, a compartir con la misma licencia y a no darle uso comercial. `data/jst.json` lleva esa licencia y la cita completa | leído el 28 dic 2026 |
 | Bundesbank | [Condiciones de uso](https://www.bundesbank.de/en/homepage/user-information/terms-of-use-642972?index=2): libre, citando la fuente y sin alterar los datos | leído el 28 dic 2026 |
 | BCE | [Aviso legal](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): libre; si se hacen cálculos, hay que decirlo | leído el 28 dic 2026 |
 | Eurostat | [Copyright](https://ec.europa.eu/eurostat/help/copyright-notice): libre, también con fines comerciales, citando la fuente | leído el 28 dic 2026 |
