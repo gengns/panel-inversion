@@ -295,8 +295,8 @@ dash.draw('real', (el) => { el.checked = state.real; });
 const tasaDe = (fila, n) => (fila ? +(n <= 5 ? fila['a' + (2026 + n)] : fila.largo) || 0 : 0);
 // Con «Descontar la inflación», a cada escenario se le quita la suya, que es un supuesto (data/escenarios.json), y queda en euros de hoy.
 const inflacionDe = (esc) => dash.data('escenarios').data.find((x) => x.id === esc);
-const real = (v, n, esc) => {
-  if (!state.real) return v;
+const real = (v, n, esc) => (state.real ? enHoy(v, n, esc) : v);
+const enHoy = (v, n, esc) => {
   const fila = inflacionDe(esc);
   for (let i = 1; i <= n; i++) v /= 1 + tasaDe(fila, i) / 100;
   return v;
@@ -399,8 +399,8 @@ function lineas(el, series, o) {
     gs.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.on ? 3.5 : 2).style('stroke-dasharray', s.dash || null).style('opacity', s.on || !o.resalta ? 1 : 0.75);
     s.values.forEach((v) => { gs.append('circle').attr('cx', x(v.x)).attr('cy', y(v.y)).attr('r', s.on ? 3.5 : 2.5).style('fill', s.color); });
   });
-  // Marcas sobre la línea: en la partida, los años en que se cambió el reparto.
-  (o.marcas || []).forEach((m) => { g.append('path').attr('class', 'p27-hito').attr('d', d3.symbol(d3.symbolDiamond, 110)()).attr('transform', 'translate(' + x(m.x) + ',' + y(m.y) + ')'); });
+  // Marcas sobre la línea: los años en que se cambió el reparto. Al comparar partidas, del color de cada una.
+  (o.marcas || []).forEach((m) => { g.append('path').attr('class', 'p27-hito').attr('d', d3.symbol(d3.symbolDiamond, 110)()).style('fill', m.color || null).attr('transform', 'translate(' + x(m.x) + ',' + y(m.y) + ')'); });
   if (o.leyendaAbajo) el.append(leg);
   const regla = g.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
   const tip = document.createElement('div'); tip.className = 'p27-tip'; tip.hidden = true; el.append(tip);
@@ -1381,7 +1381,7 @@ dash.draw('carteras', (el) => {
     x.addEventListener('click', () => { if (state.cartera === r.id) state.cartera = null; borra('carteras', r.id); });
     const jugar = pon('button', 'p27-segb p27-chip-jugar', T('guardar.jugar')); jugar.type = 'button'; jugar.setAttribute('aria-label', T('guardar.jugar.aria', {nombre: r.nombre || T('guardar.sin_nombre')}));
     jugar.disabled = !Object.values(pesosDe(r)).some((w) => +w > 0);
-    jugar.addEventListener('click', () => juegoLanza(r, +r.importe || state.importe, Math.min(MAX_ANOS, Math.max(1, +r.plazo || 5)), null));
+    jugar.addEventListener('click', () => juegoLanza({pesos: pesosDe(r), propios: r.propios, nombre: r.nombre}, +r.importe || state.importe, Math.min(MAX_ANOS, Math.max(1, +r.plazo || 5)), null));
     chip.append(b, jugar, x); el.append(chip);
   });
 });
@@ -1456,10 +1456,11 @@ const DECISIONES = ['igual', 'cambiar', 'inicial'];
 const fijo6 = (v) => +v.toFixed(6) + 0; // sin restos de coma flotante, que darían un ▼ -0,0 %
 const seur = (v) => (v >= 0 ? '+' : '') + F.eur(v);
 const pctDe = (v, base) => fijo6((v / base - 1) * 100);
-const juegoTasas = (esc) => { const t = new Map(dash.data('tasas').data.filter((s) => s.escenario_id === esc).map((s) => [s.bloque_id, s])); return (b, n) => tasaDe(t.get(b), n) / 100; };
+// `suyos`: copia de los activos propios de una partida guardada, por si ya no están en el catálogo.
+const juegoTasas = (esc, suyos = []) => { const t = new Map(tasasPropias(suyos).concat(dash.data('tasas').data).filter((s) => s.escenario_id === esc).map((s) => [s.bloque_id, s])); return (b, n) => tasaDe(t.get(b), n) / 100; };
 // Cada año: lo que valía cada activo al empezarlo (con el cambio de reparto ya hecho), al acabarlo, y el total.
 function juegoAnos(j, esc = j.esc, cambios = j.cambios, hasta = j.n) {
-  const tasa = juegoTasas(esc), reparte = (pesos, total) => Object.fromEntries(Object.keys(pesos).filter((b) => pesos[b] > 0).map((b) => [b, (total * pesos[b]) / 100]));
+  const tasa = juegoTasas(esc, j.propios), reparte = (pesos, total) => Object.fromEntries(Object.keys(pesos).filter((b) => pesos[b] > 0).map((b) => [b, (total * pesos[b]) / 100]));
   let v = reparte(j.inicial, j.importe);
   const out = [{n: 0, antes: v, valores: v, total: j.importe}];
   for (let n = 1; n <= hasta; n++) {
@@ -1494,7 +1495,7 @@ function juegoLee(g) {
   const vale = (p) => obj(p) && Object.keys(p).every((b) => activo(b) && entre(p[b], 0, 100)) && d3.sum(Object.values(p)) === 100;
   if (!obj(g) || !ESCS.includes(g.esc) || !entre(g.plazo, 1, MAX_ANOS) || !entre(g.n, 0, g.plazo) || !(Number.isFinite(g.importe) && g.importe > 0) || !vale(g.inicial) || !obj(g.cambios)) return null;
   if (!Object.keys(g.cambios).every((n) => entre(+n, 1, g.n - 1) && vale(g.cambios[n]))) return null;
-  const j = {esc: g.esc, mano: g.mano === true, importe: g.importe, plazo: g.plazo, inicial: g.inicial, cambios: g.cambios, n: g.n, decision: 'igual', mesa: null};
+  const j = {esc: g.esc, mano: g.mano === true, importe: g.importe, plazo: g.plazo, inicial: g.inicial, cambios: g.cambios, n: g.n, decision: 'igual', mesa: null, cartera: typeof g.cartera === 'string' ? g.cartera.slice(0, 40) : '', guardada: typeof g.guardada === 'string' ? g.guardada : null};
   if (obj(g.mesa) && (vale(g.mesa.pesos) || (obj(g.mesa.pesos) && !Object.keys(g.mesa.pesos).length))) j.mesa = {pesos: g.mesa.pesos, candados: new Set((Array.isArray(g.mesa.candados) ? g.mesa.candados : []).filter((b) => b in g.mesa.pesos))};
   if (DECISIONES.includes(g.decision) && (g.decision !== 'cambiar' || j.mesa)) j.decision = g.decision;
   return j;
@@ -1511,7 +1512,7 @@ function cuenta(el, a, fmt) {
 dash.draw('juego', (el) => {
   const j = state.juego, dentro = !!j || state.juegoInicio;
   el.hidden = !dentro;
-  document.querySelectorAll('#h-cartera, #acciones, .p27-cartera, #comparar').forEach((x) => { x.hidden = dentro; });
+  document.querySelectorAll('#h-cartera, #acciones, .p27-cartera, #comparar, #partidas').forEach((x) => { x.hidden = dentro; });
   document.getElementById('plazo-bar').hidden = dentro && state.tab === 'cartera';
   document.getElementById('juego-inicio').hidden = !!j; document.getElementById('juego-tablero').hidden = !j;
 });
@@ -1624,13 +1625,126 @@ dash.draw('juego-fin', (el) => {
   ].flatMap(([k, v]) => [pon('dt', '', T(k)), pon('dd', '', v)]));
   document.getElementById('juego-fin-igual').hidden = juegoCambiosEn(j).length > 0;
 });
+// --- Partidas guardadas: se guardan al terminar, con el resultado tal como se vio (con y sin inflación). No se recalculan aunque cambien los supuestos: se marcan.
+// Siempre en el orden en que se jugaron, nunca de mejor a peor.
+const MAX_PARTIDAS = 20;
+const partInicial = () => ({puestos: []});
+state.part = partInicial();
+let _renombra = null; // la partida a la que se le está cambiando el nombre
+const centimos = (v) => Math.round(v * 100) / 100;
+// Totales de cada año, en euros de hoy y sin descontar: lo jugado y la cartera inicial sin tocar.
+function partidaTotales(j) {
+  const de = (cambios) => { const t = juegoAnos(j, j.esc, cambios, j.plazo).map((x) => x.total); return {hoy: t.map((v, n) => centimos(enHoy(v, n, j.esc))), sin: t.map(centimos)}; };
+  return {total: de(j.cambios), intacta: de({})};
+}
+const TOTALES = [['total', 'hoy'], ['total', 'sin'], ['intacta', 'hoy'], ['intacta', 'sin']];
+// Una fila guardada solo vale si está entera; las que no, no se enseñan.
+function partidaVale(r) {
+  const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x), reparto = (p) => obj(p) && Object.values(p).every(Number.isFinite);
+  return obj(r) && typeof r.id === 'string' && ESCS.includes(r.esc) && Number.isInteger(r.plazo) && r.plazo >= 1 && r.plazo <= MAX_ANOS && Number.isFinite(r.importe) && r.importe > 0 &&
+    reparto(r.inicial) && obj(r.cambios) && Object.keys(r.cambios).every((n) => +n >= 1 && +n < r.plazo && reparto(r.cambios[n])) && Array.isArray(r.propios) &&
+    TOTALES.every(([a, b]) => obj(r[a]) && Array.isArray(r[a][b]) && r[a][b].length === r.plazo + 1 && r[a][b].every(Number.isFinite));
+}
+// Con su nombre: el que le puso cada persona o, si no, cartera y fecha. Los repetidos se numeran.
+function partidasGuardadas() {
+  const veces = {};
+  return guardadas('partidas').filter(partidaVale).sort((a, b) => (a.id < b.id ? -1 : 1)).map((r) => {
+    const n = r.nombre || T('part.nombre', {cartera: r.cartera || T('guardar.defecto'), fecha: F.date(r.fecha)}); veces[n] = (veces[n] || 0) + 1;
+    return {r: r, nombre: veces[n] > 1 ? n + ' (' + veces[n] + ')' : n};
+  });
+}
+// ¿Darían hoy los supuestos otra cifra que la guardada?
+function partidaAntigua(r) {
+  const t = partidaTotales(r);
+  return TOTALES.some(([a, b]) => t[a][b].some((v, n) => Math.abs(v - r[a][b][n]) > 0.011));
+}
+const partidasElegidas = () => partidasGuardadas().map((p) => ({...p, puesto: state.part.puestos.indexOf(p.r.id)})).filter((p) => p.puesto >= 0);
+const partidaVe = (r, que) => r[que][state.real ? 'hoy' : 'sin']; // los totales que tocan según «Descontar la inflación»
+const partidaDatos = (r) => T('part.datos', {escenario: nomEsc(r.esc), plazo: anosTxt(r.plazo), importe: F.eur(r.importe)});
+const partidaRepetible = (r) => Object.keys(r.inicial).every((b) => activo(b) || r.propios.some((p) => p.id === b));
+async function partidaGuarda() {
+  const j = state.juego;
+  if (!juegoAcabada() || j.guardada || partidasGuardadas().length >= MAX_PARTIDAS) return;
+  const usa = new Set([j.inicial, ...Object.values(j.cambios)].flatMap(Object.keys)), id = 'p' + Date.now();
+  const fila = {nombre: '', cartera: j.cartera, fecha: hoyISO(), esc: j.esc, mano: j.mano, plazo: j.plazo, importe: j.importe, inicial: j.inicial, cambios: j.cambios, propios: guardadas('propios').filter((p) => usa.has(p.id)), ...partidaTotales(j)};
+  j.guardada = id; // antes de guardar, para que no se guarde dos veces
+  if (!await guarda('partidas', id, fila)) j.guardada = null;
+  redibuja();
+}
+dash.draw('part-guardada', (el) => {
+  const j = state.juego, p = juegoAcabada() && j.guardada ? partidasGuardadas().find((x) => x.r.id === j.guardada) : null;
+  el.textContent = p ? T('part.guardada', {nombre: p.nombre}) : '';
+});
+dash.draw('part-llena', (el) => {
+  const ps = partidasGuardadas(), sel = document.getElementById('part-quitar'), antes = sel.value;
+  el.hidden = !juegoAcabada() || !!state.juego.guardada || ps.length < MAX_PARTIDAS; if (el.hidden) return;
+  document.getElementById('part-llena-nota').textContent = T('part.llena', {n: ps.length});
+  sel.replaceChildren(...[['', T('part.llena.elige')], ...ps.map((p) => [p.r.id, p.nombre + ' · ' + partidaDatos(p.r)])].map(([v, t]) => { const o = pon('option', '', t); o.value = v; return o; }));
+  if (ps.some((p) => p.r.id === antes)) sel.value = antes;
+  document.getElementById('part-cambia').disabled = !sel.value;
+});
+dash.draw('part-lista', (el) => {
+  const todas = partidasGuardadas(), foco = el.contains(document.activeElement) ? document.activeElement.dataset.foco : null, campo = el.querySelector('input'), escrito = campo && campo.dataset.foco === 'nombre-' + _renombra ? campo.value : null;
+  state.part.puestos = state.part.puestos.map((id) => (todas.some((p) => p.r.id === id) ? id : null));
+  const lleno = state.part.puestos.filter(Boolean).length >= MAX_COMP;
+  const boton = (clase, que, id, texto, aria) => { const b = pon('button', clase, texto); b.type = 'button'; b.dataset.que = que; b.dataset.foco = que + '-' + id; if (aria) b.setAttribute('aria-label', aria); return b; };
+  el.replaceChildren(...todas.map((p) => {
+    const li = pon('li'), id = p.r.id, i = state.part.puestos.indexOf(id); li.dataset.id = id;
+    if (_renombra === id) {
+      const f = pon('form', 'p27-seg'), c = pon('input', 'p27-input p27-part-campo'), ok = pon('button', 'p27-btn', T('guardar.boton')); ok.type = 'submit';
+      c.type = 'text'; c.maxLength = 40; c.value = escrito != null ? escrito : p.r.nombre || ''; c.placeholder = p.nombre; c.dataset.foco = 'nombre-' + id; c.setAttribute('aria-label', T('part.renombra.campo', {nombre: p.nombre}));
+      f.append(c, ok, boton('p27-segb', 'cancela', id, T('part.renombra.no'))); li.append(f); return li;
+    }
+    const b = boton('p27-segb p27-comp-b', 'elige', id); b.setAttribute('aria-pressed', i >= 0 ? 'true' : 'false'); b.disabled = i < 0 && lleno;
+    if (i >= 0) b.append(muestraCartera(i)); b.append(p.nombre);
+    const datos = pon('span', 'p27-k', partidaDatos(p.r)), hace = pon('span', 'p27-part-hace'), repite = boton('p27-segb', 'repite', id, T('part.repite'), T('part.repite.aria', {nombre: p.nombre}));
+    if (partidaAntigua(p.r)) datos.append(' ', pon('span', 'p27-chip p27-antiguo', T('part.antes')));
+    if (!partidaRepetible(p.r)) { repite.disabled = true; datos.append(' ', T('part.repite.falta')); }
+    hace.append(repite, boton('p27-link', 'renombra', id, T('part.renombra'), T('part.renombra.aria', {nombre: p.nombre})), boton('p27-x', 'borra', id, '×', T('part.borrar', {nombre: p.nombre})));
+    li.append(b, datos, hace); return li;
+  }));
+  if (foco) { const x = Array.from(el.querySelectorAll('[data-foco]')).find((y) => y.dataset.foco === foco); if (x) x.focus({preventScroll: true}); }
+});
+dash.draw('part-estado', (el) => {
+  const n = partidasGuardadas().length, k = partidasElegidas().length;
+  el.textContent = !n ? T('part.vacio') : !k ? T('comp.elige') : k >= MAX_COMP ? T('comp.lleno') : '';
+});
+dash.draw('part-antes', (el) => { el.hidden = !partidasGuardadas().some((p) => partidaAntigua(p.r)); });
+dash.draw('part-res', (el) => { el.hidden = !partidasElegidas().length; });
+const partidasBase = (ps) => new Set(ps.map((p) => p.r.importe)).size > 1; // con importes distintos, el gráfico va a base 100
+dash.draw('part-base', (el) => {
+  const ps = partidasElegidas(), t = [partidasBase(ps) ? T('part.base') : '', new Set(ps.map((p) => p.r.plazo)).size > 1 ? T('part.plazos') : ''].filter(Boolean);
+  el.textContent = t.join(' '); el.hidden = !t.length;
+});
+dash.draw('part-linea', (el) => {
+  const ps = partidasElegidas(); if (!ps.length || !el.clientWidth) { el.replaceChildren(); return; }
+  const cien = partidasBase(ps), fmt = cien ? F.d1 : F.eur, uni = cien ? T('part.base100', {moneda: moneda()}) : moneda();
+  const series = ps.map((p) => ({id: p.r.id, name: p.nombre, color: colorCartera(p.puesto), dash: TRAZOS_CARTERA[p.puesto], cambios: juegoCambiosEn(p.r), values: partidaVe(p.r, 'total').map((v, n) => ({x: 2026 + n, y: cien ? (v / p.r.importe) * 100 : v}))}));
+  lineas(el, series, {sinOrden: true, leyendaAbajo: true, xs: d3.range(d3.max(ps, (p) => p.r.plazo) + 1).map((n) => 2026 + n), fmt: fmt, tick: cien ? F.int : F.eur, base: cien ? 100 : ps[0].r.importe,
+    marcas: series.flatMap((s) => s.cambios.map((n) => ({...s.values[n], color: s.color}))), extra: (x) => series.filter((s) => s.cambios.includes(x - 2026)).map((s) => '◆ ' + T('part.cambio', {nombre: s.name})),
+    titulo: (a) => T('final_de', {ano: a}) + ' · ' + uni,
+    aria: T('part.aria', {moneda: uni, lista: series.map((s) => T('part.aria.una', {nombre: s.name, total: fmt(s.values[s.values.length - 1].y), cambios: s.cambios.length ? s.cambios.map((n) => 2026 + n).join(', ') : T('juego.graf.ninguno')})).join(' ')})});
+});
+// Cifras en color neutro y sin flechas, como al final de la partida. En el móvil, cada celda lleva su título (`data-k`).
+dash.draw('part-tabla', (el) => {
+  el.replaceChildren(...partidasElegidas().map((p) => {
+    const tr = pon('tr'), th = pon('th'), n = pon('span', 'p27-comp-n'), r = p.r; th.scope = 'row'; n.append(muestraCartera(p.puesto), p.nombre); th.append(n);
+    if (partidaAntigua(r)) th.append(pon('span', 'p27-chip p27-antiguo', T('part.antes')));
+    const celda = (k, texto, clase) => { const td = pon('td', clase, texto); td.dataset.k = T(k); return td; };
+    const cifra = (k, que) => { const v = partidaVe(r, que)[r.plazo], td = celda(k, F.eur(v), 'p27-r'); td.append(pon('small', '', F.spct(pctDe(v, r.importe)))); return td; };
+    tr.append(th, celda('bloques.escenario', nomEsc(r.esc)), celda('part.col.plazo', anosTxt(r.plazo), 'p27-r'), celda('part.col.importe', F.eur(r.importe), 'p27-r'), cifra('part.col.resultado', 'total'), cifra('juego.graf.sin', 'intacta'));
+    return tr;
+  }));
+});
+const PART = ['part-guardada', 'part-llena', 'part-lista', 'part-estado', 'part-antes', 'part-res', 'part-base', 'part-linea', 'part-tabla'];
 // Acciones de «Mi cartera». La que no se puede usar se ve desactivada, sigue en el recorrido del teclado y dice qué falta.
 function accion(el, disponible, nota) {
   el.querySelector('button').setAttribute('aria-disabled', disponible ? 'false' : 'true'); el.querySelector('p').textContent = nota;
 }
 dash.draw('accion-jugar', (el) => { const hay = Object.keys(state.pesos).length > 0 || guardadas('carteras').length > 0; accion(el, hay, T(hay ? 'juego.abrir.nota' : 'juego.sin_cartera')); });
 dash.draw('accion-carteras', (el) => { const n = guardadas('carteras').length; accion(el, n >= 2, n >= 2 ? T('accion.carteras.nota') : T('accion.carteras.faltan', {n: n})); });
-const JUEGO = ['accion-jugar', 'accion-carteras', 'juego', 'juego-carteras', 'juego-plazo-txt', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
+dash.draw('accion-partidas', (el) => { const n = partidasGuardadas().length; accion(el, n >= 2, n >= 2 ? T('accion.partidas.nota') : T('accion.partidas.faltan', {n: n})); });
+const JUEGO = ['accion-jugar', 'accion-carteras', 'accion-partidas', 'juego', 'juego-carteras', 'juego-plazo-txt', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
 
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
@@ -1761,7 +1875,7 @@ function sincroniza() {
   document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...COMP, ...JUEGO, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -1769,7 +1883,7 @@ const CLAVE_SESION = 'panel-inversion:sesion';
 let _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
   let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
@@ -1785,6 +1899,7 @@ function recupera() {
     if (ESCS.includes(s.comp.esc)) state.comp.esc = s.comp.esc;
     if (Array.isArray(s.comp.puestos)) state.comp.puestos = s.comp.puestos.slice(0, MAX_COMP).map((id, i, todos) => (guardadas('carteras').some((r) => r.id === id) && todos.indexOf(id) === i ? id : null));
   }
+  if (s.part && Array.isArray(s.part.puestos)) { const hay = partidasGuardadas(); state.part.puestos = s.part.puestos.slice(0, MAX_COMP).map((id, i, todos) => (hay.some((p) => p.r.id === id) && todos.indexOf(id) === i ? id : null)); }
   state.juego = juegoLee(s.juego);
   if (s.cor && ['mensual', 'anual'].includes(s.cor.vista)) {
     state.cor.vista = s.cor.vista;
@@ -1828,9 +1943,21 @@ document.querySelectorAll('.p27-tab').forEach((b, i, todas) => {
     e.preventDefault(); const t = todas[(n + todas.length) % todas.length]; abre(t.dataset.tab); t.focus();
   });
 });
+// Restablecer borra las partidas guardadas: si hay alguna, pregunta antes. Las carteras se quedan.
+const restConfirma = document.getElementById('restablece-confirma');
 document.getElementById('restablecer').addEventListener('click', () => {
-  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoInicio = false; ponImporte(); plantilla('equilibrado'); abre('cartera');
+  const n = partidasGuardadas().length; if (!n) { restablece(); return; }
+  document.getElementById('restablece-nota').textContent = n === 1 ? T('restablecer.nota.una') : T('restablecer.nota.varias', {n: n});
+  restConfirma.showModal();
 });
+document.getElementById('restablece-no').addEventListener('click', () => restConfirma.close());
+document.getElementById('restablece-si').addEventListener('click', () => { restConfirma.close(); restablece(); });
+restConfirma.addEventListener('click', (e) => { if (e.target === restConfirma) restConfirma.close(); });
+function restablece() {
+  try { localStorage.removeItem('panel-inversion:partidas'); } catch (e) { /* sin almacenamiento */ }
+  state.part = partInicial(); _renombra = null;
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoInicio = false; ponImporte(); plantilla('equilibrado'); abre('cartera');
+}
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
   lista.addEventListener('input', (e) => { if (e.target.matches('.p27-rng')) mueveActivo(de(e), +e.target.value, mesaDe(lista)); });
@@ -1963,14 +2090,14 @@ function juegoSale() { state.juego = null; state.juegoInicio = false; redibuja()
 function juegoEmpieza(esc) {
   const c = carterasGuardadas().find((x) => x.r.id === enJuego('cartera').value), importe = enJuego('importe').valueAsNumber;
   if (!(importe > 0)) { enJuego('importe').focus(); return; }
-  juegoLanza(c && c.r, importe, +enJuego('plazo').value, esc);
+  juegoLanza(c && {pesos: pesosDe(c.r), propios: c.r.propios, nombre: c.r.nombre}, importe, +enJuego('plazo').value, esc);
 }
-// Empieza con una cartera guardada (`r`) o, sin ella, con la de la página. Sin `esc`, el escenario sale al azar.
-async function juegoLanza(r, importe, plazo, esc) {
-  if (r) for (const p of r.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p); // como al abrirla: vuelven sus activos propios
-  const pesos = r ? pesosDe(r) : state.pesos, van = Object.keys(pesos).filter((b) => +pesos[b] > 0 && activo(b));
+// Empieza con una cartera guardada o la de otra partida (`c`) o, sin ella, con la de la página. Sin `esc`, el escenario sale al azar.
+async function juegoLanza(c, importe, plazo, esc) {
+  if (c) for (const p of c.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p); // como al abrirla: vuelven sus activos propios
+  const pesos = c ? c.pesos : state.pesos, van = Object.keys(pesos).filter((b) => +pesos[b] > 0 && activo(b));
   if (!van.length) return;
-  state.juego = {esc: esc || ESCS[Math.floor(Math.random() * ESCS.length)], mano: !!esc, importe: importe, plazo: plazo, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null};
+  state.juego = {esc: esc || ESCS[Math.floor(Math.random() * ESCS.length)], mano: !!esc, importe: importe, plazo: plazo, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null, cartera: (c && c.nombre) || '', guardada: null};
   state.juegoInicio = false; redibuja(); enJuego('avanzar').focus();
 }
 let _ultimoAno = 0;
@@ -1980,7 +2107,7 @@ enJuego('avanzar').addEventListener('click', () => {
   const c = juegoCambio(j); if (c) j.cambios[j.n] = c;
   j.n++; j.decision = 'igual'; j.mesa = null; arrastre = null; tope(false);
   _avanza = true; redibuja(); _avanza = false;
-  if (juegoAcabada()) document.getElementById('h-juego-fin').focus();
+  if (juegoAcabada()) { document.getElementById('h-juego-fin').focus(); partidaGuarda(); }
 });
 enJuego('decide').addEventListener('click', (e) => {
   const b = e.target.closest('[data-decide]'), j = state.juego; if (!b || !j) return;
@@ -1991,9 +2118,39 @@ enJuego('decide').addEventListener('click', (e) => {
 enJuego('catalogo').addEventListener('click', () => abreCatalogo(true));
 const siSePuede = (fn) => (e) => { if (e.currentTarget.getAttribute('aria-disabled') !== 'true') fn(); };
 enJuego('abrir').addEventListener('click', siSePuede(juegoPrepara));
-document.getElementById('comp-abrir').addEventListener('click', siSePuede(() => {
-  document.getElementById('h-comparar').focus({preventScroll: true}); document.getElementById('comparar').scrollIntoView({block: 'start', behavior: ANIMA ? 'smooth' : 'auto'});
-}));
+const lleva = (id) => { document.getElementById('h-' + id).focus({preventScroll: true}); document.getElementById(id).scrollIntoView({block: 'start', behavior: ANIMA ? 'smooth' : 'auto'}); };
+document.getElementById('comp-abrir').addEventListener('click', siSePuede(() => lleva('comparar')));
+document.getElementById('part-abrir').addEventListener('click', siSePuede(() => lleva('partidas')));
+// Partidas guardadas.
+const partLista = document.getElementById('part-lista');
+const partCambia = () => { PART.forEach((n) => dash.draw(n)); recuerda(); };
+const partFoco = (f) => { const x = Array.from(partLista.querySelectorAll('[data-foco]')).find((y) => y.dataset.foco === f); if (x) x.focus(); else document.getElementById('h-partidas').focus({preventScroll: true}); };
+const partSinNombre = (id) => { _renombra = null; dash.draw('part-lista'); partFoco('renombra-' + id); };
+partLista.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-que]'); if (!b) return;
+  const id = b.closest('[data-id]').dataset.id, ps = partidasGuardadas(), i = ps.findIndex((p) => p.r.id === id), r = ps[i] && ps[i].r; if (!r) return;
+  if (b.dataset.que === 'elige') {
+    const p = state.part.puestos, k = p.indexOf(id);
+    if (k >= 0) p[k] = null; else { const libre = d3.range(MAX_COMP).find((n) => !p[n]); if (libre == null) return; p[libre] = id; }
+    partCambia();
+  } else if (b.dataset.que === 'repite') juegoLanza({pesos: r.inicial, propios: r.propios, nombre: r.cartera}, r.importe, r.plazo, null);
+  else if (b.dataset.que === 'renombra') { _renombra = id; dash.draw('part-lista'); partFoco('nombre-' + id); }
+  else if (b.dataset.que === 'cancela') partSinNombre(id);
+  else if (b.dataset.que === 'borra') { const vecina = ps[i + 1] || ps[i - 1]; await borra('partidas', id); recuerda(); partFoco(vecina ? 'borra-' + vecina.r.id : ''); }
+});
+partLista.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = e.target.closest('[data-id]').dataset.id, p = partidasGuardadas().find((x) => x.r.id === id), nombre = e.target.querySelector('input').value.trim().slice(0, 40);
+  if (p) { const {id: _, ...fila} = p.r; await guarda('partidas', id, {...fila, nombre: nombre}); }
+  partSinNombre(id);
+});
+partLista.addEventListener('keydown', (e) => { if (e.key === 'Escape' && _renombra) { e.preventDefault(); partSinNombre(_renombra); } });
+document.getElementById('part-quitar').addEventListener('change', () => dash.draw('part-llena'));
+document.getElementById('part-cambia').addEventListener('click', async () => {
+  const id = document.getElementById('part-quitar').value; if (!id) return;
+  if (await borra('partidas', id)) await partidaGuarda();
+  document.getElementById('h-juego-fin').focus();
+});
 enJuego('otra').addEventListener('click', juegoPrepara);
 const confirma = enJuego('confirma'); // Escape o un clic fuera del cuadro: se sigue jugando
 enJuego('abandonar').addEventListener('click', () => confirma.showModal());
@@ -2021,6 +2178,7 @@ plantilla('equilibrado');
 recupera(); _lista = true; ponImporte(); sincroniza();
 const _hash = location.hash.slice(1); // el enlace manda sobre la pestaña recordada
 abre(PESTANAS.includes(_hash) ? _hash : state.tab);
+partidaGuarda(); // una partida que acabó y se quedó sin guardar
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h)) abre(h); });
 // Un gráfico de líneas plegado no conoce su ancho: se dibuja otra vez al abrirlo.
 document.addEventListener('toggle', (e) => {

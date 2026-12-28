@@ -83,6 +83,10 @@
       <button type="button" class="p27-accion" id="comp-abrir" aria-describedby="comp-abrir-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 3 3 5-7M7 18l5-2 7-1"/></svg><span data-i18n="accion.carteras"></span></button>
       <p class="p27-k" id="comp-abrir-nota"></p>
     </div>
+    <div data-draw="accion-partidas">
+      <button type="button" class="p27-accion" id="part-abrir" aria-describedby="part-abrir-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 16l5-7 7-2M12 6l2.5 3-2.5 3-2.5-3z"/></svg><span data-i18n="accion.partidas"></span></button>
+      <p class="p27-k" id="part-abrir-nota"></p>
+    </div>
   </div>
   <div class="p27-juego" id="juego" data-draw="juego" hidden>
     <div class="p27-juego-cab">
@@ -120,6 +124,15 @@
           <dl class="p27-refs" id="juego-refs"></dl>
           <p class="p27-k" id="juego-fin-igual" hidden data-i18n="juego.fin.igual"></p>
           <p class="p27-k" data-i18n="juego.fin.nota"></p>
+          <p class="p27-k" data-draw="part-guardada" role="status"></p>
+          <p class="p27-bad p27-unsaved" hidden data-i18n="guardar.error"></p>
+          <div class="p27-part-llena" data-draw="part-llena" hidden>
+            <p class="p27-note" id="part-llena-nota"></p>
+            <div class="p27-seg">
+              <select class="dash-select" id="part-quitar" data-i18n-aria="part.llena.elige"></select>
+              <button type="button" class="p27-segb" id="part-cambia" data-i18n="part.llena.cambia"></button>
+            </div>
+          </div>
           <div class="p27-seg"><button type="button" class="p27-btn" id="juego-otra" data-i18n="juego.otra"></button><button type="button" class="p27-link" data-juego-sale data-i18n="juego.volver"></button></div>
         </div>
         <div class="p27-card">
@@ -250,6 +263,27 @@
       </div>
     </div>
   </div>
+  <div class="p27-card" id="partidas">
+    <h3 id="h-partidas" tabindex="-1"><span data-i18n="part.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
+    <p class="p27-note" data-i18n="part.nota"></p>
+    <p class="p27-bad p27-unsaved" hidden data-i18n="guardar.error"></p>
+    <ul class="p27-partidas" id="part-lista" aria-labelledby="h-partidas" data-draw="part-lista"></ul>
+    <p class="p27-k" data-draw="part-estado" role="status"></p>
+    <p class="p27-note" data-draw="part-antes" hidden data-i18n="part.antes.nota"><span class="p27-chip p27-antiguo" data-i18n="part.antes"></span></p>
+    <div id="part-res" data-draw="part-res" hidden>
+      <p class="p27-note" data-draw="part-base"></p>
+      <div class="p27-line" id="part-linea" data-draw="part-linea"></div>
+      <ul class="p27-leyenda" data-i18n-aria="leyenda.aria">
+        <li><i class="p27-l-base"></i><span data-i18n="juego.graf.base"></span></li>
+        <li><b class="p27-l-hito" aria-hidden="true">◆</b><span data-i18n="juego.cambio"></span></li>
+      </ul>
+      <div class="p27-tablewrap"><table class="p27-table p27-heat p27-comp-tabla p27-part-tabla" id="t-part" aria-labelledby="h-partidas">
+        <thead><tr><th data-i18n="part.col.partida"></th><th data-i18n="bloques.escenario"></th><th class="p27-r" data-i18n="part.col.plazo"></th><th class="p27-r" data-i18n="part.col.importe"></th><th class="p27-r" data-i18n="part.col.resultado"></th><th class="p27-r" data-i18n="juego.graf.sin"></th></tr></thead>
+        <tbody data-draw="part-tabla"></tbody>
+      </table></div>
+      <p class="p27-k" data-i18n="part.tabla.nota"></p>
+    </div>
+  </div>
   <div class="p27-card" id="alarmas-card">
     <h3 id="h-alarmas" data-i18n="alarma.titulo"></h3>
     <p class="p27-note" data-i18n="alarma.nota"></p>
@@ -300,6 +334,17 @@
     <div class="p27-seg">
       <button type="button" class="p27-btn" id="juego-sigue" data-i18n="juego.confirma.sigue" autofocus></button>
       <button type="button" class="p27-segb" id="juego-abandona" data-i18n="juego.confirma.abandona"></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="p27-dialogo p27-confirma" id="restablece-confirma" role="alertdialog" aria-labelledby="h-restablece" aria-describedby="restablece-nota">
+  <div class="p27-confirma-c">
+    <h2 id="h-restablece" data-i18n="restablecer.confirma"></h2>
+    <p class="p27-note" id="restablece-nota"></p>
+    <div class="p27-seg">
+      <button type="button" class="p27-btn" id="restablece-no" data-i18n="restablecer.no" autofocus></button>
+      <button type="button" class="p27-segb" id="restablece-si" data-i18n="restablecer.si"></button>
     </div>
   </div>
 </dialog>

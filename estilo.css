@@ -386,6 +386,27 @@ html:has(#juego:not([hidden])){scroll-padding-top:100px}
 .p27-hito{fill:var(--color-fg);stroke:var(--color-panel);stroke-width:1.5}
 .p27-leyenda .p27-l-base{height:0;border-top:2px dashed var(--cds-chart-reference);border-radius:0}
 .p27-leyenda .p27-l-banda{box-sizing:border-box;border:1px dotted var(--color-fg-muted);background:color-mix(in srgb,var(--color-fg) 7%,transparent)}
+/* Partidas guardadas. */
+.p27-partidas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.p27-partidas li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--color-border-line)}
+.p27-partidas form{grid-column:1/-1}
+.p27-partidas .p27-comp-b{justify-self:start;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.p27-part-hace{display:flex;align-items:center;gap:12px}
+.p27-part-hace .p27-x{min-width:24px;min-height:24px}
+.p27-part-campo{width:18em}
+.p27-part-llena{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.p27-part-llena[hidden]{display:none}
+#part-res{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+#part-res[hidden]{display:none}
+.p27-part-tabla td:nth-child(2){color:var(--color-fg)}
+@media(max-width:699px){
+ .p27-partidas li{grid-template-columns:minmax(0,1fr)}
+ .p27-part-tabla thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .p27-part-tabla tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .p27-part-tabla tr>:nth-child(2){grid-column:1/-1}
+ .p27-part-tabla .p27-r{text-align:left}
+ .p27-part-tabla td::before{content:attr(data-k);display:block;color:var(--color-fg-muted)}
+}
 .p27-confirma{width:min(420px,calc(100vw - 24px))}
 .p27-confirma-c{display:flex;flex-direction:column;gap:var(--cds-gap-md);padding:var(--cds-pad-lg)}
 .p27-confirma h2,.p27-confirma p{margin:0}

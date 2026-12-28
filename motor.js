@@ -6,7 +6,7 @@
   var IDIOMAS = ["es", "en"]; // el primero lee data/; los demás, data/<idioma>/
   var datos = {}, textos = {}, piezas = new Map(), calcs = {}, draws = {}, cache = {}, hechos = new Map();
   var CLAVE = 'panel-inversion:';
-  var GUARDADOS = ['carteras', 'alarmas', 'propios']; // lo que guarda cada persona en su navegador
+  var GUARDADOS = ['carteras', 'alarmas', 'propios', 'partidas']; // lo que guarda cada persona en su navegador
   function leeGuardado(col) {
     try { return JSON.parse(localStorage.getItem(CLAVE + col) || '[]'); } catch (e) { return []; }
   }

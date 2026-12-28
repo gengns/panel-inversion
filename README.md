@@ -118,6 +118,12 @@ En «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con 
 
 Las cifras son los mismos supuestos inventados del resto de la página, sin azar: una partida no predice nada ni recomienda ningún reparto. Los cambios de reparto no cuentan comisiones ni impuestos. Los titulares de cada año están en `i18n/`, en las claves `juego.tit.*`.
 
+### Comparar partidas
+
+Las partidas terminadas se guardan solas en el navegador, hasta 20; con el cupo lleno, se elige cuál quitar. En «Comparar partidas» se les puede cambiar el nombre, borrarlas una a una, repetirlas (misma cartera, plazo e importe, y un escenario al azar) y superponer hasta cuatro, con un ◆ en cada cambio de reparto. Si empezaron con importes distintos, el gráfico va a base 100; la tabla va siempre en euros.
+
+Las cifras son las que se vieron al jugar. Si después cambian los supuestos de ese escenario, la partida lleva la marca «Supuestos anteriores». «Restablecer» borra las partidas guardadas, tras pedir confirmación; las carteras se quedan.
+
 ## Histórico
 
 La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros.
@@ -235,4 +241,4 @@ El País y Cinco Días rechazan las visitas automáticas (error 403), así que s
 
 Para deshacer un cambio: `git revert <commit>` y `git push`. El último commit puede ser de las noticias o los datos automáticos: míralo antes con `git log`.
 
-Las carteras, las alarmas, los activos propios, el reparto y la partida en curso de cada persona se quedan en su navegador; no van al repositorio.
+Las carteras, las alarmas, los activos propios, el reparto, la partida en curso y las partidas guardadas de cada persona se quedan en su navegador; no van al repositorio.
