@@ -221,6 +221,28 @@
 #resultado>*{flex-shrink:0}
 .p27-serie,.p27-leg2 [data-serie]{transition:opacity .15s}
 .p27-resaltando .p27-serie:not(.p27-elegida),.p27-resaltando .p27-leg2 [data-serie]:not(.p27-elegida){opacity:.25}
+/* Botones de las series: raya de su color y trazo; elegida, fondo suave, borde de su color y ✓. */
+.p27-serie-b{display:inline-flex;align-items:center;gap:7px;min-height:30px}
+.p27-serie-b{background:var(--color-panel)}
+.p27-serie-b svg{flex:none;padding:3px;border-radius:4px;background:var(--color-panel)}
+.p27-serie-b[aria-pressed="true"]{border:2px solid var(--serie);padding:2px 11px;background:color-mix(in srgb,var(--serie) 18%,var(--color-panel))}
+.p27-serie-b[aria-pressed="true"]::after{content:"✓" / "";font-weight:700}
+.p27-serie-b.p27-oculta-b{background:none;border-style:dashed}
+.p27-serie-b.p27-oculta-b svg{opacity:.4}
+.p27-serie-b.p27-elegida{box-shadow:0 0 0 2px var(--color-bg),0 0 0 4px var(--serie)}
+.p27 .p27-serie-b:focus-visible{outline:3px solid var(--color-fg);outline-offset:2px}
+.p27-graf-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.p27-graf-aviso[hidden]{display:none}
+.p27-graf-aviso span{flex:1 1 260px}
+.p27-eje{margin:0;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium)}
+.p27-graf-l{font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:4px 2px;min-height:28px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:7px}
+.p27-graf-l:disabled{cursor:default;color:var(--color-fg-muted)}
+.p27-graf-leyenda .p27-link{min-height:28px;white-space:nowrap}
+.p27-graf-leyenda .p27-link[aria-pressed="true"]{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.p27-graf-leyenda .p27-oculta .p27-graf-l{color:var(--color-fg-muted)}
+.p27-graf-leyenda .p27-oculta svg{opacity:.4}
+.p27-graf-leyenda .p27-oculta .p27-ok,.p27-graf-leyenda .p27-oculta .p27-bad{color:inherit}
+.p27-graf-leyenda .p27-elegida .p27-graf-l{background:var(--color-bg)}
 .p27-resaltando .p27-elegida path{stroke-width:4!important}
 .p27-moneda{font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted)}
 .p27-hero-v .p27-moneda{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:0 8px;margin:0 0 0 6px;vertical-align:middle}
@@ -242,7 +264,8 @@
 .p27-familias{gap:10px 22px}
 .p27-casilla{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}
 .p27-casilla input{width:18px;height:18px;margin:0;accent-color:var(--color-fg)}
-#graf{position:relative}
+#graf{position:relative;min-height:460px}
+@media(max-width:699px){#graf{min-height:360px}}
 #graf svg{display:block}
 .p27-media{stroke-width:3!important;stroke-dasharray:0 6!important;stroke-linecap:round}
 #graf-leyenda svg{flex:none}

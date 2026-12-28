@@ -148,7 +148,11 @@ La inflación es la alemana del Bundesbank hasta 1995 y la de la zona euro de Eu
 
 La pestaña «Histórico» superpone series desde 1950, en euros y a base 100 al empezar el tramo elegido.
 
-El tramo son años enteros y se elige con los desplegables, con los botones (últimos 5, 10 o 20 años, o todo), arrastrando sobre el gráfico, con la rueda, con un pellizco o con el teclado. Con el gráfico ampliado, arrastrar lo desplaza. La base 100 se recalcula al soltar, no durante el movimiento. Sin «Base 100 al inicio del tramo visible», cada serie vale 100 en su primer dato y los valores no cambian al moverse. La línea de la correlación se acerca y se aleja igual.
+El tramo son años enteros y se elige con los desplegables, con los botones (últimos 5, 10 o 20 años, o todo), arrastrando sobre el gráfico, con la rueda, con un pellizco o con el teclado. Con el gráfico ampliado, arrastrar lo desplaza. Con «Base 100 al inicio del tramo visible», todas las series valen 100 en la primera fecha en que todas las elegidas tienen dato; si es posterior al inicio del tramo, la página lo avisa y deja ver cada una desde su propio inicio, aunque entonces no son comparables. La base 100 se recalcula al soltar, no durante el movimiento. Sin «Base 100 al inicio del tramo visible», cada serie vale 100 en su primer dato y los valores no cambian al moverse. La línea de la correlación se acerca y se aleja igual.
+
+En la leyenda, un clic oculta o muestra una serie y un doble clic, o «Solo esta», la deja sola. Los valores se leen como 100 € invertidos, como veces lo invertido o como rentabilidad anual media. Se pueden elegir hasta 8 series, para que los colores se distingan.
+
+Liquidez, deuda alemana a 5 años, oro, plata y cobre llevan el mismo color que en el resto de la página. Los índices de metales, los precios y la bolsa y la deuda por países tienen colores propios (`--serie-*`, en `base.css`), porque no son ningún activo del catálogo.
 
 | Series | Fuente | Periodo |
 |---|---|---|
@@ -177,7 +181,7 @@ Debajo del gráfico, apagado por defecto. Con el tramo de años elegido y el pla
 - Si a una serie le falta un año, la línea se corta ahí: no se inventa el hueco.
 - **Metales:** se publican a base 100, no como precios en dólares. Los precios de origen son de terceros: si alguno reclama, se retiran.
 
-**Para añadir un país de JST** (Reino Unido `GBR`, Francia `FRA`, Italia `ITA`, Japón `JPN`…): pon su código en `PAISES`, en `scripts/historico.mjs`; añade `pais.GBR` a `i18n/es.json` y `en.json`, y ejecuta el script.
+**Para añadir un país de JST** (Reino Unido `GBR`, Francia `FRA`, Italia `ITA`, Japón `JPN`…): pon su código en `PAISES`, en `scripts/historico.mjs`; añade `pais.GBR` a `i18n/es.json` y `en.json` y sus colores `--serie-bolsa_gbr` y `--serie-deuda_gbr` a `base.css`, en los dos temas, y ejecuta el script.
 
 ### Las correlaciones
 
