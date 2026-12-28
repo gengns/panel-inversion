@@ -42,13 +42,14 @@ Lo más habitual es tocar solo `data/`:
 - `activos.json`: el catálogo de activos; ver «Añadir un activo al catálogo»
 - `iconos.json`: los dibujos de los activos
 - `supuestos.json`: rentabilidad supuesta de cada activo en cada escenario
+- `escenarios.json`: inflación supuesta de cada escenario, año a año
 - `reparto.json`: las tres plantillas
 - `historico.json`: lo peor, lo típico y lo mejor que ha pasado con cada activo; lo escribe `scripts/historico.mjs`, no lo edites a mano
 - `series.json` y `jst.json`: las series del gráfico de la pestaña «Histórico»; los escribe el mismo script
 - `correlaciones.json`: la tabla de correlaciones, ya calculada; la escribe el mismo script
 - `episodios.json`: las crisis marcadas en ese gráfico, con su mes y su fuente
 
-Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json`, `correlaciones.json` e `iconos.json` valen para los dos idiomas.
+Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `escenarios.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json`, `correlaciones.json` e `iconos.json` valen para los dos idiomas.
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
 
@@ -115,7 +116,9 @@ En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese nave
 
 La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros.
 
-El interruptor «Descontar la inflación» de la cabecera vale para «Mi cartera», la pestaña del plazo y el gráfico «Histórico». Activado (así empieza la página), todo va en euros de hoy: a los escenarios se les descuenta un 2 % al año (`INFLACION`, en `app.js`), que es un supuesto, y al histórico, la inflación que hubo. Desactivado, nada se descuenta. `historico.json` guarda las dos versiones, porque el peor periodo puede ser otro (campos `sin_`). Las correlaciones van siempre sin descontar.
+El interruptor «Descontar la inflación» de la cabecera vale para «Mi cartera», la pestaña del plazo y el gráfico «Histórico». Activado (así empieza la página), todo va en euros de hoy: a cada escenario se le descuenta su propia inflación (`data/escenarios.json`), que es un supuesto, y al histórico, la inflación que hubo. Desactivado, nada se descuenta. `historico.json` guarda las dos versiones, porque el peor periodo puede ser otro (campos `sin_`). Las correlaciones van siempre sin descontar.
+
+Los escenarios se ajustaron el 28 de diciembre de 2026 mirando este histórico: compararlos con él ya no es una prueba independiente. Los cuatro activos sin histórico se ajustaron por analogía. La página lo avisa.
 
 Para la liquidez, la deuda y los metales se añade lo peor de toda la serie. El pasado no predice el futuro, y la página lo dice.
 

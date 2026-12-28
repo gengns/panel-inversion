@@ -287,15 +287,25 @@ const PERFILES = ['defensivo', 'equilibrado', 'crecimiento'];
 const ESCS = ['ia_sigue', 'aterrizaje', 'manada', 'estanflacion', 'pinchazo'];
 const nomEsc = (id) => T('esc.' + id);
 const MAX_ANOS = 10;
-// Con «Descontar la inflación», a los escenarios se les quita esta inflación supuesta, en % al año, y quedan en euros de hoy.
-const INFLACION = 2;
-const real = (v, n) => (state.real ? v / Math.pow(1 + INFLACION / 100, n) : v);
 // En qué euros está lo que se ve; va junto a las cifras.
 const moneda = () => T(state.real ? 'moneda.hoy' : 'moneda.sin');
 dash.draw('moneda', (el) => { el.textContent = moneda(); });
-dash.draw('nota', (el) => { el.textContent = T(el.dataset.nota + (state.real ? '.hoy' : '.sin'), {plazo: anosTxt(state.plazo), inflacion: F.pct0(INFLACION)}); });
+dash.draw('nota', (el) => { el.textContent = T(el.dataset.nota + (state.real ? '.hoy' : '.sin'), {plazo: anosTxt(state.plazo)}); });
 dash.draw('real', (el) => { el.checked = state.real; });
 const tasaDe = (fila, n) => (fila ? +(n <= 5 ? fila['a' + (2026 + n)] : fila.largo) || 0 : 0);
+// Con «Descontar la inflación», a cada escenario se le quita la suya, que es un supuesto (data/escenarios.json), y queda en euros de hoy.
+const inflacionDe = (esc) => dash.data('escenarios').data.find((x) => x.id === esc);
+const real = (v, n, esc) => {
+  if (!state.real) return v;
+  const fila = inflacionDe(esc);
+  for (let i = 1; i <= n; i++) v /= 1 + tasaDe(fila, i) / 100;
+  return v;
+};
+dash.draw('esc-inflacion', (el) => {
+  const f = inflacionDe(el.dataset.esc), p = (x) => (Number.isInteger(x) ? F.pct0(x) : F.pct(x)), v = {largo: p(f.largo)};
+  for (let i = 1; i <= 5; i++) v['a' + i] = p(tasaDe(f, i));
+  el.textContent = T('escnota.inflacion', v);
+});
 
 dash.calc('simulacion', {
   inputs: ['reparto', 'supuestos'],
@@ -516,10 +526,10 @@ dash.draw('catalogo', (el) => {
     const h = document.createElement('h3'); h.className = 'p27-punto'; h.textContent = T('grupo.' + g);
     const rejilla = document.createElement('div'); rejilla.className = 'p27-catalogo';
     rejilla.append(...lista.map((a) => {
-      const c = desdeMolde('molde-tarjeta', a), rs = finales.filter((r) => r.bloque_id === a.id), dentro = a.id in state.pesos;
+      const c = desdeMolde('molde-tarjeta', a), rs = finales.filter((r) => r.bloque_id === a.id).map((r) => real(r.indice, r.anos, r.escenario_id)), dentro = a.id in state.pesos;
       ponNombre(c.querySelector('h4'), a);
       c.querySelector('.p27-que').textContent = a.que_es;
-      c.querySelector('.p27-activo-r').textContent = T('activo.rango', {plazo: anosTxt(state.plazo), moneda: moneda(), min: F.eur(real(d3.min(rs, (r) => r.indice), state.plazo)), max: F.eur(real(d3.max(rs, (r) => r.indice), state.plazo))});
+      c.querySelector('.p27-activo-r').textContent = T('activo.rango', {plazo: anosTxt(state.plazo), moneda: moneda(), min: F.eur(d3.min(rs)), max: F.eur(d3.max(rs))});
       c.querySelector('[data-anade]').hidden = dentro;
       c.querySelectorAll('[data-dentro], [data-quitar]').forEach((x) => { x.hidden = !dentro; });
       c.querySelector('[data-borra]').hidden = g !== 'propio';
@@ -539,7 +549,7 @@ function camino(supuestos, esc, pesos) {
   const out = [{x: 2026, y: state.importe}];
   for (let n = 1; n <= state.plazo; n++) {
     porBloque = porBloque.map((x, i) => x * (1 + tasaDe(filas[i], n) / 100));
-    out.push({x: 2026 + n, y: real(d3.sum(porBloque), n)});
+    out.push({x: 2026 + n, y: real(d3.sum(porBloque), n, esc)});
   }
   return out;
 }
@@ -567,7 +577,7 @@ dash.draw('res-hero', (el) => {
   v.append(frente(m[0], state.importe, F.eur(m[0])), pon('small', '', T('hero.y')), frente(m[1], state.importe, F.eur(m[1])));
   const k = pon('span', 'p27-hero-k', T('hero.cartera', {plazo: anosTxt(state.plazo), importe: F.eur(state.importe)}));
   v.append(pon('span', 'p27-chip p27-moneda', moneda()));
-  el.replaceChildren(k, v, pon('span', 'p27-k', T(state.real ? 'hero.escenario.hoy' : 'hero.escenario.sin', {inflacion: F.pct0(INFLACION)})));
+  el.replaceChildren(k, v, pon('span', 'p27-k', T(state.real ? 'hero.escenario.hoy' : 'hero.escenario.sin')));
 });
 dash.draw('mini-rango', (el) => {
   const m = extremos(); if (!m) { el.textContent = ''; return; }
@@ -666,7 +676,7 @@ dash.draw('res-linea', (el) => {
 
 // Peor y mejor resultado de 100 € en cada activo al plazo elegido.
 function rangos() {
-  const rows = dash.data('indices').data.filter((r) => r.anos === state.plazo).map((r) => ({...r, indice: real(r.indice, r.anos)}));
+  const rows = dash.data('indices').data.filter((r) => r.anos === state.plazo).map((r) => ({...r, indice: real(r.indice, r.anos, r.escenario_id)}));
   return catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {a: a, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs, h: historico(a.id)}; });
 }
 // Lo que pasó de verdad con ese activo al plazo elegido (data/historico.json), o null si no hay serie de 20 años.
@@ -1025,7 +1035,7 @@ dash.draw('heat', (body) => {
       const r = rows.find((x) => x.perfil === p && x.escenario_id === e);
       const ini = g.data.find((x) => x.perfil === p && x.escenario_id === e && x.anos === 0);
       if (r && ini) {
-        const k = real(r.valor / ini.valor, state.plazo);
+        const k = real(r.valor / ini.valor, state.plazo, e);
         const b = pon('button', 'p27-celda'); b.type = 'button';
         b.setAttribute('aria-label', T('heat.cargar', {plantilla: T('perfil.' + p), valor: F.eur(state.importe * k) + ' (' + moneda() + ')', escenario: nomEsc(e)}));
         b.append(frente(k, 1, F.eur(state.importe * k)), pon('small', '', F.spct((k - 1) * 100)));
@@ -1042,7 +1052,7 @@ dash.draw('c-bloques', (el) => {
   const d = listo(el, ['indices']); if (!d) return;
   const rows = Array.isArray(d[0]) ? d[0].filter((r) => r.escenario_id === state.esc && r.anos <= state.plazo) : [];
   if (!rows.length) { el.textContent = '—'; return; }
-  const series = catalogo().map((a) => ({name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: real(r.indice, r.anos)}))}));
+  const series = catalogo().map((a) => ({name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: real(r.indice, r.anos, r.escenario_id)}))}));
   lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
 });
 

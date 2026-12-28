@@ -13,7 +13,7 @@ const mal = (t) => fallos.push(t);
 const COMUNES = new Set(['id', 'url', 'bloque_id', 'escenario_id', 'tipo', 'clave', 'fiabilidad', 'perfil', 'postura', 'direccion', 'medida', 'modo', 'grupo', 'icono', 'mes', 'breve']);
 const ES_FECHA = /^\d{4}-\d{2}-\d{2}$/;
 // Códigos cuyo texto se busca con una clave formada en el código: T('tipo.' + r.tipo), etc.
-const CON_CLAVE = {calendario: {tipo: 'tipo.', fiabilidad: 'fiabilidad.'}, expertos: {postura: 'postura.'}, mercado: {modo: 'modo.'}, reparto: {perfil: 'perfil.'}, activos: {grupo: 'grupo.'}, supuestos: {escenario_id: 'esc.'}};
+const CON_CLAVE = {calendario: {tipo: 'tipo.', fiabilidad: 'fiabilidad.'}, expertos: {postura: 'postura.'}, mercado: {modo: 'modo.'}, reparto: {perfil: 'perfil.'}, activos: {grupo: 'grupo.'}, supuestos: {escenario_id: 'esc.'}, escenarios: {id: 'esc.'}};
 
 const es = await json('i18n/es.json') || {}, en = await json('i18n/en.json') || {};
 const html = await lee('index.html'), app = await lee('app.js'), motor = await lee('motor.js');
@@ -62,6 +62,11 @@ for (const x of activos) {
     const filas = supuestos.filter((r) => r.bloque_id === x.id && r.escenario_id === e);
     if (filas.length !== 1 || !['a2027', 'a2028', 'a2029', 'a2030', 'a2031', 'largo'].every((c) => Number.isFinite(filas[0][c]) && filas[0][c] > -100)) mal('data/supuestos.json: ' + x.id + ' necesita una fila con sus seis rentabilidades en ' + e);
   }
+}
+const inflacion = await json('data/escenarios.json') || [];
+for (const e of new Set([...escenarios, ...inflacion.map((x) => x.id)])) {
+  const filas = inflacion.filter((x) => x.id === e);
+  if (!escenarios.includes(e) || filas.length !== 1 || !['a2027', 'a2028', 'a2029', 'a2030', 'a2031', 'largo'].every((c) => Number.isFinite(filas[0][c]) && filas[0][c] > -100)) mal('data/escenarios.json: ' + e + ' necesita una fila con su inflación de cada año, y nada más');
 }
 for (const r of supuestos) if (!ids.includes(r.bloque_id)) mal('data/supuestos.json, ' + r.id + ': ' + r.bloque_id + ' no está en data/activos.json');
 for (const r of reparto) if (!ids.includes(r.id.split('-')[1])) mal('data/reparto.json, ' + r.id + ': ese activo no está en data/activos.json');
