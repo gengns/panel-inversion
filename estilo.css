@@ -196,7 +196,22 @@
 .p27-ficha-l{margin-top:8px}
 .p27-ficha-a{margin-top:8px;padding-left:8px;border-left:3px solid var(--color-border-line)}
 .p27-ficha-a.p27-principal{padding:6px 8px;border:1px solid var(--color-warn);border-left-width:3px;border-radius:6px;font-weight:var(--cds-font-weight-medium)}
-.p27-ficha>p{margin-top:var(--cds-gap-sm)}
+.p27-ficha details>p{margin-top:var(--cds-gap-sm)}
+#dash-root .p27-perdida{background:repeating-linear-gradient(135deg,var(--color-bad) 0 3px,var(--color-panel) 3px 6px);box-shadow:inset 0 0 0 1px var(--color-bad)}
+.p27-gana{background:var(--grupo)}
+.p27-marca-esc{position:absolute;top:50%;margin:-7px 0 0 -7px;transform:rotate(45deg);background:var(--color-fg);border:2px solid var(--color-panel);box-sizing:content-box;width:9px;height:9px}
+.p27-ficha{display:flex;flex-direction:column;justify-content:space-between;gap:var(--cds-gap-sm)}
+.p27-ficha>button{align-self:flex-start;padding:4px 0}
+.p27-leyenda{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--cds-font-size-caption)}
+.p27-leyenda li{display:flex;align-items:center;gap:7px}
+.p27-leyenda i{flex:none;width:26px;height:12px;border-radius:2px}
+.p27-leyenda .p27-l-ref{width:0;height:16px;margin:0 6px;border-left:2px dashed var(--cds-chart-reference);border-radius:0}
+.p27-leyenda .p27-l-grupo{background:linear-gradient(90deg,var(--grupo-seguro) 33%,var(--grupo-bolsa) 33% 66%,var(--grupo-apuestas) 66%)}
+.p27-leyenda .p27-l-tipico{width:4px;height:16px;margin:0 5px;background:var(--color-fg)}
+#resultado>*{flex-shrink:0}
+.p27-serie,.p27-leg2 [data-serie]{transition:opacity .15s}
+.p27-resaltando .p27-serie:not(.p27-elegida),.p27-resaltando .p27-leg2 [data-serie]:not(.p27-elegida){opacity:.25}
+.p27-resaltando .p27-elegida path{stroke-width:4!important}
 .p27-hist{background:var(--cds-chart-muted)}
 .p27-tipico{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--color-fg)}
 .p27-conclusion{display:flex;flex-direction:column;gap:2px;font-size:var(--cds-font-size-body);border-color:var(--color-warn);border-left-width:6px}

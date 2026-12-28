@@ -85,16 +85,23 @@
       </div>
       <h3 id="h-resultado"><span data-i18n="resultado.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h3>
       <div class="p27-chart" data-draw="res-barras" data-source="supuestos"></div>
+      <details class="p27-more" id="camino" open>
+        <summary data-i18n="resultado.camino"></summary>
+        <div class="p27-line" data-draw="res-linea" data-source="supuestos">—</div>
+        <p class="p27-k" data-i18n="resultado.resalta"></p>
+      </details>
       <p class="p27-k" data-draw="res-peor" data-source="supuestos">—</p>
+      <ul class="p27-leyenda" id="leyenda-cartera" data-i18n-aria="leyenda.aria">
+        <li><i class="p27-l-ref"></i><span data-i18n="leyenda.invertido"></span></li>
+        <li><i class="p27-perdida"></i><span data-i18n="leyenda.cartera.perdida"></span></li>
+        <li><span data-i18n="leyenda.cartera.flechas"><b class="p27-ok">▲</b><b class="p27-bad">▼</b></span></li>
+        <li><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span><span data-i18n="leyenda.supuesto"></span></li>
+      </ul>
       <details class="p27-more" id="lo-peor">
         <summary data-i18n="peor.titulo"></summary>
         <p class="p27-note" data-i18n="peor.nota"><b data-i18n="peor.no_sumes"></b><span data-draw="plazo-txt">—</span></p>
         <ul class="p27-peor" data-draw="lo-peor">—</ul>
         <p class="p27-k" data-i18n="hist.no_predice"></p>
-      </details>
-      <details class="p27-more" id="camino">
-        <summary data-i18n="resultado.camino"></summary>
-        <div class="p27-line" data-draw="res-linea" data-source="supuestos">—</div>
       </details>
       <details class="p27-more" id="que-escenarios">
         <summary data-i18n="resultado.escenarios"></summary><p class="p27-note" data-i18n="escnota.limites"></p><p class="p27-note" data-i18n="escnota.ia_sigue"><b data-i18n="escnota.ia_sigue.titulo"></b></p><p class="p27-note" data-i18n="escnota.aterrizaje"><b data-i18n="escnota.aterrizaje.titulo"></b></p><p class="p27-note" data-i18n="escnota.manada"><b data-i18n="escnota.manada.titulo"></b></p><p class="p27-note" data-i18n="escnota.estanflacion"><b data-i18n="escnota.estanflacion.titulo"></b></p><p class="p27-note" data-i18n="escnota.pinchazo"><b data-i18n="escnota.pinchazo.titulo"></b></p>
@@ -172,11 +179,26 @@
 
 <section class="p27-sec p27-panel" id="plazo" data-panel="plazo" role="tabpanel" aria-labelledby="tab-plazo" hidden>
   <h2 id="h-plazo" data-i18n="plazo.titulo"></h2>
-  <div class="p27-hero" data-draw="hero-plazo">—</div>
+  <p class="p27-note" data-draw="hero-plazo">—</p>
   <h3 id="h-rango" class="p27-h3"><span data-i18n="rango.titulo"></span></h3>
   <p class="p27-k" data-i18n="rango.nota"></p>
   <div class="p27-warn p27-conclusion" data-draw="hist-aviso" role="status"></div>
   <p class="p27-k" data-draw="hist-nota">—</p>
+  <div class="p27-controls" id="rango-controles">
+    <label class="p27-ctl"><span class="p27-k" data-i18n="orden"></span><select class="dash-select" id="orden"><option value="peor" data-i18n="orden.peor"></option><option value="mejor" data-i18n="orden.mejor"></option><option value="amplitud" data-i18n="orden.amplitud"></option><option value="grupo" data-i18n="orden.grupo"></option></select></label>
+    <label class="p27-ctl"><span class="p27-k" data-i18n="marca.escenario"></span><select class="dash-select" id="marca-esc"><option value="" data-i18n="marca.ninguno"></option><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
+    <div class="p27-ctl"><span class="p27-k" data-i18n="filtro"></span><div class="p27-seg" id="filtros" role="group" data-i18n-aria="filtro" data-draw="filtros"></div></div>
+  </div>
+  <ul class="p27-leyenda" id="leyenda-plazo" data-i18n-aria="leyenda.aria">
+    <li><i class="p27-l-ref"></i><span data-i18n="leyenda.partida"></span></li>
+    <li><i class="p27-perdida"></i><span data-i18n="leyenda.perdida"></span></li>
+    <li><i class="p27-l-grupo"></i><span data-i18n="leyenda.grupo"></span></li>
+    <li><i class="p27-hist"></i><span data-i18n="leyenda.historico"></span></li>
+    <li><i class="p27-l-tipico"></i><span data-i18n="leyenda.tipico"></span></li>
+    <li><span data-i18n="leyenda.flechas"><b class="p27-ok">▲</b><b class="p27-bad">▼</b></span></li>
+    <li><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span><span data-i18n="leyenda.supuesto"></span></li>
+  </ul>
+  <p class="p27-tope" data-draw="tope" role="status"></p>
   <div class="p27-rejilla" id="c-rango" data-draw="c-rango">—</div>
   <details class="p27-more" id="hist-det">
     <summary data-i18n="hist.como"></summary>

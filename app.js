@@ -36,7 +36,7 @@ const pick = (rows, expr) => {
   const col = expr.slice(0, i), val = decodeURIComponent(expr.slice(i + 1));
   return rows.find((r) => String(r[col]) === val) || null;
 };
-const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false};
+const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: ''};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -342,7 +342,7 @@ function lineas(el, series, o) {
   el.replaceChildren();
   const leg = document.createElement('div'); leg.className = 'p27-leg2';
   series.forEach((s) => {
-    const sp = document.createElement('span'); if (s.on) sp.className = 'p27-on';
+    const sp = document.createElement('span'); if (s.on) sp.className = 'p27-on'; if (s.id) sp.dataset.serie = s.id;
     d3.select(sp).append('svg').attr('width', 26).attr('height', 8).attr('aria-hidden', 'true').append('line').attr('x2', 26).attr('y1', 4).attr('y2', 4).style('stroke', s.color).style('stroke-width', 3).style('stroke-dasharray', s.dash || null);
     const ult = s.values[s.values.length - 1];
     if (s.icono) sp.append(s.icono);
@@ -374,9 +374,11 @@ function lineas(el, series, o) {
   if (o.base != null) g.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(o.base)).attr('y2', y(o.base)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '5 4');
   const line = d3.line().x((d) => x(d.x)).y((d) => y(d.y));
   series.slice().sort((a, b) => (a.on ? 1 : 0) - (b.on ? 1 : 0)).forEach((s) => {
-    g.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.on ? 3.5 : 2).style('stroke-dasharray', s.dash || null).style('opacity', s.on || !o.resalta ? 1 : 0.75);
-    s.values.forEach((v) => { g.append('circle').attr('cx', x(v.x)).attr('cy', y(v.y)).attr('r', s.on ? 3.5 : 2.5).style('fill', s.color); });
+    const gs = g.append('g').attr('class', 'p27-serie').attr('data-serie', s.id || null);
+    gs.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.on ? 3.5 : 2).style('stroke-dasharray', s.dash || null).style('opacity', s.on || !o.resalta ? 1 : 0.75);
+    s.values.forEach((v) => { gs.append('circle').attr('cx', x(v.x)).attr('cy', y(v.y)).attr('r', s.on ? 3.5 : 2.5).style('fill', s.color); });
   });
+  if (o.leyendaAbajo) el.append(leg);
   const regla = g.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
   const tip = document.createElement('div'); tip.className = 'p27-tip'; tip.hidden = true; el.append(tip);
   const mueve = (e) => {
@@ -605,6 +607,12 @@ dash.draw('res-peor', (el) => {
   c.forEach((x) => x.valores.forEach((v) => { if (!peor || v.y < peor.y) peor = {y: v.y, x: v.x, n: x.nombre}; }));
   el.textContent = peor.y < state.importe ? T('resultado.peor', {valor: F.eur(peor.y), ano: peor.x, escenario: peor.n, caida: F.pct((1 - peor.y / state.importe) * 100)}) : T('resultado.sin_perdida');
 });
+function resalta(esc) {
+  document.querySelectorAll('[data-draw="res-linea"]').forEach((el) => {
+    el.classList.toggle('p27-resaltando', !!esc);
+    el.querySelectorAll('[data-serie]').forEach((x) => { x.classList.toggle('p27-elegida', x.dataset.serie === esc); });
+  });
+}
 dash.draw('res-barras', {
   mount: (el) => {
     el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('resultado.aria'));
@@ -618,7 +626,11 @@ dash.draw('res-barras', {
       const val = document.createElement('div'); val.className = 'p27-val';
       const v1 = document.createElement('div'), v2 = document.createElement('div'); val.append(v1, v2);
       row.append(lab, track, val); el.append(row);
-      return {id: e, bar: bar, ref: ref, v1: v1, v2: v2};
+      // Con el ratón, el teclado o el dedo: resalta este escenario en el gráfico año a año.
+      row.tabIndex = 0; row.setAttribute('role', 'img');
+      row.addEventListener('pointerenter', () => resalta(e)); row.addEventListener('pointerleave', () => resalta(row.matches(':focus') ? e : null));
+      row.addEventListener('focus', () => resalta(e)); row.addEventListener('blur', () => resalta(null));
+      return {id: e, row: row, bar: bar, ref: ref, v1: v1, v2: v2};
     });
   },
   update: (el, filas) => {
@@ -629,7 +641,8 @@ dash.draw('res-barras', {
     filas.forEach((f) => {
       const v = fin[f.id];
       f.bar.style.width = (v / max) * 100 + '%';
-      f.bar.style.background = v >= state.importe ? 'var(--color-ok)' : 'var(--color-bad)';
+      f.bar.classList.toggle('p27-perdida', v < state.importe); f.bar.style.background = v < state.importe ? '' : 'var(--color-ok)';
+      f.row.setAttribute('aria-label', nomEsc(f.id) + ': ' + F.eur(v) + ', ' + F.spct((v / state.importe - 1) * 100));
       f.ref.style.left = (state.importe / max) * 100 + '%';
       f.v1.textContent = F.eur(v); f.v2.replaceChildren(frente(v, state.importe, F.spct((v / state.importe - 1) * 100)));
     });
@@ -638,8 +651,8 @@ dash.draw('res-barras', {
 dash.draw('res-linea', (el) => {
   const c = caminos();
   if (!c || !c.length) { el.textContent = '—'; return; }
-  lineas(el, c.map((x, i) => ({name: x.nombre, color: C(i), values: x.valores})),
-    {fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}), aria: T('resultado.linea.aria', {plazo: anosTxt(state.plazo)})});
+  lineas(el, c.map((x, i) => ({id: x.id, name: x.nombre, color: C(i), values: x.valores})),
+    {leyendaAbajo: true, fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}), aria: T('resultado.linea.aria', {plazo: anosTxt(state.plazo)})});
 });
 
 // Peor y mejor resultado de 100 € en cada activo al plazo elegido, descontada la inflación supuesta.
@@ -696,32 +709,55 @@ dash.draw('lo-peor', (el) => {
     return f;
   }));
 });
+const amplitud = (r) => r.max - r.min;
+const ORDENES = {peor: (x, y) => y.min - x.min, mejor: (x, y) => y.max - x.max, amplitud: (x, y) => amplitud(x) - amplitud(y), grupo: (x, y) => GRUPOS.indexOf(x.a.grupo) - GRUPOS.indexOf(y.a.grupo)};
+dash.draw('filtros', (el) => {
+  const hay = porGrupo(catalogo()).map((x) => x.g);
+  if (!hay.includes(state.filtro)) state.filtro = ''; // se borró el último activo propio
+  const firma = dash.idioma + hay.join();
+  if (el.dataset.firma !== firma) {
+    el.dataset.firma = firma;
+    el.replaceChildren(...['', ...hay].map((g) => { const b = pon('button', 'p27-segb', g ? T('grupo.' + g) : T('filtro.todos')); b.type = 'button'; b.dataset.filtro = g; return b; }));
+  }
+  el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === state.filtro ? 'true' : 'false'));
+});
 dash.draw('hero-plazo', (el) => {
-  const m = d3.greatest(rangos(), (r) => r.max - r.min); if (!m) { el.textContent = '—'; return; }
-  el.replaceChildren(pon('span', 'p27-hero-k', T('hero.plazo')), pon('span', 'p27-hero-v', nomActivo(m.a)), pon('span', '', T('hero.plazo.rango', {plazo: anosTxt(state.plazo), min: F.eur(m.min), max: F.eur(m.max)})));
+  const rs = rangos(), corto = d3.least(rs, amplitud), largo = d3.greatest(rs, amplitud);
+  el.textContent = T('plazo.rangos', {plazo: anosTxt(state.plazo), estrecho: nomActivo(corto.a), min1: F.eur(corto.min), max1: F.eur(corto.max), ancho: nomActivo(largo.a), min2: F.eur(largo.min), max2: F.eur(largo.max)});
 });
 dash.draw('c-rango', (el) => {
-  const items = rangos().sort((x, y) => y.min - x.min);
-  const tope = Math.max(110, d3.max(items, (i) => Math.max(i.max, i.h ? i.h.p.mejor : 0))) * 1.03;
+  // La escala sale de todos los activos, para que no salte al filtrar.
+  const todos = rangos(), items = todos.filter((r) => !state.filtro || r.a.grupo === state.filtro).sort(ORDENES[state.orden]);
+  const tope = Math.max(110, d3.max(todos, (i) => Math.max(i.max, i.h ? i.h.p.mejor : 0))) * 1.03;
   el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {plazo: anosTxt(state.plazo)}));
   // Se reutiliza cada ficha para que siga abierta al mover el plazo.
+  const foco = el.contains(document.activeElement) ? document.activeElement : null; // al recolocar las fichas se perdería
   const fichas = new Map(Array.from(el.querySelectorAll('.p27-ficha'), (d) => [d.dataset.b, d]));
   el.replaceChildren(...items.map((it) => {
-    const d = fichas.get(it.a.id) || pon('details', 'p27-ficha'); d.dataset.b = it.a.id; d.dataset.g = it.a.grupo;
+    let f = fichas.get(it.a.id);
+    if (!f) { f = pon('article', 'p27-ficha'); f.dataset.b = it.a.id; f.append(pon('details'), pon('button', 'p27-link')); f.lastChild.type = 'button'; }
+    f.dataset.g = it.a.grupo;
+    const d = f.firstChild, btn = f.lastChild, dentro = it.a.id in state.pesos;
+    btn.textContent = T(dentro ? 'ficha.quitar' : 'ficha.anadir'); btn.setAttribute('aria-label', T(dentro ? 'activo.aria.quitar' : 'activo.aria.anadir', {activo: it.a.nombre}));
     const s = pon('summary'), track = pon('div', 'p27-track p27-track1'), v = pon('div', 'p27-ficha-v');
     const cien = () => { const r = pon('div', 'p27-ref'); r.style.left = (100 / tope) * 100 + '%'; return r; };
-    const tramo = (a, b, color) => { if (b <= a) return; const t = pon('div', 'p27-bar p27-span'); t.style.left = (a / tope) * 100 + '%'; t.style.width = ((b - a) / tope) * 100 + '%'; t.style.background = color; track.append(t); };
-    tramo(it.min, Math.min(100, it.max), 'var(--color-bad)'); tramo(Math.max(100, it.min), it.max, 'var(--color-ok)');
-    track.append(cien());
+    // Rayado en rojo hasta los 100 € de partida; a partir de ahí, liso.
+    const tramos = (pista, min, max, liso) => [[min, Math.min(100, max), 'p27-perdida'], [Math.max(100, min), max, liso]].forEach(([a, b, clase]) => {
+      if (b <= a) return;
+      const t = pon('div', 'p27-bar p27-span ' + clase); t.style.left = (a / tope) * 100 + '%'; t.style.width = ((b - a) / tope) * 100 + '%'; pista.append(t);
+    });
+    tramos(track, it.min, it.max, 'p27-gana'); track.append(cien());
+    const elegido = it.rs.find((r) => r.escenario_id === state.marca);
+    if (elegido) { const m = pon('div', 'p27-marca-esc'); m.style.left = (elegido.indice / tope) * 100 + '%'; track.append(m); }
     v.append(frente(it.min, 100, T('rango.peor', {v: F.eur(it.min)})), frente(it.max, 100, T('rango.mejor', {v: F.eur(it.max)})));
     const n = pon('span', 'p27-ficha-n'); n.append(icono(it.a), nomActivo(it.a));
     s.append(n, pon('div', 'p27-ficha-k', T('rango.escenarios')), track, v);
+    if (elegido) { const e = pon('div', 'p27-ficha-l', '◆ ' + nomEsc(state.marca) + ': '); e.append(frente(elegido.indice, 100, F.eur(elegido.indice))); s.append(e); }
     const extra = [];
     if (it.h) {
       const {s: serie, p, largo} = it.h, th = pon('div', 'p27-track p27-track1'), vh = pon('div', 'p27-ficha-v');
-      const b = pon('div', 'p27-bar p27-span p27-hist'); b.style.left = (p.peor / tope) * 100 + '%'; b.style.width = ((p.mejor - p.peor) / tope) * 100 + '%';
       const m = pon('div', 'p27-tipico'); m.style.left = (p.tipico / tope) * 100 + '%';
-      th.append(b, cien(), m);
+      tramos(th, p.peor, p.mejor, 'p27-hist'); th.append(cien(), m);
       vh.append(frente(p.peor, 100, T('rango.peor', {v: F.eur(p.peor)})), pon('span', '', T('hist.tipico', {v: F.eur(p.tipico)})), frente(p.mejor, 100, T('rango.mejor', {v: F.eur(p.mejor)})));
       s.append(pon('div', 'p27-ficha-k', T('hist.titulo', {desde: ano(serie.desde), hasta: ano(serie.hasta)})), th, vh);
       if (largo) s.append(pon('div', 'p27-ficha-l', largo.peor < p.peor ? T('hist.largo', {desde: ano(largo.desde), v: F.eur(largo.peor), anos: entre(largo)}) : T('hist.largo.igual', {desde: ano(largo.desde), anos: entre(largo)})));
@@ -729,8 +765,9 @@ dash.draw('c-rango', (el) => {
       extra.push(pon('p', 'p27-k', T('hist.que_mide', {serie: it.a.historico, anos: entre(p)})));
     } else s.append(pon('div', 'p27-ficha-l', sinHistorico(it.a)));
     d.replaceChildren(s, ...it.rs.slice().sort((x, y) => y.indice - x.indice).map((r) => { const f = pon('div', 'p27-ficha-d'); f.append(pon('span', '', nomEsc(r.escenario_id)), frente(r.indice, 100, F.eur(r.indice))); return f; }), ...extra);
-    return d;
+    return f;
   }));
+  if (foco && foco.isConnected) foco.focus({preventScroll: true});
 });
 
 dash.draw('heat', (body) => {
@@ -954,17 +991,18 @@ function sincroniza() {
   document.querySelectorAll('.p27-plz').forEach((b) => { b.setAttribute('aria-pressed', +b.dataset.plazo === state.plazo ? 'true' : 'false'); });
   document.querySelectorAll('.p27-plz-r').forEach((r) => { r.value = state.plazo; });
   document.querySelectorAll('.p27-esc').forEach((sel) => { sel.value = state.esc; });
+  document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras'].forEach((n) => dash.draw(n));
+  ['activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras'].forEach((n) => dash.draw(n));
   recuerda();
 }
-// Plazo, importe, pestaña y reparto en curso se recuerdan en este navegador.
+// Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
 const CLAVE_SESION = 'panel-inversion:sesion';
 let _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
   let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
@@ -972,6 +1010,9 @@ function recupera() {
   if (Number.isInteger(s.plazo) && s.plazo >= 1 && s.plazo <= MAX_ANOS) state.plazo = s.plazo;
   if (Number.isFinite(s.importe) && s.importe > 0) state.importe = s.importe;
   if (PESTANAS.includes(s.tab)) state.tab = s.tab;
+  if (Object.hasOwn(ORDENES, s.orden)) state.orden = s.orden;
+  if (GRUPOS.includes(s.filtro)) state.filtro = s.filtro;
+  if (ESCS.includes(s.marca)) state.marca = s.marca;
   if (s.pesos && !Array.isArray(s.pesos) && typeof s.pesos === 'object' && !Object.keys(s.pesos).length) state.pesos = {}; // la dejó vacía
   else if (s.pesos && typeof s.pesos === 'object' && ponReparto(s.pesos, true)) {
     (Array.isArray(s.candados) ? s.candados : []).filter((b) => b in state.pesos).forEach((b) => state.candados.add(b));
@@ -1002,7 +1043,7 @@ document.querySelectorAll('.p27-tab').forEach((b, i, todas) => {
   });
 });
 document.getElementById('restablecer').addEventListener('click', () => {
-  state.plazo = 5; state.importe = 50000; ponImporte(); plantilla('equilibrado'); abre('cartera');
+  state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; ponImporte(); plantilla('equilibrado'); abre('cartera');
 });
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
@@ -1044,6 +1085,14 @@ document.querySelectorAll('.p27-esc').forEach((sel) => { sel.addEventListener('c
 document.querySelectorAll('#sim-importe').forEach((inp) => {
   inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (isFinite(v) && v > 0) { state.importe = v; redibuja(); } });
 });
+document.getElementById('orden').addEventListener('change', (e) => { state.orden = e.target.value; dash.draw('c-rango'); recuerda(); });
+document.getElementById('marca-esc').addEventListener('change', (e) => { state.marca = e.target.value; dash.draw('c-rango'); recuerda(); });
+document.getElementById('filtros').addEventListener('click', (e) => { const b = e.target.closest('[data-filtro]'); if (b) { state.filtro = b.dataset.filtro; dash.draw('filtros'); dash.draw('c-rango'); recuerda(); } });
+document.getElementById('c-rango').addEventListener('click', (e) => {
+  const btn = e.target.closest('.p27-ficha>button'); if (!btn) return;
+  const b = btn.parentElement.dataset.b;
+  if (b in state.pesos) quitaActivo(b); else anadeActivo(b);
+});
 document.querySelectorAll('.p27-tipo').forEach((sel) => {
   sel.value = state.tipo;
   sel.addEventListener('change', () => { state.tipo = sel.value; dash.draw('cal'); });
@@ -1080,7 +1129,7 @@ window.addEventListener('afterprint', () => {
   _imp.ocultos.forEach((p) => { p.hidden = true; }); _imp.cerrados.forEach((d) => { d.open = false; }); _imp = null;
 });
 plantilla('equilibrado');
-recupera(); _lista = true; ponImporte();
+recupera(); _lista = true; ponImporte(); sincroniza();
 const _hash = location.hash.slice(1); // el enlace manda sobre la pestaña recordada
 abre(PESTANAS.includes(_hash) ? _hash : state.tab);
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h)) abre(h); });
