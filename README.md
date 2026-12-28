@@ -112,6 +112,12 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 
 En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese navegador: un gráfico año a año en el escenario que elijas y una tabla con el peor, el típico (el del medio) y el mejor de los cinco escenarios. Todas usan el plazo y el importe de la página, aunque se guardaran con otros. Van en el orden en que se guardaron, no de mejor a peor.
 
+## Modo partida
+
+En «Mi cartera», el botón «Modo partida» deja avanzar año a año con una copia de una cartera, sin saber cuál de los cinco escenarios ha tocado (o eligiéndolo a mano). Tras cada año se puede seguir igual, cambiar el reparto o volver al inicial. Al final se descubre el escenario y se ve qué habría pasado sin tocar nada y el rango entre el peor y el mejor escenario.
+
+Las cifras son los mismos supuestos inventados del resto de la página, sin azar: una partida no predice nada ni recomienda ningún reparto. Los cambios de reparto no cuentan comisiones ni impuestos. Los titulares de cada año están en `i18n/`, en las claves `juego.tit.*`.
+
 ## Histórico
 
 La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros.
@@ -211,4 +217,4 @@ El País y Cinco Días rechazan las visitas automáticas (error 403), así que s
 
 Para deshacer un cambio: `git revert <commit>` y `git push`. El último commit puede ser de las noticias o los datos automáticos: míralo antes con `git log`.
 
-Las carteras, las alarmas, los activos propios y el reparto en curso de cada persona se quedan en su navegador; no van al repositorio.
+Las carteras, las alarmas, los activos propios, el reparto y la partida en curso de cada persona se quedan en su navegador; no van al repositorio.

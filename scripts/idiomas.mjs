@@ -68,6 +68,9 @@ for (const e of new Set([...escenarios, ...inflacion.map((x) => x.id)])) {
   const filas = inflacion.filter((x) => x.id === e);
   if (!escenarios.includes(e) || filas.length !== 1 || !['a2027', 'a2028', 'a2029', 'a2030', 'a2031', 'largo'].every((c) => Number.isFinite(filas[0][c]) && filas[0][c] > -100)) mal('data/escenarios.json: ' + e + ' necesita una fila con su inflación de cada año, y nada más');
 }
+// Modo partida: un titular por escenario para cada uno de los cinco primeros años y otro para los siguientes.
+for (const e of escenarios) for (const n of [1, 2, 3, 4, 5, 'largo']) if (!(`juego.tit.${e}.${n}` in es)) mal('falta el titular juego.tit.' + e + '.' + n);
+for (const q of ['igual', 'cambiar', 'inicial']) if (!('juego.nota.' + q in es)) mal('falta el texto juego.nota.' + q);
 for (const r of supuestos) if (!ids.includes(r.bloque_id)) mal('data/supuestos.json, ' + r.id + ': ' + r.bloque_id + ' no está en data/activos.json');
 for (const r of reparto) if (!ids.includes(r.id.split('-')[1])) mal('data/reparto.json, ' + r.id + ': ese activo no está en data/activos.json');
 // El histórico: fuente, fecha y los diez plazos de cada activo, siempre de peor a mejor.

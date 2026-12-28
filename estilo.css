@@ -315,3 +315,35 @@
 #constructor.p27-sin .p27-anade{align-self:center;font-size:var(--cds-font-size-heading);padding:12px 26px;margin-bottom:var(--cds-pad-xl)}
 #resultado.p27-sin>:not(.p27-hero){display:none}
 .p27-btn:disabled,.p27-segb:disabled{opacity:.45;cursor:default}
+
+/* Modo partida. */
+.p27-juego-entrada{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.p27-juego{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.p27-juego-tablero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md);align-items:start}
+.p27-juego-col{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
+.p27-juego-plazo{display:flex;align-items:center;gap:10px;min-height:36px}
+.p27-juego-plazo output{min-width:4.5em;font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.p27-juego-titular{margin:0;font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);line-height:1.3}
+.p27-juego-decide{display:flex;flex-direction:column;gap:var(--cds-gap-sm);border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-md)}
+#juego-editor{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+#juego .p27-hero>span{font-variant-numeric:tabular-nums}
+.p27-juego-activos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.p27-juego-activos .p27-icono{stroke:var(--activo)}
+.p27-juego-activos .p27-val{min-width:11.5em}
+.p27-juego-peso{color:var(--color-fg-muted);white-space:nowrap}
+.p27-refs{display:grid;gap:2px;margin:0;font-variant-numeric:tabular-nums}
+.p27-refs dt{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.p27-refs dd{margin:0 0 var(--cds-gap-sm);font-weight:var(--cds-font-weight-medium)}
+.p27-banda{fill:var(--color-fg);opacity:.07}
+.p27-banda-b{fill:none;stroke:var(--color-fg-muted);stroke-width:1;stroke-dasharray:2 3}
+.p27-hito{fill:var(--color-fg);stroke:var(--color-panel);stroke-width:1.5}
+.p27-leyenda .p27-l-base{height:0;border-top:2px dashed var(--cds-chart-reference);border-radius:0}
+.p27-leyenda .p27-l-banda{box-sizing:border-box;border:1px dotted var(--color-fg-muted);background:color-mix(in srgb,var(--color-fg) 7%,transparent)}
+.p27-confirma{width:min(420px,calc(100vw - 24px))}
+.p27-confirma-c{display:flex;flex-direction:column;gap:var(--cds-gap-md);padding:var(--cds-pad-lg)}
+.p27-confirma h2,.p27-confirma p{margin:0}
+.p27-confirma h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.p27-oculto{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media (min-width:1000px){.p27-juego-tablero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:699px){.p27-juego-activos .p27-row{grid-template-columns:minmax(0,1fr) auto}.p27-juego-activos .p27-track{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:no-preference){.p27-entra{animation:p27in .28s var(--cds-ease-out,ease-out)}}

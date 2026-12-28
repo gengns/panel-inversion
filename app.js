@@ -37,7 +37,7 @@ const pick = (rows, expr) => {
   return rows.find((r) => String(r[col]) === val) || null;
 };
 const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
-const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null};
+const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -369,8 +369,8 @@ function lineas(el, series, o) {
   el.append(leg);
   const w = Math.max(240, el.clientWidth || 320), h = 250, mt = 10, mb = 24, mr = 12;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', o.aria || '');
-  const ys = series.flatMap((s) => s.values.map((v) => v.y)).concat(o.base != null ? [o.base] : []);
-  const ext = d3.extent(ys), pad = (ext[1] - ext[0]) * 0.08 || 1;
+  const banda = o.banda || [], ys = series.flatMap((s) => s.values.map((v) => v.y)).concat(o.base != null ? [o.base] : [], banda.flatMap((b) => [b.min, b.max]));
+  const ext = d3.extent(ys), pad = (ext[1] - ext[0]) * 0.08 || Math.abs(ext[1]) * 0.1 || 1;
   const y = d3.scaleLinear().domain([ext[0] - pad, ext[1] + pad]).nice(5).range([h - mb, mt]);
   const ticks = y.ticks(5);
   const med = svg.append('text').attr('class', 'p27-tick');
@@ -378,7 +378,7 @@ function lineas(el, series, o) {
   ticks.forEach((t) => { med.text(o.tick(t)); ml = Math.max(ml, med.node().getComputedTextLength()); });
   med.remove();
   ml = Math.ceil(ml) + 8;
-  const xs = series[0].values.map((v) => v.x);
+  const xs = o.xs || series[0].values.map((v) => v.x);
   const x = d3.scalePoint().domain(xs).range([ml + 6, w - mr - 6]);
   const g = svg.append('g');
   ticks.forEach((t) => {
@@ -388,6 +388,10 @@ function lineas(el, series, o) {
   xs.forEach((v, i) => {
     g.append('text').attr('class', 'p27-tick').attr('x', x(v)).attr('y', h - 6).attr('text-anchor', i === 0 ? 'start' : i === xs.length - 1 ? 'end' : 'middle').text(v);
   });
+  if (banda.length) {
+    g.append('path').attr('class', 'p27-banda').attr('d', d3.area().x((d) => x(d.x)).y0((d) => y(d.min)).y1((d) => y(d.max))(banda));
+    ['min', 'max'].forEach((q) => g.append('path').attr('class', 'p27-banda-b').attr('d', d3.line().x((d) => x(d.x)).y((d) => y(d[q]))(banda)));
+  }
   if (o.base != null) g.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(o.base)).attr('y2', y(o.base)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '5 4');
   const line = d3.line().x((d) => x(d.x)).y((d) => y(d.y));
   series.slice().sort((a, b) => (a.on ? 1 : 0) - (b.on ? 1 : 0)).forEach((s) => {
@@ -395,6 +399,8 @@ function lineas(el, series, o) {
     gs.append('path').attr('d', line(s.values)).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.on ? 3.5 : 2).style('stroke-dasharray', s.dash || null).style('opacity', s.on || !o.resalta ? 1 : 0.75);
     s.values.forEach((v) => { gs.append('circle').attr('cx', x(v.x)).attr('cy', y(v.y)).attr('r', s.on ? 3.5 : 2.5).style('fill', s.color); });
   });
+  // Marcas sobre la línea: en la partida, los años en que se cambió el reparto.
+  (o.marcas || []).forEach((m) => { g.append('path').attr('class', 'p27-hito').attr('d', d3.symbol(d3.symbolDiamond, 110)()).attr('transform', 'translate(' + x(m.x) + ',' + y(m.y) + ')'); });
   if (o.leyendaAbajo) el.append(leg);
   const regla = g.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
   const tip = document.createElement('div'); tip.className = 'p27-tip'; tip.hidden = true; el.append(tip);
@@ -409,8 +415,9 @@ function lineas(el, series, o) {
     regla.attr('x1', x(xs[k])).attr('x2', x(xs[k])).style('display', null);
     tip.replaceChildren();
     const hd = document.createElement('div'); hd.className = 'p27-tip-h'; hd.textContent = o.titulo ? o.titulo(xs[k]) : xs[k]; tip.append(hd);
-    const filas = series.map((s) => ({n: s.name, v: s.values[k].y})); if (!o.sinOrden) filas.sort((a, b) => b.v - a.v);
+    const filas = series.filter((s) => s.values[k]).map((s) => ({n: s.name, v: s.values[k].y})); if (!o.sinOrden) filas.sort((a, b) => b.v - a.v);
     filas.forEach((q) => { const p = document.createElement('div'); p.textContent = q.n + ': ' + o.fmt(q.v); tip.append(p); });
+    if (o.extra) o.extra(xs[k]).forEach((t) => tip.append(pon('div', '', t)));
     tip.hidden = false;
     const er = el.getBoundingClientRect();
     tip.style.left = '0'; // para medirlo sin que lo estreche el borde derecho
@@ -428,7 +435,6 @@ function lineas(el, series, o) {
 }
 
 
-const suma = () => d3.sum(Object.values(state.pesos));
 // Reparte `total` puntos enteros entre los bloques en proporción a `pesos` (a partes iguales si todos están a 0); los puntos sueltos del redondeo van a los restos mayores.
 function proporcion(bloques, pesos, total) {
   const s = d3.sum(bloques, (b) => pesos[b]);
@@ -437,46 +443,48 @@ function proporcion(bloques, pesos, total) {
   filas.slice().sort((x, y) => y.resto - x.resto).forEach((f) => { if (faltan > 0) { f.v++; faltan--; } });
   return Object.fromEntries(filas.map((f) => [f.b, f.v]));
 }
+// Los controles del reparto valen para dos carteras: la de la página (`state`) y la copia con la que se juega (`state.juego.mesa`). `m` es la que se cambia.
+const mesaDe = (el) => (el.closest('#juego') ? state.juego && state.juego.mesa : state);
 // Reparto antes de empezar a mover un bloque: mientras se mueve el mismo, se calcula desde aquí para que ir y volver deje los demás como estaban.
-let partida = null;
-function mueveActivo(b, pedido) {
-  if (state.candados.has(b)) return false;
-  if (!partida || partida.b !== b) partida = {b: b, pesos: {...state.pesos}};
-  const otros = Object.keys(state.pesos).filter((k) => k !== b);
-  const sueltos = otros.filter((k) => !state.candados.has(k)), conPeso = sueltos.filter((k) => partida.pesos[k] > 0);
+let arrastre = null;
+function mueveActivo(b, pedido, m = state) {
+  if (m.candados.has(b)) return false;
+  if (!arrastre || arrastre.b !== b || arrastre.m !== m) arrastre = {b: b, m: m, pesos: {...m.pesos}};
+  const otros = Object.keys(m.pesos).filter((k) => k !== b);
+  const sueltos = otros.filter((k) => !m.candados.has(k)), conPeso = sueltos.filter((k) => arrastre.pesos[k] > 0);
   const libres = conPeso.length ? conPeso : sueltos;
-  const hueco = 100 - d3.sum(otros.filter((k) => state.candados.has(k)), (k) => state.pesos[k]);
+  const hueco = 100 - d3.sum(otros.filter((k) => m.candados.has(k)), (k) => m.pesos[k]);
   const quiere = Math.max(0, Math.min(100, Math.round(pedido)));
   const v = libres.length ? Math.min(quiere, hueco) : hueco;
-  if (libres.length) Object.assign(state.pesos, proporcion(libres, partida.pesos, hueco - v));
-  state.pesos[b] = v; state.cartera = null;
+  if (libres.length) Object.assign(m.pesos, proporcion(libres, arrastre.pesos, hueco - v));
+  m.pesos[b] = v; m.cartera = null;
   sincroniza(); redibuja(); tope(v !== quiere);
   return v === quiere;
 }
-function anadeActivo(id) {
-  if (id in state.pesos) return;
-  if (!Object.keys(state.pesos).length) { ponReparto({[id]: 100}); state.cartera = null; sincroniza(); redibuja(); return; }
-  state.pesos[id] = 0; partida = null;
-  mueveActivo(id, 5); partida = null;
+function anadeActivo(id, m = state) {
+  if (id in m.pesos) return;
+  if (!Object.keys(m.pesos).length) { ponReparto({[id]: 100}, false, m); m.cartera = null; sincroniza(); redibuja(); return; }
+  m.pesos[id] = 0; arrastre = null;
+  mueveActivo(id, 5, m); arrastre = null;
 }
 // Al quitar un activo, su peso pasa a los demás; si están todos con candado, se queda. El último deja la cartera vacía.
-function quitaActivo(id) {
-  if (!(id in state.pesos)) return true;
-  const fijo = state.candados.delete(id);
-  if (Object.keys(state.pesos).length > 1 && !mueveActivo(id, 0)) { if (fijo) state.candados.add(id); sincroniza(); tope(true); return false; }
-  delete state.pesos[id]; partida = null; state.cartera = null; tope(false);
+function quitaActivo(id, m = state) {
+  if (!(id in m.pesos)) return true;
+  const fijo = m.candados.delete(id);
+  if (Object.keys(m.pesos).length > 1 && !mueveActivo(id, 0, m)) { if (fijo) m.candados.add(id); sincroniza(); tope(true); return false; }
+  delete m.pesos[id]; arrastre = null; m.cartera = null; tope(false);
   sincroniza(); redibuja();
   return true;
 }
 function tope(si) { state.tope = si; dash.draw('tope'); }
 dash.draw('tope', (el) => { el.textContent = state.tope ? T('reparto.tope') : ''; });
 // Cambia el reparto entero (plantilla o cartera guardada): solo activos que existen y con peso, a 100 y sin candados.
-function ponReparto(pesos, conCeros) {
+function ponReparto(pesos, conCeros, m = state) {
   const ids = Object.keys(pesos).filter((b) => activo(b));
   const conPeso = ids.filter((b) => +pesos[b] > 0), van = conPeso.length && !conCeros ? conPeso : ids;
   if (!van.length) return false;
-  state.pesos = proporcion(van, Object.fromEntries(van.map((b) => [b, Math.max(0, +pesos[b] || 0)])), 100);
-  state.candados.clear(); partida = null; tope(false);
+  m.pesos = proporcion(van, Object.fromEntries(van.map((b) => [b, Math.max(0, +pesos[b] || 0)])), 100);
+  m.candados.clear(); arrastre = null; tope(false);
   return true;
 }
 function desdeMolde(molde, a) {
@@ -492,14 +500,18 @@ function ponNombre(el, a) {
 }
 const porGrupo = (lista) => GRUPOS.map((g) => ({g: g, lista: lista.filter((a) => a.grupo === g)})).filter((x) => x.lista.length);
 dash.draw('activos', (el) => {
-  const lista = catalogo().filter((a) => a.id in state.pesos);
+  const m = mesaDe(el);
+  if (!m) { el.replaceChildren(); delete el.dataset.firma; return; }
+  const lista = catalogo().filter((a) => a.id in m.pesos);
   const firma = JSON.stringify([dash.idioma, lista.map((a) => [a.id, a.nombre, a.grupo])]);
   if (el.dataset.firma === firma) return; // las filas solo se rehacen si cambian los activos: así no se corta un arrastre
   el.dataset.firma = firma;
-  document.getElementById('cartera-vacia').hidden = lista.length > 0;
-  document.getElementById('constructor').classList.toggle('p27-sin', !lista.length);
-  document.getElementById('resultado').classList.toggle('p27-sin', !lista.length);
-  document.querySelectorAll('#cartera-guardar, [data-plantilla="@iguales"]').forEach((b) => { b.disabled = !lista.length; });
+  if (m === state) {
+    document.getElementById('cartera-vacia').hidden = lista.length > 0;
+    document.getElementById('constructor').classList.toggle('p27-sin', !lista.length);
+    document.getElementById('resultado').classList.toggle('p27-sin', !lista.length);
+    document.querySelectorAll('#cartera-guardar, [data-plantilla="@iguales"]').forEach((b) => { b.disabled = !lista.length; });
+  }
   const cerrados = new Set(Array.from(el.querySelectorAll('.p27-grupo:not([open])'), (d) => d.dataset.g));
   el.replaceChildren(...porGrupo(lista).map(({g, lista: suyos}) => {
     const d = document.createElement('details'); d.className = 'p27-grupo'; d.dataset.g = g; d.open = !cerrados.has(g);
@@ -519,20 +531,21 @@ dash.draw('activos', (el) => {
 });
 dash.draw('catalogo', (el) => {
   if (!document.getElementById('catalogo').open) return;
-  const finales = dash.data('indices').data.filter((r) => r.anos === state.plazo);
+  const m = mesaCatalogo(), plazo = m === state ? state.plazo : state.juego.plazo;
+  const finales = dash.data('indices').data.filter((r) => r.anos === plazo);
   const foco = el.contains(document.activeElement) ? document.activeElement.closest('[data-b]') : null;
   el.replaceChildren(...porGrupo(catalogo()).map(({g, lista}) => {
     const s = document.createElement('section'); s.dataset.g = g;
     const h = document.createElement('h3'); h.className = 'p27-punto'; h.textContent = T('grupo.' + g);
     const rejilla = document.createElement('div'); rejilla.className = 'p27-catalogo';
     rejilla.append(...lista.map((a) => {
-      const c = desdeMolde('molde-tarjeta', a), rs = finales.filter((r) => r.bloque_id === a.id).map((r) => real(r.indice, r.anos, r.escenario_id)), dentro = a.id in state.pesos;
+      const c = desdeMolde('molde-tarjeta', a), rs = finales.filter((r) => r.bloque_id === a.id).map((r) => real(r.indice, r.anos, r.escenario_id)), dentro = a.id in m.pesos;
       ponNombre(c.querySelector('h4'), a);
       c.querySelector('.p27-que').textContent = a.que_es;
-      c.querySelector('.p27-activo-r').textContent = T('activo.rango', {plazo: anosTxt(state.plazo), moneda: moneda(), min: F.eur(d3.min(rs)), max: F.eur(d3.max(rs))});
+      c.querySelector('.p27-activo-r').textContent = T('activo.rango', {plazo: anosTxt(plazo), moneda: moneda(), min: F.eur(d3.min(rs)), max: F.eur(d3.max(rs))});
       c.querySelector('[data-anade]').hidden = dentro;
       c.querySelectorAll('[data-dentro], [data-quitar]').forEach((x) => { x.hidden = !dentro; });
-      c.querySelector('[data-borra]').hidden = g !== 'propio';
+      c.querySelector('[data-borra]').hidden = g !== 'propio' || m !== state; // en plena partida no se borra del catálogo
       return c;
     }));
     s.append(h, rejilla);
@@ -563,10 +576,11 @@ const anosTxt = (n) => T(n === 1 ? 'anos.uno' : 'anos.varios', {n: n});
 
 dash.draw('plazo-txt', (el) => { el.textContent = anosTxt(state.plazo); });
 dash.draw('peso', (el) => {
-  const w = state.pesos[el.dataset.b] || 0, t = suma();
-  el.textContent = F.pct0(w) + ' · ' + F.eur(t ? (state.importe * w) / t : 0);
+  const m = mesaDe(el); if (!m) return;
+  const w = m.pesos[el.dataset.b] || 0, t = d3.sum(Object.values(m.pesos));
+  el.textContent = F.pct0(w) + ' · ' + F.eur(t ? ((m === state ? state.importe : juegoTotal()) * w) / t : 0);
 });
-dash.draw('peso-grupo', (el) => { el.textContent = F.pct0(d3.sum(catalogo().filter((a) => a.grupo === el.dataset.g), (a) => state.pesos[a.id] || 0)); });
+dash.draw('peso-grupo', (el) => { const m = mesaDe(el); if (m) el.textContent = F.pct0(d3.sum(catalogo().filter((a) => a.grupo === el.dataset.g), (a) => m.pesos[a.id] || 0)); });
 const extremos = () => {
   const c = caminos(); if (!c || !c.length) return null;
   return d3.extent(c, (x) => x.valores[x.valores.length - 1].y);
@@ -1182,6 +1196,183 @@ dash.draw('comp-tabla', (el) => {
   }));
 });
 const COMP = ['comp-lista', 'comp-estado', 'comp-esc', 'comp-res', 'comp-mismo', 'comp-linea', 'comp-tabla'];
+// --- Modo partida: avanzar año a año sin saber el escenario, con una copia de la cartera.
+// Solo se guardan el punto de partida y los cambios de reparto; las cifras se calculan cada vez con los supuestos, sin descontar, y la inflación se quita al enseñarlas.
+// `n` son los años jugados y `cambios[n]`, el reparto que se eligió al acabar ese año (0 no lleva: el primero es `inicial`).
+const DECISIONES = ['igual', 'cambiar', 'inicial'];
+const fijo6 = (v) => +v.toFixed(6) + 0; // sin restos de coma flotante, que darían un ▼ -0,0 %
+const seur = (v) => (v >= 0 ? '+' : '') + F.eur(v);
+const pctDe = (v, base) => fijo6((v / base - 1) * 100);
+const juegoTasas = (esc) => { const t = new Map(dash.data('tasas').data.filter((s) => s.escenario_id === esc).map((s) => [s.bloque_id, s])); return (b, n) => tasaDe(t.get(b), n) / 100; };
+// Cada año: lo que valía cada activo al empezarlo (con el cambio de reparto ya hecho), al acabarlo, y el total.
+function juegoAnos(j, esc = j.esc, cambios = j.cambios, hasta = j.n) {
+  const tasa = juegoTasas(esc), reparte = (pesos, total) => Object.fromEntries(Object.keys(pesos).filter((b) => pesos[b] > 0).map((b) => [b, (total * pesos[b]) / 100]));
+  let v = reparte(j.inicial, j.importe);
+  const out = [{n: 0, antes: v, valores: v, total: j.importe}];
+  for (let n = 1; n <= hasta; n++) {
+    const antes = cambios[n - 1] ? reparte(cambios[n - 1], out[n - 1].total) : v;
+    v = Object.fromEntries(Object.keys(antes).map((b) => [b, antes[b] * (1 + tasa(b, n))]));
+    out.push({n: n, antes: antes, valores: v, total: d3.sum(Object.values(v))});
+  }
+  return out;
+}
+const juegoReal = (v, n) => real(v, n, state.juego.esc);
+const juegoTotal = () => { const j = state.juego; return juegoReal(juegoAnos(j)[j.n].total, j.n); };
+const juegoAcabada = () => !!state.juego && state.juego.n >= state.juego.plazo;
+// Lo que pesa hoy cada activo, en puntos enteros: de ahí parte «Cambiar el reparto».
+const juegoSemilla = (j) => { const v = juegoAnos(j)[j.n].valores; return proporcion(Object.keys(v), v, 100); };
+const sinCeros = (pesos) => Object.fromEntries(Object.keys(pesos).filter((b) => pesos[b] > 0).sort().map((b) => [b, pesos[b]]));
+// Reparto para el año siguiente, o null si todo sigue igual.
+function juegoCambio(j) {
+  if (!j.n || j.decision === 'igual') return null;
+  if (j.decision === 'inicial') return {...j.inicial};
+  const nuevo = sinCeros(j.mesa.pesos);
+  return JSON.stringify(nuevo) === JSON.stringify(sinCeros(juegoSemilla(j))) ? null : nuevo;
+}
+const juegoTitular = (esc, n) => T('juego.tit.' + esc + '.' + (n <= 5 ? n : 'largo'));
+const juegoCambiosEn = (j) => Object.keys(j.cambios).map(Number).sort((a, b) => a - b);
+function juegoGuarda() {
+  const j = state.juego;
+  return j && {...j, mesa: j.mesa && {pesos: j.mesa.pesos, candados: Array.from(j.mesa.candados)}};
+}
+// Lo guardado solo vale si está entero: activos que existen, repartos que suman 100 y años posibles.
+function juegoLee(g) {
+  const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x), entre = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+  const vale = (p) => obj(p) && Object.keys(p).every((b) => activo(b) && entre(p[b], 0, 100)) && d3.sum(Object.values(p)) === 100;
+  if (!obj(g) || !ESCS.includes(g.esc) || !entre(g.plazo, 1, MAX_ANOS) || !entre(g.n, 0, g.plazo) || !(Number.isFinite(g.importe) && g.importe > 0) || !vale(g.inicial) || !obj(g.cambios)) return null;
+  if (!Object.keys(g.cambios).every((n) => entre(+n, 1, g.n - 1) && vale(g.cambios[n]))) return null;
+  const j = {esc: g.esc, mano: g.mano === true, importe: g.importe, plazo: g.plazo, inicial: g.inicial, cambios: g.cambios, n: g.n, decision: 'igual', mesa: null};
+  if (obj(g.mesa) && (vale(g.mesa.pesos) || (obj(g.mesa.pesos) && !Object.keys(g.mesa.pesos).length))) j.mesa = {pesos: g.mesa.pesos, candados: new Set((Array.isArray(g.mesa.candados) ? g.mesa.candados : []).filter((b) => b in g.mesa.pesos))};
+  if (DECISIONES.includes(g.decision) && (g.decision !== 'cambiar' || j.mesa)) j.decision = g.decision;
+  return j;
+}
+let _avanza = false; // solo se anima al avanzar, no al redibujar por otra cosa
+function cuenta(el, a, fmt) {
+  const de = el._v, turno = el._turno = (el._turno || 0) + 1; el._v = a;
+  if (!ANIMA || !_avanza || de == null) { el.textContent = fmt(a); return; }
+  const t0 = performance.now(); el.textContent = fmt(de);
+  const paso = (t) => { if (el._turno !== turno) return; const p = Math.min(1, Math.max(0, (t - t0) / 500)); el.textContent = fmt(p < 1 ? de + (a - de) * d3.easeCubicOut(p) : a); if (p < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+}
+// La partida ocupa el sitio del constructor, el resultado y la comparación; la barra del plazo se esconde porque no la cambia.
+dash.draw('juego', (el) => {
+  const j = state.juego, dentro = !!j || state.juegoInicio;
+  el.hidden = !dentro;
+  document.querySelectorAll('#h-cartera, #juego-entrada, .p27-cartera, #comparar').forEach((x) => { x.hidden = dentro; });
+  document.getElementById('plazo-bar').hidden = dentro && state.tab === 'cartera';
+  document.getElementById('juego-inicio').hidden = !!j; document.getElementById('juego-tablero').hidden = !j;
+});
+// Pantalla de inicio: cartera, importe, plazo y escenario.
+dash.draw('juego-carteras', (el) => {
+  const antes = el.value, hay = Object.keys(state.pesos).length > 0;
+  const op = (v, t) => { const o = pon('option', '', t); o.value = v; return o; };
+  el.replaceChildren(...(hay ? [op('', T('juego.actual'))] : []), ...carterasGuardadas().map((c) => op(c.r.id, c.nombre)));
+  if (Array.from(el.options).some((o) => o.value === antes)) el.value = antes;
+  const nada = !el.options.length;
+  document.getElementById('juego-sin').hidden = !nada;
+  document.querySelectorAll('#juego-inicio [data-empieza], #juego-mano').forEach((b) => { b.disabled = nada; });
+});
+dash.draw('juego-plazo-txt', (el) => { el.textContent = anosTxt(+document.getElementById('juego-plazo').value); });
+// Tablero.
+dash.draw('juego-ano', (el) => { const j = state.juego; if (j) el.textContent = T('juego.ano', {n: j.n, plazo: j.plazo, ano: 2026 + j.n}); });
+dash.draw('juego-esc', (el) => { const j = state.juego; el.hidden = !j || !j.mano; if (j) el.textContent = T('juego.esc.mano', {escenario: nomEsc(j.esc)}); });
+dash.draw('juego-titular', (el) => {
+  const j = state.juego; if (!j) return;
+  el.textContent = j.n ? juegoTitular(j.esc, j.n) : T('juego.inicio');
+  if (_avanza) { el.classList.remove('p27-entra'); void el.offsetWidth; el.classList.add('p27-entra'); }
+});
+dash.draw('juego-total', (el) => {
+  const j = state.juego; if (!j) return;
+  const a = juegoAnos(j), v = juegoReal(a[j.n].total, j.n);
+  if (!el._cifra || !el.contains(el._cifra)) { el._cifra = pon('span', 'p27-hero-v'); el._cifra._v = null; }
+  cuenta(el._cifra, v, F.eur);
+  const linea = (clave, base) => { const p = pon('span', '', T(clave) + ': '); p.append(frente(fijo6(v - base), 0, F.spct(pctDe(v, base)) + ' · ' + seur(fijo6(v - base)))); return p; };
+  const k = pon('span', 'p27-hero-k', T(j.n ? 'juego.total' : 'juego.empiezas') + ' '); k.append(pon('span', 'p27-chip p27-moneda', moneda()));
+  el.replaceChildren(k, el._cifra, ...(j.n ? [linea('juego.este_ano', juegoReal(a[j.n - 1].total, j.n - 1)), linea('juego.desde', j.importe)] : []));
+});
+dash.draw('juego-anuncio', (el) => {
+  const j = state.juego; if (!j || !j.n) { el.textContent = ''; return; }
+  if (!_avanza) return;
+  const a = juegoAnos(j), v = juegoReal(a[j.n].total, j.n);
+  el.textContent = T('juego.anuncio', {n: j.n, plazo: j.plazo, titular: juegoTitular(j.esc, j.n), total: F.eur(v), moneda: moneda(), cambio: F.spct(pctDe(v, juegoReal(a[j.n - 1].total, j.n - 1)))});
+});
+dash.draw('juego-activos', (el) => {
+  const j = state.juego; if (!j) return;
+  const a = juegoAnos(j), hoy = a[j.n], lista = porGrupo(catalogo().filter((x) => x.id in hoy.valores)).flatMap((x) => x.lista);
+  const max = d3.max(a, (x) => d3.max(Object.values(x.valores), (v) => juegoReal(v, x.n)));
+  const firma = JSON.stringify([dash.idioma, lista.map((x) => [x.id, x.nombre])]);
+  if (el.dataset.firma !== firma) { // las filas se conservan de un año a otro para que la barra se mueva
+    el.dataset.firma = firma;
+    el.replaceChildren(...lista.map((x) => {
+      const f = pon('li', 'p27-row'), lab = pon('div', 'p27-lab'), track = pon('div', 'p27-track'), bar = pon('div', 'p27-bar'), val = pon('div', 'p27-val');
+      f.dataset.g = x.grupo; f.style.setProperty('--activo', colorActivo(x)); lab.append(icono(x), nomActivo(x), pon('span', 'p27-juego-peso'));
+      bar.style.background = colorActivo(x); bar.style.width = '0%'; track.setAttribute('aria-hidden', 'true'); track.append(bar); val.append(pon('div'), pon('div')); f.append(lab, track, val);
+      return f;
+    }));
+  }
+  lista.forEach((x, i) => {
+    const f = el.children[i], v = juegoReal(hoy.valores[x.id], j.n), antes = j.n ? juegoReal(hoy.antes[x.id], j.n - 1) : v, d = fijo6(v - antes);
+    f.querySelector('.p27-bar').style.width = (v / max) * 100 + '%';
+    f.querySelector('.p27-juego-peso').textContent = ' · ' + F.pct0((hoy.valores[x.id] / hoy.total) * 100);
+    const [v1, v2] = f.querySelector('.p27-val').children;
+    cuenta(v1, v, F.eur); v2.replaceChildren(...(j.n ? [frente(d, 0, F.spct(pctDe(v, antes)) + ' · ' + seur(d))] : []));
+  });
+});
+dash.draw('juego-decide', (el) => {
+  const j = state.juego; el.hidden = !j || !j.n || juegoAcabada(); if (!j) return;
+  el.querySelectorAll('[data-decide]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.decide === j.decision ? 'true' : 'false'); });
+  document.getElementById('juego-editor').hidden = j.decision !== 'cambiar';
+  const lista = catalogo().filter((a) => j.inicial[a.id] > 0).map((a) => nomActivo(a) + ' ' + F.pct0(j.inicial[a.id])).join(', ');
+  document.getElementById('juego-nota').textContent = T('juego.nota.' + j.decision, {lista: lista});
+});
+dash.draw('juego-avanzar', (el) => {
+  const j = state.juego, vacia = !!j && j.decision === 'cambiar' && !Object.keys(j.mesa.pesos).length;
+  el.hidden = juegoAcabada(); el.disabled = vacia; document.getElementById('juego-vacia').hidden = !vacia;
+});
+dash.draw('juego-abandonar', (el) => { el.hidden = juegoAcabada(); });
+// Lo que habría pasado con la cartera inicial sin tocarla: cada escenario con su propia inflación.
+const juegoIntacta = (j) => ESCS.map((e) => ({id: e, valores: juegoAnos(j, e, {}, j.plazo).map((x) => real(x.total, x.n, e))}));
+dash.draw('juego-linea', (el) => {
+  const j = state.juego; if (!j) { el.replaceChildren(); return; }
+  const fin = juegoAcabada(), pts = (v) => v.map((y, n) => ({x: 2026 + n, y: y})), mia = pts(juegoAnos(j).map((x) => juegoReal(x.total, x.n)));
+  const series = [{id: 'partida', name: T('juego.fin.partida'), color: 'var(--cartera-1)', on: true, values: mia}], o = {};
+  if (fin) {
+    const t = juegoIntacta(j);
+    series.push({id: 'sin', name: T('juego.graf.sin'), color: 'var(--color-fg-muted)', dash: '7 4', values: pts(t.find((x) => x.id === j.esc).valores)});
+    o.banda = d3.range(j.plazo + 1).map((n) => ({x: 2026 + n, min: d3.min(t, (x) => x.valores[n]), max: d3.max(t, (x) => x.valores[n])}));
+  }
+  const cs = juegoCambiosEn(j);
+  lineas(el, series, {...o, sinOrden: true, leyendaAbajo: true, xs: d3.range(j.plazo + 1).map((n) => 2026 + n), marcas: cs.map((n) => mia[n]), extra: (x) => (cs.includes(x - 2026) ? ['◆ ' + T('juego.cambio')] : []),
+    fmt: F.eur, tick: F.eur, base: j.importe, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('juego.graf.aria', {moneda: moneda(), cambios: cs.length ? cs.map((n) => 2026 + n).join(', ') : T('juego.graf.ninguno')})});
+});
+dash.draw('juego-l-rango', (el) => { el.hidden = !juegoAcabada(); });
+dash.draw('juego-l-cambio', (el) => { el.hidden = !state.juego || !juegoCambiosEn(state.juego).length; });
+dash.draw('juego-historia', (el) => {
+  const j = state.juego; if (!j) { el.replaceChildren(); return; }
+  el.replaceChildren(...juegoAnos(j).slice(1).map((x) => {
+    const tr = pon('tr'), th = pon('th', '', 2026 + x.n), que = pon('td', '', juegoTitular(j.esc, x.n)); th.scope = 'row';
+    if (j.cambios[x.n]) que.append(pon('div', 'p27-k', '◆ ' + T('juego.cambio')));
+    tr.append(th, que, pon('td', 'p27-r', F.eur(juegoReal(x.total, x.n))));
+    return tr;
+  }));
+});
+dash.draw('juego-pasado', (el) => { el.hidden = !state.juego || !state.juego.n; });
+// El final enseña cifras en color neutro y sin flechas: no juzga si cambiar el reparto fue buena idea.
+dash.draw('juego-fin', (el) => {
+  const j = state.juego; el.hidden = !juegoAcabada(); if (el.hidden) return;
+  document.getElementById('h-juego-fin').textContent = T('juego.fin.titulo', {plazo: anosTxt(j.plazo)});
+  document.getElementById('juego-era').textContent = T('juego.esc.era', {escenario: nomEsc(j.esc)});
+  const nota = document.getElementById('juego-era-nota'); nota.replaceChildren(); conEnlaces(nota, T('escnota.' + j.esc), [pon('b', '', T('escnota.' + j.esc + '.titulo'))]);
+  const fines = juegoIntacta(j).map((x) => ({id: x.id, y: x.valores[j.plazo]})), orden = fines.slice().sort((a, b) => a.y - b.y), peor = orden[0], mejor = orden[orden.length - 1];
+  document.getElementById('juego-refs').replaceChildren(...[
+    ['juego.fin.partida', F.eur(juegoTotal())],
+    ['juego.fin.sin', F.eur(fines.find((x) => x.id === j.esc).y)],
+    ['juego.fin.rango', T('juego.fin.rango.v', {min: F.eur(peor.y), peor: nomEsc(peor.id), max: F.eur(mejor.y), mejor: nomEsc(mejor.id)})],
+  ].flatMap(([k, v]) => [pon('dt', '', T(k)), pon('dd', '', v)]));
+  document.getElementById('juego-fin-igual').hidden = juegoCambiosEn(j).length > 0;
+});
+const JUEGO = ['juego', 'juego-carteras', 'juego-plazo-txt', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
+
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
   const m = dash.data('mercado');
@@ -1299,8 +1490,9 @@ document.querySelectorAll('.p27-sw').forEach((sw) => { sw.style.background = C(+
 
 function sincroniza() {
   document.querySelectorAll('.p27-blk').forEach((row) => {
-    const fijo = state.candados.has(row.dataset.b);
-    row.querySelector('.p27-rng').value = state.pesos[row.dataset.b] || 0;
+    const m = mesaDe(row); if (!m) return;
+    const fijo = m.candados.has(row.dataset.b);
+    row.querySelector('.p27-rng').value = m.pesos[row.dataset.b] || 0;
     row.querySelector('[data-candado]').setAttribute('aria-pressed', fijo ? 'true' : 'false');
     row.querySelectorAll('.p27-rng, [data-paso]').forEach((c) => { c.disabled = fijo; });
   });
@@ -1310,7 +1502,7 @@ function sincroniza() {
   document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...COMP, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...COMP, ...JUEGO, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -1318,7 +1510,7 @@ const CLAVE_SESION = 'panel-inversion:sesion';
 let _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
   let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
@@ -1334,6 +1526,7 @@ function recupera() {
     if (ESCS.includes(s.comp.esc)) state.comp.esc = s.comp.esc;
     if (Array.isArray(s.comp.puestos)) state.comp.puestos = s.comp.puestos.slice(0, MAX_COMP).map((id, i, todos) => (guardadas('carteras').some((r) => r.id === id) && todos.indexOf(id) === i ? id : null));
   }
+  state.juego = juegoLee(s.juego);
   if (s.cor && ['mensual', 'anual'].includes(s.cor.vista)) {
     state.cor.vista = s.cor.vista;
     const p = corPar(s.cor.a, s.cor.b); if (p) { state.cor.a = p.a; state.cor.b = p.b; }
@@ -1375,30 +1568,34 @@ document.querySelectorAll('.p27-tab').forEach((b, i, todas) => {
   });
 });
 document.getElementById('restablecer').addEventListener('click', () => {
-  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); ponImporte(); plantilla('equilibrado'); abre('cartera');
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoInicio = false; ponImporte(); plantilla('equilibrado'); abre('cartera');
 });
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
-  lista.addEventListener('input', (e) => { if (e.target.matches('.p27-rng')) mueveActivo(de(e), +e.target.value); });
+  lista.addEventListener('input', (e) => { if (e.target.matches('.p27-rng')) mueveActivo(de(e), +e.target.value, mesaDe(lista)); });
   lista.addEventListener('click', (e) => {
     const btn = e.target.closest('button'); if (!btn) return;
-    const b = btn.closest('[data-b]').dataset.b;
-    if (btn.dataset.paso) mueveActivo(b, state.pesos[b] + +btn.dataset.paso);
+    const b = btn.closest('[data-b]').dataset.b, m = mesaDe(lista);
+    if (btn.dataset.paso) mueveActivo(b, m.pesos[b] + +btn.dataset.paso, m);
     else if ('candado' in btn.dataset) {
-      if (!state.candados.delete(b)) state.candados.add(b);
-      partida = null; tope(false); sincroniza(); recuerda();
-    } else if (quitaActivo(b)) document.getElementById('catalogo-abrir').focus({preventScroll: true});
+      if (!m.candados.delete(b)) m.candados.add(b);
+      arrastre = null; tope(false); sincroniza(); recuerda();
+    } else if (quitaActivo(b, m)) document.getElementById(m === state ? 'catalogo-abrir' : 'juego-catalogo').focus({preventScroll: true});
   });
 });
 const dialogo = document.getElementById('catalogo');
-document.getElementById('catalogo-abrir').addEventListener('click', () => { tope(false); dialogo.showModal(); dash.draw('catalogo'); dialogo.scrollTop = 0; });
+// El catálogo sirve a la cartera de la página o a la de la partida, según el botón que lo abre.
+let _catalogoJuego = false;
+function mesaCatalogo() { return (_catalogoJuego && state.juego && state.juego.mesa) || state; }
+function abreCatalogo(deJuego) { _catalogoJuego = deJuego; tope(false); dialogo.showModal(); dash.draw('catalogo'); dialogo.scrollTop = 0; }
+document.getElementById('catalogo-abrir').addEventListener('click', () => abreCatalogo(false));
 document.getElementById('catalogo-cerrar').addEventListener('click', () => dialogo.close());
 dialogo.addEventListener('click', async (e) => {
   if (e.target === dialogo) { dialogo.close(); return; } // clic fuera del cuadro
   const btn = e.target.closest('[data-b] button'); if (!btn) return;
   const b = btn.closest('[data-b]').dataset.b;
-  if ('anade' in btn.dataset) anadeActivo(b);
-  else if (quitaActivo(b) && 'borra' in btn.dataset) await borra('propios', b);
+  if ('anade' in btn.dataset) anadeActivo(b, mesaCatalogo());
+  else if (quitaActivo(b, mesaCatalogo()) && 'borra' in btn.dataset) await borra('propios', b);
 });
 document.getElementById('propio').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1408,7 +1605,7 @@ document.getElementById('propio').addEventListener('submit', async (e) => {
   document.getElementById('propio-error').hidden = !!vale;
   if (!vale) return;
   const id = 'propio_' + Date.now();
-  if (await guarda('propios', id, {nombre: nombre, bien: bien, normal: normal, mal: mal})) { e.target.reset(); anadeActivo(id); }
+  if (await guarda('propios', id, {nombre: nombre, bien: bien, normal: normal, mal: mal})) { e.target.reset(); anadeActivo(id, mesaCatalogo()); }
 });
 document.querySelectorAll('[data-plantilla]').forEach((b) => { b.addEventListener('click', () => plantilla(b.dataset.plantilla)); });
 document.querySelectorAll('.p27-plz').forEach((b) => { b.addEventListener('click', () => { state.plazo = +b.dataset.plazo; sincroniza(); redibuja(); }); });
@@ -1485,6 +1682,56 @@ document.querySelectorAll('#al-add').forEach((btn) => {
     guarda('alarmas', 'a' + Date.now(), {indicador: ind, condicion: cond === 'baja' ? 'baja' : 'sube', nivel: nivel, creado: new Date().toISOString()});
   });
 });
+// Modo partida.
+const enJuego = (id) => document.getElementById('juego-' + id);
+function juegoRellena() { // al elegir una cartera guardada se proponen su importe y su plazo
+  const c = carterasGuardadas().find((x) => x.r.id === enJuego('cartera').value);
+  enJuego('importe').value = (c && +c.r.importe) || state.importe;
+  enJuego('plazo').value = Math.min(MAX_ANOS, Math.max(1, (c && +c.r.plazo) || state.plazo)); dash.draw('juego-plazo-txt');
+}
+function juegoPrepara() {
+  state.juego = null; state.juegoInicio = true; redibuja();
+  juegoRellena(); enJuego('mano').setAttribute('aria-expanded', 'false'); enJuego('elige').hidden = true;
+  document.getElementById('h-juego').focus();
+}
+function juegoSale() { state.juego = null; state.juegoInicio = false; redibuja(); enJuego('abrir').focus(); }
+async function juegoEmpieza(esc) {
+  const c = carterasGuardadas().find((x) => x.r.id === enJuego('cartera').value), importe = enJuego('importe').valueAsNumber;
+  if (!(importe > 0)) { enJuego('importe').focus(); return; }
+  if (c) for (const p of c.r.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p); // como al abrirla: vuelven sus activos propios
+  const pesos = c ? pesosDe(c.r) : state.pesos, van = Object.keys(pesos).filter((b) => +pesos[b] > 0 && activo(b));
+  if (!van.length) return;
+  state.juego = {esc: esc || ESCS[Math.floor(Math.random() * ESCS.length)], mano: !!esc, importe: importe, plazo: +enJuego('plazo').value, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null};
+  state.juegoInicio = false; redibuja(); enJuego('avanzar').focus();
+}
+let _ultimoAno = 0;
+enJuego('avanzar').addEventListener('click', () => {
+  const j = state.juego; if (!j || juegoAcabada() || performance.now() - _ultimoAno < 400) return; // un doble clic no avanza dos años
+  _ultimoAno = performance.now();
+  const c = juegoCambio(j); if (c) j.cambios[j.n] = c;
+  j.n++; j.decision = 'igual'; j.mesa = null; arrastre = null; tope(false);
+  _avanza = true; redibuja(); _avanza = false;
+  if (juegoAcabada()) document.getElementById('h-juego-fin').focus();
+});
+enJuego('decide').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-decide]'), j = state.juego; if (!b || !j) return;
+  j.decision = b.dataset.decide; tope(false);
+  if (j.decision === 'cambiar' && !j.mesa) j.mesa = {pesos: juegoSemilla(j), candados: new Set()};
+  redibuja();
+});
+enJuego('catalogo').addEventListener('click', () => abreCatalogo(true));
+enJuego('abrir').addEventListener('click', juegoPrepara);
+enJuego('otra').addEventListener('click', juegoPrepara);
+const confirma = enJuego('confirma'); // Escape o un clic fuera del cuadro: se sigue jugando
+enJuego('abandonar').addEventListener('click', () => confirma.showModal());
+enJuego('sigue').addEventListener('click', () => confirma.close());
+enJuego('abandona').addEventListener('click', () => { confirma.close(); juegoSale(); });
+confirma.addEventListener('click', (e) => { if (e.target === confirma) confirma.close(); });
+document.querySelectorAll('[data-juego-sale]').forEach((b) => { b.addEventListener('click', juegoSale); });
+enJuego('cartera').addEventListener('change', juegoRellena);
+enJuego('plazo').addEventListener('input', () => dash.draw('juego-plazo-txt'));
+enJuego('mano').addEventListener('click', () => { const f = enJuego('elige'); f.hidden = !f.hidden; enJuego('mano').setAttribute('aria-expanded', f.hidden ? 'false' : 'true'); });
+document.querySelectorAll('[data-empieza]').forEach((b) => { b.addEventListener('click', () => juegoEmpieza(b.dataset.empieza === 'mano' ? enJuego('escenario').value : null)); });
 let _imp = null;
 window.addEventListener('beforeprint', () => {
   if (_imp) return;
