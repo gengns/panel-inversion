@@ -150,7 +150,7 @@ La pestaña «Histórico» superpone series desde 1950, en euros y a base 100 al
 
 El tramo son años enteros y se elige con los desplegables, con los botones (últimos 5, 10 o 20 años, o todo), arrastrando sobre el gráfico, con la rueda, con un pellizco o con el teclado. Con el gráfico ampliado, arrastrar lo desplaza. Con «Base 100 al inicio del tramo visible», todas las series valen 100 en la primera fecha en que todas las elegidas tienen dato; si es posterior al inicio del tramo, la página lo avisa y deja ver cada una desde su propio inicio, aunque entonces no son comparables. La base 100 se recalcula al soltar, no durante el movimiento. Sin «Base 100 al inicio del tramo visible», cada serie vale 100 en su primer dato y los valores no cambian al moverse. La línea de la correlación se acerca y se aleja igual.
 
-En la leyenda, un clic oculta o muestra una serie y un doble clic, o «Solo esta», la deja sola. Los valores se leen como 100 € invertidos, como veces lo invertido o como rentabilidad anual media. Se pueden elegir hasta 8 series, para que los colores se distingan.
+En la leyenda, un clic oculta o muestra una serie y un doble clic, o «Solo esta», la deja sola. Los valores se leen como 100 € invertidos, como veces lo invertido o como rentabilidad anual media, y el eje vertical cambia con la lectura; la rentabilidad anual es un número por serie, no una línea, así que ahí el eje se queda en veces. Se pueden elegir hasta 8 series, para que los colores se distingan.
 
 Liquidez, deuda alemana a 5 años, oro, plata y cobre llevan el mismo color que en el resto de la página. Los índices de metales, los precios y la bolsa y la deuda por países tienen colores propios (`--serie-*`, en `base.css`), porque no son ningún activo del catálogo.
 

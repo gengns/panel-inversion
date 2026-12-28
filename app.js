@@ -1066,6 +1066,15 @@ function grafLee(q, p, num) {
   if (state.graf.lee === 'anual') return p.m - q.primero.m < 12 ? T('graf.ra.corto') : anualTxt(anualDe(p.y / q.primero.y, p.m - q.primero.m));
   return num(p.y);
 }
+// El eje sigue a la lectura. La rentabilidad anual es un número por serie, no una línea: su eje se queda en «veces».
+const enVeces = () => state.graf.lee !== 'valor';
+const unoTxt = () => (enVeces() ? T('formato.veces', {v: F.int(1)}) : F.int(100)); // lo que vale cada serie al empezar
+// Los rótulos del eje para unas marcas: en «veces», con los decimales justos (cada una los suyos en escala logarítmica).
+function ejeY(marcas, log) {
+  if (!enVeces()) return marcas.some((t) => t % 1) ? F.d1 : F.int; // muy de cerca hace falta un decimal
+  const dec = (t) => [0, 1, 2].find((n) => Math.abs(t / 100 - (t / 100).toFixed(n)) < 1e-9) ?? 3, n = d3.max(marcas, dec);
+  return (t) => T('formato.veces', {v: [F.int, F.d1, F.d2, F.d3][log ? dec(t) : n](t / 100)});
+}
 dash.draw('graf-series', (el) => {
   const firma = dash.idioma;
   if (el.dataset.firma !== firma) {
@@ -1097,10 +1106,11 @@ dash.draw('graf-comun', (el) => {
   if (_grafBase != null) return;
   const t = trazadas(), g = state.graf, bases = new Set(t.series.filter((q) => q.ultimo).map((q) => q.base)), tarde = t.comun != null && t.comun > t.ini, no = t.comun == null && bases.size > 1;
   el.hidden = !tarde && !no; if (el.hidden) return;
-  const [txt, bt] = el.children; txt.textContent = tarde ? T('graf.comun', {mes: mesTxt(t.comun), serie: nomSerie(t.tarde)}) : T('graf.comun.no');
+  const [txt, bt] = el.children; txt.textContent = tarde ? T('graf.comun', {mes: mesTxt(t.comun), serie: nomSerie(t.tarde)}) : T('graf.comun.no', {v: unoTxt()});
   bt.textContent = T(tarde ? 'graf.comun.propio' : 'graf.comun.junta'); bt.hidden = no && g.base && !g.propio; // si no coinciden nunca, no hay nada que juntar
 });
-dash.draw('graf-eje', (el) => { el.textContent = T(state.real ? 'graf.eje.hoy' : 'graf.eje.sin'); });
+dash.draw('graf-eje', (el) => { el.textContent = enVeces() ? T(state.real ? 'graf.eje.veces.hoy' : 'graf.eje.veces.sin') : T(state.real ? 'graf.eje.hoy' : 'graf.eje.sin'); });
+dash.draw('graf-eje-anual', (el) => { el.hidden = state.graf.lee !== 'anual'; });
 const GRAF_APLASTA = 10; // si la mayor acaba valiendo más de esto que otra, se sugiere la escala logarítmica
 dash.draw('graf-sugiere', (el) => {
   if (_grafBase != null) return;
@@ -1134,14 +1144,14 @@ dash.draw('graf', (el) => {
   el.classList.toggle('p27-cerca', !grafZoom.lleno());
   const w = el.clientWidth, h = altoDe(el, w < 600 ? 360 : 460), mr = 14, mb = 26;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0)
-    .attr('aria-label', T('graf.aria', {moneda: moneda(), desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + F.int(x.ultimo.y)).join('; ')}));
+    .attr('aria-label', T(enVeces() ? 'graf.aria.veces' : 'graf.aria', {moneda: moneda(), desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + grafLee(x, x.ultimo, F.int)).join('; ')}));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
   const ys = con.flatMap((x) => x.vals.filter((p) => p.y != null).map((p) => p.y)), [y0, y1] = d3.extent(g.base && _grafBase == null ? ys.concat(100) : ys), aire = (y1 - y0 || 1) * 0.05;
   let y = g.log ? d3.scaleLog().domain([y0 * 0.92, y1 * 1.08]) : d3.scaleLinear().domain([Math.max(0, y0 - aire), y1 + aire]);
   let marcas = y.ticks(6);
   if (g.log) { const n = (t) => +String(t.toExponential())[0]; const redondas = marcas.filter((t) => [1, 2, 5].includes(n(t))); if (redondas.length > 2) marcas = redondas; }
-  const num = marcas.some((t) => t % 1) ? F.d1 : F.int; // muy de cerca hace falta un decimal
-  const ml = Math.ceil(d3.max(marcas, (t) => ancho(num(t)))) + 10, x = d3.scaleLinear().domain([ini, fin]).range([ml, w - mr]);
+  const rotulo = ejeY(marcas, g.log), num = marcas.some((t) => t % 1) ? F.d1 : F.int;
+  const ml = Math.ceil(d3.max(marcas, (t) => ancho(rotulo(t)))) + 10, x = d3.scaleLinear().domain([ini, fin]).range([ml, w - mr]);
   // Nombres de los episodios en filas, para que no se pisen.
   const eps = dash.data('episodios').data.map((e) => ({e: e, x: x(mesN(e.mes)), m: mesN(e.mes)})).filter((q) => q.m > ini && q.m <= fin), filas = [];
   eps.forEach((q) => {
@@ -1152,7 +1162,7 @@ dash.draw('graf', (el) => {
   const mt = 10 + filas.length * 15; y.range([h - mb, mt]); med.remove();
   marcas.forEach((t) => {
     svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
-    svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(num(t));
+    svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(rotulo(t));
   });
   const total = anoDe(fin) - g.desde + 1, paso = [1, 2, 5, 10, 20].find((p) => total / p <= w / 62) || 20;
   d3.range(Math.ceil(g.desde / paso) * paso, anoDe(fin) + 1, paso).forEach((a) => { svg.append('text').attr('class', 'p27-tick').attr('x', x(a * 12 - 1)).attr('y', h - 7).attr('text-anchor', a === g.desde ? 'start' : 'middle').text(a); });
@@ -1170,6 +1180,7 @@ dash.draw('graf', (el) => {
     r.append('line').attr('x1', q.x).attr('x2', q.x).attr('y1', 8 + q.fila * 15).attr('y2', h - mb);
     r.append('text').attr('x', q.ini).attr('y', 13 + q.fila * 15).text(q.e.nombre); r.append('title').text(q.e.que_paso);
   });
+  if (enVeces() && y.domain()[0] <= 100 && y.domain()[1] >= 100 && marcas.every((t) => Math.abs(y(t) - y(100)) > 12)) svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(100)).attr('dy', '0.32em').attr('text-anchor', 'end').text(unoTxt()); // la referencia, con su rótulo si cabe
   if (y.domain()[0] <= 100 && y.domain()[1] >= 100) svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(100)).attr('y2', y(100)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '5 4');
   const linea = d3.line().defined((p) => p.y != null).x((p) => x(p.m)).y((p) => y(p.y));
   con.forEach((q) => {
@@ -1215,8 +1226,8 @@ dash.draw('graf-leyenda', (el) => {
     if (!q.ultimo) t.append(T(state.real && q.s.familia === 'precios' ? 'graf.descontada' : 'graf.sin_periodo'));
     else {
       t.append(frente(g.lee === 'anual' ? q.ultimo.y / q.primero.y : q.ultimo.y, g.lee === 'anual' ? 1 : 100, grafLee(q, q.ultimo, F.int)), ' ' + (g.lee === 'anual' ? T('graf.ra.tramo', {desde: mesTxt(q.primero.m), hasta: mesTxt(q.ultimo.m)}) : T('graf.en', {mes: mesTxt(q.ultimo.m)})));
-      if (!g.base || _grafBase != null) t.append(' · ' + T('graf.vale100', {mes: mesTxt(q.base)}));
-      else if (comun == null && q.primero.m > ini + 1) t.append(' · ', pon('b', '', T('graf.empieza', {mes: mesTxt(q.primero.m)})));
+      if (!g.base || _grafBase != null) t.append(' · ' + T('graf.vale100', {v: unoTxt(), mes: mesTxt(q.base)}));
+      else if (comun == null && q.primero.m > ini + 1) t.append(' · ', pon('b', '', T('graf.empieza', {v: unoTxt(), mes: mesTxt(q.primero.m)})));
       if (q.oculta) t.append(' · ', pon('b', '', T('graf.oculta')));
     }
     b.append(muestraSerie(q.s), t); li.append(b);
@@ -1437,7 +1448,7 @@ dash.draw('cor-fuentes', (el) => {
   conEnlaces(el, T('cor.fuentes', {fecha: F.date(c.fecha)}) + c.fuentes.map((f, i) => (i ? ', ' : ' ') + '{' + (i + 1) + '}').join('') + '.', c.fuentes.map((f) => enlaceA(f.url, f.fuente)));
 });
 const COR = ['cor-vista', 'cor-nota', 'cor-desde', 'cor-tabla', 'cor-detalle'];
-const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico', ...COR];
+const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico', ...COR];
 
 dash.draw('heat', (body) => {
   const g = dash.data('simulacion');
