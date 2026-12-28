@@ -18,7 +18,7 @@
  {
   "id": "defensivo-global",
   "perfil": "defensivo",
-  "bloque": "Diversified global equities",
+  "bloque": "Global equities, FTSE All-World type",
   "pct": 15,
   "euros": 7500,
   "razon": "Shares in the rises without depending on a few stocks."
@@ -74,7 +74,7 @@
  {
   "id": "equilibrado-global",
   "perfil": "equilibrado",
-  "bloque": "Diversified global equities",
+  "bloque": "Global equities, FTSE All-World type",
   "pct": 25,
   "euros": 12500,
   "razon": "Shares in the rises without depending on a few stocks."
@@ -130,7 +130,7 @@
  {
   "id": "crecimiento-global",
   "perfil": "crecimiento",
-  "bloque": "Diversified global equities",
+  "bloque": "Global equities, FTSE All-World type",
   "pct": 30,
   "euros": 15000,
   "razon": "Shares in the rises without depending on a few stocks."

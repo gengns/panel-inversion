@@ -56,67 +56,128 @@
         <button type="button" class="p27-segb" data-plantilla="equilibrado" data-i18n="perfil.equilibrado"></button>
         <button type="button" class="p27-segb" data-plantilla="crecimiento" data-i18n="perfil.crecimiento"></button>
         <button type="button" class="p27-segb" data-plantilla="@iguales" data-i18n="plantilla.iguales"></button>
-        <button type="button" class="p27-segb" data-plantilla="@cien" data-i18n="plantilla.cien"></button>
       </div>
+      <p class="p27-k" data-i18n="reparto.nota"></p>
       <div class="p27-blks">
-      <div class="p27-blk" data-b="liquidez">
-        <span class="p27-blk-n" data-i18n="bloque.liquidez"></span>
-        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
-        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
-        <output class="p27-blk-v" data-draw="peso" data-b="liquidez">—</output>
-        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+      <details class="p27-grupo" data-g="seguro" open>
+        <summary><span data-i18n="grupo.seguro"></span> <output data-draw="peso-grupo" data-g="seguro">—</output></summary>
+        <div class="p27-blk" data-b="liquidez">
+          <span class="p27-blk-n" data-i18n="bloque.liquidez"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="liquidez">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="bonos">
+          <span class="p27-blk-n" data-i18n="bloque.bonos"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="bonos">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="oro">
+          <span class="p27-blk-n" data-i18n="bloque.oro"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="oro">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="plata">
+          <span class="p27-blk-n" data-i18n="bloque.plata"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="plata">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+      </details>
+      <details class="p27-grupo" data-g="bolsa">
+        <summary><span data-i18n="grupo.bolsa"></span> <output data-draw="peso-grupo" data-g="bolsa">—</output></summary>
+        <div class="p27-blk" data-b="global">
+          <span class="p27-blk-n" data-i18n="bloque.global"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="global">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="europa">
+          <span class="p27-blk-n" data-i18n="bloque.europa"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="europa">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="emergentes">
+          <span class="p27-blk-n" data-i18n="bloque.emergentes"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="emergentes">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+      </details>
+      <details class="p27-grupo" data-g="apuestas">
+        <summary><span data-i18n="grupo.apuestas"></span> <output data-draw="peso-grupo" data-g="apuestas">—</output></summary>
+        <div class="p27-blk" data-b="ia">
+          <span class="p27-blk-n" data-i18n="bloque.ia"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="ia">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="cuantica">
+          <span class="p27-blk-n" data-i18n="bloque.cuantica"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="cuantica">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="nuclear">
+          <span class="p27-blk-n"><span data-i18n="bloque.nuclear"></span><small data-i18n="bloque.nuclear.nota"></small></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="nuclear">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="cobre">
+          <span class="p27-blk-n" data-i18n="bloque.cobre"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="cobre">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+        <div class="p27-blk" data-b="bitcoin">
+          <span class="p27-blk-n" data-i18n="bloque.bitcoin"></span>
+          <button type="button" class="p27-candado" data-candado aria-pressed="false" data-i18n-aria="bloque.aria.fijar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 7V4.5a3 3 0 0 1 6 0V7"/><rect x="3" y="7" width="10" height="7" rx="1.5"/></svg></button>
+          <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
+          <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
+          <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
+          <output class="p27-blk-v" data-draw="peso" data-b="bitcoin">—</output>
+          <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
+        </div>
+      </details>
       </div>
-      <div class="p27-blk" data-b="bonos">
-        <span class="p27-blk-n" data-i18n="bloque.bonos"></span>
-        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
-        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
-        <output class="p27-blk-v" data-draw="peso" data-b="bonos">—</output>
-        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
-      </div>
-      <div class="p27-blk" data-b="global">
-        <span class="p27-blk-n" data-i18n="bloque.global"></span>
-        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
-        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
-        <output class="p27-blk-v" data-draw="peso" data-b="global">—</output>
-        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
-      </div>
-      <div class="p27-blk" data-b="ia">
-        <span class="p27-blk-n" data-i18n="bloque.ia"></span>
-        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
-        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
-        <output class="p27-blk-v" data-draw="peso" data-b="ia">—</output>
-        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
-      </div>
-      <div class="p27-blk" data-b="emergentes">
-        <span class="p27-blk-n" data-i18n="bloque.emergentes"></span>
-        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
-        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
-        <output class="p27-blk-v" data-draw="peso" data-b="emergentes">—</output>
-        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
-      </div>
-      <div class="p27-blk" data-b="oro">
-        <span class="p27-blk-n" data-i18n="bloque.oro"></span>
-        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
-        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
-        <output class="p27-blk-v" data-draw="peso" data-b="oro">—</output>
-        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
-      </div>
-      <div class="p27-blk" data-b="europa">
-        <span class="p27-blk-n" data-i18n="bloque.europa"></span>
-        <button type="button" class="p27-mini" data-paso="-5" data-i18n-aria="bloque.aria.menos">−</button>
-        <input type="range" class="p27-rng" min="0" max="100" step="1" value="0" data-i18n-aria="bloque.aria.peso">
-        <button type="button" class="p27-mini" data-paso="5" data-i18n-aria="bloque.aria.mas">+</button>
-        <output class="p27-blk-v" data-draw="peso" data-b="europa">—</output>
-        <button type="button" class="p27-link" data-quitar data-i18n="bloque.quitar"></button>
-      </div>
-      </div>
-      <p class="p27-k" data-draw="suma">—</p>
+      <p class="p27-k" id="reparto-tope" data-draw="tope" role="status"></p>
       <details class="p27-more" id="guardar">
         <summary data-i18n="guardar.titulo"></summary>
         <div class="p27-controls">

@@ -21,7 +21,8 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Los datos en inglés están en `data/en/`, con los mismos ids, campos y números. Los de `COMPARTIDOS` (`motor.js`) valen para los dos. Los códigos (`tipo`, `postura`, `perfil`…) no se traducen: su texto está en `i18n/`.
 - `motor.js` elige el idioma (`?lang=`, elección guardada, navegador) y define `dash` (datos, cálculos, dibujos) y un sustituto de `claude.use('db')` que guarda en `localStorage`. Carga `data/*.json` y después `app.js`.
 - `app.js` registra cálculos con `dash.calc` y dibujos con `dash.draw(nombre, fn)`. Cada elemento con `data-draw="nombre"` en `index.html` lo pinta su dibujo. Lo que depende de datos lo escribe el dibujo.
-- Los siete bloques de la cartera están en `BLOQUES` (`app.js`), en las filas `.p27-blk` de `index.html` y en los `bloque_id` de `data/supuestos.json`: si añades o quitas uno, cambia los tres sitios.
+- Los doce bloques de la cartera están en `GRUPOS` (`app.js`, de donde sale `BLOQUES`), en las filas `.p27-blk` de `index.html`, en los `bloque_id` de `data/supuestos.json` y en las claves `bloque.*` de `i18n/`: si añades o quitas uno, cambia los cuatro sitios.
+- El reparto suma siempre 100 en puntos enteros: cámbialo solo con `mueveBloque` (un bloque) o `ponReparto` (entero), en `app.js`.
 - Los cinco escenarios están en `ESCS` (`app.js`), en la cabecera de la tabla `#t-heat`, en las claves `esc.*` de `i18n/` y en `data/supuestos.json`.
 - Las claves de `data/mercado.json` que usan las alarmas están en el desplegable `#al-ind`.
 - `scripts/mercado.mjs` actualiza cada día los datos con `modo: "auto"` en los dos idiomas y conserva el anterior si el nuevo no es fiable. Los de `modo: "manual"` se cambian a mano, con `fuente`, `url` y `fecha`.

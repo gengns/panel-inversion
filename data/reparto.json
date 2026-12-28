@@ -18,7 +18,7 @@
  {
   "id": "defensivo-global",
   "perfil": "defensivo",
-  "bloque": "Bolsa mundial diversificada",
+  "bloque": "Bolsa mundial, tipo FTSE All-World",
   "pct": 15,
   "euros": 7500,
   "razon": "Participa de las subidas sin depender de unos pocos valores."
@@ -74,7 +74,7 @@
  {
   "id": "equilibrado-global",
   "perfil": "equilibrado",
-  "bloque": "Bolsa mundial diversificada",
+  "bloque": "Bolsa mundial, tipo FTSE All-World",
   "pct": 25,
   "euros": 12500,
   "razon": "Participa de las subidas sin depender de unos pocos valores."
@@ -130,7 +130,7 @@
  {
   "id": "crecimiento-global",
   "perfil": "crecimiento",
-  "bloque": "Bolsa mundial diversificada",
+  "bloque": "Bolsa mundial, tipo FTSE All-World",
   "pct": 30,
   "euros": 15000,
   "razon": "Participa de las subidas sin depender de unos pocos valores."

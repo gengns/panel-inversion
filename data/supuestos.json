@@ -77,6 +77,61 @@
   "largo": 6
  },
  {
+  "id": "ia_sigue-plata",
+  "escenario_id": "ia_sigue",
+  "bloque_id": "plata",
+  "a2027": 5,
+  "a2028": 4,
+  "a2029": 4,
+  "a2030": 3,
+  "a2031": 3,
+  "largo": 3
+ },
+ {
+  "id": "ia_sigue-bitcoin",
+  "escenario_id": "ia_sigue",
+  "bloque_id": "bitcoin",
+  "a2027": 30,
+  "a2028": 15,
+  "a2029": 10,
+  "a2030": 8,
+  "a2031": 8,
+  "largo": 8
+ },
+ {
+  "id": "ia_sigue-cobre",
+  "escenario_id": "ia_sigue",
+  "bloque_id": "cobre",
+  "a2027": 15,
+  "a2028": 10,
+  "a2029": 7,
+  "a2030": 5,
+  "a2031": 5,
+  "largo": 4
+ },
+ {
+  "id": "ia_sigue-cuantica",
+  "escenario_id": "ia_sigue",
+  "bloque_id": "cuantica",
+  "a2027": 35,
+  "a2028": 20,
+  "a2029": 12,
+  "a2030": 10,
+  "a2031": 10,
+  "largo": 9
+ },
+ {
+  "id": "ia_sigue-nuclear",
+  "escenario_id": "ia_sigue",
+  "bloque_id": "nuclear",
+  "a2027": 20,
+  "a2028": 12,
+  "a2029": 8,
+  "a2030": 7,
+  "a2031": 7,
+  "largo": 7
+ },
+ {
   "id": "aterrizaje-liquidez",
   "escenario_id": "aterrizaje",
   "bloque_id": "liquidez",
@@ -152,6 +207,61 @@
   "a2030": 5,
   "a2031": 5,
   "largo": 5
+ },
+ {
+  "id": "aterrizaje-plata",
+  "escenario_id": "aterrizaje",
+  "bloque_id": "plata",
+  "a2027": 4,
+  "a2028": 4,
+  "a2029": 3,
+  "a2030": 3,
+  "a2031": 3,
+  "largo": 3
+ },
+ {
+  "id": "aterrizaje-bitcoin",
+  "escenario_id": "aterrizaje",
+  "bloque_id": "bitcoin",
+  "a2027": 5,
+  "a2028": 8,
+  "a2029": 8,
+  "a2030": 7,
+  "a2031": 7,
+  "largo": 7
+ },
+ {
+  "id": "aterrizaje-cobre",
+  "escenario_id": "aterrizaje",
+  "bloque_id": "cobre",
+  "a2027": 3,
+  "a2028": 5,
+  "a2029": 5,
+  "a2030": 4,
+  "a2031": 4,
+  "largo": 4
+ },
+ {
+  "id": "aterrizaje-cuantica",
+  "escenario_id": "aterrizaje",
+  "bloque_id": "cuantica",
+  "a2027": -10,
+  "a2028": 5,
+  "a2029": 8,
+  "a2030": 8,
+  "a2031": 8,
+  "largo": 8
+ },
+ {
+  "id": "aterrizaje-nuclear",
+  "escenario_id": "aterrizaje",
+  "bloque_id": "nuclear",
+  "a2027": 3,
+  "a2028": 6,
+  "a2029": 6,
+  "a2030": 6,
+  "a2031": 6,
+  "largo": 6
  },
  {
   "id": "manada-liquidez",
@@ -231,6 +341,61 @@
   "largo": 5
  },
  {
+  "id": "manada-plata",
+  "escenario_id": "manada",
+  "bloque_id": "plata",
+  "a2027": 15,
+  "a2028": -15,
+  "a2029": 3,
+  "a2030": 3,
+  "a2031": 3,
+  "largo": 3
+ },
+ {
+  "id": "manada-bitcoin",
+  "escenario_id": "manada",
+  "bloque_id": "bitcoin",
+  "a2027": 50,
+  "a2028": -55,
+  "a2029": 10,
+  "a2030": 10,
+  "a2031": 8,
+  "largo": 8
+ },
+ {
+  "id": "manada-cobre",
+  "escenario_id": "manada",
+  "bloque_id": "cobre",
+  "a2027": 15,
+  "a2028": -18,
+  "a2029": 5,
+  "a2030": 5,
+  "a2031": 5,
+  "largo": 4
+ },
+ {
+  "id": "manada-cuantica",
+  "escenario_id": "manada",
+  "bloque_id": "cuantica",
+  "a2027": 60,
+  "a2028": -60,
+  "a2029": 5,
+  "a2030": 8,
+  "a2031": 8,
+  "largo": 8
+ },
+ {
+  "id": "manada-nuclear",
+  "escenario_id": "manada",
+  "bloque_id": "nuclear",
+  "a2027": 35,
+  "a2028": -40,
+  "a2029": 5,
+  "a2030": 7,
+  "a2031": 7,
+  "largo": 7
+ },
+ {
   "id": "estanflacion-liquidez",
   "escenario_id": "estanflacion",
   "bloque_id": "liquidez",
@@ -308,6 +473,61 @@
   "largo": 5
  },
  {
+  "id": "estanflacion-plata",
+  "escenario_id": "estanflacion",
+  "bloque_id": "plata",
+  "a2027": 22,
+  "a2028": 12,
+  "a2029": 8,
+  "a2030": 5,
+  "a2031": 4,
+  "largo": 4
+ },
+ {
+  "id": "estanflacion-bitcoin",
+  "escenario_id": "estanflacion",
+  "bloque_id": "bitcoin",
+  "a2027": -25,
+  "a2028": -10,
+  "a2029": 10,
+  "a2030": 10,
+  "a2031": 8,
+  "largo": 8
+ },
+ {
+  "id": "estanflacion-cobre",
+  "escenario_id": "estanflacion",
+  "bloque_id": "cobre",
+  "a2027": 5,
+  "a2028": 3,
+  "a2029": 4,
+  "a2030": 4,
+  "a2031": 4,
+  "largo": 4
+ },
+ {
+  "id": "estanflacion-cuantica",
+  "escenario_id": "estanflacion",
+  "bloque_id": "cuantica",
+  "a2027": -30,
+  "a2028": -15,
+  "a2029": 5,
+  "a2030": 8,
+  "a2031": 8,
+  "largo": 8
+ },
+ {
+  "id": "estanflacion-nuclear",
+  "escenario_id": "estanflacion",
+  "bloque_id": "nuclear",
+  "a2027": -10,
+  "a2028": -5,
+  "a2029": 6,
+  "a2030": 7,
+  "a2031": 7,
+  "largo": 7
+ },
+ {
   "id": "pinchazo-liquidez",
   "escenario_id": "pinchazo",
   "bloque_id": "liquidez",
@@ -383,5 +603,60 @@
   "a2030": 8,
   "a2031": 6,
   "largo": 6
+ },
+ {
+  "id": "pinchazo-plata",
+  "escenario_id": "pinchazo",
+  "bloque_id": "plata",
+  "a2027": -5,
+  "a2028": 8,
+  "a2029": 4,
+  "a2030": 3,
+  "a2031": 3,
+  "largo": 3
+ },
+ {
+  "id": "pinchazo-bitcoin",
+  "escenario_id": "pinchazo",
+  "bloque_id": "bitcoin",
+  "a2027": -50,
+  "a2028": -15,
+  "a2029": 30,
+  "a2030": 15,
+  "a2031": 10,
+  "largo": 8
+ },
+ {
+  "id": "pinchazo-cobre",
+  "escenario_id": "pinchazo",
+  "bloque_id": "cobre",
+  "a2027": -25,
+  "a2028": -5,
+  "a2029": 12,
+  "a2030": 8,
+  "a2031": 5,
+  "largo": 4
+ },
+ {
+  "id": "pinchazo-cuantica",
+  "escenario_id": "pinchazo",
+  "bloque_id": "cuantica",
+  "a2027": -65,
+  "a2028": -25,
+  "a2029": 20,
+  "a2030": 15,
+  "a2031": 10,
+  "largo": 8
+ },
+ {
+  "id": "pinchazo-nuclear",
+  "escenario_id": "pinchazo",
+  "bloque_id": "nuclear",
+  "a2027": -40,
+  "a2028": -12,
+  "a2029": 15,
+  "a2030": 10,
+  "a2031": 8,
+  "largo": 7
  }
 ]

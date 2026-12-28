@@ -36,7 +36,7 @@ const pick = (rows, expr) => {
   const col = expr.slice(0, i), val = decodeURIComponent(expr.slice(i + 1));
   return rows.find((r) => String(r[col]) === val) || null;
 };
-const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {liquidez: 15, bonos: 15, global: 25, ia: 12, emergentes: 12, oro: 8, europa: 13}, cartera: null, tocado: false};
+const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {liquidez: 15, bonos: 15, global: 25, ia: 12, emergentes: 12, oro: 8, europa: 13}, candados: new Set(), tope: false, cartera: null, tocado: false};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 
@@ -257,7 +257,12 @@ dash.draw('c-pob', (el) => {
 
 
 
-const BLOQUES = ['liquidez', 'bonos', 'global', 'ia', 'emergentes', 'oro', 'europa'];
+const GRUPOS = {
+  seguro: ['liquidez', 'bonos', 'oro', 'plata'],
+  bolsa: ['global', 'europa', 'emergentes'],
+  apuestas: ['ia', 'cuantica', 'nuclear', 'cobre', 'bitcoin'],
+};
+const BLOQUES = Object.values(GRUPOS).flat();
 const PERFILES = ['defensivo', 'equilibrado', 'crecimiento'];
 const ESCS = ['ia_sigue', 'aterrizaje', 'manada', 'estanflacion', 'pinchazo'];
 const nomEsc = (id) => T('esc.' + id);
@@ -355,6 +360,7 @@ function lineas(el, series, o) {
     series.map((s) => ({n: s.name, v: s.values[k].y})).sort((a, b) => b.v - a.v).forEach((q) => { const p = document.createElement('div'); p.textContent = q.n + ': ' + o.fmt(q.v); tip.append(p); });
     tip.hidden = false;
     const er = el.getBoundingClientRect();
+    tip.style.left = '0'; // para medirlo sin que lo estreche el borde derecho
     let tx = e.clientX - er.left + 14; const tw = tip.offsetWidth;
     if (tx + tw > er.width) tx = Math.max(0, e.clientX - er.left - tw - 14);
     tip.style.left = tx + 'px'; tip.style.top = (r.top - er.top + mt) + 'px';
@@ -364,6 +370,36 @@ function lineas(el, series, o) {
 
 
 const suma = () => d3.sum(BLOQUES, (b) => state.pesos[b] || 0);
+// Reparte `total` puntos enteros entre los bloques en proporción a `pesos`; los puntos sueltos del redondeo van a los restos mayores.
+function proporcion(bloques, pesos, total) {
+  const s = d3.sum(bloques, (b) => pesos[b]);
+  const filas = bloques.map((b) => { const v = (pesos[b] * total) / s; return {b: b, v: Math.floor(v), resto: v - Math.floor(v)}; });
+  let faltan = total - d3.sum(filas, (f) => f.v);
+  filas.slice().sort((x, y) => y.resto - x.resto).forEach((f) => { if (faltan > 0) { f.v++; faltan--; } });
+  return Object.fromEntries(filas.map((f) => [f.b, f.v]));
+}
+// Reparto antes de empezar a mover un bloque: mientras se mueve el mismo, se calcula desde aquí para que ir y volver deje los demás como estaban.
+let partida = null;
+function mueveBloque(b, pedido) {
+  if (state.candados.has(b)) return;
+  if (!partida || partida.b !== b) partida = {b: b, pesos: {...state.pesos}};
+  const libres = BLOQUES.filter((k) => k !== b && !state.candados.has(k) && partida.pesos[k] > 0);
+  const hueco = 100 - d3.sum(BLOQUES.filter((k) => k !== b && state.candados.has(k)), (k) => state.pesos[k] || 0);
+  const quiere = Math.max(0, Math.min(100, Math.round(pedido)));
+  const v = libres.length ? Math.min(quiere, hueco) : hueco;
+  if (libres.length) Object.assign(state.pesos, proporcion(libres, partida.pesos, hueco - v));
+  state.pesos[b] = v; state.cartera = null;
+  sincroniza(); redibuja(); tope(v !== quiere);
+}
+function tope(si) { state.tope = si; dash.draw('tope'); }
+dash.draw('tope', (el) => { el.textContent = state.tope ? T('reparto.tope') : ''; });
+// Cambia el reparto entero (plantilla o cartera guardada): lo lleva a 100 y quita los candados.
+function ponReparto(pesos) {
+  const limpios = Object.fromEntries(BLOQUES.map((b) => [b, Math.max(0, +pesos[b] || 0)]));
+  const vacio = !d3.sum(Object.values(limpios));
+  state.pesos = proporcion(BLOQUES, vacio ? Object.fromEntries(BLOQUES.map((b) => [b, 1])) : limpios, 100);
+  state.candados.clear(); partida = null; tope(false);
+}
 function camino(supuestos, esc) {
   const total = suma();
   if (!total) return null;
@@ -389,11 +425,7 @@ dash.draw('peso', (el) => {
   const w = state.pesos[el.dataset.b] || 0, t = suma();
   el.textContent = F.pct0(w) + ' · ' + F.eur(t ? (state.importe * w) / t : 0);
 });
-dash.draw('suma', (el) => {
-  const t = suma();
-  el.classList.toggle('p27-mid', t !== 100);
-  el.textContent = t === 100 ? T('suma.cien') : t === 0 ? T('suma.cero') : T('suma.otra', {v: F.pct0(t)});
-});
+dash.draw('peso-grupo', (el) => { el.textContent = F.pct0(d3.sum(GRUPOS[el.dataset.g], (b) => state.pesos[b] || 0)); });
 dash.draw('res-titular', (el) => {
   const c = caminos();
   el.classList.toggle('dash-skeleton', c === null);
@@ -559,7 +591,7 @@ dash.draw('carteras', (el) => {
     const chip = document.createElement('span'); chip.className = 'p27-chipb'; if (state.cartera === r.id) chip.classList.add('p27-on');
     const b = document.createElement('button'); b.type = 'button'; b.className = 'p27-link'; b.textContent = (r.nombre || T('guardar.sin_nombre')) + ' · ' + anosTxt(+r.plazo || 5);
     b.addEventListener('click', () => {
-      BLOQUES.forEach((k) => { state.pesos[k] = +r['w_' + k] || 0; });
+      ponReparto(Object.fromEntries(BLOQUES.map((k) => [k, r['w_' + k]])));
       state.plazo = Math.min(10, Math.max(1, +r.plazo || 5)); state.importe = +r.importe || state.importe; state.cartera = r.id;
       document.querySelectorAll('.p27-nombre').forEach((i) => { i.value = r.nombre || ''; });
       document.querySelectorAll('#sim-importe').forEach((i) => { i.value = state.importe; });
@@ -677,25 +709,24 @@ async function borra(col, id) {
 document.querySelectorAll('.p27-sw').forEach((sw) => { sw.style.background = C(+sw.dataset.sw || 0); });
 
 function sincroniza() {
-  document.querySelectorAll('.p27-blk').forEach((row) => { row.querySelectorAll('.p27-rng').forEach((r) => { r.value = state.pesos[row.dataset.b] || 0; }); });
+  document.querySelectorAll('.p27-blk').forEach((row) => {
+    const fijo = state.candados.has(row.dataset.b);
+    row.querySelector('.p27-rng').value = state.pesos[row.dataset.b] || 0;
+    row.querySelector('[data-candado]').setAttribute('aria-pressed', fijo ? 'true' : 'false');
+    row.querySelectorAll('.p27-rng, [data-paso], [data-quitar]').forEach((c) => { c.disabled = fijo; });
+  });
   document.querySelectorAll('.p27-plz').forEach((b) => { b.setAttribute('aria-pressed', +b.dataset.plazo === state.plazo ? 'true' : 'false'); });
   document.querySelectorAll('.p27-plz-r').forEach((r) => { r.value = state.plazo; });
   document.querySelectorAll('.p27-esc').forEach((sel) => { sel.value = state.esc; });
 }
 function redibuja() {
-  ['plazo-txt', 'peso', 'suma', 'res-titular', 'res-barras', 'res-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras'].forEach((n) => dash.draw(n));
+  ['plazo-txt', 'peso', 'peso-grupo', 'res-titular', 'res-barras', 'res-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras'].forEach((n) => dash.draw(n));
 }
 function plantilla(nombre) {
-  if (nombre === '@iguales') BLOQUES.forEach((b, i) => { state.pesos[b] = i < 2 ? 15 : 14; });
-  else if (nombre === '@cien') {
-    const t = suma(); if (!t) return;
-    let resto = 100;
-    BLOQUES.forEach((b, i) => { const v = i === BLOQUES.length - 1 ? resto : Math.round((state.pesos[b] / t) * 100); state.pesos[b] = Math.max(0, Math.min(resto, v)); resto -= state.pesos[b]; });
-    if (resto > 0) { const mayor = BLOQUES.slice().sort((a, b) => state.pesos[b] - state.pesos[a])[0]; state.pesos[mayor] += resto; }
-  } else {
+  if (nombre === '@iguales') ponReparto({});
+  else {
     const g = dash.data('reparto'); if (g.status !== 'ok') return;
-    BLOQUES.forEach((b) => { state.pesos[b] = 0; });
-    g.data.filter((r) => r.perfil === nombre).forEach((r) => { state.pesos[String(r.id).split('-')[1]] = +r.pct || 0; });
+    ponReparto(Object.fromEntries(g.data.filter((r) => r.perfil === nombre).map((r) => [String(r.id).split('-')[1], r.pct])));
   }
   state.cartera = null; sincroniza(); redibuja();
 }
@@ -708,10 +739,13 @@ function abre(tab) {
 document.querySelectorAll('.p27-tab').forEach((b) => { b.addEventListener('click', () => abre(b.dataset.tab)); });
 document.querySelectorAll('.p27-blk').forEach((row) => {
   const b = row.dataset.b;
-  const pon = (v) => { state.pesos[b] = Math.max(0, Math.min(100, Math.round(v))); state.cartera = null; sincroniza(); redibuja(); };
-  row.querySelectorAll('.p27-rng').forEach((r) => { r.addEventListener('input', () => { state.pesos[b] = +r.value; state.cartera = null; redibuja(); }); });
-  row.querySelectorAll('[data-paso]').forEach((btn) => { btn.addEventListener('click', () => pon((state.pesos[b] || 0) + +btn.dataset.paso)); });
-  row.querySelectorAll('[data-quitar]').forEach((btn) => { btn.addEventListener('click', () => pon(0)); });
+  row.querySelector('.p27-rng').addEventListener('input', (e) => mueveBloque(b, +e.target.value));
+  row.querySelectorAll('[data-paso]').forEach((btn) => { btn.addEventListener('click', () => mueveBloque(b, (state.pesos[b] || 0) + +btn.dataset.paso)); });
+  row.querySelector('[data-quitar]').addEventListener('click', () => mueveBloque(b, 0));
+  row.querySelector('[data-candado]').addEventListener('click', () => {
+    if (!state.candados.delete(b)) state.candados.add(b);
+    partida = null; tope(false); sincroniza();
+  });
 });
 document.querySelectorAll('[data-plantilla]').forEach((b) => { b.addEventListener('click', () => plantilla(b.dataset.plantilla)); });
 document.querySelectorAll('.p27-plz').forEach((b) => { b.addEventListener('click', () => { state.plazo = +b.dataset.plazo; sincroniza(); redibuja(); }); });
@@ -748,6 +782,7 @@ window.addEventListener('beforeprint', () => {
   if (_imp) return;
   _imp = {ocultos: Array.from(document.querySelectorAll('[data-panel][hidden]')), cerrados: Array.from(document.querySelectorAll('.p27 details:not([open])'))};
   _imp.ocultos.forEach((p) => { p.hidden = false; }); _imp.cerrados.forEach((d) => { d.open = true; });
+  redibuja(); // los gráficos de líneas miden su ancho al dibujarse
 });
 window.addEventListener('afterprint', () => {
   if (!_imp) return;
