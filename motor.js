@@ -136,5 +136,9 @@
       }).catch(fallo);
     });
   });
+  // Botón de tema; el tema se aplica en index.html, antes de pintar.
+  function marcaTema() { document.querySelectorAll('[data-tema-b]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.temaB === window.tema.elegido() ? 'true' : 'false'); }); }
+  document.querySelectorAll('[data-tema-b]').forEach(function (b) { b.addEventListener('click', function () { window.tema.pon(b.dataset.temaB); marcaTema(); }); });
+  marcaTema();
   carga(idiomaInicial()).then(function (listo) { if (listo) pinta(); }).catch(fallo);
 })();

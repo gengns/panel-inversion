@@ -6,6 +6,19 @@
 <meta name="robots" content="noindex">
 <title data-i18n="titulo"></title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+// Tema claro, oscuro o automático (el del sistema). Va aquí para que la página no parpadee al cargar.
+(function () {
+  var CLAVE = 'panel-inversion:tema', TEMAS = ['claro', 'oscuro', 'auto'], sistema = matchMedia('(prefers-color-scheme: dark)'), elegido = 'auto';
+  function aplica() { document.documentElement.dataset.tema = elegido === 'auto' ? (sistema.matches ? 'oscuro' : 'claro') : elegido; }
+  window.tema = {
+    elegido: function () { return elegido; },
+    pon: function (t) { elegido = TEMAS.indexOf(t) < 0 ? 'auto' : t; aplica(); try { localStorage.setItem(CLAVE, elegido); } catch (e) { /* sin almacenamiento */ } }
+  };
+  try { var t = localStorage.getItem(CLAVE); if (TEMAS.indexOf(t) >= 0) elegido = t; } catch (e) { /* sin almacenamiento */ }
+  sistema.addEventListener('change', aplica); aplica();
+})();
+</script>
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -15,10 +28,17 @@
 <div class="p27">
 
 <div class="p27-cab">
-  <div class="p27-seg p27-idioma" role="group" data-i18n-aria="idioma.aria">
+  <div class="p27-idioma">
     <button type="button" class="p27-link" id="restablecer" data-i18n="restablecer" data-i18n-aria="restablecer.aria"></button>
+    <div class="p27-seg" role="group" data-i18n-aria="tema.aria">
+      <button type="button" class="p27-segb" data-tema-b="claro" data-i18n="tema.claro"></button>
+      <button type="button" class="p27-segb" data-tema-b="oscuro" data-i18n="tema.oscuro"></button>
+      <button type="button" class="p27-segb" data-tema-b="auto" data-i18n="tema.auto" data-i18n-aria="tema.auto.aria"></button>
+    </div>
+    <div class="p27-seg" role="group" data-i18n-aria="idioma.aria">
     <button type="button" class="p27-segb" data-idioma="es" data-i18n-aria="idioma.es"></button>
     <button type="button" class="p27-segb" data-idioma="en" data-i18n-aria="idioma.en"></button>
+    </div>
   </div>
 <header id="cabecera">
   <h1 class="p27-title" id="titulo" data-i18n="titulo"></h1>

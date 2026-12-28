@@ -152,7 +152,7 @@
  @keyframes p27pulse{50%{opacity:.35}}
 }
 @media print{.p27-bar0,.p27-tabs,.p27-blk button,.p27-btn{display:none}}
-.p27-idioma{justify-content:flex-end;margin-bottom:var(--cds-gap-sm)}
+.p27-idioma{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;justify-content:flex-end;margin-bottom:var(--cds-gap-sm)}
 .p27-line .p27-tip{max-width:min(420px,100%);box-sizing:border-box}
 .p27 [hidden]{display:none!important}
 @media print{.p27 .p27-panel[hidden]{display:flex!important}}

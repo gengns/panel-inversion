@@ -269,7 +269,7 @@ const GRUPOS = ['seguro', 'bolsa', 'apuestas', 'propio'];
 const catalogo = () => dash.data('activos').data.concat(guardadas('propios').map((p) => ({id: p.id, grupo: 'propio', nombre: p.nombre, que_es: T('propio.que_es', {bien: F.pct(p.bien), normal: F.pct(p.normal), mal: F.pct(p.mal)})})));
 const activo = (id) => catalogo().find((a) => a.id === id);
 // Cada activo, un tono del color de su grupo y un trazo propio, según su puesto dentro del grupo en el catálogo.
-const TONOS = [[100, 'panel'], [66, 'fg'], [70, 'panel'], [38, 'fg'], [52, 'panel']];
+const TONOS = [[100, 'panel'], [66, 'fg'], [70, 'panel'], [38, 'fg'], [84, 'fg']];
 const TRAZOS = [null, '7 4', '2 3', '12 3 2 3', '4 2'];
 const puesto = (a) => catalogo().filter((x) => x.grupo === a.grupo).findIndex((x) => x.id === a.id);
 const colorActivo = (a) => { const [p, con] = TONOS[puesto(a) % TONOS.length]; return 'color-mix(in srgb, var(--grupo-' + a.grupo + ') ' + p + '%, var(--color-' + con + '))'; };
