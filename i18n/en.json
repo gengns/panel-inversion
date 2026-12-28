@@ -422,6 +422,7 @@
  "juego.nota.inicial": "Today’s total is split again as at the start: {lista}.",
  "juego.otra": "Play again",
  "juego.que_es": "You choose a portfolio, an amount and a time frame, and move forward year by year. After each year you can leave things as they are or change the split. The scenario is revealed at the end.",
+ "juego.salir": "{1} Exit game mode",
  "juego.sin_cartera": "Add an asset to your portfolio, or save one, to be able to play.",
  "juego.tit.aterrizaje.1": "Artificial intelligence stops speeding up: its stocks barely move and quantum computing falls.",
  "juego.tit.aterrizaje.2": "AI stocks regain some pace and the economy grows slowly.",

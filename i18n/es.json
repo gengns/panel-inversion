@@ -422,6 +422,7 @@
  "juego.nota.inicial": "El total de hoy se reparte otra vez como al principio: {lista}.",
  "juego.otra": "Jugar otra vez",
  "juego.que_es": "Eliges una cartera, un importe y un plazo, y avanzas año a año. Tras cada año puedes seguir igual o cambiar el reparto. Al final se descubre el escenario.",
+ "juego.salir": "{1} Salir del modo partida",
  "juego.sin_cartera": "Añade algún activo a tu cartera o guarda una para poder jugar.",
  "juego.tit.aterrizaje.1": "La inteligencia artificial deja de acelerar: sus valores apenas se mueven y la computación cuántica cae.",
  "juego.tit.aterrizaje.2": "Los valores de IA recuperan algo de ritmo y la economía crece despacio.",

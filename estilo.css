@@ -344,6 +344,12 @@
 /* Modo partida. */
 .p27-juego-entrada{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .p27-juego{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+/* El título y «Salir» se quedan arriba al desplazarse. */
+.p27-juego-cab{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 0;background:var(--color-bg)}
+.p27-salir{font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-borde-control);border-radius:var(--cds-radius);padding:6px 14px;cursor:pointer}
+.p27-salir:hover{border-color:var(--color-fg)}
+html:has(#juego:not([hidden])){scroll-padding-top:100px}
+@media print{.p27-juego-cab{position:static}.p27-salir{display:none}}
 .p27-juego-tablero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md);align-items:start}
 .p27-juego-col{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
 .p27-juego-plazo{display:flex;align-items:center;gap:10px;min-height:36px}

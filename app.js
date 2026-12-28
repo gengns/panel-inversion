@@ -1980,6 +1980,7 @@ enJuego('abrir').addEventListener('click', juegoPrepara);
 enJuego('otra').addEventListener('click', juegoPrepara);
 const confirma = enJuego('confirma'); // Escape o un clic fuera del cuadro: se sigue jugando
 enJuego('abandonar').addEventListener('click', () => confirma.showModal());
+enJuego('salir').addEventListener('click', () => { if (state.juego && !juegoAcabada()) confirma.showModal(); else juegoSale(); }); // sin partida en curso no hay nada que perder
 enJuego('sigue').addEventListener('click', () => confirma.close());
 enJuego('abandona').addEventListener('click', () => { confirma.close(); juegoSale(); });
 confirma.addEventListener('click', (e) => { if (e.target === confirma) confirma.close(); });
