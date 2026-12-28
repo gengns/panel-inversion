@@ -1,5 +1,32 @@
 [
  {
+  "id": "n15044b9c17",
+  "fecha": "2026-12-28",
+  "titular": "Los mejores gestores de fondos españoles ganan hasta un 40%",
+  "por_que": "",
+  "afecta": "Oro",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/fondos/2026/12/27/mejores-gestores-fondos-espanoles-ganan-40.html"
+ },
+ {
+  "id": "nf21347ad4f",
+  "fecha": "2026-12-28",
+  "titular": "Ferrovial agita Wall Street al relevar a Goldman Sachs por BofA como bróker",
+  "por_que": "",
+  "afecta": "Bolsa mundial",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/empresas/2026/12/28/ferrovial-agita-wall-street-relevar-goldman-sachs-bofa-broker.html"
+ },
+ {
+  "id": "nf5c46c2539",
+  "fecha": "2026-12-28",
+  "titular": "Natalia Aguirre (Renta 4): “Somos positivos con Santander, Bankinter y BBVA”",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/podcasts/en-accion/2026/12/28/natalia-aguirre-renta-4-positivos-santander-bankinter-bbva.html"
+ },
+ {
   "id": "n2a61182d96",
   "fecha": "2026-12-27",
   "titular": "De una fábrica en China a su árbol de Navidad: así opera la ruta del papel asiático que tiene en jaque a la industria española",
@@ -34,6 +61,15 @@
   "afecta": "Liquidez",
   "fuente": "El Mundo",
   "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/27/6b2bed9fe9cf4adc1e8b456f.html"
+ },
+ {
+  "id": "n816e239265",
+  "fecha": "2026-12-27",
+  "titular": "Trump dice que no firmará la ley sobre control de exportaciones de chips, pero dejará que entre en vigor",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/27/6b31875721efa08c4f8b4578.html"
  },
  {
   "id": "n99df7bf4aa",
@@ -135,6 +171,15 @@
   "url": "https://www.expansion.com/empresas/banca/2026/12/26/banca-renuncia-mandato-competitividad-bce.html"
  },
  {
+  "id": "n22361c5693",
+  "fecha": "2026-12-25",
+  "titular": "El año en el que la IA nos condenará a reinventarnos todos los días",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/25/6b2c087fe9cf4a09318b4570.html"
+ },
+ {
   "id": "nb30ac610fa",
   "fecha": "2026-12-25",
   "titular": "Trump asegura que firmará la ley para restringir la exportación de chips avanzados de IA",
@@ -225,15 +270,6 @@
   "url": "https://www.elmundo.es/economia/2026/12/24/6b2d66a7e9cf4a4e218b4594.html"
  },
  {
-  "id": "n9ed8f6a0e3",
-  "fecha": "2026-12-24",
-  "titular": "China confirma la prórroga de seis meses de la tregua comercial con Estados Unidos",
-  "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/24/6b2cb955e4d4d8093b8b4573.html"
- },
- {
   "id": "nc45a91a7bb",
   "fecha": "2026-12-24",
   "titular": "Países Bajos prohíbe a Meta vender sus gafas inteligentes en el país",
@@ -288,33 +324,6 @@
   "url": "https://www.expansion.com/mercados/2026/12/23/regulacion-eeuu-amenaza-bolsa-chips-europeos.html"
  },
  {
-  "id": "n2f4399bf12",
-  "fecha": "2026-12-23",
-  "titular": "Nervios ante el choque legislativo por los chips",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/opinion/2026/12/23/nervios-choque-legislativo-chips.html"
- },
- {
-  "id": "n3330c8fa66",
-  "fecha": "2026-12-23",
-  "titular": "Ganadores y perdedores en el mercado bursátil de 2026",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/economia/financial-times/2026/12/23/ganadores-perdedores-mercado-bursatil-2026.html"
- },
- {
-  "id": "n4b38e8f5f8",
-  "fecha": "2026-12-23",
-  "titular": "Las divisas latinoamericanas con mejores perspectivas para 2027",
-  "por_que": "",
-  "afecta": "Infraestructura de IA y Liquidez",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/mercados/2026/12/23/divisas-latinoamericanas-mejores-perspectivas-2027.html"
- },
- {
   "id": "n5c3fcfeca2",
   "fecha": "2026-12-23",
   "titular": "Los robots estadounidenses superarán a los chinos en 2027",
@@ -322,15 +331,6 @@
   "afecta": "Emergentes",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/opinion/2026-12-23/los-robots-estadounidenses-superaran-a-los-chinos-en-2027.html"
- },
- {
-  "id": "n997a4da1af",
-  "fecha": "2026-12-23",
-  "titular": "Euríbor hoy, miércoles 23 de diciembre: recupera la tendencia al alza",
-  "por_que": "",
-  "afecta": "Liquidez",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/2026/12/23/6b2a5f42e9cf4abc6b8b4585.html"
  },
  {
   "id": "n284a0c9eb1",
