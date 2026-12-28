@@ -29,11 +29,29 @@
  {
   "id": "n51fbee20dd",
   "fecha": "2026-12-28",
-  "titular": "Cautela en las Bolsas europeas por las tensiones tecnológicas y el bombardeo de EE UU a Cuba",
+  "titular": "Las Bolsas se sobreponen al bombardeo en La Habana y el Ibex mantiene los 19.500 puntos",
   "por_que": "",
-  "afecta": "Bolsa europea",
+  "afecta": "Infraestructura de IA y Bolsa europea",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-28/la-bolsa-y-el-ibex-35.html"
+ },
+ {
+  "id": "n65830483c7",
+  "fecha": "2026-12-28",
+  "titular": "El Ibex 35 cierra plano y salva los 19.500 puntos tras el ataque de EEUU a Cuba",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-cierra-plano-salva-19500-puntos-ataque-eeuu-cuba-20261228180839.html"
+ },
+ {
+  "id": "n6e1b2a39d6",
+  "fecha": "2026-12-28",
+  "titular": "Trump señala a la Fed como el mayor enemigo de EEUU",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-trump-senala-fed-mayor-enemigo-eeuu-20261228104816.html"
  },
  {
   "id": "n70460ff13e",
@@ -90,6 +108,24 @@
   "url": "https://cincodias.elpais.com/extras/2026-12-28/el-camino-hacia-la-empresa-autonoma-desde-una-perspectiva-empresarial.html"
  },
  {
+  "id": "ne22486589e",
+  "fecha": "2026-12-28",
+  "titular": "Santander AM anuncia su entrada en el mercado de ETF",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/fondos/2026/12/28/santander-am-anuncia-entrada-mercado-etf.html"
+ },
+ {
+  "id": "nf0f7ecbe03",
+  "fecha": "2026-12-28",
+  "titular": "Singapur imputa a Megaspeed, en el centro del escándalo de Nvidia, por comercio ilegal de chips",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Emergentes",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-28/singapur-imputa-a-megaspeed-en-el-centro-del-escandalo-de-nvidia.html"
+ },
+ {
   "id": "nf21347ad4f",
   "fecha": "2026-12-28",
   "titular": "Ferrovial agita Wall Street al relevar a Goldman Sachs por BofA como bróker",
@@ -106,6 +142,15 @@
   "afecta": "Bolsa europea",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/podcasts/en-accion/2026/12/28/natalia-aguirre-renta-4-positivos-santander-bankinter-bbva.html"
+ },
+ {
+  "id": "nf897b51d6a",
+  "fecha": "2026-12-28",
+  "titular": "Wall Street arranca en rojo la sesión tras el ataque de EEUU a Cuba",
+  "por_que": "",
+  "afecta": "Bolsa mundial",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-wall-street-arranca-rojo-sesion-ataque-eeuu-cuba-20261228154748.html"
  },
  {
   "id": "n2a61182d96",
@@ -358,15 +403,6 @@
   "afecta": "Bolsa europea",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/mercados/2026/12/23/iberdrola-blue-chip-espanol-brilla-europa.html"
- },
- {
-  "id": "n266c8fab09",
-  "fecha": "2026-12-23",
-  "titular": "La regulación de EEUU amenaza en Bolsa a los chips europeos",
-  "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/mercados/2026/12/23/regulacion-eeuu-amenaza-bolsa-chips-europeos.html"
  },
  {
   "id": "n284a0c9eb1",
