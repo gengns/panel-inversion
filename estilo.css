@@ -233,7 +233,13 @@
 .p27-casilla{display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer}
 .p27-casilla input{width:18px;height:18px;margin:0;accent-color:var(--color-fg)}
 #graf{position:relative}
-#graf svg{display:block;touch-action:pan-y}
+#graf svg{display:block}
+.p27-graf-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.p27-zoom>svg{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.p27-zoom.p27-cerca>svg{cursor:grab}
+.p27-zoom.p27-arrastrando>svg{cursor:grabbing}
+.p27-zoom.p27-arrastrando:not(.p27-cerca)>svg{cursor:crosshair}
+.p27-marcado rect{fill:var(--color-fg);fill-opacity:.12;stroke:var(--color-fg);stroke-width:1}
 .p27-episodio line{stroke:var(--color-fg-muted);stroke-dasharray:3 3}
 .p27-episodio text{font-size:11px;fill:var(--color-fg)}
 .p27-sindatos rect{fill:var(--color-fg);opacity:.07}

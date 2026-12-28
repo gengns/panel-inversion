@@ -376,12 +376,14 @@
   <div class="p27-controls" id="graf-ajustes" data-draw="graf-ajustes">
     <label class="p27-ctl"><span class="p27-k" data-i18n="graf.desde"></span><select class="dash-select" id="graf-desde" data-que="desde" data-draw="graf-anos"></select></label>
     <label class="p27-ctl"><span class="p27-k" data-i18n="graf.hasta"></span><select class="dash-select" id="graf-hasta" data-que="hasta" data-draw="graf-anos"></select></label>
+    <label class="p27-casilla"><input type="checkbox" name="base"><span data-i18n="graf.base"></span></label>
     <label class="p27-casilla"><input type="checkbox" name="log"><span data-i18n="graf.log"></span></label>
   </div>
   <div class="p27-warn p27-conclusion" data-draw="graf-aviso" hidden><strong data-i18n="graf.aviso.titulo"></strong><span data-i18n="graf.aviso"></span></div>
   <div class="p27-card">
-    <div><span class="p27-chip p27-moneda" data-draw="moneda"></span></div>
-    <div class="p27-line" id="graf" data-draw="graf">—</div>
+    <div class="p27-graf-cab"><span class="p27-chip p27-moneda" data-draw="moneda"></span><div class="p27-seg" id="graf-tramo" data-draw="graf-tramo"></div></div>
+    <p class="p27-k" data-draw="graf-ayuda"></p>
+    <div class="p27-line p27-zoom" id="graf" data-draw="graf">—</div>
     <ul class="p27-leyenda" id="graf-leyenda" data-draw="graf-leyenda"></ul>
     <p class="p27-k" data-i18n="graf.lectura"></p>
   </div>

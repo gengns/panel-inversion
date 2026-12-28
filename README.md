@@ -140,7 +140,9 @@ La inflación es la alemana del Bundesbank hasta 1995 y la de la zona euro de Eu
 
 ### El gráfico
 
-La pestaña «Histórico» superpone series desde 1950, en euros y a base 100 al empezar el periodo elegido.
+La pestaña «Histórico» superpone series desde 1950, en euros y a base 100 al empezar el tramo elegido.
+
+El tramo son años enteros y se elige con los desplegables, con los botones (últimos 5, 10 o 20 años, o todo), arrastrando sobre el gráfico, con la rueda, con un pellizco o con el teclado. Con el gráfico ampliado, arrastrar lo desplaza. La base 100 se recalcula al soltar, no durante el movimiento. Sin «Base 100 al inicio del tramo visible», cada serie vale 100 en su primer dato y los valores no cambian al moverse. La línea de la correlación se acerca y se aleja igual.
 
 | Series | Fuente | Periodo |
 |---|---|---|
