@@ -46,9 +46,9 @@
  {
   "id": "bund10y",
   "indicador": "10-year German bond",
-  "valor": 3.24,
+  "valor": 3.27,
   "unidad": "%",
-  "fecha": "2026-12-23",
+  "fecha": "2026-12-28",
   "modo": "auto",
   "fuente": "Bundesbank",
   "url": "https://statistiken.bundesbank.de/statistiken-de/zeitreihen/BBSSY/D.REN.EUR.A630.000000WT1010.A",

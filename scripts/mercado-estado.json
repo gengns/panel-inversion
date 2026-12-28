@@ -1,6 +1,12 @@
 {
- "dia": "",
- "intentos": 0,
- "leidas": [],
+ "dia": "2026-12-28",
+ "intentos": 1,
+ "leidas": [
+  "BCE",
+  "Tesoro de EE. UU.",
+  "Bundesbank",
+  "EIA",
+  "BOE"
+ ],
  "fallos": {}
 }
