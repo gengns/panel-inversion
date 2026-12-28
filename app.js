@@ -286,6 +286,9 @@ const PERFILES = ['defensivo', 'equilibrado', 'crecimiento'];
 const ESCS = ['ia_sigue', 'aterrizaje', 'manada', 'estanflacion', 'pinchazo'];
 const nomEsc = (id) => T('esc.' + id);
 const MAX_ANOS = 10;
+// Para comparar con el histórico, a los escenarios se les descuenta esta inflación supuesta, en % al año.
+const INFLACION = 2;
+const real = (v, n) => v / Math.pow(1 + INFLACION / 100, n);
 const tasaDe = (fila, n) => (fila ? +(n <= 5 ? fila['a' + (2026 + n)] : fila.largo) || 0 : 0);
 
 dash.calc('simulacion', {
@@ -639,31 +642,93 @@ dash.draw('res-linea', (el) => {
     {fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}), aria: T('resultado.linea.aria', {plazo: anosTxt(state.plazo)})});
 });
 
-// Peor y mejor resultado de 100 € en cada activo al plazo elegido.
+// Peor y mejor resultado de 100 € en cada activo al plazo elegido, descontada la inflación supuesta.
 function rangos() {
-  const rows = dash.data('indices').data.filter((r) => r.anos === state.plazo);
-  return catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {a: a, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs}; });
+  const rows = dash.data('indices').data.filter((r) => r.anos === state.plazo).map((r) => ({...r, indice: real(r.indice, r.anos)}));
+  return catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {a: a, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs, h: historico(a.id)}; });
 }
+// Lo que pasó de verdad con ese activo al plazo elegido (data/historico.json), o null si no hay serie de 20 años.
+function historico(id) {
+  const s = dash.data('historico').data.find((x) => x.id === id), p = s && s.plazos.find((x) => x.anos === state.plazo);
+  return p ? {s: s, p: p, largo: s.largo && {desde: s.largo.desde, ...s.largo.plazos.find((x) => x.anos === state.plazo)}} : null;
+}
+const ano = (mes) => mes.slice(0, 4);
+const entre = (p) => T('hist.anos', {de: ano(p.peor_de), a: ano(p.peor_a)});
+const suave = (r) => r.h && r.min > r.h.p.peor;
+// Avisos de una tarjeta: el supuesto se sale de lo ocurrido, el peor escenario se queda corto o lo típico cae fuera del rango.
+function avisosHist(r) {
+  const {p} = r.h, v = {v: F.eur(p.tipico)}, out = [];
+  if (suave(r)) out.push([T('hist.aviso.suave'), true]);
+  if (r.min < p.peor) out.push([T('hist.aviso.fuera_peor')]);
+  if (r.max > p.mejor) out.push([T('hist.aviso.fuera_mejor')]);
+  if (p.tipico > r.max) out.push([T('hist.aviso.tipico_encima', v)]);
+  if (p.tipico < r.min) out.push([T('hist.aviso.tipico_debajo', v)]);
+  return out;
+}
+const sinHistorico = (a) => (a.grupo === 'propio' ? T('hist.sin.propio') : T('hist.sin', {motivo: a.historico}));
+dash.draw('hist-aviso', (el) => {
+  const con = rangos().filter((r) => r.h), n = con.filter(suave).length;
+  el.hidden = !n; if (!n) return;
+  el.replaceChildren(pon('strong', '', T('hist.principal')), pon('span', '', T('hist.principal.detalle', {n: n, total: con.length, plazo: anosTxt(state.plazo)})));
+});
+dash.draw('hist-nota', (el) => {
+  const s = dash.data('historico').data[0]; if (!s) { el.textContent = ''; return; }
+  const p = s.plazos.find((x) => x.anos === state.plazo);
+  el.replaceChildren(pon('strong', '', T('hist.no_predice')), ' ' + T('hist.periodos', {n: F.int(p.periodos), plazo: anosTxt(state.plazo), desde: ano(s.desde), hasta: ano(s.hasta), sueltos: Math.floor((p.periodos - 1 + state.plazo * 12) / (state.plazo * 12))}));
+});
+dash.draw('hist-fuentes', (el) => {
+  const porUrl = d3.group(dash.data('historico').data, (s) => s.url);
+  el.replaceChildren(...Array.from(porUrl, ([url, ss]) => {
+    const li = pon('li'), enlace = pon(/^https:\/\//.test(url) ? 'a' : 'span', '', ss[0].fuente);
+    if (enlace.tagName === 'A') { enlace.href = url; enlace.target = '_blank'; enlace.rel = 'noopener noreferrer'; }
+    li.append(enlace, ': ' + T('hist.fuente', {activos: ss.map((s) => (activo(s.id) || {nombre: s.id}).nombre).join('; '), fecha: F.date(ss[0].fecha)}));
+    return li;
+  }));
+});
+// En «Mi cartera»: el peor resultado de toda la serie de cada activo, uno a uno y sin sumarlos.
+dash.draw('lo-peor', (el) => {
+  const lista = porGrupo(catalogo().filter((a) => a.id in state.pesos)).flatMap((x) => x.lista);
+  el.replaceChildren(...lista.map((a) => {
+    const f = pon('li'), h = historico(a.id), n = pon('span', 'p27-peor-n'); n.append(icono(a), nomActivo(a)); f.append(n);
+    if (!h) { f.append(pon('span', 'p27-k p27-peor-t', sinHistorico(a))); return f; }
+    const p = h.largo || h.p;
+    f.append(frente(p.peor, 100, F.eur(p.peor)), pon('span', 'p27-k p27-peor-t', T('peor.cuando', {anos: entre(p), desde: ano((h.largo || h.s).desde)})));
+    return f;
+  }));
+});
 dash.draw('hero-plazo', (el) => {
   const m = d3.greatest(rangos(), (r) => r.max - r.min); if (!m) { el.textContent = '—'; return; }
   el.replaceChildren(pon('span', 'p27-hero-k', T('hero.plazo')), pon('span', 'p27-hero-v', nomActivo(m.a)), pon('span', '', T('hero.plazo.rango', {plazo: anosTxt(state.plazo), min: F.eur(m.min), max: F.eur(m.max)})));
 });
 dash.draw('c-rango', (el) => {
   const items = rangos().sort((x, y) => y.min - x.min);
-  const tope = Math.max(110, d3.max(items, (i) => i.max)) * 1.03;
+  const tope = Math.max(110, d3.max(items, (i) => Math.max(i.max, i.h ? i.h.p.mejor : 0))) * 1.03;
   el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {plazo: anosTxt(state.plazo)}));
   // Se reutiliza cada ficha para que siga abierta al mover el plazo.
   const fichas = new Map(Array.from(el.querySelectorAll('.p27-ficha'), (d) => [d.dataset.b, d]));
   el.replaceChildren(...items.map((it) => {
     const d = fichas.get(it.a.id) || pon('details', 'p27-ficha'); d.dataset.b = it.a.id; d.dataset.g = it.a.grupo;
     const s = pon('summary'), track = pon('div', 'p27-track p27-track1'), v = pon('div', 'p27-ficha-v');
+    const cien = () => { const r = pon('div', 'p27-ref'); r.style.left = (100 / tope) * 100 + '%'; return r; };
     const tramo = (a, b, color) => { if (b <= a) return; const t = pon('div', 'p27-bar p27-span'); t.style.left = (a / tope) * 100 + '%'; t.style.width = ((b - a) / tope) * 100 + '%'; t.style.background = color; track.append(t); };
     tramo(it.min, Math.min(100, it.max), 'var(--color-bad)'); tramo(Math.max(100, it.min), it.max, 'var(--color-ok)');
-    const ref = pon('div', 'p27-ref'); ref.style.left = (100 / tope) * 100 + '%'; track.append(ref);
+    track.append(cien());
     v.append(frente(it.min, 100, T('rango.peor', {v: F.eur(it.min)})), frente(it.max, 100, T('rango.mejor', {v: F.eur(it.max)})));
     const n = pon('span', 'p27-ficha-n'); n.append(icono(it.a), nomActivo(it.a));
-    s.append(n, track, v);
-    d.replaceChildren(s, ...it.rs.slice().sort((x, y) => y.indice - x.indice).map((r) => { const f = pon('div', 'p27-ficha-d'); f.append(pon('span', '', nomEsc(r.escenario_id)), frente(r.indice, 100, F.eur(r.indice))); return f; }));
+    s.append(n, pon('div', 'p27-ficha-k', T('rango.escenarios')), track, v);
+    const extra = [];
+    if (it.h) {
+      const {s: serie, p, largo} = it.h, th = pon('div', 'p27-track p27-track1'), vh = pon('div', 'p27-ficha-v');
+      const b = pon('div', 'p27-bar p27-span p27-hist'); b.style.left = (p.peor / tope) * 100 + '%'; b.style.width = ((p.mejor - p.peor) / tope) * 100 + '%';
+      const m = pon('div', 'p27-tipico'); m.style.left = (p.tipico / tope) * 100 + '%';
+      th.append(b, cien(), m);
+      vh.append(frente(p.peor, 100, T('rango.peor', {v: F.eur(p.peor)})), pon('span', '', T('hist.tipico', {v: F.eur(p.tipico)})), frente(p.mejor, 100, T('rango.mejor', {v: F.eur(p.mejor)})));
+      s.append(pon('div', 'p27-ficha-k', T('hist.titulo', {desde: ano(serie.desde), hasta: ano(serie.hasta)})), th, vh);
+      if (largo) s.append(pon('div', 'p27-ficha-l', largo.peor < p.peor ? T('hist.largo', {desde: ano(largo.desde), v: F.eur(largo.peor), anos: entre(largo)}) : T('hist.largo.igual', {desde: ano(largo.desde), anos: entre(largo)})));
+      avisosHist(it).forEach(([t, principal]) => s.append(pon('div', 'p27-ficha-a' + (principal ? ' p27-principal' : ''), '⚠ ' + t)));
+      extra.push(pon('p', 'p27-k', T('hist.que_mide', {serie: it.a.historico, anos: entre(p)})));
+    } else s.append(pon('div', 'p27-ficha-l', sinHistorico(it.a)));
+    d.replaceChildren(s, ...it.rs.slice().sort((x, y) => y.indice - x.indice).map((r) => { const f = pon('div', 'p27-ficha-d'); f.append(pon('span', '', nomEsc(r.escenario_id)), frente(r.indice, 100, F.eur(r.indice))); return f; }), ...extra);
     return d;
   }));
 });
@@ -891,7 +956,7 @@ function sincroniza() {
   document.querySelectorAll('.p27-esc').forEach((sel) => { sel.value = state.esc; });
 }
 function redibuja() {
-  ['activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'res-barras', 'res-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras'].forEach((n) => dash.draw(n));
+  ['activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras'].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña y reparto en curso se recuerdan en este navegador.

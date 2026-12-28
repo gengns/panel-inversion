@@ -86,12 +86,18 @@
       <h3 id="h-resultado"><span data-i18n="resultado.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h3>
       <div class="p27-chart" data-draw="res-barras" data-source="supuestos"></div>
       <p class="p27-k" data-draw="res-peor" data-source="supuestos">—</p>
+      <details class="p27-more" id="lo-peor">
+        <summary data-i18n="peor.titulo"></summary>
+        <p class="p27-note" data-i18n="peor.nota"><b data-i18n="peor.no_sumes"></b><span data-draw="plazo-txt">—</span></p>
+        <ul class="p27-peor" data-draw="lo-peor">—</ul>
+        <p class="p27-k" data-i18n="hist.no_predice"></p>
+      </details>
       <details class="p27-more" id="camino">
         <summary data-i18n="resultado.camino"></summary>
         <div class="p27-line" data-draw="res-linea" data-source="supuestos">—</div>
       </details>
       <details class="p27-more" id="que-escenarios">
-        <summary data-i18n="resultado.escenarios"></summary><p class="p27-note" data-i18n="escnota.ia_sigue"><b data-i18n="escnota.ia_sigue.titulo"></b></p><p class="p27-note" data-i18n="escnota.aterrizaje"><b data-i18n="escnota.aterrizaje.titulo"></b></p><p class="p27-note" data-i18n="escnota.manada"><b data-i18n="escnota.manada.titulo"></b></p><p class="p27-note" data-i18n="escnota.estanflacion"><b data-i18n="escnota.estanflacion.titulo"></b></p><p class="p27-note" data-i18n="escnota.pinchazo"><b data-i18n="escnota.pinchazo.titulo"></b></p>
+        <summary data-i18n="resultado.escenarios"></summary><p class="p27-note" data-i18n="escnota.limites"></p><p class="p27-note" data-i18n="escnota.ia_sigue"><b data-i18n="escnota.ia_sigue.titulo"></b></p><p class="p27-note" data-i18n="escnota.aterrizaje"><b data-i18n="escnota.aterrizaje.titulo"></b></p><p class="p27-note" data-i18n="escnota.manada"><b data-i18n="escnota.manada.titulo"></b></p><p class="p27-note" data-i18n="escnota.estanflacion"><b data-i18n="escnota.estanflacion.titulo"></b></p><p class="p27-note" data-i18n="escnota.pinchazo"><b data-i18n="escnota.pinchazo.titulo"></b></p>
       </details>
     </div>
   </div>
@@ -167,9 +173,18 @@
 <section class="p27-sec p27-panel" id="plazo" data-panel="plazo" role="tabpanel" aria-labelledby="tab-plazo" hidden>
   <h2 id="h-plazo" data-i18n="plazo.titulo"></h2>
   <div class="p27-hero" data-draw="hero-plazo">—</div>
-  <h3 id="h-rango" class="p27-h3"><span data-i18n="rango.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h3>
+  <h3 id="h-rango" class="p27-h3"><span data-i18n="rango.titulo"></span></h3>
   <p class="p27-k" data-i18n="rango.nota"></p>
+  <div class="p27-warn p27-conclusion" data-draw="hist-aviso" role="status"></div>
+  <p class="p27-k" data-draw="hist-nota">—</p>
   <div class="p27-rejilla" id="c-rango" data-draw="c-rango">—</div>
+  <details class="p27-more" id="hist-det">
+    <summary data-i18n="hist.como"></summary>
+    <p class="p27-note" data-i18n="hist.como.inflacion"></p>
+    <p class="p27-note" data-i18n="hist.como.moneda"></p>
+    <p class="p27-note" data-i18n="hist.como.fuentes"></p>
+    <ul data-draw="hist-fuentes">—</ul>
+  </details>
   <div class="p27-rejilla">
   <div class="p27-card p27-ancha" id="t-heat-card" data-embeddable>
     <h3 id="h-heat"><span data-i18n="heat.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h3>
@@ -184,6 +199,7 @@
   <details class="p27-more p27-card p27-abre" id="bloques-det">
     <summary data-i18n="bloques.ver"></summary>
     <label class="p27-ctl"><span class="p27-k" data-i18n="bloques.escenario"></span><select class="dash-select p27-esc" id="sim-esc" data-i18n-aria="bloques.escenario"><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
+    <p class="p27-k" data-i18n="bloques.nota"></p>
     <div class="p27-line" data-draw="c-bloques">—</div>
   </details>
   </div>

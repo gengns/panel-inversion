@@ -4,83 +4,95 @@
   "grupo": "seguro",
   "icono": "cartera",
   "nombre": "Cash and short-term government bills",
-  "que_es": "Money in the bank and government debt due in less than a year."
+  "que_es": "Money in the bank and government debt due in less than a year.",
+  "historico": "The 3-month money market rate in Germany until 1998 and the rate the ECB pays banks from 1999; it is not what a bank account pays."
  },
  {
   "id": "bonos",
   "grupo": "seguro",
   "icono": "documento",
   "nombre": "Medium-term European government bonds",
-  "que_es": "Loans to European governments over several years: their price rises when rates fall and drops when rates rise."
+  "que_es": "Loans to European governments over several years: their price rises when rates fall and drops when rates rise.",
+  "historico": "The 5-year German government bond, worked out from its yield; it does not reflect the risk of other countries, such as Spain or Italy."
  },
  {
   "id": "oro",
   "grupo": "seguro",
   "icono": "lingote",
   "nombre": "Gold",
-  "que_es": "A metal used as a safe haven; it pays no interest."
+  "que_es": "A metal used as a safe haven; it pays no interest.",
+  "historico": "The average monthly gold price, converted from dollars to euros."
  },
  {
   "id": "plata",
   "grupo": "seguro",
   "icono": "monedas",
   "nombre": "Silver",
-  "que_es": "A metal that is both a safe haven and an industrial raw material."
+  "que_es": "A metal that is both a safe haven and an industrial raw material.",
+  "historico": "The average monthly silver price, converted from dollars to euros."
  },
  {
   "id": "global",
   "grupo": "bolsa",
   "icono": "globo",
   "nombre": "Global equities, FTSE All-World type",
-  "que_es": "Thousands of companies from developed and emerging countries in a single investment."
+  "que_es": "Thousands of companies from developed and emerging countries in a single investment.",
+  "historico": "Stock markets of developed countries, with dividends; emerging markets are not included."
  },
  {
   "id": "europa",
   "grupo": "bolsa",
   "icono": "edificio",
   "nombre": "European equities and sectors with little AI exposure",
-  "que_es": "European companies and sectors that depend little on AI spending."
+  "que_es": "European companies and sectors that depend little on AI spending.",
+  "historico": "The European stock market as a whole, with dividends; it does not single out sectors with little AI exposure."
  },
  {
   "id": "emergentes",
   "grupo": "bolsa",
   "icono": "brote",
   "nombre": "Emerging markets",
-  "que_es": "Companies from countries such as China, India, Taiwan or Brazil."
+  "que_es": "Companies from countries such as China, India, Taiwan or Brazil.",
+  "historico": "Stock markets of emerging countries, with dividends."
  },
  {
   "id": "ia",
   "grupo": "apuestas",
   "icono": "chip",
   "nombre": "AI infrastructure: chips, energy and cooling",
-  "que_es": "Chip, power and cooling companies that supply data centers."
+  "que_es": "Chip, power and cooling companies that supply data centers.",
+  "historico": "No free 20-year series was found that measures only these companies."
  },
  {
   "id": "cuantica",
   "grupo": "apuestas",
   "icono": "ondas",
   "nombre": "Quantum computing",
-  "que_es": "Companies developing quantum computers, a business still in its early days."
+  "que_es": "Companies developing quantum computers, a business still in its early days.",
+  "historico": "No free 20-year series was found: it is a very new sector."
  },
  {
   "id": "nuclear",
   "grupo": "apuestas",
   "icono": "atomo",
   "nombre": "Nuclear energy and fusion",
-  "que_es": "Hardly any fusion companies are publicly traded: it also includes uranium and small reactors."
+  "que_es": "Hardly any fusion companies are publicly traded: it also includes uranium and small reactors.",
+  "historico": "No free 20-year series was found for these companies, and fusion is barely listed."
  },
  {
   "id": "cobre",
   "grupo": "apuestas",
   "icono": "enchufe",
   "nombre": "Copper and industrial metals",
-  "que_es": "Metals for cables, power grids and construction."
+  "que_es": "Metals for cables, power grids and construction.",
+  "historico": "The price of a basket of base metals, converted from dollars to euros; it is not mining companies."
  },
  {
   "id": "bitcoin",
   "grupo": "apuestas",
   "icono": "bloques",
   "nombre": "Bitcoin",
-  "que_es": "A digital currency with a maximum number of units; it pays no interest."
+  "que_es": "A digital currency with a maximum number of units; it pays no interest.",
+  "historico": "Prices only go back to 2010, and at least 20 years are required."
  }
 ]

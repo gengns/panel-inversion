@@ -41,8 +41,9 @@ Lo más habitual es tocar solo `data/`:
 - `iconos.json`: los dibujos de los activos
 - `supuestos.json`: rentabilidad supuesta de cada activo en cada escenario
 - `reparto.json`: las tres plantillas
+- `historico.json`: lo peor, lo típico y lo mejor que ha pasado con cada activo; lo escribe `scripts/historico.mjs`, no lo edites a mano
 
-Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `objetivos.json` e `iconos.json` valen para los dos idiomas.
+Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `objetivos.json`, `historico.json` e `iconos.json` valen para los dos idiomas.
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
 
@@ -50,13 +51,13 @@ Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al p
 
 No hay que tocar código, solo tres archivos de datos:
 
-1. En `data/activos.json`, añade una entrada con `id` (corto, en minúsculas, sin tildes ni guiones), `grupo` (`seguro`, `bolsa` o `apuestas`), `nombre`, `que_es` (una frase) y, si quieres, `icono`:
+1. En `data/activos.json`, añade una entrada con `id` (corto, en minúsculas, sin tildes ni guiones), `grupo` (`seguro`, `bolsa` o `apuestas`), `nombre`, `que_es` (una frase), `historico` (por qué no tiene histórico o, si lo tiene, qué mide) y, si quieres, `icono`:
 
    ```json
-   {"id": "agua", "grupo": "apuestas", "icono": "gota", "nombre": "Agua", "que_es": "Empresas de suministro y tratamiento de agua."}
+   {"id": "agua", "grupo": "apuestas", "icono": "gota", "nombre": "Agua", "que_es": "Empresas de suministro y tratamiento de agua.", "historico": "No se ha buscado todavía una serie de 20 años."}
    ```
 
-2. En `data/en/activos.json`, la misma entrada en el mismo puesto, con `nombre` y `que_es` en inglés.
+2. En `data/en/activos.json`, la misma entrada en el mismo puesto, con `nombre`, `que_es` e `historico` en inglés.
 3. En `data/supuestos.json`, cinco filas, una por escenario (`ia_sigue`, `aterrizaje`, `manada`, `estanflacion`, `pinchazo`), con la rentabilidad supuesta en % de cada año y la de largo plazo, desde el sexto:
 
    ```json
@@ -100,6 +101,39 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 | S&P 500 | [Aviso de S&P Dow Jones Indices en FRED](https://fred.stlouisfed.org/series/SP500): prohíbe reproducirlo sin permiso escrito | sin revisar |
 | Nasdaq Composite | [Aviso de Nasdaq en FRED](https://fred.stlouisfed.org/series/NASDAQCOM): exige permiso previo | sin revisar |
 | Oro (CNBC) y mediana de objetivos (Reuters, en Yahoo Finance) | Cifras sueltas citadas de una noticia | sin revisar |
+
+## Histórico
+
+La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros y descontada la inflación. A los escenarios se les descuenta un 2 % al año (`INFLACION`, en `app.js`), que es un supuesto. Para la liquidez, la deuda y los metales se añade lo peor de toda la serie. El pasado no predice el futuro, y la página lo dice.
+
+| Activo | Serie | Desde |
+|---|---|---|
+| Liquidez | Bundesbank, dinero a 3 meses en Fráncfort; desde 1999, facilidad de depósito del BCE | 1959 |
+| Deuda pública europea | Bundesbank, bono alemán a 5 años, calculado a partir de su tipo | 1972 |
+| Oro, plata y metales | Banco Mundial, precios mensuales (metales: índice de metales básicos) | 1960 |
+| Bolsa mundial, europea y emergente | Kenneth French, con dividendos (la mundial, solo países desarrollados) | 1991 (base común) |
+| IA, cuántica, nuclear y bitcoin | Sin histórico suficiente: se piden 20 años | – |
+
+La inflación es la alemana del Bundesbank hasta 1995 y la de la zona euro de Eurostat desde 1996. Antes de 1999 se usa el marco convertido a euros a 1,95583. No se descuentan comisiones ni impuestos.
+
+### Actualizarlo, una vez al año
+
+No es automático a propósito: un mes más apenas cambia el resultado y conviene revisarlo.
+
+1. Relee las condiciones de Kenneth French y del Banco Mundial (tabla de abajo). Si ya no permiten publicar cálculos, no sigas y quita esos activos de `data/historico.json`.
+2. Ejecuta `node scripts/historico.mjs` (Node 20 o posterior, sin instalar nada). Tarda unos segundos y enseña cada cifra al lado de la publicada. Si una fuente falla o un resultado es imposible, no guarda nada.
+3. Revisa las diferencias: lo peor y lo mejor solo deberían cambiar si el último año fue extremo o la fuente ha corregido datos antiguos.
+4. Ejecuta `node scripts/idiomas.mjs`, mira la página en local y sube solo `data/historico.json`.
+
+**No subas nunca las series originales**, ni al historial: el script las lee en memoria y no las guarda.
+
+| Fuente | Condiciones | Estado |
+|---|---|---|
+| Kenneth French | [Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html): permite publicar estadísticas y gráficos, prohíbe redistribuir los datos y avisa de que puede retirar el permiso | leído el 28 dic 2026 |
+| Banco Mundial | [Condiciones de los datos](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets): CC BY 4.0, salvo los datos de terceros que lo indiquen. Los precios vienen en parte de terceros: por prudencia, solo cálculos | leído el 28 dic 2026 |
+| Bundesbank | [Condiciones de uso](https://www.bundesbank.de/en/homepage/user-information/terms-of-use-642972?index=2): libre, citando la fuente y sin alterar los datos | leído el 28 dic 2026 |
+| BCE | [Aviso legal](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): libre; si se hacen cálculos, hay que decirlo | leído el 28 dic 2026 |
+| Eurostat | [Copyright](https://ec.europa.eu/eurostat/help/copyright-notice): libre, también con fines comerciales, citando la fuente | leído el 28 dic 2026 |
 
 ## Noticias automáticas
 

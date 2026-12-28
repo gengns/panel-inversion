@@ -63,6 +63,15 @@ for (const x of activos) {
 }
 for (const r of supuestos) if (!ids.includes(r.bloque_id)) mal('data/supuestos.json, ' + r.id + ': ' + r.bloque_id + ' no está en data/activos.json');
 for (const r of reparto) if (!ids.includes(r.id.split('-')[1])) mal('data/reparto.json, ' + r.id + ': ese activo no está en data/activos.json');
+// El histórico: fuente, fecha y los diez plazos de cada activo, siempre de peor a mejor.
+for (const x of await json('data/historico.json') || []) {
+  if (!ids.includes(x.id)) mal('data/historico.json, ' + x.id + ': no está en data/activos.json');
+  if (!x.fuente || !ES_FECHA.test(x.fecha) || !/^https:\/\//.test(x.url)) mal('data/historico.json, ' + x.id + ': falta la fuente, la fecha o el enlace https');
+  for (let n = 1; n <= 10; n++) {
+    const p = (x.plazos || []).find((y) => y.anos === n), l = x.largo && x.largo.plazos.find((y) => y.anos === n);
+    if (!p || !(p.peor <= p.tipico && p.tipico <= p.mejor) || (x.largo && !(l && l.peor <= p.peor))) mal('data/historico.json, ' + x.id + ': falta el plazo de ' + n + ' años o no cuadra');
+  }
+}
 for (const n of lista('DATOS')) {
   const a = await json('data/' + n + '.json');
   if (!a) continue;
