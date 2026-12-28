@@ -247,8 +247,16 @@ function pais(iso, campo) {
     if (s.get(a)[campo] == null || !Number.isFinite(v)) roto = true;
     valores.push(roto ? null : cinco(v));
   }
-  return {desde: GRAFICO_DESDE - 1, valores};
+  return {desde: GRAFICO_DESDE - 1, ...REVISADO[iso]?.[campo], valores};
 }
+// Comprobado a mano el 28 dic 2026, año a año, contra Shiller y los índices y tipos mensuales de la OCDE: la documentación de JST no lo dice.
+// medias: años en que el dato sale de precios (o tipos) medios del año y no de los de diciembre. comprobado: años que encajan con diciembre.
+// La deuda alemana de 1968 y 1969 no queda clara. La española de 1981 a 1990 apenas recoge los cambios de precio, y antes de 1981 no hay con qué comparar.
+const REVISADO = {
+  USA: {bolsa: {medias: [[2016, 2020]], comprobado: [1950, 2015]}, deuda: {comprobado: [1950, 2020]}},
+  DEU: {bolsa: {comprobado: [1961, 2020]}, deuda: {medias: [[1958, 1967]], comprobado: [1970, 2020]}},
+  ESP: {bolsa: {medias: [[1987, 1992]], comprobado: [1993, 2020]}, deuda: {comprobado: [1991, 2020]}},
+};
 const salidaJst = {
   fuente: 'Jordà-Schularick-Taylor Macrohistory Database (R6)', url: 'https://www.macrohistory.net/database/', fecha: hoy,
   licencia: 'CC BY-NC-SA 4.0', licencia_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
@@ -280,8 +288,8 @@ function pares(cambios, ventana, paso, fecha) {
 const deMes = (f) => { const s = new Map(); for (let m = mes(DESDE, 1); m <= fin; m++) s.set(m, f(m)); return s; };
 const rendimiento = (s) => (m) => s.get(m) / s.get(m - 1) - 1;
 const mensuales = [['tipos', deMes((m) => bono5.get(m) - bono5.get(m - 1))], ...['liquidez', 'bonos', 'oro', 'plata', 'cobre', 'global', 'europa', 'emergentes'].map((id) => [id, deMes(rendimiento(serieDe(id)))])];
-// Años en que la bolsa de JST lleva precios de cierre comprobados; en los demás usa la media del año o no se sabe, y no se pueden comparar.
-const CIERRES = {USA: [1950, 2015], ESP: [1993, 2020], DEU: [1961, 2020]}, ANUAL_DESDE = 1973;
+// La bolsa entra solo en los años comprobados; en los demás usa la media del año o no se sabe, y no se pueden comparar.
+const CIERRES = Object.fromEntries(Object.entries(REVISADO).map(([iso, r]) => [iso, r.bolsa.comprobado])), ANUAL_DESDE = 1973;
 const deAno = (f, a0, a1) => { const s = new Map(); for (let a = Math.max(ANUAL_DESDE, a0); a <= a1; a++) s.set(a, f(a)); return s; };
 const finJst = 2020;
 const deDiciembre = (s) => deAno((a) => s.get(mes(a, 12)) / s.get(mes(a - 1, 12)) - 1, 0, finJst);

@@ -234,6 +234,9 @@
 .p27-casilla input{width:18px;height:18px;margin:0;accent-color:var(--color-fg)}
 #graf{position:relative}
 #graf svg{display:block}
+.p27-media{stroke-width:3!important;stroke-dasharray:0 6!important;stroke-linecap:round}
+#graf-leyenda svg{flex:none}
+.p27-hueco{fill:var(--color-panel);stroke-width:1.5}
 .p27-graf-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
 .p27-zoom>svg{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .p27-zoom.p27-cerca>svg{cursor:grab}

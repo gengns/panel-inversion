@@ -151,21 +151,28 @@ El tramo son años enteros y se elige con los desplegables, con los botones (úl
 | Precios en Alemania y en la zona euro | Bundesbank y Eurostat | mensual, desde 1950 y 1996 |
 | Bolsa y deuda pública de EE. UU., Alemania y España | JST | anual, de 1950 a 2020 |
 
-- La bolsa es anual y acaba en 2020: no muestra la caída de 2022, y de 1987 y 2020 solo se ve el resultado del año, no el desplome. La página lo avisa.
-- En la bolsa de EE. UU., de 2016 a 2020 JST usa el precio medio del año y no el de cierre, así que su valor de 2020 sale en torno a un 20 % más bajo que con cierres. En la de España pasa lo mismo al menos de 1987 a 1992 (por eso 1987 sale en positivo); antes de 1986 no se ha podido comprobar. Se ha visto comparando con Shiller y con los índices de la OCDE; la documentación de JST no lo dice. Los datos se dejan como los publica la fuente.
+#### Límites conocidos
+
+- La bolsa y la deuda por países son anuales y acaban en 2020: no muestra la caída de 2022, y de 1987 y 2020 solo se ve el resultado del año, no el desplome. La página lo avisa.
+- **Bolsa con precios medios:** en EE. UU., de 2016 a 2020 JST usa el precio medio del año y no el de cierre, así que su valor de 2020 sale en torno a un 20 % más bajo que con cierres. En España pasa lo mismo de 1987 a 1992 (por eso 1987 sale en positivo).
+- **Deuda alemana de 1958 a 1967:** encaja mucho mejor con los tipos medios del año que con los de diciembre. 1968 y 1969 no quedan claros.
+- **Deuda española de 1981 a 1990:** apenas recoge los cambios de precio; se comporta casi como si solo cobrara intereses.
+- **Sin comprobar**, por falta de datos mensuales con los que comparar: la bolsa alemana antes de 1961, la española antes de 1986, la deuda alemana antes de 1958 y la española antes de 1981.
+- Todo esto se ha visto comparando año a año con Shiller y con los índices y tipos mensuales de la OCDE (28 dic 2026); la documentación de JST no lo dice. Shiller y la OCDE se han usado solo para comprobar: no se publica ningún dato suyo. Los datos se dejan como los publica la fuente. Los tramos con precios medios (`medias`) se marcan en el gráfico con puntos y marcas huecas. Los años comprobados están en `comprobado`. Los dos se escriben en `data/jst.json` desde `REVISADO`, en `scripts/historico.mjs`.
 - Si a una serie le falta un año, la línea se corta ahí: no se inventa el hueco.
 - **Metales:** se publican a base 100, no como precios en dólares. Los precios de origen son de terceros: si alguno reclama, se retiran.
-- **Para añadir un país de JST** (Reino Unido `GBR`, Francia `FRA`, Italia `ITA`, Japón `JPN`…): pon su código en `PAISES`, en `scripts/historico.mjs`; añade `pais.GBR` a `i18n/es.json` y `en.json`, y ejecuta el script.
+
+**Para añadir un país de JST** (Reino Unido `GBR`, Francia `FRA`, Italia `ITA`, Japón `JPN`…): pon su código en `PAISES`, en `scripts/historico.mjs`; añade `pais.GBR` a `i18n/es.json` y `en.json`, y ejecuta el script.
 
 ### Las correlaciones
 
 La tabla de la misma pestaña dice qué activos se han movido a la vez y cuáles al revés, de −1 a 1. Solo se guardan los resultados: ninguna serie. Una correlación pasada no garantiza nada y no implica causa.
 
 - **Mes a mes, desde 1991:** los ocho activos con histórico y los tipos (cuánto sube o baja el de la deuda alemana a 5 años). La línea pequeña resume los 5 años anteriores a cada punto.
-- **Por países, año a año, de 1973 a 2020:** bolsa y deuda de JST con los tipos, el oro, los metales y la deuda alemana. La línea resume 15 años, porque 5 serían solo 5 datos. Solo entran años con precios de cierre comprobados (`CIERRES`, en el script): EE. UU. hasta 2015, España desde 1993 y Alemania.
+- **Por países, año a año, de 1973 a 2020:** bolsa y deuda de JST con los tipos, el oro, los metales y la deuda alemana. La línea resume 15 años, porque 5 serían solo 5 datos. Solo entran años con precios de cierre comprobados (`comprobado` en `REVISADO`, en el script): EE. UU. hasta 2015, España desde 1993 y Alemania.
 - Los metales son medias del mes y el resto, datos de fin de mes: su relación con lo demás sale más floja de lo que es (con la bolsa mundial, 0,26 mes a mes y 0,40 por trimestres).
 - La página dice «apenas ha habido relación» por debajo de 0,2, o de un límite mayor si hay pocos datos.
-- Si añades un país de JST, su bolsa no entra en la tabla hasta que compruebes qué años usan cierres y lo apuntes en `CIERRES`.
+- Si añades un país de JST, su bolsa no entra en la tabla hasta que compruebes qué años usan cierres y lo apuntes en `REVISADO`.
 
 ### Actualizarlo, una vez al año
 

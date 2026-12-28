@@ -930,8 +930,9 @@ const mesTxt = (m) => T('graf.mes', {m: L().meses[m % 12], a: anoDe(m)});
 dash.calc('largas', {
   inputs: ['series', 'jst'],
   fn: (series, jst) => series.map((s) => ({id: s.id, familia: s.familia, anual: false, pts: s.valores.map((v, i) => ({m: mesN(s.desde) + i, v: v}))}))
-    .concat(['bolsa', 'deuda'].flatMap((f) => jst.paises.map((p) => ({id: f + '_' + p.pais, familia: f, pais: p.pais, anual: true, pts: p[f].valores.map((v, i) => ({m: (p[f].desde + i) * 12 + 11, v: v}))})))),
+    .concat(['bolsa', 'deuda'].flatMap((f) => jst.paises.map((p) => ({id: f + '_' + p.pais, familia: f, pais: p.pais, anual: true, medias: p[f].medias || [], comprobado: p[f].comprobado || null, pts: p[f].valores.map((v, i) => ({m: (p[f].desde + i) * 12 + 11, v: v}))})))),
 });
+const esMedia = (s, m) => !!s.medias && s.medias.some(([a, b]) => anoDe(m) >= a && anoDe(m) <= b); // años en que la fuente usa precios medios, no de cierre
 const dibujables = () => dash.data('largas').data.filter((s) => s.familia !== 'ajuste');
 const nomSerie = (s) => (s.pais ? T('serie.' + s.familia, {pais: T('pais.' + s.pais)}) : T('serie.' + s.id));
 const colorSerie = (s) => { const i = dibujables().findIndex((x) => x.id === s.id), n = dash.colors.length, vuelta = Math.floor(i / n); return {color: C((i + 2 * vuelta) % n), dash: [null, '7 4', '2 3'][vuelta % 3]}; }; // cada vuelta a la paleta cambia el trazo y desplaza el color
@@ -1028,8 +1029,11 @@ dash.draw('graf', (el) => {
   const linea = d3.line().defined((p) => p.y != null).x((p) => x(p.m)).y((p) => y(p.y));
   con.forEach((q) => {
     const r = svg.append('g').attr('class', 'p27-serie').attr('data-serie', q.s.id);
-    r.append('path').attr('d', linea(q.vals)).style('fill', 'none').style('stroke', q.color).style('stroke-width', 2).style('stroke-dasharray', q.dash);
-    if (q.s.anual) q.vals.filter((p) => p.y != null).forEach((p) => { r.append('circle').attr('cx', x(p.m)).attr('cy', y(p.y)).attr('r', total > 40 && w < 600 ? 1.5 : 2.5).style('fill', q.color); });
+    // Los tramos con precios medios van con puntos redondos y marcas huecas.
+    const tramos = [];
+    q.vals.forEach((p, i) => { const media = esMedia(q.s, p.m), t = tramos[tramos.length - 1]; if (t && t.media === media) t.ps.push(p); else tramos.push({media: media, ps: i ? [q.vals[i - 1], p] : [p]}); });
+    tramos.forEach((t) => { const l = r.append('path').attr('d', linea(t.ps)).style('fill', 'none').style('stroke', q.color).style('stroke-width', 2).style('stroke-dasharray', q.dash); if (t.media) l.attr('class', 'p27-media'); });
+    if (q.s.anual) q.vals.filter((p) => p.y != null).forEach((p) => { const media = esMedia(q.s, p.m); r.append('circle').attr('class', media ? 'p27-hueco' : null).attr('cx', x(p.m)).attr('cy', y(p.y)).attr('r', (total > 40 && w < 600 ? 1.5 : 2.5) + (media ? 1 : 0)).style(media ? 'stroke' : 'fill', q.color); });
   });
   // El rótulo va encima de las líneas, para que no lo tachen.
   if (hayZona) svg.append('g').attr('class', 'p27-sindatos').append('text').attr('class', 'p27-tick').attr('x', w - mr - 4).attr('y', h - mb - 8).attr('text-anchor', 'end').text(T('graf.zona', {a: anoDe(corte)}));
@@ -1041,7 +1045,7 @@ dash.draw('graf', (el) => {
   const muestra = (m) => {
     k = _grafMes = Math.max(ini, Math.min(fin, m));
     regla.attr('x1', x(k)).attr('x2', x(k)).style('display', null);
-    tip.replaceChildren(pon('div', 'p27-tip-h', mesTxt(k) + ' · ' + moneda()), ...con.map((q) => ({q: q, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map(({q, p}) => pon('div', '', nomSerie(q.s) + ': ' + (p ? num(p.y) + (q.s.anual ? ' (' + T('graf.cierre', {a: anoDe(p.m)}) + ')' : '') : T('sin_dato')))));
+    tip.replaceChildren(pon('div', 'p27-tip-h', mesTxt(k) + ' · ' + moneda()), ...con.map((q) => ({q: q, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map(({q, p}) => pon('div', '', nomSerie(q.s) + ': ' + (p ? num(p.y) + (q.s.anual ? ' (' + T(esMedia(q.s, p.m) ? 'graf.cierre.media' : 'graf.cierre', {a: anoDe(p.m)}) + ')' : '') : T('sin_dato')))));
     tip.hidden = false; tip.style.left = '0';
     const tw = tip.offsetWidth; let tx = x(k) + 14; if (tx + tw > w) tx = Math.max(0, x(k) - tw - 14);
     tip.style.left = tx + 'px'; tip.style.top = svg.node().offsetTop + mt + 'px';
@@ -1072,6 +1076,12 @@ dash.draw('graf-leyenda', (el) => {
     }
     li.append(t); return li;
   }));
+  const medias = series.filter((q) => q.ultimo && q.vals.some((p) => esMedia(q.s, p.m)));
+  if (medias.length) {
+    const li = pon('li'), g = d3.select(li).append('svg').attr('width', 26).attr('height', 10).attr('aria-hidden', 'true');
+    g.append('line').attr('class', 'p27-media').attr('x1', 2).attr('x2', 25).attr('y1', 5).attr('y2', 5).style('stroke', 'var(--color-fg)'); g.append('circle').attr('class', 'p27-hueco').attr('cx', 13).attr('cy', 5).attr('r', 3.5).style('stroke', 'var(--color-fg)');
+    li.append(pon('span', '', T('graf.media', {lista: medias.map((q) => nomSerie(q.s) + ', ' + q.s.medias.map(([a, b]) => a + '–' + b).join(', ')).join('; ')}))); el.append(li);
+  }
 });
 // Qué episodios recoge cada serie elegida: con dato mensual, solo con el dato del año o sin dato.
 dash.draw('graf-episodios', (el) => {
