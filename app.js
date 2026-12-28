@@ -819,7 +819,7 @@ function ponTramo(z, a, b) {
   if (a1 === a0 && a1 + n === b0) return false;
   z.pon(a1, a1 + n); return true;
 }
-const tramoTodo = (z) => ponTramo(z, ...z.limites());
+const tramoTodo = (z) => z.pon(...z.limites()); // siempre, para olvidar un tramo guardado aunque ya se vea todo
 const tramoUltimos = (z, n) => { const u = z.limites()[1]; return ponTramo(z, u - n + 1, u); };
 // Acerca (f < 1) o aleja (f > 1) sin mover el año `eje`.
 function tramoEscala(z, f, eje) {
@@ -834,7 +834,7 @@ function botonesTramo(el, z) {
     el.dataset.firma = dash.idioma; el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('zoom.botones'));
     el.replaceChildren(...[...TRAMOS, 0].map((n) => { const bt = pon('button', 'p27-segb', n ? T('zoom.ultimos', {n: n}) : T('zoom.todo')); bt.type = 'button'; bt.dataset.tramo = n; return bt; }));
   }
-  el.querySelectorAll('[data-tramo]').forEach((bt) => { const n = +bt.dataset.tramo; bt.setAttribute('aria-pressed', b === l1 && a === (n ? Math.max(l0, l1 - n + 1) : l0) ? 'true' : 'false'); });
+  el.querySelectorAll('[data-tramo]').forEach((bt) => { const n = +bt.dataset.tramo; bt.hidden = n > l1 - l0; bt.setAttribute('aria-pressed', b === l1 && a === (n ? Math.max(l0, l1 - n + 1) : l0) ? 'true' : 'false'); });
 }
 const pulsaTramo = (z) => (e) => { const b = e.target.closest('[data-tramo]'); if (!b) return; if (+b.dataset.tramo) tramoUltimos(z, +b.dataset.tramo); else tramoTodo(z); };
 // Si la página ya se estaba desplazando con la rueda, no se para al pasar por encima de un gráfico.
