@@ -1,6 +1,9 @@
 // Lo que comparten noticias.mjs y mercado.mjs: explicar por qué falla una fuente y resumir la ejecución.
 import {appendFile} from 'node:fs/promises';
 
+// Fecha en España, AAAA-MM-DD.
+export const diaEnMadrid = (d) => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit'}).format(d);
+
 // Causa de un fallo, en llano y con el código exacto.
 export function motivo(e) {
   const codigo = e.cause?.code || e.cause?.errors?.[0]?.code || '';
@@ -11,7 +14,7 @@ export function motivo(e) {
   return 'respuesta inesperada (' + (codigo || e.message) + ')';
 }
 
-// Una línea por fuente: [{fuente, detalle, fallo}]. En GitHub, además, un aviso por cada fallo
+// El título y una línea por fuente: [{fuente, detalle, fallo}]. En GitHub, además, un aviso por cada fallo
 // y una copia en el archivo RESUMEN, que el workflow enseña al final.
 export async function resumen(titulo, lineas) {
   const texto = [titulo, ...lineas.map((l) => (l.fallo ? 'FALLO  ' : 'bien   ') + l.fuente + ': ' + l.detalle)].join('\n');

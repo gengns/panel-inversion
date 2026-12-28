@@ -32,7 +32,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - El mismo script escribe `data/series.json` y `data/jst.json`, las series del gráfico «Histórico» (`graf*`, en `app.js`): en euros y a base 100, nunca como precios. French no entra en el gráfico. Un valor `null` es un hueco y corta la línea: no lo interpoles. Los países están en `PAISES` (script) y `pais.*` (`i18n/`).
 - También escribe `data/correlaciones.json` (`cor*`, en `app.js`): solo resultados, y ahí sí entra French. No publiques nunca las rentabilidades de las que salen. El aviso de que una correlación pasada no garantiza nada ni implica causa se queda siempre a la vista.
 - Las claves de `data/mercado.json` que usan las alarmas están en el desplegable `#al-ind`.
-- `scripts/mercado.mjs` actualiza cada día los datos con `modo: "auto"` en los dos idiomas y conserva el anterior si el nuevo no es fiable. Los de `modo: "manual"` se cambian a mano, con `fuente`, `url` y `fecha`.
+- `scripts/mercado.mjs` corre en cada ejecución del workflow, pero lee bien cada fuente una vez al día como mucho, con tres intentos (`scripts/mercado-estado.json`, lo escribe el script). La Letra solo pasa a manual si el BOE falla tres días seguidos, y preguntando antes al propietario. Actualiza los datos con `modo: "auto"` en los dos idiomas y conserva el anterior si el nuevo no es fiable. Los de `modo: "manual"` se cambian a mano, con `fuente`, `url` y `fecha`.
 - Maquetación (al final de `estilo.css`): una columna en móvil, dos desde 700 px, tres desde 1100 y cuatro desde 1600 en `.p27-rejilla`; en «Mi cartera», el resultado queda fijo a la derecha desde 900 px.
 - Los colores de los dos temas están en `base.css`: los claros en `:root` y los oscuros en `:root[data-tema="oscuro"]`. El tema elegido (claro, oscuro o auto) lo aplica el script de la cabecera de `index.html` y se guarda en `panel-inversion:tema`. Contraste mínimo: 4,5:1 en textos y 3:1 en iconos, barras y líneas, en los dos temas.
 - El color siempre va con texto o icono: usa `frente` (`app.js`) para ▲ verde y ▼ rojo, `.p27-perdida` (rayado rojo) para los tramos de pérdida, `colorActivo` para cada activo y las marcas «Supuesto» y «Dato antiguo».
@@ -43,7 +43,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Los cambios van directos a `main`: enseña el diff en local, con capturas en claro y oscuro si cambia algo a la vista, espera el «vale» del propietario y entonces haz commit y push. Sin ramas ni pull requests salvo que los pida.
 - Cuando fusiones o descartes una rama, bórrala también en GitHub y en local (`git fetch --prune`).
 - Antes de subir, `git pull --rebase`: el workflow guarda noticias en `main` cada 30 minutos y datos de mercado una vez al día.
-- «Deshaz el último cambio» significa `git revert` y push, sin reescribir el historial. Se refiere al último cambio del propietario, no a los commits «Actualiza las noticias» o «Actualiza los datos de mercado».
+- «Deshaz el último cambio» significa `git revert` y push, sin reescribir el historial. Se refiere al último cambio del propietario, no a los commits «Actualiza las noticias», «Actualiza los datos de mercado» o «Anota la lectura de los datos de mercado».
 - Si añades un archivo a la raíz que la página necesite, añádelo también a la lista que copian `.github/workflows/noticias.yml` y `.gitlab-ci.yml`.
 
 ## Antes de enseñar un cambio

@@ -89,7 +89,7 @@ Cada dato de `mercado.json` lleva `fuente`, `url`, `fecha` y `modo`. La página 
 | Brent | automático | EIA, precio al contado; se publica una vez por semana |
 | S&P 500, Nasdaq, oro y mediana de objetivos | manual | la que indique cada dato |
 
-`node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada día a las 5:22 UTC y también al lanzarlo a mano. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución con la causa. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
+`node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada vez que lee las noticias, programado o a mano, pero cada fuente se lee bien una vez al día como mucho (hora de España). Las que fallan se reintentan en la ejecución siguiente, hasta tres intentos al día. La cuenta está en `scripts/mercado-estado.json`: para forzar otra lectura, borra ahí el contenido de `dia`. El resumen de la ejecución dice si el mercado se leyó, se saltó o falló, y por qué. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución con la causa. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
 
 Para cambiar un dato manual, edita `valor`, `fecha` y, si hace falta, `fuente` y `url` en los dos archivos.
 

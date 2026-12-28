@@ -6,7 +6,7 @@
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {motivo, resumen} from './registro.mjs';
+import {diaEnMadrid, motivo, resumen} from './registro.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const IDIOMAS = [['es', DATOS], ['en', DATOS + '/en']];
@@ -63,7 +63,6 @@ function urlLimpia(texto, dominio) {
   [...u.searchParams.keys()].filter((k) => /^utm_/i.test(k)).forEach((k) => u.searchParams.delete(k));
   return u.href;
 }
-const diaEnMadrid = (d) => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit'}).format(d);
 
 async function leeCanal({fuente, canal, dominio}, idioma, ahora) {
   if (!/^https:\/\//.test(canal)) throw new Error('el canal no es https');

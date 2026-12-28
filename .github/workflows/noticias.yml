@@ -4,14 +4,13 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '7,37 * * * *' # noticias: cada 30 minutos, fuera de las horas en punto
-    - cron: '22 5 * * *' # datos de mercado: una vez al día, con los del día anterior ya publicados
+    - cron: '7,37 * * * *' # cada 30 minutos, fuera de las horas en punto
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  # Lee los canales (y una vez al día los datos de mercado) y los guarda si cambian. Con un push no hace falta.
+  # Lee los canales y, si hoy aún no se han leído, los datos de mercado, y los guarda si cambian. Con un push no hace falta.
   actualizar:
     if: github.ref == 'refs/heads/main' && github.event_name != 'push'
     runs-on: ubuntu-latest
@@ -31,26 +30,30 @@ jobs:
       - name: Leer los canales
         run: node scripts/noticias.mjs
       - name: Leer los datos de mercado
-        if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '22 5 * * *') }}
+        if: ${{ !cancelled() }} # el script decide si toca: una lectura correcta y tres intentos al día como mucho
         run: node scripts/mercado.mjs
       - name: Guardar si hay cambios
         id: guardar
         if: ${{ !cancelled() }} # si falla una de las dos lecturas, se guarda la otra
         run: |
-          git add data/noticias.json data/en/noticias.json data/mercado.json data/en/mercado.json
+          git add data/noticias.json data/en/noticias.json data/mercado.json data/en/mercado.json scripts/mercado-estado.json
           if git diff --cached --quiet; then
             echo "Sin cambios"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --cached --name-only | grep -q mercado; then
+          datos=$(git diff --cached --name-only -- data)
+          if [ -z "$datos" ]; then
+            git commit -m "Anota la lectura de los datos de mercado"
+          elif echo "$datos" | grep -q mercado; then
             git commit -m "Actualiza los datos de mercado"
           else
             git commit -m "Actualiza las noticias"
           fi
           git push origin HEAD:main
-          echo "cambio=si" >> "$GITHUB_OUTPUT"
+          # Si solo cambia la cuenta de lecturas, no hace falta publicar.
+          if [ -n "$datos" ]; then echo "cambio=si" >> "$GITHUB_OUTPUT"; fi
       - name: Resumen por fuente
         if: ${{ !cancelled() }}
         run: |

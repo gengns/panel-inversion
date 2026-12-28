@@ -1,18 +1,24 @@
 // Actualiza los datos automáticos de data/mercado.json y data/en/mercado.json con fuentes oficiales.
 // Solo cambia valor, fecha y, en la Letra, url. Los datos con modo "manual" no se tocan.
-// Uso: node scripts/mercado.mjs [carpeta de datos]
+// Cada fuente se lee bien una vez al día como mucho. Las que fallan se reintentan en la ejecución siguiente,
+// hasta INTENTOS veces al día. La cuenta se guarda en scripts/mercado-estado.json.
+// Uso: node scripts/mercado.mjs [carpeta de datos] [archivo de estado]
 // Sin dependencias; necesita Node 20 o posterior.
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {motivo, resumen} from './registro.mjs';
+import {diaEnMadrid, motivo, resumen} from './registro.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const ARCHIVOS = [DATOS + '/mercado.json', DATOS + '/en/mercado.json'];
+const ESTADO = process.argv[3] || fileURLToPath(new URL('mercado-estado.json', import.meta.url));
+const INTENTOS = 3; // al día
+const AVISO_BOE = 3; // días seguidos sin leer la Letra para preguntar si pasa a manual
 const ESPERA_MS = 20000;
 const DIAS_BOE = 15; // el BOE publica el resultado unas dos semanas después de la subasta
 const PAUSA_BOE_MS = 1000;
 const pausa = (ms) => new Promise((sigue) => setTimeout(sigue, ms));
-const hoy = new Date().toISOString().slice(0, 10);
+const hoy = diaEnMadrid(new Date());
+const ayer = new Date(Date.parse(hoy) - 864e5).toISOString().slice(0, 10);
 
 // Valores admisibles y salto máximo frente al dato guardado: en puntos, o en proporción si es relativo.
 const LIMITES = {
@@ -26,9 +32,7 @@ const LIMITES = {
 const CONFIRMA = 3; // un salto grande se acepta si la fuente lo mantiene estos días seguidos
 
 async function pide(url, cabeceras) {
-  const lee = () => fetch(url, {signal: AbortSignal.timeout(ESPERA_MS), headers: {'User-Agent': 'Mozilla/5.0 (compatible; lector-datos/1.0)', ...cabeceras}});
-  // Un segundo intento si falla la red: hasta mañana no hay otra lectura.
-  const r = await lee().catch(() => pausa(3000).then(lee));
+  const r = await fetch(url, {signal: AbortSignal.timeout(ESPERA_MS), headers: {'User-Agent': 'Mozilla/5.0 (compatible; lector-datos/1.0)', ...cabeceras}});
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.text();
 }
@@ -114,6 +118,10 @@ function elige(id, obs, guardado) {
   return ultima;
 }
 
+// {dia, intentos, leidas: fuentes ya leídas ese día, fallos: {fuente: días seguidos sin leerla}}
+const estado = {dia: '', intentos: 0, leidas: [], fallos: {}, ...await readFile(ESTADO, 'utf8').then(JSON.parse).catch(() => ({}))};
+if (estado.dia !== hoy) Object.assign(estado, {dia: hoy, intentos: 0, leidas: []});
+
 const textos = await Promise.all(ARCHIVOS.map((a) => readFile(a, 'utf8')));
 const tablas = textos.map((t) => JSON.parse(t));
 const cambio = {};
@@ -125,9 +133,17 @@ const LECTORES = [
   ['EIA', {brent: eia}],
   ['BOE', {letra12: boe}],
 ];
+const pendientes = LECTORES.filter(([fuente]) => !estado.leidas.includes(fuente));
+if (!pendientes.length || estado.intentos >= INTENTOS) {
+  await resumen(pendientes.length
+    ? 'Mercado: saltado, ya van ' + INTENTOS + ' intentos hoy (' + hoy + '); sin leer: ' + pendientes.map(([f]) => f).join(', ')
+    : 'Mercado: saltado, ya estaba leído hoy (' + hoy + ')', []);
+  process.exit();
+}
+estado.intentos++;
 let bien = 0;
-const lineas = await Promise.all(LECTORES.map(async ([fuente, datos]) => {
-  let fallo = false;
+const lineas = await Promise.all(pendientes.map(async ([fuente, datos]) => {
+  let fallo = false, causa = '';
   const detalles = await Promise.all(Object.entries(datos).map(async ([id, lee]) => {
     const filas = tablas.map((t) => t.find((x) => x.id === id));
     if (filas.some((f) => f?.modo !== 'auto')) return id + ' es manual, no se lee';
@@ -140,10 +156,11 @@ const lineas = await Promise.all(LECTORES.map(async ([fuente, datos]) => {
       return id + ' pasa de ' + antes + ' a ' + nueva.valor + ' (' + nueva.fecha + ')';
     } catch (e) {
       fallo = true;
+      causa ||= motivo(e);
       return id + ', ' + motivo(e) + '; se conserva ' + antes;
     }
   }));
-  return {fuente, detalle: detalles.join(' · '), fallo};
+  return {fuente, detalle: detalles.join(' · '), fallo, motivo: causa};
 }));
 const nuevos = tablas.map((t) => JSON.stringify(t, null, 1) + '\n');
 if (!bien) console.log('No ha servido ninguna fuente: se dejan los archivos como estaban.');
@@ -153,5 +170,20 @@ else {
   for (const a of ARCHIVOS) await rename(a + '.tmp', a);
   console.log('Guardado.');
 }
-await resumen('Datos de mercado', lineas);
-if (!bien) process.exitCode = 1;
+
+for (const l of lineas) {
+  if (!l.fallo) { estado.leidas.push(l.fuente); delete estado.fallos[l.fuente]; continue; }
+  let dias = estado.fallos[l.fuente] || [];
+  if (dias.at(-1) < ayer) dias = []; // un día sin fallo, o sin ninguna lectura, corta la cuenta
+  if (!dias.includes(hoy)) dias.push(hoy);
+  estado.fallos[l.fuente] = dias;
+  // El día de hoy no cuenta como fallido mientras queden intentos.
+  const seguidos = dias.filter((d) => d < hoy || estado.intentos >= INTENTOS).length;
+  if (seguidos) l.detalle += '; días seguidos sin leerla: ' + seguidos;
+  if (l.fuente === 'BOE' && seguidos >= AVISO_BOE) l.detalle += '. Pregunta al propietario si la Letra pasa a manual';
+}
+await writeFile(ESTADO, JSON.stringify(estado, null, 1) + '\n');
+const fallidas = lineas.filter((l) => l.fallo);
+const intento = ' (' + hoy + ', intento ' + estado.intentos + ' de ' + INTENTOS + ')';
+await resumen(fallidas.length ? 'Mercado: falló ' + fallidas.map((l) => l.fuente + ', ' + l.motivo).join('; ') + intento : 'Mercado: leído' + intento, lineas);
+if (!estado.leidas.length) process.exitCode = 1;
