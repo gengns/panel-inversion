@@ -151,6 +151,15 @@ El tramo son años enteros y se elige con los desplegables, con los botones (úl
 | Precios en Alemania y en la zona euro | Bundesbank y Eurostat | mensual, desde 1950 y 1996 |
 | Bolsa y deuda pública de EE. UU., Alemania y España | JST | anual, de 1950 a 2020 |
 
+#### El abanico del pasado
+
+Debajo del gráfico, apagado por defecto. Con el tramo de años elegido y el plazo de la barra de arriba, prueba todos los periodos de esa duración (uno por mes de inicio en las series mensuales y uno por año en las anuales) y dibuja, desde el último dato de cada serie, los percentiles 10, 50 y 90 año a año. No es una previsión y la página lo dice siempre al lado.
+
+- Si caben menos de tres periodos sin solaparse, no se dibuja y se explica.
+- En las series de JST solo entran los años de `comprobado`: la bolsa de EE. UU. parte de 2015, no de 2020.
+- Las series de precios no llevan abanico. No se conecta con «Mi cartera».
+- Se calcula en el navegador con las series ya publicadas: no hay archivos nuevos.
+
 #### Límites conocidos
 
 - La bolsa y la deuda por países son anuales y acaban en 2020: no muestra la caída de 2022, y de 1987 y 2020 solo se ve el resultado del año, no el desplome. La página lo avisa.

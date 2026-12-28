@@ -237,6 +237,18 @@
 .p27-media{stroke-width:3!important;stroke-dasharray:0 6!important;stroke-linecap:round}
 #graf-leyenda svg{flex:none}
 .p27-hueco{fill:var(--color-panel);stroke-width:1.5}
+.p27-abanico-c{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
+.p27-abanico-c[hidden],.p27-abanico-c [hidden]{display:none}
+.p27-abanico-c p{margin:0}
+#abanico-graf svg{touch-action:pan-y}
+.p27-abanico-series{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(--cds-font-size-caption)}
+.p27-abanico-series li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.p27-abanico-series .p27-segb{display:inline-flex;align-items:center;gap:8px}
+.p27-abanico-fondo{fill:var(--color-fg);opacity:.06}
+.p27-abanico-banda{opacity:.25}
+.p27-abanico-tipico{fill:none;stroke-dasharray:0 7;stroke-linecap:round}
+.p27-abanico-corte{stroke:var(--color-fg);stroke-width:1.5}
+.p27-abanico-rotulo{font-size:12px;fill:var(--color-fg)}
 .p27-graf-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
 .p27-zoom>svg{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
 .p27-zoom.p27-cerca>svg{cursor:grab}
