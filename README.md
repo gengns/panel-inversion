@@ -114,7 +114,7 @@ En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese nave
 
 ## Modo partida
 
-En «Mi cartera», el botón «Modo partida» deja avanzar año a año con una copia de una cartera, sin saber cuál de los cinco escenarios ha tocado (o eligiéndolo a mano). Tras cada año se puede seguir igual, cambiar el reparto o volver al inicial. Al final se descubre el escenario y se ve qué habría pasado sin tocar nada y el rango entre el peor y el mejor escenario. «Salir del modo partida», arriba, está siempre a la vista; con la partida a medias, pide confirmación.
+En «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con una copia de una cartera, sin saber cuál de los cinco escenarios ha tocado (o eligiéndolo a mano). En la lista de carteras guardadas, «Jugar» empieza al momento con esa cartera, su importe y su plazo, y un escenario al azar, sin cambiar la que está abierta. Tras cada año se puede seguir igual, cambiar el reparto o volver al inicial. Al final se descubre el escenario y se ve qué habría pasado sin tocar nada y el rango entre el peor y el mejor escenario. «Salir del modo partida», arriba, está siempre a la vista; con la partida a medias, pide confirmación.
 
 Las cifras son los mismos supuestos inventados del resto de la página, sin azar: una partida no predice nada ni recomienda ningún reparto. Los cambios de reparto no cuentan comisiones ni impuestos. Los titulares de cada año están en `i18n/`, en las claves `juego.tit.*`.
 

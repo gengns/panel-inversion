@@ -74,7 +74,16 @@
 
 <section class="p27-sec p27-panel" id="cartera" data-panel="cartera" role="tabpanel" aria-labelledby="tab-cartera">
   <h2 id="h-cartera" data-i18n="cartera.titulo"></h2>
-  <div class="p27-juego-entrada" id="juego-entrada"><button type="button" class="p27-btn" id="juego-abrir" data-i18n="juego.abrir"></button><span class="p27-k" data-i18n="juego.abrir.nota"></span></div>
+  <div class="p27-acciones" id="acciones" role="group" data-i18n-aria="accion.aria">
+    <div data-draw="accion-jugar">
+      <button type="button" class="p27-accion" id="juego-abrir" aria-describedby="juego-abrir-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span data-i18n="juego.abrir"></span></button>
+      <p class="p27-k" id="juego-abrir-nota"></p>
+    </div>
+    <div data-draw="accion-carteras">
+      <button type="button" class="p27-accion" id="comp-abrir" aria-describedby="comp-abrir-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 3 3 5-7M7 18l5-2 7-1"/></svg><span data-i18n="accion.carteras"></span></button>
+      <p class="p27-k" id="comp-abrir-nota"></p>
+    </div>
+  </div>
   <div class="p27-juego" id="juego" data-draw="juego" hidden>
     <div class="p27-juego-cab">
       <h2 id="h-juego" tabindex="-1"><span data-i18n="juego.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h2>
@@ -219,7 +228,7 @@
     </div>
   </div>
   <div class="p27-card" id="comparar">
-    <h3 id="h-comparar"><span data-i18n="comp.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
+    <h3 id="h-comparar" tabindex="-1"><span data-i18n="comp.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
     <p class="p27-note" data-i18n="comp.nota"></p>
     <div class="p27-seg" id="comp-lista" role="group" aria-labelledby="h-comparar" data-draw="comp-lista" data-source="carteras"></div>
     <p class="p27-k" data-draw="comp-estado" role="status"></p>

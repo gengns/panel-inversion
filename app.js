@@ -1379,7 +1379,10 @@ dash.draw('carteras', (el) => {
     });
     const x = document.createElement('button'); x.type = 'button'; x.className = 'p27-x'; x.textContent = '×'; x.setAttribute('aria-label', T('guardar.borrar', {nombre: r.nombre || ''}));
     x.addEventListener('click', () => { if (state.cartera === r.id) state.cartera = null; borra('carteras', r.id); });
-    chip.append(b, x); el.append(chip);
+    const jugar = pon('button', 'p27-segb p27-chip-jugar', T('guardar.jugar')); jugar.type = 'button'; jugar.setAttribute('aria-label', T('guardar.jugar.aria', {nombre: r.nombre || T('guardar.sin_nombre')}));
+    jugar.disabled = !Object.values(pesosDe(r)).some((w) => +w > 0);
+    jugar.addEventListener('click', () => juegoLanza(r, +r.importe || state.importe, Math.min(MAX_ANOS, Math.max(1, +r.plazo || 5)), null));
+    chip.append(b, jugar, x); el.append(chip);
   });
 });
 // --- Comparar carteras guardadas: hasta cuatro, en el orden en que se guardaron, nunca de mejor a peor.
@@ -1508,7 +1511,7 @@ function cuenta(el, a, fmt) {
 dash.draw('juego', (el) => {
   const j = state.juego, dentro = !!j || state.juegoInicio;
   el.hidden = !dentro;
-  document.querySelectorAll('#h-cartera, #juego-entrada, .p27-cartera, #comparar').forEach((x) => { x.hidden = dentro; });
+  document.querySelectorAll('#h-cartera, #acciones, .p27-cartera, #comparar').forEach((x) => { x.hidden = dentro; });
   document.getElementById('plazo-bar').hidden = dentro && state.tab === 'cartera';
   document.getElementById('juego-inicio').hidden = !!j; document.getElementById('juego-tablero').hidden = !j;
 });
@@ -1621,7 +1624,13 @@ dash.draw('juego-fin', (el) => {
   ].flatMap(([k, v]) => [pon('dt', '', T(k)), pon('dd', '', v)]));
   document.getElementById('juego-fin-igual').hidden = juegoCambiosEn(j).length > 0;
 });
-const JUEGO = ['juego', 'juego-carteras', 'juego-plazo-txt', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
+// Acciones de «Mi cartera». La que no se puede usar se ve desactivada, sigue en el recorrido del teclado y dice qué falta.
+function accion(el, disponible, nota) {
+  el.querySelector('button').setAttribute('aria-disabled', disponible ? 'false' : 'true'); el.querySelector('p').textContent = nota;
+}
+dash.draw('accion-jugar', (el) => { const hay = Object.keys(state.pesos).length > 0 || guardadas('carteras').length > 0; accion(el, hay, T(hay ? 'juego.abrir.nota' : 'juego.sin_cartera')); });
+dash.draw('accion-carteras', (el) => { const n = guardadas('carteras').length; accion(el, n >= 2, n >= 2 ? T('accion.carteras.nota') : T('accion.carteras.faltan', {n: n})); });
+const JUEGO = ['accion-jugar', 'accion-carteras', 'juego', 'juego-carteras', 'juego-plazo-txt', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
 
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
@@ -1951,13 +1960,17 @@ function juegoPrepara() {
   document.getElementById('h-juego').focus();
 }
 function juegoSale() { state.juego = null; state.juegoInicio = false; redibuja(); enJuego('abrir').focus(); }
-async function juegoEmpieza(esc) {
+function juegoEmpieza(esc) {
   const c = carterasGuardadas().find((x) => x.r.id === enJuego('cartera').value), importe = enJuego('importe').valueAsNumber;
   if (!(importe > 0)) { enJuego('importe').focus(); return; }
-  if (c) for (const p of c.r.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p); // como al abrirla: vuelven sus activos propios
-  const pesos = c ? pesosDe(c.r) : state.pesos, van = Object.keys(pesos).filter((b) => +pesos[b] > 0 && activo(b));
+  juegoLanza(c && c.r, importe, +enJuego('plazo').value, esc);
+}
+// Empieza con una cartera guardada (`r`) o, sin ella, con la de la página. Sin `esc`, el escenario sale al azar.
+async function juegoLanza(r, importe, plazo, esc) {
+  if (r) for (const p of r.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p); // como al abrirla: vuelven sus activos propios
+  const pesos = r ? pesosDe(r) : state.pesos, van = Object.keys(pesos).filter((b) => +pesos[b] > 0 && activo(b));
   if (!van.length) return;
-  state.juego = {esc: esc || ESCS[Math.floor(Math.random() * ESCS.length)], mano: !!esc, importe: importe, plazo: +enJuego('plazo').value, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null};
+  state.juego = {esc: esc || ESCS[Math.floor(Math.random() * ESCS.length)], mano: !!esc, importe: importe, plazo: plazo, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null};
   state.juegoInicio = false; redibuja(); enJuego('avanzar').focus();
 }
 let _ultimoAno = 0;
@@ -1976,7 +1989,11 @@ enJuego('decide').addEventListener('click', (e) => {
   redibuja();
 });
 enJuego('catalogo').addEventListener('click', () => abreCatalogo(true));
-enJuego('abrir').addEventListener('click', juegoPrepara);
+const siSePuede = (fn) => (e) => { if (e.currentTarget.getAttribute('aria-disabled') !== 'true') fn(); };
+enJuego('abrir').addEventListener('click', siSePuede(juegoPrepara));
+document.getElementById('comp-abrir').addEventListener('click', siSePuede(() => {
+  document.getElementById('h-comparar').focus({preventScroll: true}); document.getElementById('comparar').scrollIntoView({block: 'start', behavior: ANIMA ? 'smooth' : 'auto'});
+}));
 enJuego('otra').addEventListener('click', juegoPrepara);
 const confirma = enJuego('confirma'); // Escape o un clic fuera del cuadro: se sigue jugando
 enJuego('abandonar').addEventListener('click', () => confirma.showModal());

@@ -135,6 +135,7 @@
 .p27-acc .p27-card{background:var(--color-bg)}
 .p27-chips{display:flex;flex-wrap:wrap;gap:6px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .p27-chipb{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--color-border-line);border-radius:999px;padding:2px 6px 2px 10px}
+.p27-chip-jugar{margin:0 2px 0 8px}
 .p27-chipb.p27-on{border-color:var(--color-fg)}
 .p27-als{display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .p27-al{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;color:var(--color-fg)}
@@ -342,7 +343,13 @@
 .p27-btn:disabled,.p27-segb:disabled{opacity:.45;cursor:default}
 
 /* Modo partida. */
-.p27-juego-entrada{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.p27-acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--cds-gap-md)}
+.p27-acciones>div{display:flex;flex-direction:column;gap:4px}
+.p27-accion{font:inherit;font-weight:var(--cds-font-weight-medium);display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-borde-control);border-radius:var(--cds-radius);padding:8px 14px;cursor:pointer}
+.p27-accion:hover{border-color:var(--color-fg)}
+.p27-accion svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p27-accion[aria-disabled="true"]{color:var(--color-fg-muted);background:none;border-style:dashed;border-color:var(--color-borde-control);font-weight:400;cursor:default}
+@media print{.p27-acciones{display:none}}
 .p27-juego{display:flex;flex-direction:column;gap:var(--cds-gap-md)}
 /* El título y «Salir» se quedan arriba al desplazarse. */
 .p27-juego-cab{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 0;background:var(--color-bg)}
