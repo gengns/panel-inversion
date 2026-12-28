@@ -1,11 +1,11 @@
 /* Colores, tipografía y espaciados. Cambia aquí el aspecto general. */
-:root{--color-fg:#1f1e1d;--color-fg-muted:#6b6a66;--color-bg:#faf9f5;--color-panel:#ffffff;--color-border-line:#e3e1d9;--color-ok:#2e7d4f;--color-warn:#b26a00;--color-bad:#c0392b;
+:root{--grupo-seguro:#0e7490;--grupo-bolsa:#6d28d9;--grupo-apuestas:#a8500a;--grupo-propio:#55617a;--color-fg:#1f1e1d;--color-fg-muted:#6b6a66;--color-bg:#faf9f5;--color-panel:#ffffff;--color-border-line:#e3e1d9;--color-ok:#2e7d4f;--color-warn:#b26a00;--color-bad:#c0392b;
 --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
 --cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:19px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
 --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;--cds-gap-xl:30px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-pad-xl:24px;--cds-radius:10px;
 --cds-chart-muted:#b9b7ae;--cds-chart-status-critical:#c0392b;--cds-chart-grid:#e9e7df;--cds-chart-axis:#b9b7ae;--cds-chart-reference:#8a8880;--cds-text-secondary:#6b6a66;
 --cds-surface-popover:#ffffff;--cds-border:#d9d7cf;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.15);--cds-dur-slow:.45s;--cds-ease-out:cubic-bezier(.2,.8,.2,1)}
-@media (prefers-color-scheme:dark){:root{--color-fg:#f2f0e8;--color-fg-muted:#a8a69d;--color-bg:#1c1b19;--color-panel:#262522;--color-border-line:#3a3934;--color-ok:#5fc48a;--color-warn:#e0a040;--color-bad:#f0776a;
+@media (prefers-color-scheme:dark){:root{--grupo-seguro:#3cc3dc;--grupo-bolsa:#b09afc;--grupo-apuestas:#f0a04b;--grupo-propio:#a3b1c6;--color-fg:#f2f0e8;--color-fg-muted:#a8a69d;--color-bg:#1c1b19;--color-panel:#262522;--color-border-line:#3a3934;--color-ok:#5fc48a;--color-warn:#e0a040;--color-bad:#f0776a;
 --cds-chart-muted:#6b6a66;--cds-chart-status-critical:#f0776a;--cds-chart-grid:#33322e;--cds-chart-axis:#6b6a66;--cds-chart-reference:#a8a69d;--cds-text-secondary:#a8a69d;--cds-surface-popover:#2e2d2a;--cds-border:#45443f}}
 body{margin:0;background:var(--color-bg)}
 #dash-root{max-width:1100px;margin:0 auto;padding:24px 16px 48px}

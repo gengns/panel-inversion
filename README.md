@@ -37,12 +37,34 @@ Lo más habitual es tocar solo `data/`:
 - `noticias.json`: titulares automáticos; lo escribe `scripts/noticias.mjs`, no lo edites a mano
 - `fuentes.json`: canales RSS de los que salen las noticias; los de inglés están en `data/en/fuentes.json`
 - `calendario.json`: fechas de 2027
-- `supuestos.json`: rentabilidad supuesta de cada bloque en cada escenario
+- `activos.json`: el catálogo de activos; ver «Añadir un activo al catálogo»
+- `supuestos.json`: rentabilidad supuesta de cada activo en cada escenario
 - `reparto.json`: las tres plantillas
 
 Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json` y `objetivos.json` valen para los dos idiomas.
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
+
+## Añadir un activo al catálogo
+
+No hay que tocar código, solo tres archivos de datos:
+
+1. En `data/activos.json`, añade una entrada con `id` (corto, en minúsculas, sin tildes ni guiones), `grupo` (`seguro`, `bolsa` o `apuestas`), `nombre` y `que_es` (una frase):
+
+   ```json
+   {"id": "agua", "grupo": "apuestas", "nombre": "Agua", "que_es": "Empresas de suministro y tratamiento de agua."}
+   ```
+
+2. En `data/en/activos.json`, la misma entrada en el mismo puesto, con `nombre` y `que_es` en inglés.
+3. En `data/supuestos.json`, cinco filas, una por escenario (`ia_sigue`, `aterrizaje`, `manada`, `estanflacion`, `pinchazo`), con la rentabilidad supuesta en % de cada año y la de largo plazo, desde el sexto:
+
+   ```json
+   {"id": "ia_sigue-agua", "escenario_id": "ia_sigue", "bloque_id": "agua", "a2027": 6, "a2028": 6, "a2029": 5, "a2030": 5, "a2031": 5, "largo": 5}
+   ```
+
+`node scripts/idiomas.mjs` avisa si falta algo. Las cifras del ejemplo, como las del resto del catálogo, son supuestos inventados, no previsiones.
+
+Los activos propios que crea cada persona desde la página se quedan en su navegador y salen marcados como «tu estimación».
 
 ## Datos de mercado
 
@@ -108,4 +130,4 @@ El País y Cinco Días rechazan las visitas automáticas (error 403), así que s
 
 Para deshacer un cambio: `git revert <commit>` y `git push`. El último commit puede ser de las noticias o los datos automáticos: míralo antes con `git log`.
 
-Las carteras y alarmas que cada persona guarda se quedan en su navegador; no van al repositorio.
+Las carteras, las alarmas y los activos propios que cada persona guarda se quedan en su navegador; no van al repositorio.

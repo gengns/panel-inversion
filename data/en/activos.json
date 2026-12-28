@@ -1,0 +1,74 @@
+[
+ {
+  "id": "liquidez",
+  "grupo": "seguro",
+  "nombre": "Cash and short-term government bills",
+  "que_es": "Money in the bank and government debt due in less than a year."
+ },
+ {
+  "id": "bonos",
+  "grupo": "seguro",
+  "nombre": "Medium-term European government bonds",
+  "que_es": "Loans to European governments over several years: their price rises when rates fall and drops when rates rise."
+ },
+ {
+  "id": "oro",
+  "grupo": "seguro",
+  "nombre": "Gold",
+  "que_es": "A metal used as a safe haven; it pays no interest."
+ },
+ {
+  "id": "plata",
+  "grupo": "seguro",
+  "nombre": "Silver",
+  "que_es": "A metal that is both a safe haven and an industrial raw material."
+ },
+ {
+  "id": "global",
+  "grupo": "bolsa",
+  "nombre": "Global equities, FTSE All-World type",
+  "que_es": "Thousands of companies from developed and emerging countries in a single investment."
+ },
+ {
+  "id": "europa",
+  "grupo": "bolsa",
+  "nombre": "European equities and sectors with little AI exposure",
+  "que_es": "European companies and sectors that depend little on AI spending."
+ },
+ {
+  "id": "emergentes",
+  "grupo": "bolsa",
+  "nombre": "Emerging markets",
+  "que_es": "Companies from countries such as China, India, Taiwan or Brazil."
+ },
+ {
+  "id": "ia",
+  "grupo": "apuestas",
+  "nombre": "AI infrastructure: chips, energy and cooling",
+  "que_es": "Chip, power and cooling companies that supply data centers."
+ },
+ {
+  "id": "cuantica",
+  "grupo": "apuestas",
+  "nombre": "Quantum computing",
+  "que_es": "Companies developing quantum computers, a business still in its early days."
+ },
+ {
+  "id": "nuclear",
+  "grupo": "apuestas",
+  "nombre": "Nuclear energy and fusion",
+  "que_es": "Hardly any fusion companies are publicly traded: it also includes uranium and small reactors."
+ },
+ {
+  "id": "cobre",
+  "grupo": "apuestas",
+  "nombre": "Copper and industrial metals",
+  "que_es": "Metals for cables, power grids and construction."
+ },
+ {
+  "id": "bitcoin",
+  "grupo": "apuestas",
+  "nombre": "Bitcoin",
+  "que_es": "A digital currency with a maximum number of units; it pays no interest."
+ }
+]

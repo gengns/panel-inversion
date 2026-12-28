@@ -1,11 +1,12 @@
 // Motor mínimo: carga los datos de la carpeta data/, guarda carteras y alarmas
 // en este navegador, aplica el idioma y redibuja la página. No hace falta tocarlo para cambiar datos o textos.
 (function () {
-  var DATOS = ["analisis", "ano2026", "bancos", "cadena", "calendario", "demografia", "emergentes", "empleo", "expertos", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "supuestos", "tendencias"];
+  var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadena", "calendario", "demografia", "emergentes", "empleo", "expertos", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "supuestos", "tendencias"];
   var COMPARTIDOS = ["objetivos", "supuestos"]; // solo números y nombres propios: valen para todos los idiomas
   var IDIOMAS = ["es", "en"]; // el primero lee data/; los demás, data/<idioma>/
   var datos = {}, textos = {}, piezas = new Map(), calcs = {}, draws = {}, cache = {}, hechos = new Map();
   var CLAVE = 'panel-inversion:';
+  var GUARDADOS = ['carteras', 'alarmas', 'propios']; // lo que guarda cada persona en su navegador
   function leeGuardado(col) {
     try { return JSON.parse(localStorage.getItem(CLAVE + col) || '[]'); } catch (e) { return []; }
   }
@@ -23,8 +24,7 @@
       el.replaceChildren.apply(el, t(el.dataset.i18n).split(/\{(\d+)\}/).map(function (p, i) { return i % 2 ? hijos[p - 1] : p; }));
     });
     document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
-      var b = el.closest('[data-b]');
-      el.setAttribute('aria-label', t(el.dataset.i18nAria, b ? {bloque: t('bloque.' + b.dataset.b)} : null));
+      el.setAttribute('aria-label', t(el.dataset.i18nAria));
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.placeholder = t(el.dataset.i18nPlaceholder); });
     document.querySelectorAll('[data-idioma]').forEach(function (b) {
@@ -68,7 +68,7 @@
     t: t,
     colors: ['#3b6fd4', '#d97706', '#2e9e6b', '#b0489a', '#7a6ad8', '#c0504d', '#3aa0a8'],
     data: function (id) {
-      if (id === 'carteras' || id === 'alarmas') return {status: 'ok', data: leeGuardado(id)};
+      if (GUARDADOS.indexOf(id) >= 0) return {status: 'ok', data: leeGuardado(id)};
       if (calcs[id]) {
         if (!(id in cache)) { var c = calcs[id]; cache[id] = c.fn.apply(null, c.inputs.map(function (i) { return dash.data(i).data; })); }
         return {status: 'ok', data: cache[id]};
@@ -98,8 +98,8 @@
     if (nombre === 'db') return Promise.resolve({doc: function (ruta) {
       var p = ruta.split('/'), id = p[p.length - 1], col = p[p.length - 2];
       return {
-        set: function (fila) { var f = leeGuardado(col).filter(function (r) { return r.id !== id; }); f.push(Object.assign({id: id}, fila)); escribeGuardado(col, f); dash.todo(); return Promise.resolve(); },
-        delete: function () { escribeGuardado(col, leeGuardado(col).filter(function (r) { return r.id !== id; })); dash.todo(); return Promise.resolve(); }
+        set: function (fila) { var f = leeGuardado(col).filter(function (r) { return r.id !== id; }); f.push(Object.assign({id: id}, fila)); escribeGuardado(col, f); cache = {}; dash.todo(); return Promise.resolve(); },
+        delete: function () { escribeGuardado(col, leeGuardado(col).filter(function (r) { return r.id !== id; })); cache = {}; dash.todo(); return Promise.resolve(); }
       };
     }});
     return Promise.resolve(null);
