@@ -268,10 +268,26 @@
     <h3 id="h-episodios" data-i18n="graf.episodios"></h3>
     <div class="p27-tablewrap"><table class="p27-table p27-wide" id="t-episodios" data-draw="graf-episodios" aria-labelledby="h-episodios"></table></div>
   </div>
+  <h2 id="h-cor" data-i18n="cor.titulo"></h2>
+  <p class="p27-note" data-i18n="cor.intro"></p>
+  <div class="p27-warn p27-conclusion"><strong data-i18n="cor.aviso"></strong></div>
+  <div class="p27-seg" id="cor-vista" data-draw="cor-vista" role="group" data-i18n-aria="cor.vista">
+    <button type="button" class="p27-segb" data-vista="mensual" data-i18n="cor.vista.mensual"></button>
+    <button type="button" class="p27-segb" data-vista="anual" data-i18n="cor.vista.anual"></button>
+  </div>
+  <div class="p27-cor-rejilla">
+    <div class="p27-card">
+      <div class="p27-tablewrap"><table class="p27-table p27-cor-tabla" id="t-cor" data-draw="cor-tabla" aria-labelledby="h-cor"></table></div>
+      <ul class="p27-leyenda"><li><i class="p27-cor-muestra" style="--cor:var(--cor-neg)"></i><span data-i18n="cor.leyenda.neg"></span></li><li><i class="p27-cor-muestra" style="--cor:var(--cor-pos)"></i><span data-i18n="cor.leyenda.pos"></span></li></ul>
+      <p class="p27-k" data-draw="cor-nota"></p>
+    </div>
+    <div class="p27-card" id="cor-detalle" data-draw="cor-detalle" aria-live="polite"></div>
+  </div>
   <div class="p27-card">
     <h3 id="h-graf-fuentes" data-i18n="graf.fuentes"></h3>
     <p class="p27-k" data-i18n="graf.calculo"></p>
     <ul class="p27-fuentes" data-draw="graf-fuentes">—</ul>
+    <p class="p27-k" data-draw="cor-fuentes">—</p>
   </div>
 </section>
 

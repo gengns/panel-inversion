@@ -45,9 +45,10 @@ Lo más habitual es tocar solo `data/`:
 - `reparto.json`: las tres plantillas
 - `historico.json`: lo peor, lo típico y lo mejor que ha pasado con cada activo; lo escribe `scripts/historico.mjs`, no lo edites a mano
 - `series.json` y `jst.json`: las series del gráfico de la pestaña «Histórico»; los escribe el mismo script
+- `correlaciones.json`: la tabla de correlaciones, ya calculada; la escribe el mismo script
 - `episodios.json`: las crisis marcadas en ese gráfico, con su mes y su fuente
 
-Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json` e `iconos.json` valen para los dos idiomas.
+Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json`, `correlaciones.json` e `iconos.json` valen para los dos idiomas.
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
 
@@ -137,6 +138,16 @@ La pestaña «Histórico» superpone series desde 1950, en euros y a base 100 al
 - **Metales:** se publican a base 100, no como precios en dólares. Los precios de origen son de terceros: si alguno reclama, se retiran.
 - **Para añadir un país de JST** (Reino Unido `GBR`, Francia `FRA`, Italia `ITA`, Japón `JPN`…): pon su código en `PAISES`, en `scripts/historico.mjs`; añade `pais.GBR` a `i18n/es.json` y `en.json`, y ejecuta el script.
 
+### Las correlaciones
+
+La tabla de la misma pestaña dice qué activos se han movido a la vez y cuáles al revés, de −1 a 1. Solo se guardan los resultados: ninguna serie. Una correlación pasada no garantiza nada y no implica causa.
+
+- **Mes a mes, desde 1991:** los ocho activos con histórico y los tipos (cuánto sube o baja el de la deuda alemana a 5 años). La línea pequeña resume los 5 años anteriores a cada punto.
+- **Por países, año a año, de 1973 a 2020:** bolsa y deuda de JST con los tipos, el oro, los metales y la deuda alemana. La línea resume 15 años, porque 5 serían solo 5 datos. Solo entran años con precios de cierre comprobados (`CIERRES`, en el script): EE. UU. hasta 2015, España desde 1993 y Alemania.
+- Los metales son medias del mes y el resto, datos de fin de mes: su relación con lo demás sale más floja de lo que es (con la bolsa mundial, 0,26 mes a mes y 0,40 por trimestres).
+- La página dice «apenas ha habido relación» por debajo de 0,2, o de un límite mayor si hay pocos datos.
+- Si añades un país de JST, su bolsa no entra en la tabla hasta que compruebes qué años usan cierres y lo apuntes en `CIERRES`.
+
 ### Actualizarlo, una vez al año
 
 No es automático a propósito: un mes más apenas cambia el resultado y conviene revisarlo.
@@ -144,7 +155,7 @@ No es automático a propósito: un mes más apenas cambia el resultado y convien
 1. Relee las condiciones de Kenneth French, del Banco Mundial y de JST (tabla de abajo). Si ya no permiten publicar cálculos, no sigas y quita esos activos de `data/historico.json`.
 2. Ejecuta `node scripts/historico.mjs` (Node 20 o posterior, sin instalar nada). Tarda unos segundos y enseña cada cifra al lado de la publicada. Si una fuente falla o un resultado es imposible, no guarda nada.
 3. Revisa las diferencias: lo peor y lo mejor solo deberían cambiar si el último año fue extremo o la fuente ha corregido datos antiguos.
-4. Ejecuta `node scripts/idiomas.mjs`, mira la página en local y sube `data/historico.json`, `data/series.json` y `data/jst.json`.
+4. Ejecuta `node scripts/idiomas.mjs`, mira la página en local y sube `data/historico.json`, `data/series.json`, `data/jst.json` y `data/correlaciones.json`.
 
 **No subas nunca las series de Kenneth French**, ni al historial: el script las lee en memoria y no las guarda.
 

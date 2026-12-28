@@ -222,6 +222,20 @@
 .p27-sindatos rect{fill:var(--color-fg);opacity:.07}
 .p27-sindatos text{fill:var(--color-fg)}
 .p27-sindatos text,.p27-episodio text{paint-order:stroke;stroke:var(--color-panel);stroke-width:4px;stroke-linejoin:round}
+.p27-cor-rejilla{display:grid;gap:14px;align-items:start}
+.p27-cor-tabla{width:100%;border-collapse:separate;border-spacing:2px}
+.p27-cor-tabla th,.p27-cor-tabla td{border:0;padding:0;font-size:12px}
+.p27-cor-tabla thead th{padding:0 2px 4px;text-align:center;min-width:52px;overflow-wrap:normal;hyphens:none}
+.p27-cor-tabla tbody th{padding-right:8px;vertical-align:middle;min-width:84px;position:sticky;left:0;background:var(--color-panel);z-index:1}
+#dash-root .p27-cor,.p27-cor-muestra{background:color-mix(in srgb,var(--cor) calc(var(--fuerza,75%)*.8),var(--color-panel))}
+#dash-root .p27-cor{font:inherit;width:100%;min-height:36px;padding:4px 2px;border:1px solid var(--color-border-line);border-radius:4px;color:var(--color-fg);cursor:pointer;font-variant-numeric:tabular-nums}
+#dash-root .p27-cor[aria-pressed="true"]{outline:3px solid var(--color-fg);outline-offset:-2px;font-weight:700}
+.p27-cor-muestra{display:inline-block;width:22px;height:14px;border-radius:3px}
+.p27-cor-frase{font-size:1.1em;font-weight:600}
+#cor-detalle p{margin:0}
+#cor-detalle .p27-line{position:relative;min-height:0}
+.p27-cor-linea{fill:none;stroke:var(--color-fg);stroke-width:2}
+@media(min-width:1100px){.p27-cor-rejilla{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 .p27-falta{color:var(--color-bad)}
 #t-episodios tbody th{vertical-align:top}
 .p27-fuentes{margin:0;padding-left:18px;font-size:var(--cds-font-size-caption)}

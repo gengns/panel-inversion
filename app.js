@@ -36,7 +36,7 @@ const pick = (rows, expr) => {
   const col = expr.slice(0, i), val = decodeURIComponent(expr.slice(i + 1));
   return rows.find((r) => String(r[col]) === val) || null;
 };
-const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null};
+const state = {plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -933,7 +933,73 @@ dash.draw('graf-fuentes', (el) => {
   }), conEnlaces(pon('li'), T('graf.fuente.jst', {fecha: F.date(j.fecha)}), [enlaceA(j.url, j.fuente), enlaceA(j.cita_url, j.cita), enlaceA(j.licencia_url, j.licencia)]),
   conEnlaces(pon('li'), T('graf.fuente.episodios') + dash.data('episodios').data.map((e, i) => (i ? '; ' : ' ') + e.nombre + ' ({' + (i + 1) + '})').join('') + '.', dash.data('episodios').data.map((e) => enlaceA(e.url, e.fuente))));
 });
-const GRAF = ['graf-series', 'graf-anos', 'graf-ajustes', 'graf-aviso', 'graf', 'graf-leyenda', 'graf-episodios'];
+// --- Correlaciones: ya vienen calculadas en data/correlaciones.json, sin las series.
+const corInicial = () => ({vista: 'mensual', a: 'tipos', b: 'oro'});
+state.cor = corInicial();
+const corDatos = () => dash.data('correlaciones').data[state.cor.vista];
+const corPar = (a, b) => corDatos().pares.find((p) => (p.a === a && p.b === b) || (p.a === b && p.b === a));
+const corTexto = (que, id) => { const [f, p] = id.split('_'); return p ? T('cor.' + que + '.' + f, {pais: T('pais.' + p)}) : T('cor.' + que + '.' + id); };
+const F2 = (v) => F.d2(v);
+const corFecha = (t) => (t.length > 4 ? mesTxt(mesN(t)) : t);
+// Por debajo de esto no se distingue del azar: con pocos datos hace falta un número mayor.
+const corFlojo = (p) => Math.abs(p.r) < Math.max(0.2, 2 / Math.sqrt(p.n));
+dash.draw('cor-vista', (el) => { el.querySelectorAll('[data-vista]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vista === state.cor.vista ? 'true' : 'false')); });
+dash.draw('cor-nota', (el) => { el.textContent = T('cor.nota.' + state.cor.vista); });
+dash.draw('cor-tabla', (el) => {
+  const ids = corDatos().activos, cab = pon('tr'), thead = pon('thead'), cuerpo = pon('tbody');
+  cab.append(pon('td'), ...ids.slice(0, -1).map((id) => { const th = pon('th', '', corTexto('nom', id)); th.scope = 'col'; return th; })); thead.append(cab);
+  ids.slice(1).forEach((b, i) => {
+    const tr = pon('tr'), th = pon('th', '', corTexto('nom', b)); th.scope = 'row'; tr.append(th);
+    ids.slice(0, -1).forEach((a, j) => {
+      const td = pon('td'); tr.append(td); if (j > i) return;
+      const p = corPar(a, b), bt = pon('button', 'p27-cor', F2(p.r)); bt.type = 'button'; bt.dataset.a = a; bt.dataset.b = b;
+      bt.style.setProperty('--cor', 'var(--cor-' + (p.r < 0 ? 'neg' : 'pos') + ')'); bt.style.setProperty('--fuerza', Math.round(Math.abs(p.r) * 100) + '%');
+      bt.setAttribute('aria-label', T('cor.casilla', {a: corTexto('nom', a), b: corTexto('nom', b), r: F2(p.r)}));
+      bt.setAttribute('aria-pressed', a === state.cor.a && b === state.cor.b ? 'true' : 'false'); td.append(bt);
+    });
+    cuerpo.append(tr);
+  });
+  el.replaceChildren(thead, cuerpo);
+});
+dash.draw('cor-detalle', (el) => {
+  const p = corPar(state.cor.a, state.cor.b), d = corDatos(), mensual = state.cor.vista === 'mensual', n = p.movil.length;
+  const fin = mensual ? mesN(p.movil_hasta) : +p.movil_hasta, pts = p.movil.map((v, i) => ({t: fin - (n - 1 - i) * d.paso, v: v})), fecha = (t) => (mensual ? mesTxt(t) : String(t));
+  const min = d3.least(pts, (q) => q.v), max = d3.greatest(pts, (q) => q.v), ventana = mensual ? d.ventana / 12 : d.ventana;
+  el.replaceChildren(pon('h3', '', T('cor.par', {a: corTexto('nom', p.a), b: corTexto('nom', p.b), r: F2(p.r)})),
+    pon('p', 'p27-cor-frase', corFlojo(p) ? T('cor.frase.nada', {a: corTexto('nom', p.a), b: corTexto('nom', p.b)}) : T('cor.frase.' + (Math.abs(p.r) >= 0.5 ? 'mucho' : 'algo'), {sube: corTexto('sube', p.a), tiende: corTexto('tiende', p.b), va: T(p.r > 0 ? 'cor.subir' : 'cor.bajar')})));
+  if (p.a === 'tipos' && (p.b === 'bonos' || p.b.startsWith('deuda_DEU'))) el.append(pon('p', 'p27-k', T('cor.nota.bono')));
+  if (p.a === 'liquidez' || p.b === 'liquidez') el.append(pon('p', 'p27-k', T('cor.nota.liquidez')));
+  el.append(pon('p', '', T(max.v - min.v < 0.2 ? 'cor.rango.estable' : 'cor.rango', {ventana: ventana, min: F2(min.v), fmin: fecha(min.t), max: F2(max.v), fmax: fecha(max.t)})));
+  const caja = pon('div', 'p27-line'); el.append(caja, pon('p', 'p27-k', T('cor.datos.' + state.cor.vista, {n: p.n, desde: corFecha(p.desde), hasta: corFecha(p.movil_hasta), ventana: ventana})));
+  const w = caja.clientWidth, h = 210, mr = 12, mt = 10, mb = 24, ml = 38; if (!w) return;
+  const x = d3.scaleLinear().domain([pts[0].t, fin]).range([ml, w - mr]), y = d3.scaleLinear().domain([-1, 1]).range([h - mb, mt]);
+  const svg = d3.select(caja).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0).attr('aria-label', T('cor.aria', {a: corTexto('nom', p.a), b: corTexto('nom', p.b), min: F2(min.v), max: F2(max.v)}));
+  [-1, -0.5, 0, 0.5, 1].forEach((t) => {
+    svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', t ? 'var(--cds-chart-grid)' : 'var(--cds-chart-reference)').style('stroke-dasharray', t ? null : '5 4');
+    svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(F.d1(t));
+  });
+  const ano = (t) => (mensual ? t / 12 : t), paso = [2, 5, 10].find((q) => (ano(fin) - ano(pts[0].t)) / q <= w / 60) || 10;
+  d3.range(Math.ceil(ano(pts[0].t) / paso) * paso, ano(fin) + 0.01, paso).forEach((a) => { svg.append('text').attr('class', 'p27-tick').attr('x', x(mensual ? a * 12 : a)).attr('y', h - 6).attr('text-anchor', x(mensual ? a * 12 : a) > w - 26 ? 'end' : 'middle').text(a); });
+  svg.append('path').attr('class', 'p27-cor-linea').attr('d', d3.line().x((q) => x(q.t)).y((q) => y(q.v))(pts));
+  const punto = svg.append('circle').attr('r', 4).style('fill', 'var(--color-fg)').style('display', 'none'), tip = pon('div', 'p27-tip'); tip.hidden = true; caja.append(tip);
+  let k = n - 1;
+  const muestra = (i) => {
+    k = Math.max(0, Math.min(n - 1, i)); const q = pts[k];
+    punto.attr('cx', x(q.t)).attr('cy', y(q.v)).style('display', null);
+    tip.replaceChildren(pon('div', 'p27-tip-h', T('cor.hasta', {ventana: ventana, fecha: fecha(q.t)})), pon('div', '', F2(q.v)));
+    tip.hidden = false; tip.style.left = '0'; const tw = tip.offsetWidth; tip.style.left = Math.max(0, x(q.t) + 12 + tw > w ? x(q.t) - tw - 12 : x(q.t) + 12) + 'px'; tip.style.top = mt + 'px';
+  };
+  const calla = () => { tip.hidden = true; punto.style('display', 'none'); }, mueve = (e) => muestra(d3.leastIndex(pts, (q) => Math.abs(x(q.t) - (e.clientX - svg.node().getBoundingClientRect().left))));
+  svg.on('pointermove', mueve).on('pointerdown', mueve).on('pointerleave', calla).on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => {
+    const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s);
+  });
+});
+dash.draw('cor-fuentes', (el) => {
+  const c = dash.data('correlaciones').data; el.replaceChildren();
+  conEnlaces(el, T('cor.fuentes', {fecha: F.date(c.fecha)}) + c.fuentes.map((f, i) => (i ? ', ' : ' ') + '{' + (i + 1) + '}').join('') + '.', c.fuentes.map((f) => enlaceA(f.url, f.fuente)));
+});
+const COR = ['cor-vista', 'cor-nota', 'cor-tabla', 'cor-detalle'];
+const GRAF = ['graf-series', 'graf-anos', 'graf-ajustes', 'graf-aviso', 'graf', 'graf-leyenda', 'graf-episodios', ...COR];
 
 dash.draw('heat', (body) => {
   const g = dash.data('simulacion');
@@ -1167,7 +1233,7 @@ const CLAVE_SESION = 'panel-inversion:sesion';
 let _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
   let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
@@ -1178,6 +1244,10 @@ function recupera() {
   if (Object.hasOwn(ORDENES, s.orden)) state.orden = s.orden;
   if (GRUPOS.includes(s.filtro)) state.filtro = s.filtro;
   if (ESCS.includes(s.marca)) state.marca = s.marca;
+  if (s.cor && ['mensual', 'anual'].includes(s.cor.vista)) {
+    state.cor.vista = s.cor.vista;
+    const p = corPar(s.cor.a, s.cor.b); if (p) { state.cor.a = p.a; state.cor.b = p.b; }
+  }
   if (s.graf && typeof s.graf === 'object') {
     const g = s.graf, u = anoDe(finGraf());
     if (Array.isArray(g.series)) state.graf.series = dibujables().map((x) => x.id).filter((id) => g.series.includes(id));
@@ -1215,7 +1285,7 @@ document.querySelectorAll('.p27-tab').forEach((b, i, todas) => {
   });
 });
 document.getElementById('restablecer').addEventListener('click', () => {
-  state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); ponImporte(); plantilla('equilibrado'); abre('cartera');
+  state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); ponImporte(); plantilla('equilibrado'); abre('cartera');
 });
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
@@ -1256,6 +1326,19 @@ document.querySelectorAll('.p27-plz-r').forEach((r) => { r.addEventListener('inp
 document.querySelectorAll('.p27-esc').forEach((sel) => { sel.addEventListener('change', () => { state.esc = sel.value; dash.draw('c-bloques'); }); });
 document.querySelectorAll('#sim-importe').forEach((inp) => {
   inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (isFinite(v) && v > 0) { state.importe = v; redibuja(); } });
+});
+const corCambia = () => { COR.forEach((n) => dash.draw(n)); recuerda(); };
+document.getElementById('cor-vista').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-vista]'); if (!b) return;
+  state.cor.vista = b.dataset.vista;
+  if (!corPar(state.cor.a, state.cor.b)) { state.cor.a = 'tipos'; state.cor.b = 'oro'; }
+  corCambia();
+});
+document.getElementById('t-cor').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  state.cor.a = b.dataset.a; state.cor.b = b.dataset.b;
+  document.querySelectorAll('#t-cor [data-a]').forEach((x) => { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); // sin repintar la tabla, para no perder el foco
+  dash.draw('cor-detalle'); recuerda();
 });
 const grafCambia = () => { GRAF.forEach((n) => dash.draw(n)); recuerda(); };
 document.getElementById('graf-series').addEventListener('click', (e) => {

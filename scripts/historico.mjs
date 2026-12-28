@@ -255,9 +255,51 @@ const salidaJst = {
   cambios: 'Rentabilidades anuales encadenadas, convertidas a euros con los cambios de JST, el Bundesbank y el BCE, y a base 100. / Annual returns chained, converted to euros with exchange rates from JST, the Bundesbank and the ECB, and rebased to 100.',
   paises: PAISES.map((iso) => ({pais: iso, bolsa: pais(iso, 'bolsa'), deuda: pais(iso, 'deuda')})),
 };
+// --- Correlaciones entre rentabilidades en euros, sin descontar la inflación. Solo se guardan los resultados: aquí sí entra French.
+// Mensuales desde 1991; anuales para los países de JST, que no tienen otra cosa. De los tipos se usa cuánto suben o bajan, no su nivel.
+const MIN_ANUAL = 15; // con cinco datos anuales la correlación móvil sería puro azar: se usan ventanas de 15 años
+function correlacion(x, y) {
+  const n = x.length, mx = x.reduce((a, b) => a + b, 0) / n, my = y.reduce((a, b) => a + b, 0) / n;
+  let xy = 0, xx = 0, yy = 0;
+  x.forEach((v, i) => { xy += (v - mx) * (y[i] - my); xx += (v - mx) ** 2; yy += (y[i] - my) ** 2; });
+  return xy / Math.sqrt(xx * yy);
+}
+const dos = (v) => { const r = Math.round(v * 100) / 100; if (!(Math.abs(r) <= 1)) throw new Error('correlación imposible: ' + v); return r || 0; };
+// `cambios`: lista de [id, Map periodo → cambio]. Cada par usa solo los periodos seguidos en que hay dato de los dos.
+function pares(cambios, ventana, paso, fecha) {
+  return cambios.flatMap(([b, sb], i) => cambios.slice(0, i).map(([a, sa]) => {
+    const ts = [...sa.keys()].filter((t) => sb.has(t)).sort((x, y) => x - y);
+    if (ts[ts.length - 1] - ts[0] !== ts.length - 1) throw new Error(a + ' y ' + b + ': hay huecos');
+    const r = (l) => dos(correlacion(l.map((t) => sa.get(t)), l.map((t) => sb.get(t)))), movil = [];
+    for (let f = ts.length; f >= ventana; f -= paso) movil.unshift(r(ts.slice(f - ventana, f)));
+    return {a, b, n: ts.length, r: r(ts), desde: fecha(ts[0]), movil_hasta: fecha(ts[ts.length - 1]), movil};
+  }));
+}
+const deMes = (f) => { const s = new Map(); for (let m = mes(DESDE, 1); m <= fin; m++) s.set(m, f(m)); return s; };
+const rendimiento = (s) => (m) => s.get(m) / s.get(m - 1) - 1;
+const mensuales = [['tipos', deMes((m) => bono5.get(m) - bono5.get(m - 1))], ...['liquidez', 'bonos', 'oro', 'plata', 'cobre', 'global', 'europa', 'emergentes'].map((id) => [id, deMes(rendimiento(serieDe(id)))])];
+// Años en que la bolsa de JST lleva precios de cierre comprobados; en los demás usa la media del año o no se sabe, y no se pueden comparar.
+const CIERRES = {USA: [1950, 2015], ESP: [1993, 2020], DEU: [1961, 2020]}, ANUAL_DESDE = 1973;
+const deAno = (f, a0, a1) => { const s = new Map(); for (let a = Math.max(ANUAL_DESDE, a0); a <= a1; a++) s.set(a, f(a)); return s; };
+const finJst = 2020;
+const deDiciembre = (s) => deAno((a) => s.get(mes(a, 12)) / s.get(mes(a - 1, 12)) - 1, 0, finJst);
+const anuales = [
+  ['tipos', deAno((a) => bono5.get(mes(a, 12)) - bono5.get(mes(a - 1, 12)), 0, finJst)],
+  ...['bonos', 'oro', 'cobre'].map((id) => [id, deDiciembre(serieDe(id))]),
+  ...['bolsa', 'deuda'].flatMap((campo) => salidaJst.paises.filter((p) => campo === 'deuda' || CIERRES[p.pais]).map((p) => {
+    const {desde, valores} = p[campo], [a0, a1] = campo === 'bolsa' ? CIERRES[p.pais] : [0, finJst];
+    return [campo + '_' + p.pais, deAno((a) => valores[a - desde] / valores[a - desde - 1] - 1, a0, Math.min(a1, desde + valores.length - 1))];
+  })),
+];
+const correlaciones = {
+  fecha: hoy, fuentes: [FUENTES.bundesbank, FUENTES.bce, FUENTES.mundial, FUENTES.french, {fuente: salidaJst.fuente, url: salidaJst.url}],
+  mensual: {ventana: 60, paso: 3, activos: mensuales.map(([id]) => id), pares: pares(mensuales, 60, 3, texto)},
+  anual: {ventana: MIN_ANUAL, paso: 1, activos: anuales.map(([id]) => id), pares: pares(anuales, MIN_ANUAL, 1, String)},
+};
 const enLineas = (x) => JSON.stringify(x, null, 1).replace(/\[\s*((?:-?[\d.e+-]+|null)(?:,\s*(?:-?[\d.e+-]+|null))*)\s*\]/g, (_, v) => '[' + v.replace(/\s+/g, '') + ']') + '\n';
 // Se guarda todo al final: si algo falla antes, no cambia ningún archivo.
 await writeFile(SALIDA, JSON.stringify(nuevo, null, 1).replace(/\{\s*("anos"[^}]*?)\s*\}/g, (_, x) => '{' + x.replace(/\s*\n\s*/g, ' ') + '}') + '\n');
 await writeFile(ruta('series'), enLineas(series));
 await writeFile(ruta('jst'), enLineas(salidaJst));
+await writeFile(ruta('correlaciones'), enLineas(correlaciones));
 console.log('\nGráfico: ' + series.map((s) => s.id + ' ' + s.desde).join(', ') + '; JST: ' + salidaJst.paises.map((p) => p.pais + ' bolsa ×' + (p.bolsa.valores.at(-1) / 100).toFixed(1) + ', deuda ×' + (p.deuda.valores.at(-1) / 100).toFixed(1)).join('; ') + ' desde ' + GRAFICO_DESDE);

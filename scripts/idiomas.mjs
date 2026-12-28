@@ -82,6 +82,15 @@ const jst = await json('data/jst.json') || {paises: []};
 datado(jst, 'data/jst.json');
 if (!jst.cita || jst.licencia !== 'CC BY-NC-SA 4.0' || !/^https:\/\//.test(jst.licencia_url)) mal('data/jst.json: falta la cita o la licencia CC BY-NC-SA 4.0');
 for (const p of jst.paises) if (!('pais.' + p.pais in es)) mal('data/jst.json: falta el texto pais.' + p.pais);
+// Las correlaciones: entre −1 y 1, todos los pares y cada activo con sus textos.
+const cor = await json('data/correlaciones.json') || {};
+if (!ES_FECHA.test(cor.fecha) || !(cor.fuentes || []).length) mal('data/correlaciones.json: falta la fecha o las fuentes');
+for (const v of ['mensual', 'anual']) {
+  const c = cor[v] || {activos: [], pares: []}, n = c.activos.length;
+  if (!n || c.pares.length !== (n * (n - 1)) / 2) mal('data/correlaciones.json, ' + v + ': faltan pares');
+  for (const p of c.pares) if (![p.r, ...p.movil].every((x) => Number.isFinite(x) && Math.abs(x) <= 1) || !p.movil.length) mal('data/correlaciones.json, ' + p.a + ' y ' + p.b + ': números fuera de −1 a 1');
+  for (const id of c.activos) for (const q of ['nom', 'sube', 'tiende']) if (!('cor.' + q + '.' + id.split('_')[0] in es)) mal('data/correlaciones.json: falta el texto cor.' + q + '.' + id.split('_')[0]);
+}
 for (const e of await json('data/episodios.json') || []) if (!/^\d{4}-\d{2}$/.test(e.mes) || !/^https:\/\//.test(e.url)) mal('data/episodios.json, ' + e.id + ': falta el mes o el enlace https');
 for (const n of lista('DATOS')) {
   const a = await json('data/' + n + '.json');
