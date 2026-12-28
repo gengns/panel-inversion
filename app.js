@@ -356,7 +356,15 @@ dash.calc('indices', {
   },
 });
 
+// El alto de un gráfico: a pantalla completa, el hueco que le deja lo demás; `otros` es lo que ocupa su leyenda si va en la misma caja.
+function altoDe(caja, normal, otros = 0) {
+  const llena = caja.closest('.p27-llena'); caja.style.setProperty('--otros', otros + 'px');
+  return llena ? Math.max(200, caja.clientHeight - otros) : normal;
+}
+const HABIA = (el) => { const a = document.activeElement; return a instanceof SVGElement && el.contains(a); }; // el foco estaba en el dibujo que se va a rehacer
+const _leidos = {}; // el punto que se estaba leyendo en cada gráfico, para no perderlo al redibujar
 function lineas(el, series, o) {
+  const habia = HABIA(el), nombre = el.dataset.draw;
   el.replaceChildren();
   const leg = document.createElement('div'); leg.className = 'p27-leg2';
   series.forEach((s) => {
@@ -368,7 +376,7 @@ function lineas(el, series, o) {
     leg.append(sp);
   });
   el.append(leg);
-  const w = Math.max(240, el.clientWidth || 320), h = 250, mt = 10, mb = 24, mr = 12;
+  const w = Math.max(240, el.clientWidth || 320), h = altoDe(el, 250, leg.offsetHeight + 8), mt = 10, mb = 24, mr = 12;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', o.aria || '');
   const banda = o.banda || [], ys = series.flatMap((s) => s.values.map((v) => v.y)).concat(o.base != null ? [o.base] : [], banda.flatMap((b) => [b.min, b.max]));
   const ext = d3.extent(ys), pad = (ext[1] - ext[0]) * 0.08 || Math.abs(ext[1]) * 0.1 || 1;
@@ -409,9 +417,9 @@ function lineas(el, series, o) {
     const px = e.clientX - svg.node().getBoundingClientRect().left;
     muestra(d3.leastIndex(xs, (v) => Math.abs(x(v) - px)), px);
   };
-  let k = 0;
+  let k = Math.max(0, Math.min(xs.length - 1, _leidos[nombre] || 0));
   const muestra = (nuevo, px) => {
-    k = nuevo;
+    k = _leidos[nombre] = nuevo;
     const r = svg.node().getBoundingClientRect();
     regla.attr('x1', x(xs[k])).attr('x2', x(xs[k])).style('display', null);
     tip.replaceChildren();
@@ -433,6 +441,7 @@ function lineas(el, series, o) {
     const paso = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!paso) return;
     e.preventDefault(); const n = Math.max(0, Math.min(xs.length - 1, k + paso)); muestra(n, x(xs[n]));
   });
+  if (habia) svg.node().focus({preventScroll: true});
 }
 
 
@@ -1050,7 +1059,7 @@ dash.draw('graf', (el) => {
   el.replaceChildren(); _grafVista = null;
   if (!con.length) { el.textContent = T(!series.length ? 'graf.vacio' : series.some((q) => q.ultimo) ? 'graf.ocultas' : 'graf.fuera'); return; }
   el.classList.toggle('p27-cerca', !grafZoom.lleno());
-  const w = el.clientWidth, h = w < 600 ? 360 : 460, mr = 14, mb = 26;
+  const w = el.clientWidth, h = altoDe(el, w < 600 ? 360 : 460), mr = 14, mb = 26;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0)
     .attr('aria-label', T('graf.aria', {moneda: moneda(), desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + F.int(x.ultimo.y)).join('; ')}));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
@@ -1125,6 +1134,7 @@ dash.draw('graf', (el) => {
     tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = svg.node().offsetTop + mt + 'px';
   });
   _grafVista = {svg: svg.node(), cerca: cerca, x: x, w: w, ml: ml, mr: mr, ano: (m) => (m + 1) / 12, anoLeido: () => (k + 1) / 12, lee: (px) => muestra(Math.round(x.invert(px))), calla: calla, ...mk};
+  grafResalta(_resaltada);
   if (foco) { svg.node().focus({preventScroll: true}); muestra(k); }
   svg.on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => {
     const s = {ArrowRight: 12, ArrowLeft: -12}[e.key]; if (!s) return;
@@ -1211,9 +1221,9 @@ dash.draw('abanico', (el) => {
   }));
   if (foco) { const f = lista.querySelector('[data-abanico="' + foco + '"]'); if (f) f.focus({preventScroll: true}); }
   const caja = en('graf'), habia = caja.contains(document.activeElement); caja.replaceChildren(); caja.hidden = !sel; en('pie').hidden = !sel;
-  en('vacio').hidden = !!sel; en('vacio').textContent = T(qs.length ? 'abanico.vacio' : 'abanico.sin_series', {plazo: anosTxt(n)});
+  en('llena').hidden = !sel && !caja.closest('.p27-llena'); en('vacio').hidden = !!sel; en('vacio').textContent = T(qs.length ? 'abanico.vacio' : 'abanico.sin_series', {plazo: anosTxt(n)});
   en('frase').textContent = sel ? nomSerie(sel.s) + '. ' + abanicoFrase(sel, n) : ''; if (!sel || !caja.clientWidth) return;
-  const w = caja.clientWidth, h = w < 600 ? 320 : 380, mt = 26, mb = 26, atras = Math.max(3, n), fin = sel.anos[n];
+  const w = caja.clientWidth, h = altoDe(caja, w < 600 ? 320 : 380), mt = 26, mb = 26, atras = Math.max(3, n), fin = sel.anos[n];
   const svg = d3.select(caja).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0).attr('aria-label', T('abanico.aria', {serie: nomSerie(sel.s), moneda: moneda()}) + ' ' + abanicoFrase(sel, n));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
   const ys = con.flatMap((q) => q.previo.map((p) => p.y).concat(q.anos.map((p) => p.p50))).concat(sel.anos.flatMap((p) => [p.p10, p.p90])), [y0, y1] = d3.extent(ys), aire = (y1 - y0) * 0.05;
@@ -1306,8 +1316,8 @@ dash.draw('cor-detalle', (el) => {
   if (p.a === 'tipos' && (p.b === 'bonos' || p.b.startsWith('deuda_DEU'))) el.append(pon('p', 'p27-k', T('cor.nota.bono')));
   if (p.a === 'liquidez' || p.b === 'liquidez') el.append(pon('p', 'p27-k', T('cor.nota.liquidez')));
   el.append(pon('p', '', T(max.v - min.v < 0.2 ? 'cor.rango.estable' : 'cor.rango', {ventana: ventana, min: F2(min.v), fmin: fecha(min.t), max: F2(max.v), fmax: fecha(max.t)})));
-  const botones = pon('div', 'p27-seg'), caja = pon('div', 'p27-line p27-zoom'); caja.setAttribute('aria-live', 'off');
-  el.append(botones, caja, pon('p', 'p27-k', T('zoom.ayuda.cor')), pon('p', 'p27-k', T('cor.datos.' + state.cor.vista, {n: p.n, desde: corFecha(p.desde), hasta: corFecha(p.movil_hasta), ventana: ventana})));
+  const botones = pon('div', 'p27-seg'), caja = pon('div', 'p27-line p27-zoom p27-lienzo'); caja.setAttribute('aria-live', 'off');
+  el.append(botones, caja, pon('p', 'p27-k p27-no-llena', T('zoom.ayuda.cor')), pon('p', 'p27-k', T('cor.datos.' + state.cor.vista, {n: p.n, desde: corFecha(p.desde), hasta: corFecha(p.movil_hasta), ventana: ventana})));
   // El tramo de esta línea, en años. Sin elegir ninguno se ve entera; si el elegido no cabe en este par, también.
   const ano = (t) => (mensual ? (t + 1) / 12 : t), lim = mensual ? [anoDe(pts[0].t), anoDe(fin)] : [pts[0].t, fin];
   const tramo = () => { const c = state.cor, a = Math.max(lim[0], c.desde || lim[0]), b = Math.min(lim[1], c.hasta || lim[1]); return b > a ? [a, b] : lim; };
@@ -1319,7 +1329,7 @@ dash.draw('cor-detalle', (el) => {
   const pinta = () => {
     const foco = !!vista && document.activeElement === vista.svg; vista = null; caja.replaceChildren(); botonesTramo(botones, z); caja.classList.toggle('p27-cerca', !z.lleno());
     const [ta, tb] = tramo(), t0 = Math.max(pts[0].t, mensual ? ta * 12 - 1 : ta), t1 = Math.min(fin, mensual ? tb * 12 + 11 : tb), vis = pts.filter((q) => q.t >= t0 && q.t <= t1);
-    const w = caja.clientWidth, h = 210, mr = 12, mt = 10, mb = 24, ml = 38; if (!w) return;
+    const w = caja.clientWidth, h = altoDe(caja, 210), mr = 12, mt = 10, mb = 24, ml = 38; if (!w) return;
     const x = d3.scaleLinear().domain([t0, t1]).range([ml, w - mr]), y = d3.scaleLinear().domain([-1, 1]).range([h - mb, mt]);
     const svg = d3.select(caja).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0).attr('aria-label', T('cor.aria', {a: corTexto('nom', p.a), b: corTexto('nom', p.b), min: F2(min.v), max: F2(max.v)}));
     [-1, -0.5, 0, 0.5, 1].forEach((t) => {
@@ -1350,7 +1360,7 @@ dash.draw('cor-detalle', (el) => {
       const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s);
     });
   };
-  pinta(); conZoom(caja, z); botones.addEventListener('click', pulsaTramo(z));
+  pinta(); conZoom(caja, z); botones.addEventListener('click', pulsaTramo(z)); REPINTA.set(caja, pinta); miraLienzos();
 });
 dash.draw('cor-fuentes', (el) => {
   const c = dash.data('correlaciones').data; el.replaceChildren();
@@ -1948,7 +1958,7 @@ function sincroniza() {
   document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'res-linea', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2176,6 +2186,51 @@ document.querySelectorAll('#al-add').forEach((btn) => {
     guarda('alarmas', 'a' + Date.now(), {indicador: ind, condicion: cond === 'baja' ? 'baja' : 'sube', nivel: nivel, creado: new Date().toISOString()});
   });
 });
+// --- Pantalla completa. La caja `.p27-pantalla` del gráfico (con su leyenda, sus controles y sus avisos) ocupa la ventana y, si el navegador deja, toda la pantalla.
+// Es la misma caja, no una copia: el tramo, la lectura y lo elegido no cambian. Dentro, `.p27-no-llena` se quita y `.p27-solo-llena` y `.p27-llena-t` aparecen;
+// `.p27-lienzo` es el hueco del dibujo, y las cajas que hay entre los dos llevan `.p27-via`.
+let _llena = null; // {caja, boton, y, inertes, real}
+let _sitio = null; // {y, boton}: dónde estaba la página, para dejarla igual al salir
+const devuelve = () => { if (_llena || !_sitio) return; if (document.activeElement === document.body) _sitio.boton.focus({preventScroll: true}); window.scrollTo(0, _sitio.y); };
+let _atras = false; // se ha pedido volver atrás en el historial y aún no ha ocurrido
+const REPINTA = new WeakMap(); // los gráficos que no se rehacen con dash.draw
+const repintaLienzo = (x) => { const f = REPINTA.get(x); if (f) f(); else dash.draw(x.dataset.lienzo || x.dataset.draw); };
+// El hueco cambia al girar el teléfono, al salir un aviso o al crecer la leyenda: se dibuja otra vez con su medida.
+const _mide = new ResizeObserver((es) => {
+  const cambian = es.map((e) => e.target).filter((x) => { const m = x.clientWidth + 'x' + x.clientHeight, otra = x.dataset.medida !== m; x.dataset.medida = m; return otra && x.isConnected; });
+  if (cambian.length) requestAnimationFrame(() => { if (_llena) cambian.forEach(repintaLienzo); });
+});
+function miraLienzos() { _mide.disconnect(); if (_llena) _llena.caja.querySelectorAll('.p27-lienzo').forEach((x) => _mide.observe(x)); }
+const TRAZO_LLENA = ['M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'];
+dash.draw('pantalla', (el) => {
+  const si = !!_llena && _llena.boton === el, texto = T(si ? 'pantalla.sale' : 'pantalla.entra'), s = d3.create('svg').attr('viewBox', '0 0 24 24').attr('aria-hidden', 'true'); s.append('path').attr('d', TRAZO_LLENA[si ? 1 : 0]);
+  el.setAttribute('aria-label', texto); el.title = texto; el.replaceChildren(s.node(), pon('span', '', texto));
+});
+function pantallaEntra(boton) {
+  if (_atras) return;
+  _sitio = {y: window.scrollY, boton: boton};
+  const caja = boton.closest('.p27-pantalla'), inertes = [], gira = pon('p', 'p27-k p27-gira', T('pantalla.gira'));
+  for (let x = caja; x !== document.body; x = x.parentElement) { x.parentElement.querySelectorAll(':scope > *').forEach((y) => { if (y !== x && !y.inert) { y.inert = true; inertes.push(y); } }); if (x !== caja) x.classList.add('p27-sube'); }
+  _llena = {caja: caja, boton: boton, inertes: inertes, gira: gira, real: false};
+  document.documentElement.classList.add('p27-hay-llena'); caja.classList.add('p27-llena'); caja.prepend(gira); caja.scrollTop = 0;
+  history.scrollRestoration = 'manual'; history.pushState({llena: true}, ''); // para que el gesto de atrás salga de aquí y no de la página
+  dash.draw('pantalla'); miraLienzos();
+  if (caja.requestFullscreen) caja.requestFullscreen({navigationUI: 'hide'}).then(() => { if (_llena && _llena.caja === caja) _llena.real = true; else if (document.fullscreenElement) document.exitFullscreen(); }, () => { /* se queda ocupando la ventana */ });
+}
+function pantallaSale(vuelto) {
+  if (!_llena) return;
+  const {caja, boton, inertes, gira} = _llena; _llena = null; _mide.disconnect();
+  inertes.forEach((x) => { x.inert = false; }); gira.remove(); caja.classList.remove('p27-llena'); document.documentElement.classList.remove('p27-hay-llena');
+  document.querySelectorAll('.p27-sube').forEach((x) => x.classList.remove('p27-sube'));
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => { /* ya había salido */ });
+  if (!vuelto && history.state && history.state.llena) { _atras = true; history.back(); }
+  caja.querySelectorAll('.p27-lienzo').forEach((x) => { delete x.dataset.medida; repintaLienzo(x); });
+  dash.draw('pantalla'); boton.focus({preventScroll: true}); devuelve();
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.p27-llena-b'); if (!b) return; if (_llena) pantallaSale(); else pantallaEntra(b); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && _llena) { e.preventDefault(); pantallaSale(); } });
+document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) return; if (_llena && _llena.real) pantallaSale(); else devuelve(); });
+window.addEventListener('popstate', () => { if (_atras) _atras = false; else pantallaSale(true); if (!_llena) { history.scrollRestoration = 'auto'; requestAnimationFrame(devuelve); } }); // al volver atrás, el navegador puede saltar a la pestaña del enlace
 // Modo partida.
 const enJuego = (id) => document.getElementById('juego-' + id);
 function juegoRellena() { // al elegir una cartera guardada se proponen su importe y su plazo

@@ -159,14 +159,16 @@
         </div>
       </div>
       <div class="p27-juego-col">
-        <div class="p27-card">
-          <h3 id="h-juego-graf"><span data-i18n="juego.graf"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
-          <div class="p27-line" data-draw="juego-linea"></div>
+        <div class="p27-card p27-pantalla">
+          <div class="p27-graf-cab"><h3 id="h-juego-graf"><span data-i18n="juego.graf"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+          <p class="p27-k p27-solo-llena"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <b data-i18n="juego.aviso.titulo"></b></p>
+          <div class="p27-line p27-lienzo" data-draw="juego-linea"></div>
           <ul class="p27-leyenda" data-i18n-aria="leyenda.aria">
             <li><i class="p27-l-base"></i><span data-i18n="juego.graf.base"></span></li>
             <li data-draw="juego-l-cambio" hidden><b class="p27-l-hito" aria-hidden="true">◆</b><span data-i18n="juego.cambio"></span></li>
             <li data-draw="juego-l-rango" hidden><i class="p27-l-banda"></i><span data-i18n="juego.graf.rango"></span></li>
           </ul>
+          <p class="p27-k p27-solo-llena" data-i18n="juego.aviso"><strong data-i18n="juego.aviso.titulo"></strong></p>
         </div>
         <div class="p27-card">
           <h3 id="h-juego-activos"><span data-i18n="juego.activos"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
@@ -219,8 +221,12 @@
       <div class="p27-chart" data-draw="res-barras" data-source="supuestos"></div>
       <details class="p27-more" id="camino" open>
         <summary data-i18n="resultado.camino"></summary>
-        <div class="p27-line" data-draw="res-linea" data-source="supuestos">—</div>
-        <p class="p27-k"><span class="p27-chip p27-moneda" data-draw="moneda"></span> <span data-i18n="resultado.resalta"></span></p>
+        <div class="p27-pantalla">
+          <p class="p27-llena-t"><strong data-i18n="resultado.titulo"></strong> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></p>
+          <div class="p27-graf-cab"><p class="p27-k"><span class="p27-chip p27-moneda" data-draw="moneda"></span> <span class="p27-no-llena" data-i18n="resultado.resalta"></span></p><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+          <div class="p27-line p27-lienzo" data-draw="res-linea" data-source="supuestos">—</div>
+          <ul class="p27-leyenda p27-solo-llena" data-i18n-aria="leyenda.aria"><li><i class="p27-l-base"></i><span data-i18n="juego.graf.base"></span></li></ul>
+        </div>
       </details>
       <p class="p27-k" data-draw="res-peor" data-source="supuestos">—</p>
       <ul class="p27-leyenda" id="leyenda-cartera" data-i18n-aria="leyenda.aria">
@@ -240,19 +246,19 @@
       </details>
     </div>
   </div>
-  <div class="p27-card" id="comparar">
+  <div class="p27-card p27-pantalla" id="comparar">
     <h3 id="h-comparar" tabindex="-1"><span data-i18n="comp.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
-    <p class="p27-note" data-i18n="comp.nota"></p>
+    <p class="p27-note p27-no-llena" data-i18n="comp.nota"></p>
     <div class="p27-seg" id="comp-lista" role="group" aria-labelledby="h-comparar" data-draw="comp-lista" data-source="carteras"></div>
     <p class="p27-k" data-draw="comp-estado" role="status"></p>
-    <div id="comp-res" data-draw="comp-res" hidden>
+    <div class="p27-via" id="comp-res" data-draw="comp-res" hidden>
       <label class="p27-ctl"><span class="p27-k" data-i18n="bloques.escenario"></span><select class="dash-select" id="comp-esc" data-draw="comp-esc"><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
-      <div class="p27-comp-rejilla">
-        <div>
-          <p class="p27-k" data-draw="comp-mismo"></p>
-          <div class="p27-line" id="comp-linea" data-draw="comp-linea"></div>
+      <div class="p27-comp-rejilla p27-via">
+        <div class="p27-via">
+          <div class="p27-graf-cab"><p class="p27-k" data-draw="comp-mismo"></p><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+          <div class="p27-line p27-lienzo" id="comp-linea" data-draw="comp-linea"></div>
         </div>
-        <div>
+        <div class="p27-no-llena">
           <div class="p27-tablewrap"><table class="p27-table p27-heat p27-comp-tabla" id="t-comp" aria-labelledby="h-comparar">
             <thead><tr><th data-i18n="comp.cartera"></th><th class="p27-r" data-i18n="comp.peor"></th><th class="p27-r" data-i18n="comp.tipico"></th><th class="p27-r" data-i18n="comp.mejor"></th></tr></thead>
             <tbody data-draw="comp-tabla"></tbody>
@@ -270,18 +276,19 @@
     <ul class="p27-partidas" id="part-lista" aria-labelledby="h-partidas" data-draw="part-lista"></ul>
     <p class="p27-k" data-draw="part-estado" role="status"></p>
     <p class="p27-note" data-draw="part-antes" hidden data-i18n="part.antes.nota"><span class="p27-chip p27-antiguo" data-i18n="part.antes"></span></p>
-    <div id="part-res" data-draw="part-res" hidden>
-      <p class="p27-note" data-draw="part-base"></p>
-      <div class="p27-line" id="part-linea" data-draw="part-linea"></div>
+    <div class="p27-pantalla" id="part-res" data-draw="part-res" hidden>
+      <p class="p27-llena-t"><strong data-i18n="part.titulo"></strong> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></p>
+      <div class="p27-graf-cab"><p class="p27-note" data-draw="part-base"></p><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+      <div class="p27-line p27-lienzo" id="part-linea" data-draw="part-linea"></div>
       <ul class="p27-leyenda" data-i18n-aria="leyenda.aria">
         <li><i class="p27-l-base"></i><span data-i18n="juego.graf.base"></span></li>
         <li><b class="p27-l-hito" aria-hidden="true">◆</b><span data-i18n="juego.cambio"></span></li>
       </ul>
-      <div class="p27-tablewrap"><table class="p27-table p27-heat p27-comp-tabla p27-part-tabla" id="t-part" aria-labelledby="h-partidas">
+      <div class="p27-tablewrap p27-no-llena"><table class="p27-table p27-heat p27-comp-tabla p27-part-tabla" id="t-part" aria-labelledby="h-partidas">
         <thead><tr><th data-i18n="part.col.partida"></th><th data-i18n="bloques.escenario"></th><th class="p27-r" data-i18n="part.col.plazo"></th><th class="p27-r" data-i18n="part.col.importe"></th><th class="p27-r" data-i18n="part.col.resultado"></th><th class="p27-r" data-i18n="juego.graf.sin"></th></tr></thead>
         <tbody data-draw="part-tabla"></tbody>
       </table></div>
-      <p class="p27-k" data-i18n="part.tabla.nota"></p>
+      <p class="p27-k p27-no-llena" data-i18n="part.tabla.nota"></p>
     </div>
   </div>
   <div class="p27-card" id="alarmas-card">
@@ -419,9 +426,12 @@
   </div>
   <details class="p27-more p27-card p27-abre" id="bloques-det">
     <summary data-i18n="bloques.ver"></summary>
+    <div class="p27-pantalla">
+    <p class="p27-llena-t"><strong data-i18n="bloques.ver"></strong> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></p>
     <label class="p27-ctl"><span class="p27-k" data-i18n="bloques.escenario"></span><select class="dash-select p27-esc" id="sim-esc" data-i18n-aria="bloques.escenario"><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
-    <p class="p27-k"><span class="p27-chip p27-moneda" data-draw="moneda"></span> <span data-draw="nota" data-nota="bloques.nota"></span></p>
-    <div class="p27-line" data-draw="c-bloques">—</div>
+    <div class="p27-graf-cab"><p class="p27-k"><span class="p27-chip p27-moneda" data-draw="moneda"></span> <span data-draw="nota" data-nota="bloques.nota"></span></p><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+    <div class="p27-line p27-lienzo" data-draw="c-bloques">—</div>
+    </div>
   </details>
   </div>
 </section>
@@ -429,6 +439,7 @@
 <section class="p27-sec p27-panel" id="historico" data-panel="historico" role="tabpanel" aria-labelledby="tab-historico" hidden>
   <h2 id="h-historico" data-i18n="graf.titulo"></h2>
   <p class="p27-note"><span data-draw="nota" data-nota="graf.nota"></span> <b data-i18n="hist.no_predice"></b></p>
+  <div class="p27-pantalla" id="graf-pantalla">
   <div class="p27-controls p27-familias" id="graf-series" data-draw="graf-series"></div>
   <p class="p27-k" data-draw="graf-lleno" role="status"></p>
   <div class="p27-controls" id="graf-ajustes" data-draw="graf-ajustes">
@@ -440,33 +451,40 @@
   </div>
   <div class="p27-warn p27-conclusion" data-draw="graf-aviso" hidden><strong data-i18n="graf.aviso.titulo"></strong><span data-i18n="graf.aviso"></span></div>
   <div class="p27-card">
-    <div class="p27-graf-cab"><span class="p27-chip p27-moneda" data-draw="moneda"></span><div class="p27-seg" id="graf-tramo" data-draw="graf-tramo"></div></div>
-    <p class="p27-k" data-draw="graf-ayuda"></p>
+    <div class="p27-graf-principal p27-via">
+    <p class="p27-llena-t"><strong data-i18n="graf.titulo"></strong> <span data-i18n="hist.no_predice"></span></p>
+    <div class="p27-graf-cab"><span class="p27-chip p27-moneda" data-draw="moneda"></span><div class="p27-seg" id="graf-tramo" data-draw="graf-tramo"></div><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+    <p class="p27-k p27-no-llena" data-draw="graf-ayuda"></p>
     <div class="p27-warn p27-graf-aviso" id="graf-comun" data-draw="graf-comun" hidden><span role="status"></span><button type="button" class="p27-segb"></button></div>
     <p class="p27-eje" data-draw="graf-eje"></p>
-    <div class="p27-line p27-zoom" id="graf" data-draw="graf">—</div>
+    <div class="p27-line p27-zoom p27-lienzo" id="graf" data-draw="graf">—</div>
+    </div>
+    <div class="p27-graf-resto">
     <ul class="p27-leyenda p27-graf-leyenda" id="graf-leyenda" data-draw="graf-leyenda" data-i18n-aria="leyenda.aria"></ul>
     <div class="p27-graf-cab"><p class="p27-k" data-i18n="graf.leyenda.ayuda"></p><button type="button" class="p27-segb" id="graf-todas" data-draw="graf-todas" hidden data-i18n="graf.todas"></button></div>
     <div class="p27-warn p27-graf-aviso" id="graf-sugiere" data-draw="graf-sugiere" hidden><span role="status" data-i18n="graf.sugiere"></span><button type="button" class="p27-segb" data-i18n="graf.sugiere.log"></button></div>
     <p class="p27-k" data-draw="graf-log-que" hidden data-i18n="graf.log.que"></p>
     <p class="p27-k" data-draw="graf-lee-que"></p>
     <p class="p27-note p27-graf-nota" data-draw="graf-depende"></p>
-    <p class="p27-k" data-i18n="graf.lectura"></p>
+    <p class="p27-k p27-no-llena" data-i18n="graf.lectura"></p>
+    </div>
   </div>
-  <div class="p27-card" id="abanico" data-draw="abanico">
-    <div class="p27-graf-cab"><h3 id="h-abanico"><span data-i18n="abanico.titulo"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3><label class="p27-casilla"><input type="checkbox" id="abanico-ver"><span data-i18n="abanico.ver"></span></label></div>
-    <p class="p27-note" data-i18n="abanico.que_es"></p>
-    <div class="p27-abanico-c" id="abanico-cuerpo" hidden>
+  </div>
+  <div class="p27-card p27-pantalla" id="abanico" data-draw="abanico">
+    <div class="p27-graf-cab"><h3 id="h-abanico"><span data-i18n="abanico.titulo"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3><label class="p27-casilla p27-no-llena"><input type="checkbox" id="abanico-ver"><span data-i18n="abanico.ver"></span></label></div>
+    <p class="p27-note p27-no-llena" data-i18n="abanico.que_es"></p>
+    <div class="p27-abanico-c p27-via" id="abanico-cuerpo" hidden>
       <div class="p27-warn p27-conclusion"><strong data-i18n="abanico.aviso"></strong><span data-i18n="abanico.cambia"></span></div>
       <p class="p27-k" id="abanico-tramo"></p>
       <ul class="p27-abanico-series" id="abanico-series" data-i18n-aria="abanico.elige"></ul>
       <p class="p27-note" id="abanico-vacio" role="status" hidden></p>
-      <div class="p27-line" id="abanico-graf"></div>
+      <div class="p27-llena-fila" id="abanico-llena"><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+      <div class="p27-line p27-lienzo" id="abanico-graf" data-lienzo="abanico"></div>
       <p class="p27-note" id="abanico-frase"></p>
       <p class="p27-k" id="abanico-pie" data-i18n="abanico.lectura"></p>
       <div class="p27-warn p27-conclusion" id="abanico-anuales" hidden><strong data-i18n="abanico.anuales.titulo"></strong><span id="abanico-anuales-txt"></span></div>
       <p class="p27-k" id="abanico-precios" hidden data-i18n="abanico.precios"></p>
-      <p class="p27-k" data-i18n="abanico.calculo"></p>
+      <p class="p27-k p27-no-llena" data-i18n="abanico.calculo"></p>
     </div>
   </div>
   <div class="p27-card">
@@ -490,7 +508,11 @@
         <ul><li data-i18n="cor.desde.comun"></li><li data-i18n="cor.desde.deuda_esp"></li><li data-i18n="cor.desde.bolsa_esp"></li><li data-i18n="cor.desde.bolsa_usa"></li><li data-i18n="cor.desde.euro"></li><li data-i18n="cor.desde.pocos"></li></ul>
       </div>
     </div>
-    <div class="p27-card" id="cor-detalle" data-draw="cor-detalle" aria-live="polite"></div>
+    <div class="p27-card p27-pantalla" id="cor-pantalla">
+      <button type="button" class="p27-llena-b" data-draw="pantalla"></button>
+      <p class="p27-llena-t"><strong data-i18n="cor.aviso"></strong></p>
+      <div class="p27-via" id="cor-detalle" data-draw="cor-detalle" aria-live="polite"></div>
+    </div>
   </div>
   <div class="p27-card">
     <h3 id="h-graf-fuentes" data-i18n="graf.fuentes"></h3>

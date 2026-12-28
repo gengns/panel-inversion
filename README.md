@@ -213,6 +213,10 @@ No es automático a propósito: un mes más apenas cambia el resultado y convien
 | BCE | [Aviso legal](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): libre; si se hacen cálculos, hay que decirlo | leído el 28 dic 2026 |
 | Eurostat | [Copyright](https://ec.europa.eu/eurostat/help/copyright-notice): libre, también con fines comerciales, citando la fuente | leído el 28 dic 2026 |
 
+## Gráficos a pantalla completa
+
+Cada gráfico de líneas tiene en la esquina un botón «Pantalla completa». El gráfico ocupa toda la pantalla con su leyenda, sus controles y sus avisos, y conserva el tramo y lo elegido. Se sale con el mismo botón, con Escape o con el gesto de atrás del móvil. Si el navegador no permite la pantalla completa real (por ejemplo, Safari en el iPhone), ocupa toda la ventana.
+
 ## Noticias automáticas
 
 `node scripts/noticias.mjs` (Node 20 o posterior, sin instalar nada) lee los canales de cada idioma (`data/fuentes.json` y `data/en/fuentes.json`) y reescribe `data/noticias.json` y `data/en/noticias.json` con los titulares de los últimos 7 días que encajan en algún bloque de la cartera, 10 por medio como máximo. Si un canal falla, sigue con los demás y conserva lo que ya había.
