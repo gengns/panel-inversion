@@ -899,10 +899,12 @@ const LECTURAS = ['valor', 'veces', 'anual'];
 state.graf = grafInicial();
 // --- Acercar y alejar un gráfico de líneas. El tramo son siempre años enteros: así las series mensuales y las anuales parten del mismo diciembre.
 // `z` dice cómo leer y cambiar el tramo: limites() → [primero, último], tramo() → [a, b], pon(a, b), lleno() (se ve todo o la vista inicial) y vista(), lo que dejó el último dibujo.
+// `min`, si está, es el tramo más corto en años (si no, dos), y tope() se llama al querer acercar más.
 // Si están, empieza() y acaba() avisan de un movimiento continuo: arrastrar, pellizcar o girar la rueda.
 const TRAMOS = [5, 10, 20];
+const minimo = (z) => z.min || 2, enTope = (z) => { if (z.tope) z.tope(); };
 function ponTramo(z, a, b) {
-  const [l0, l1] = z.limites(), n = Math.min(l1 - l0, Math.max(1, b - a)), a1 = Math.max(l0, Math.min(l1 - n, a)), [a0, b0] = z.tramo();
+  const [l0, l1] = z.limites(), n = Math.min(l1 - l0, Math.max(minimo(z) - 1, b - a)), a1 = Math.max(l0, Math.min(l1 - n, a)), [a0, b0] = z.tramo();
   if (a1 === a0 && a1 + n === b0) return false;
   z.pon(a1, a1 + n); return true;
 }
@@ -911,7 +913,7 @@ const tramoUltimos = (z, n) => { const u = z.limites()[1]; return ponTramo(z, u 
 // Acerca (f < 1) o aleja (f > 1) sin mover el año `eje`.
 function tramoEscala(z, f, eje) {
   const [a, b] = z.tramo(), n = b - a + 1, m = f < 1 ? Math.min(n - 1, Math.round(n * f)) : Math.max(n + 1, Math.round(n * f));
-  if (m < 2) return false;
+  if (m < minimo(z)) { enTope(z); return false; }
   const a1 = Math.round(eje - ((eje - a) / n) * m);
   return ponTramo(z, a1, a1 + m - 1);
 }
@@ -939,7 +941,7 @@ function conZoom(el, z) {
   const marcado = (p0, p1) => {
     const v = z.vista(), [a, b] = z.tramo(), [i, f] = p0 < p1 ? [p0, p1] : [p1, p0];
     let a1 = Math.max(a, Math.round(eje(i))), b1 = f >= v.w - v.mr - 1 ? b : Math.min(b, Math.round(eje(f)) - z.cierra);
-    if (b1 <= a1) { b1 = Math.min(b, a1 + 1); a1 = b1 - 1; }
+    const n = minimo(z) - 1; if (b1 < a1 + n) { b1 = Math.min(b, a1 + n); a1 = b1 - n; }
     return [a1, b1];
   };
   const lee = (e) => { const v = z.vista(); if (v) v.lee(lugar(e)); };
@@ -961,7 +963,8 @@ function conZoom(el, z) {
     if (dedos.has(e.pointerId)) dedos.set(e.pointerId, e.clientX);
     if (gesto && gesto.tipo === 'pellizco') {
       if (dedos.size < 2) return;
-      const [p, q] = [...dedos.values()], n = Math.max(2, Math.round((gesto.n * gesto.d) / Math.max(20, Math.abs(p - q)))), [a, b] = z.tramo();
+      const [p, q] = [...dedos.values()], pide = (gesto.n * gesto.d) / Math.max(20, Math.abs(p - q)), n = Math.max(minimo(z), Math.round(pide)), [a, b] = z.tramo();
+      if (pide < minimo(z) * 0.75) enTope(z);
       const a1 = Math.round(gesto.eje - ((gesto.eje - a) / (b - a + 1)) * n); if (n !== b - a + 1) ponTramo(z, a1, a1 + n - 1);
       z.vista().calla(); return;
     }
@@ -978,7 +981,7 @@ function conZoom(el, z) {
     if (gesto.id !== e.pointerId) return;
     const g = gesto; suelta();
     if (g.va && g.tipo === 'mueve') acabado();
-    if (g.va && g.tipo === 'marca') { if (e.type === 'pointerup') { const [a, b] = marcado(g.x, lugar(e)); ponTramo(z, a, b); } const v = z.vista(); if (v) v.calla(); }
+    if (g.va && g.tipo === 'marca') { if (e.type === 'pointerup') { const [a, b] = marcado(g.x, lugar(e)); if (!ponTramo(z, a, b) && b - a + 1 === minimo(z)) enTope(z); } const v = z.vista(); if (v) v.calla(); }
   };
   el.addEventListener('pointerup', acaba); el.addEventListener('pointercancel', acaba);
   el.addEventListener('pointerleave', () => { const v = z.vista(); if (v && !gesto) v.calla(); });
@@ -1096,7 +1099,7 @@ dash.draw('graf-series', (el) => {
 dash.draw('graf-lleno', (el) => { el.textContent = state.graf.series.length >= MAX_GRAF ? T('graf.lleno', {n: MAX_GRAF}) : ''; });
 dash.draw('graf-anos', (el) => {
   const ultimo = anoDe(finGraf()), g = state.graf, desde = el.dataset.que === 'desde';
-  const de = desde ? GRAF_DESDE : g.desde + 1, a = desde ? Math.min(ultimo, (g.hasta || ultimo)) - 1 : ultimo;
+  const de = desde ? GRAF_DESDE : g.desde, a = desde ? Math.min(ultimo, g.hasta || ultimo) : ultimo;
   el.replaceChildren(...d3.range(de, a + 1).map((x) => { const o = pon('option', '', x); o.value = x; return o; }));
   el.value = desde ? g.desde : g.hasta || ultimo;
 });
@@ -1127,8 +1130,15 @@ dash.draw('graf-depende', (el) => {
 });
 const TRAMO = ['graf-anos', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf', 'graf-sugiere', 'graf-log-que', 'graf-leyenda', 'graf-episodios']; // lo que cambia al mover el tramo
 let _grafVista = null, _grafMes = null; // el último dibujo y el mes que se estaba leyendo
+// Los datos no dan para acercar más de un año: la nota de debajo del gráfico lo dice durante unos segundos.
+let _tope = 0;
+function grafTope() {
+  clearTimeout(_tope); _tope = setTimeout(() => { _tope = 0; dash.draw('graf-detalle'); }, 5000);
+  dash.draw('graf-detalle');
+}
+dash.draw('graf-detalle', (el) => { const t = T(_tope ? 'graf.tope' : 'graf.detalle'); el.classList.toggle('p27-detalle-fin', !!_tope); if (el.textContent !== t) el.textContent = t; });
 const grafZoom = {
-  cierra: 1, limites: () => [GRAF_DESDE, anoDe(finGraf())], tramo: () => [state.graf.desde, state.graf.hasta || anoDe(finGraf())],
+  min: 1, tope: grafTope, cierra: 1, limites: () => [GRAF_DESDE, anoDe(finGraf())], tramo: () => [state.graf.desde, state.graf.hasta || anoDe(finGraf())],
   pon: (a, b) => { state.graf.desde = a; state.graf.hasta = b === anoDe(finGraf()) ? null : b; TRAMO.forEach((n) => dash.draw(n)); if (_grafBase == null) dash.draw('abanico'); recuerda(); },
   lleno: () => state.graf.desde <= grafInicial().desde && !state.graf.hasta, vista: () => _grafVista,
   empieza: () => { if (_grafBase == null) { const t = trazadas(); _grafBase = t.comun ?? t.ini; } },
@@ -1136,13 +1146,31 @@ const grafZoom = {
 };
 dash.draw('graf-tramo', (el) => botonesTramo(el, grafZoom));
 dash.draw('graf-ayuda', (el) => { el.textContent = T(grafZoom.lleno() ? 'zoom.ayuda.todo' : 'zoom.ayuda.cerca'); });
+// Las marcas del eje de fechas según lo que se ve: años o décadas; con menos de 8 años, también trimestres; con menos de 3, meses.
+// Devuelve rótulos {x, t, fila, ancla} y rayas {x, larga}; los que no caben se saltan. Cada año empieza en el diciembre anterior, donde parten todas las series.
+function ejeFechas(ini, fin, x, ancho, w) {
+  const a0 = anoDe(ini + 1), anos = d3.range(a0, anoDe(fin) + 1), n = anos.length, px = x(ini + 1) - x(ini), inicio = (a) => a * 12 - 1, rot = [], rayas = [];
+  const pasoAno = [1, 2, 5, 10, 20].find((p) => p * 12 * px >= ancho('0000') + (n < 8 ? 10 : 34)) || 20, conAno = anos.filter((a) => a % pasoAno === 0 || n < 3);
+  if (n < 3) {
+    const mes = L().meses, paso = [1, 2, 3, 6].find((p) => p * px >= d3.max(mes, ancho) + 5) || 12;
+    d3.range(ini, fin + 1).forEach((m) => { rayas.push({x: x(m), larga: m % 12 === 0}); if (m % 12 % paso === 0 || (paso === 1 && m === ini)) rot.push({x: x(m), t: mes[m % 12], fila: 0}); });
+    conAno.forEach((a) => rot.push({x: x(a * 12), t: a, fila: 1}));
+  } else if (n < 8) {
+    const trim = (q) => T('graf.trimestre', {n: q + 1}), caben = 3 * px >= ancho(trim(3)) + 6;
+    anos.forEach((a) => d3.range(4).forEach((q) => { const m = inicio(a) + q * 3; if (m > fin) return; rayas.push({x: x(m), larga: !q}); if (caben && m + 2 <= fin) rot.push({x: x(m + 1.5), t: trim(q), fila: 0}); }));
+    conAno.forEach((a) => rot.push({x: x(inicio(a) + (caben ? 1.5 : 0)), t: a, fila: caben ? 1 : 0}));
+  } else conAno.forEach((a) => rot.push({x: x(inicio(a)), t: a, fila: 0}));
+  // En los bordes, el rótulo se mete hacia dentro.
+  rot.forEach((r) => { const l = ancho(r.t) / 2; r.x = Math.max(l, Math.min(w - l, r.x)); });
+  return {rot: rot, rayas: rayas, filas: 1 + d3.max(rot, (r) => r.fila)};
+}
 dash.draw('graf', (el) => {
   if (!el.clientWidth) return; // pestaña oculta: no se conoce el ancho
   const datos = trazadas(), {ini, fin, comun, series} = datos, con = vistas(datos), g = state.graf, foco = !!_grafVista && document.activeElement === _grafVista.svg;
   el.replaceChildren(); _grafVista = null;
   if (!con.length) { luz('graf').v = null; el.classList.remove('p27-resaltando'); el.textContent = T(!series.length ? 'graf.vacio' : series.some((q) => q.ultimo) ? 'graf.ocultas' : 'graf.fuera'); return; }
   el.classList.toggle('p27-cerca', !grafZoom.lleno());
-  const w = el.clientWidth, h = altoDe(el, w < 600 ? 360 : 460), mr = 14, mb = 26;
+  const w = el.clientWidth, h = altoDe(el, w < 600 ? 360 : 460), mr = 14;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0)
     .attr('aria-label', T(enVeces() ? 'graf.aria.veces' : 'graf.aria', {moneda: moneda(), desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + grafLee(x, x.ultimo, F.int)).join('; ')}));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
@@ -1159,13 +1187,14 @@ dash.draw('graf', (el) => {
     q.fila = filas.findIndex((f) => f + 8 < q.ini); if (q.fila < 0) q.fila = filas.push(0) - 1;
     filas[q.fila] = q.ini + l;
   });
-  const mt = 10 + filas.length * 15; y.range([h - mb, mt]); med.remove();
+  const fechas = ejeFechas(ini, fin, x, ancho, w), mb = 12 + fechas.filas * 14, mt = 10 + filas.length * 15; y.range([h - mb, mt]); med.remove();
   marcas.forEach((t) => {
     svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(rotulo(t));
   });
-  const total = anoDe(fin) - g.desde + 1, paso = [1, 2, 5, 10, 20].find((p) => total / p <= w / 62) || 20;
-  d3.range(Math.ceil(g.desde / paso) * paso, anoDe(fin) + 1, paso).forEach((a) => { svg.append('text').attr('class', 'p27-tick').attr('x', x(a * 12 - 1)).attr('y', h - 7).attr('text-anchor', a === g.desde ? 'start' : 'middle').text(a); });
+  const total = anoDe(fin) - g.desde + 1;
+  fechas.rayas.forEach((r) => { svg.append('line').attr('x1', r.x).attr('x2', r.x).attr('y1', h - mb).attr('y2', h - mb + (r.larga ? 7 : 4)).style('stroke', 'var(--cds-chart-muted)'); });
+  fechas.rot.forEach((r) => { svg.append('text').attr('class', 'p27-tick').attr('data-fecha', r.fila).attr('x', r.x).attr('y', h - mb + 19 + r.fila * 14).attr('text-anchor', 'middle').text(r.t); });
   // Zona donde las series anuales ya no tienen datos.
   const anuales = con.filter((q) => q.s.anual), corte = d3.max(anuales, (q) => q.ultimo.m);
   const hayZona = anuales.length > 0 && corte < fin - 11;
@@ -1206,7 +1235,7 @@ dash.draw('graf', (el) => {
   };
   const calla = () => { tip.hidden = true; regla.style('display', 'none'); };
   const mk = cajaMarca(svg, x, mt, h - mb, (a, b) => [a * 12 - 1, Math.min(fin, b * 12 + 11)], (a, b, px) => {
-    regla.style('display', 'none'); tip.replaceChildren(pon('div', 'p27-tip-h', T('zoom.tramo', {desde: a, hasta: b})));
+    regla.style('display', 'none'); tip.replaceChildren(pon('div', 'p27-tip-h', a === b ? String(a) : T('zoom.tramo', {desde: a, hasta: b})));
     tip.classList.remove('p27-tip-min', 'p27-tip-sola'); tip.style.width = ''; tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = mt + 'px';
   });
   _grafVista = {svg: svg.node(), x: x, w: w, ml: ml, mr: mr, ano: (m) => (m + 1) / 12, anoLeido: () => (k + 1) / 12, lee: (px) => muestra(Math.round(x.invert(px))), calla: calla, ...mk};
@@ -1214,8 +1243,8 @@ dash.draw('graf', (el) => {
     orden: () => con.map((q) => ({id: q.s.id, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map((q) => q.id)});
   if (foco) { svg.node().focus({preventScroll: true}); muestra(k); }
   svg.on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => {
-    const s = {ArrowRight: 12, ArrowLeft: -12}[e.key]; if (!s) return;
-    e.preventDefault(); muestra(k + (e.shiftKey ? s / 12 : s));
+    const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return;
+    e.preventDefault(); muestra(k + s * (e.shiftKey || total < 3 ? 1 : 12)); // de año en año o, de cerca, de mes en mes
   });
 });
 dash.draw('graf-leyenda', (el) => {
@@ -2071,8 +2100,8 @@ function recupera() {
     if (Array.isArray(g.series)) state.graf.series = dibujables().map((x) => x.id).filter((id) => g.series.includes(id)).slice(0, MAX_GRAF);
     if (Array.isArray(g.ocultas)) state.graf.ocultas = state.graf.series.filter((id) => g.ocultas.includes(id));
     if (LECTURAS.includes(g.lee)) state.graf.lee = g.lee; state.graf.propio = g.propio === true;
-    if (Number.isInteger(g.desde) && g.desde >= GRAF_DESDE && g.desde < u) state.graf.desde = g.desde;
-    if (Number.isInteger(g.hasta) && g.hasta > state.graf.desde && g.hasta < u) state.graf.hasta = g.hasta;
+    if (Number.isInteger(g.desde) && g.desde >= GRAF_DESDE && g.desde <= u) state.graf.desde = g.desde;
+    if (Number.isInteger(g.hasta) && g.hasta >= state.graf.desde && g.hasta < u) state.graf.hasta = g.hasta;
     state.graf.abanico = g.abanico === true; if (dibujables().some((x) => x.id === g.elegida)) state.graf.elegida = g.elegida;
     state.graf.base = g.base !== false; state.graf.log = g.log === true;
   }

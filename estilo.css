@@ -232,6 +232,7 @@
 .p27-serie-b.p27-oculta-b svg{opacity:.4}
 .p27-serie-b.p27-elegida{box-shadow:0 0 0 2px var(--color-bg),0 0 0 4px var(--serie)}
 .p27 .p27-serie-b:focus-visible{outline:3px solid var(--color-fg);outline-offset:2px}
+.p27 .p27-detalle-fin{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
 .p27-graf-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .p27-graf-aviso[hidden]{display:none}
 .p27-graf-aviso span{flex:1 1 260px}
