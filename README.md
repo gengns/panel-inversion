@@ -38,10 +38,11 @@ Lo más habitual es tocar solo `data/`:
 - `fuentes.json`: canales RSS de los que salen las noticias; los de inglés están en `data/en/fuentes.json`
 - `calendario.json`: fechas de 2027
 - `activos.json`: el catálogo de activos; ver «Añadir un activo al catálogo»
+- `iconos.json`: los dibujos de los activos
 - `supuestos.json`: rentabilidad supuesta de cada activo en cada escenario
 - `reparto.json`: las tres plantillas
 
-Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json` y `objetivos.json` valen para los dos idiomas.
+Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `objetivos.json` e `iconos.json` valen para los dos idiomas.
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
 
@@ -49,10 +50,10 @@ Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al p
 
 No hay que tocar código, solo tres archivos de datos:
 
-1. En `data/activos.json`, añade una entrada con `id` (corto, en minúsculas, sin tildes ni guiones), `grupo` (`seguro`, `bolsa` o `apuestas`), `nombre` y `que_es` (una frase):
+1. En `data/activos.json`, añade una entrada con `id` (corto, en minúsculas, sin tildes ni guiones), `grupo` (`seguro`, `bolsa` o `apuestas`), `nombre`, `que_es` (una frase) y, si quieres, `icono`:
 
    ```json
-   {"id": "agua", "grupo": "apuestas", "nombre": "Agua", "que_es": "Empresas de suministro y tratamiento de agua."}
+   {"id": "agua", "grupo": "apuestas", "icono": "gota", "nombre": "Agua", "que_es": "Empresas de suministro y tratamiento de agua."}
    ```
 
 2. En `data/en/activos.json`, la misma entrada en el mismo puesto, con `nombre` y `que_es` en inglés.
@@ -61,6 +62,8 @@ No hay que tocar código, solo tres archivos de datos:
    ```json
    {"id": "ia_sigue-agua", "escenario_id": "ia_sigue", "bloque_id": "agua", "a2027": 6, "a2028": 6, "a2029": 5, "a2030": 5, "a2031": 5, "largo": 5}
    ```
+
+El icono es uno de `data/iconos.json`: `cartera`, `documento`, `lingote`, `monedas`, `globo`, `edificio`, `brote`, `chip`, `ondas`, `atomo`, `enchufe`, `bloques`, `gota`, `casa`, `fabrica`. Sin `icono` sale el genérico. Para uno nuevo, añade ahí su `id` y su `trazo`: el atributo `d` de un `<path>` SVG de línea, en un cuadro de 24 × 24. Que sea un dibujo propio, sin logotipos de marcas.
 
 `node scripts/idiomas.mjs` avisa si falta algo. Las cifras del ejemplo, como las del resto del catálogo, son supuestos inventados, no previsiones.
 

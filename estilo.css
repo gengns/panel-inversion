@@ -185,7 +185,6 @@
 .p27-anillo .p27-anillo-n{font-size:22px;font-variant-numeric:lining-nums;font-family:var(--font-anthropic-serif)}
 .p27-anillo-g{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-caption)}
 .p27-anillo-g div{display:flex;justify-content:space-between;gap:8px;max-width:220px;font-variant-numeric:tabular-nums}
-.p27-blk-n::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--activo);margin-right:7px}
 .p27-ficha{background:var(--color-panel);border:1px solid var(--color-border-line);border-left:4px solid var(--grupo);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);font-size:var(--cds-font-size-caption)}
 .p27-ficha summary{cursor:pointer;list-style-position:outside;margin-left:12px}
 .p27-ficha-n{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-body)}
@@ -231,3 +230,14 @@
 }
 @media print{#resultado{position:static;max-height:none;overflow:visible}.p27-bar0,.p27-idioma,.p27-anade{display:none}}
 .p27 a{color:var(--color-fg)}
+.p27-icono{width:20px;height:20px;flex:none;vertical-align:-5px;margin-right:7px;fill:none;stroke:var(--grupo);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p27-blk .p27-icono{stroke:var(--activo)}
+.p27-activo h4 .p27-icono{width:26px;height:26px;vertical-align:-7px}
+.p27-leg2 .p27-icono{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.p27-anillo .p27-icono{stroke:var(--color-panel);stroke-width:2}
+.p27-anillo .p27-icono path{stroke:inherit;stroke-width:inherit}
+.p27-vacia{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:var(--cds-pad-xl) 0 0}
+.p27-vacia strong{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title)}
+#constructor.p27-sin .p27-anade{align-self:center;font-size:var(--cds-font-size-heading);padding:12px 26px;margin-bottom:var(--cds-pad-xl)}
+#resultado.p27-sin>:not(.p27-hero){display:none}
+.p27-btn:disabled,.p27-segb:disabled{opacity:.45;cursor:default}

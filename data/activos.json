@@ -2,72 +2,84 @@
  {
   "id": "liquidez",
   "grupo": "seguro",
+  "icono": "cartera",
   "nombre": "Liquidez y Letras del Tesoro",
   "que_es": "Dinero en cuenta y deuda del Estado a menos de un año."
  },
  {
   "id": "bonos",
   "grupo": "seguro",
+  "icono": "documento",
   "nombre": "Deuda pública europea a medio plazo",
   "que_es": "Préstamos a Estados europeos a varios años: su precio sube si bajan los tipos y cae si suben."
  },
  {
   "id": "oro",
   "grupo": "seguro",
+  "icono": "lingote",
   "nombre": "Oro",
   "que_es": "Metal que se usa como refugio; no paga intereses."
  },
  {
   "id": "plata",
   "grupo": "seguro",
+  "icono": "monedas",
   "nombre": "Plata",
   "que_es": "Metal que es a la vez refugio y materia prima industrial."
  },
  {
   "id": "global",
   "grupo": "bolsa",
+  "icono": "globo",
   "nombre": "Bolsa mundial, tipo FTSE All-World",
   "que_es": "Miles de empresas de países desarrollados y emergentes en una sola inversión."
  },
  {
   "id": "europa",
   "grupo": "bolsa",
+  "icono": "edificio",
   "nombre": "Bolsa europea y sectores poco expuestos a la IA",
   "que_es": "Empresas europeas y sectores que dependen poco del gasto en IA."
  },
  {
   "id": "emergentes",
   "grupo": "bolsa",
+  "icono": "brote",
   "nombre": "Mercados emergentes",
   "que_es": "Empresas de países como China, India, Taiwán o Brasil."
  },
  {
   "id": "ia",
   "grupo": "apuestas",
+  "icono": "chip",
   "nombre": "Infraestructura de IA: chips, energía y refrigeración",
   "que_es": "Empresas de chips, electricidad y refrigeración para centros de datos."
  },
  {
   "id": "cuantica",
   "grupo": "apuestas",
+  "icono": "ondas",
   "nombre": "Computación cuántica",
   "que_es": "Empresas que desarrollan ordenadores cuánticos, un negocio que aún está empezando."
  },
  {
   "id": "nuclear",
   "grupo": "apuestas",
+  "icono": "atomo",
   "nombre": "Energía nuclear y fusión",
   "que_es": "Casi no hay empresas de fusión cotizadas: incluye también uranio y reactores pequeños."
  },
  {
   "id": "cobre",
   "grupo": "apuestas",
+  "icono": "enchufe",
   "nombre": "Cobre y metales industriales",
   "que_es": "Metales para cables, redes eléctricas y construcción."
  },
  {
   "id": "bitcoin",
   "grupo": "apuestas",
+  "icono": "bloques",
   "nombre": "Bitcoin",
   "que_es": "Moneda digital con un número máximo de unidades; no paga intereses."
  }

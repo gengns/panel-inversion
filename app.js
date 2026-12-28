@@ -273,6 +273,14 @@ const TONOS = [[100, 'panel'], [66, 'fg'], [70, 'panel'], [38, 'fg'], [52, 'pane
 const TRAZOS = [null, '7 4', '2 3', '12 3 2 3', '4 2'];
 const puesto = (a) => catalogo().filter((x) => x.grupo === a.grupo).findIndex((x) => x.id === a.id);
 const colorActivo = (a) => { const [p, con] = TONOS[puesto(a) % TONOS.length]; return 'color-mix(in srgb, var(--grupo-' + a.grupo + ') ' + p + '%, var(--color-' + con + '))'; };
+// Dibujo de línea del activo (data/iconos.json); si no tiene o no existe, el genérico.
+function icono(a) {
+  const todos = dash.data('iconos').data, i = todos.find((x) => x.id === a.icono) || todos.find((x) => x.id === 'generico');
+  const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'p27-icono'); s.setAttribute('aria-hidden', 'true'); s.dataset.g = a.grupo;
+  p.setAttribute('d', i.trazo); s.append(p);
+  return s;
+}
 const nomActivo = (a) => a.nombre + (a.grupo === 'propio' ? ' (' + T('propio.marca') + ')' : '');
 const PERFILES = ['defensivo', 'equilibrado', 'crecimiento'];
 const ESCS = ['ia_sigue', 'aterrizaje', 'manada', 'estanflacion', 'pinchazo'];
@@ -334,6 +342,7 @@ function lineas(el, series, o) {
     const sp = document.createElement('span'); if (s.on) sp.className = 'p27-on';
     d3.select(sp).append('svg').attr('width', 26).attr('height', 8).attr('aria-hidden', 'true').append('line').attr('x2', 26).attr('y1', 4).attr('y2', 4).style('stroke', s.color).style('stroke-width', 3).style('stroke-dasharray', s.dash || null);
     const ult = s.values[s.values.length - 1];
+    if (s.icono) sp.append(s.icono);
     sp.append(document.createTextNode(s.name + ': ' + o.fmt(ult.y)));
     leg.append(sp);
   });
@@ -423,15 +432,16 @@ function mueveActivo(b, pedido) {
 }
 function anadeActivo(id) {
   if (id in state.pesos) return;
+  if (!Object.keys(state.pesos).length) { ponReparto({[id]: 100}); state.cartera = null; sincroniza(); redibuja(); return; }
   state.pesos[id] = 0; partida = null;
   mueveActivo(id, 5); partida = null;
 }
-// Al quitar un activo, su peso pasa a los demás; si nadie puede recibirlo, se queda.
+// Al quitar un activo, su peso pasa a los demás; si están todos con candado, se queda. El último deja la cartera vacía.
 function quitaActivo(id) {
   if (!(id in state.pesos)) return true;
   const fijo = state.candados.delete(id);
-  if (Object.keys(state.pesos).length === 1 || !mueveActivo(id, 0)) { if (fijo) state.candados.add(id); sincroniza(); tope(true); return false; }
-  delete state.pesos[id]; partida = null;
+  if (Object.keys(state.pesos).length > 1 && !mueveActivo(id, 0)) { if (fijo) state.candados.add(id); sincroniza(); tope(true); return false; }
+  delete state.pesos[id]; partida = null; state.cartera = null; tope(false);
   sincroniza(); redibuja();
   return true;
 }
@@ -454,7 +464,7 @@ function desdeMolde(molde, a) {
   return e;
 }
 function ponNombre(el, a) {
-  el.textContent = a.nombre;
+  el.replaceChildren(icono(a), a.nombre);
   if (a.grupo === 'propio') { const m = document.createElement('span'); m.className = 'p27-chip p27-marca'; m.textContent = T('propio.marca'); el.append(' ', m); }
 }
 const porGrupo = (lista) => GRUPOS.map((g) => ({g: g, lista: lista.filter((a) => a.grupo === g)})).filter((x) => x.lista.length);
@@ -463,6 +473,10 @@ dash.draw('activos', (el) => {
   const firma = JSON.stringify([dash.idioma, lista.map((a) => [a.id, a.nombre, a.grupo])]);
   if (el.dataset.firma === firma) return; // las filas solo se rehacen si cambian los activos: así no se corta un arrastre
   el.dataset.firma = firma;
+  document.getElementById('cartera-vacia').hidden = lista.length > 0;
+  document.getElementById('constructor').classList.toggle('p27-sin', !lista.length);
+  document.getElementById('resultado').classList.toggle('p27-sin', !lista.length);
+  document.querySelectorAll('#cartera-guardar, [data-plantilla="@iguales"]').forEach((b) => { b.disabled = !lista.length; });
   const cerrados = new Set(Array.from(el.querySelectorAll('.p27-grupo:not([open])'), (d) => d.dataset.g));
   el.replaceChildren(...porGrupo(lista).map(({g, lista: suyos}) => {
     const d = document.createElement('details'); d.className = 'p27-grupo'; d.dataset.g = g; d.open = !cerrados.has(g);
@@ -542,7 +556,7 @@ dash.draw('res-hero', (el) => {
   el.replaceChildren(k, v, pon('span', 'p27-k', T('hero.escenario')));
 });
 dash.draw('mini-rango', (el) => {
-  const m = extremos(); if (!m) { el.textContent = '—'; return; }
+  const m = extremos(); if (!m) { el.textContent = ''; return; }
   el.replaceChildren(frente(m[0], state.importe, F.eur(m[0])), ' ' + T('hero.y') + ' ', frente(m[1], state.importe, F.eur(m[1])));
 });
 // Anillo del reparto: un arco por activo, que pasa de los pesos anteriores a los nuevos.
@@ -551,7 +565,7 @@ dash.draw('anillo', (el) => {
   const antes = el._pesos || {}, despues = {...state.pesos}, nombres = new Map(lista.map((a) => [a.id, a]));
   if (!el.querySelector('svg')) {
     const s = d3.select(el).append('svg').attr('viewBox', '-50 -50 100 100').attr('role', 'img').attr('width', '100%');
-    s.append('g'); s.append('text').attr('class', 'p27-anillo-n').attr('y', 4); s.append('text').attr('class', 'p27-anillo-t').attr('y', 18);
+    s.append('g').attr('class', 'p27-arcos'); s.append('g').attr('class', 'p27-arcos-i'); s.append('text').attr('class', 'p27-anillo-n').attr('y', 4); s.append('text').attr('class', 'p27-anillo-t').attr('y', 18);
   }
   const svg = d3.select(el).select('svg').attr('aria-label', T('anillo.aria', {lista: lista.map((a) => nomActivo(a) + ' ' + F.pct0(despues[a.id])).join(', ')}));
   svg.select('.p27-anillo-n').text(lista.length); svg.select('.p27-anillo-t').text(T(lista.length === 1 ? 'anillo.uno' : 'anillo.varios'));
@@ -560,8 +574,10 @@ dash.draw('anillo', (el) => {
     el._pesos = Object.fromEntries(lista.map((a) => [a.id, (antes[a.id] || 0) + (despues[a.id] - (antes[a.id] || 0)) * p]));
     const s = d3.sum(Object.values(el._pesos)) || 1; let ang = 0;
     const datos = lista.map((a) => { const ini = ang; ang += (el._pesos[a.id] / s) * 2 * Math.PI; return {id: a.id, startAngle: ini, endAngle: ang}; });
-    svg.select('g').selectAll('path').data(datos, (d) => d.id).join((e) => { const c = e.append('path'); c.append('title'); return c; })
+    svg.select('.p27-arcos').selectAll('path').data(datos, (d) => d.id).join((e) => { const c = e.append('path'); c.append('title'); return c; })
       .style('fill', (d) => colorActivo(nombres.get(d.id))).style('display', (d) => (d.endAngle - d.startAngle < 1e-4 ? 'none' : null)).attr('d', arco);
+    svg.select('.p27-arcos-i').selectAll('svg').data(datos.filter((d) => d.endAngle - d.startAngle > 0.42), (d) => d.id).join((e) => e.append((d) => icono(nombres.get(d.id))).attr('width', 11).attr('height', 11))
+      .attr('x', (d) => arco.centroid(d)[0] - 5.5).attr('y', (d) => arco.centroid(d)[1] - 5.5);
   };
   const turno = el._turno = (el._turno || 0) + 1;
   if (!ANIMA || JSON.stringify(antes) === JSON.stringify(despues)) pinta(1);
@@ -570,7 +586,7 @@ dash.draw('anillo', (el) => {
     const paso = (t) => { if (el._turno !== turno) return; const p = Math.min(1, Math.max(0, (t - t0) / 350)); pinta(d3.easeCubicOut(p)); if (p < 1) requestAnimationFrame(paso); };
     requestAnimationFrame(paso);
   }
-  svg.selectAll('path').select('title').text((d) => nomActivo(nombres.get(d.id)) + ': ' + F.pct0(despues[d.id]));
+  svg.select('.p27-arcos').selectAll('path').select('title').text((d) => nomActivo(nombres.get(d.id)) + ': ' + F.pct0(despues[d.id]));
 });
 dash.draw('anillo-grupos', (el) => {
   el.replaceChildren(...porGrupo(catalogo().filter((a) => a.id in state.pesos)).map(({g, lista}) => {
@@ -645,7 +661,8 @@ dash.draw('c-rango', (el) => {
     tramo(it.min, Math.min(100, it.max), 'var(--color-bad)'); tramo(Math.max(100, it.min), it.max, 'var(--color-ok)');
     const ref = pon('div', 'p27-ref'); ref.style.left = (100 / tope) * 100 + '%'; track.append(ref);
     v.append(frente(it.min, 100, T('rango.peor', {v: F.eur(it.min)})), frente(it.max, 100, T('rango.mejor', {v: F.eur(it.max)})));
-    s.append(pon('span', 'p27-ficha-n', nomActivo(it.a)), track, v);
+    const n = pon('span', 'p27-ficha-n'); n.append(icono(it.a), nomActivo(it.a));
+    s.append(n, track, v);
     d.replaceChildren(s, ...it.rs.slice().sort((x, y) => y.indice - x.indice).map((r) => { const f = pon('div', 'p27-ficha-d'); f.append(pon('span', '', nomEsc(r.escenario_id)), frente(r.indice, 100, F.eur(r.indice))); return f; }));
     return d;
   }));
@@ -681,7 +698,7 @@ dash.draw('c-bloques', (el) => {
   const d = listo(el, ['indices']); if (!d) return;
   const rows = Array.isArray(d[0]) ? d[0].filter((r) => r.escenario_id === state.esc && r.anos <= state.plazo) : [];
   if (!rows.length) { el.textContent = '—'; return; }
-  const series = catalogo().map((a) => ({name: nomActivo(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: r.indice}))}));
+  const series = catalogo().map((a) => ({name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: r.indice}))}));
   lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
 });
 
@@ -890,7 +907,8 @@ function recupera() {
   if (Number.isInteger(s.plazo) && s.plazo >= 1 && s.plazo <= MAX_ANOS) state.plazo = s.plazo;
   if (Number.isFinite(s.importe) && s.importe > 0) state.importe = s.importe;
   if (PESTANAS.includes(s.tab)) state.tab = s.tab;
-  if (s.pesos && typeof s.pesos === 'object' && ponReparto(s.pesos, true)) {
+  if (s.pesos && !Array.isArray(s.pesos) && typeof s.pesos === 'object' && !Object.keys(s.pesos).length) state.pesos = {}; // la dejó vacía
+  else if (s.pesos && typeof s.pesos === 'object' && ponReparto(s.pesos, true)) {
     (Array.isArray(s.candados) ? s.candados : []).filter((b) => b in state.pesos).forEach((b) => state.candados.add(b));
     if (guardadas('carteras').some((r) => r.id === s.cartera)) state.cartera = s.cartera;
   }

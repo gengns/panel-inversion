@@ -21,8 +21,8 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Los datos en inglés están en `data/en/`, con los mismos ids, campos y números. Los de `COMPARTIDOS` (`motor.js`) valen para los dos. Los códigos (`tipo`, `postura`, `perfil`…) no se traducen: su texto está en `i18n/`.
 - `motor.js` elige el idioma (`?lang=`, elección guardada, navegador) y define `dash` (datos, cálculos, dibujos) y un sustituto de `claude.use('db')` que guarda en `localStorage`. Carga `data/*.json` y después `app.js`.
 - `app.js` registra cálculos con `dash.calc` y dibujos con `dash.draw(nombre, fn)`. Cada elemento con `data-draw="nombre"` en `index.html` lo pinta su dibujo. Lo que depende de datos lo escribe el dibujo.
-- El catálogo de activos está en `data/activos.json` (y `data/en/`), con sus rentabilidades en `data/supuestos.json` (`bloque_id`): añadir uno es solo editar esos archivos. Los grupos están en `GRUPOS` (`app.js`), en `grupo.*` de `i18n/` y en los colores `--grupo-*` de `base.css`.
-- `state.pesos` tiene solo los activos de la cartera y suma siempre 100 en puntos enteros: cámbialo con `mueveActivo`, `anadeActivo`, `quitaActivo` o `ponReparto` (`app.js`).
+- El catálogo de activos está en `data/activos.json` (y `data/en/`), con sus rentabilidades en `data/supuestos.json` (`bloque_id`): añadir uno es solo editar esos archivos. Su `icono` es un dibujo propio de `data/iconos.json`, sin logotipos. Los grupos están en `GRUPOS` (`app.js`), en `grupo.*` de `i18n/` y en los colores `--grupo-*` de `base.css`.
+- `state.pesos` tiene solo los activos de la cartera y suma siempre 100 en puntos enteros, o está vacío: cámbialo con `mueveActivo`, `anadeActivo`, `quitaActivo` o `ponReparto` (`app.js`).
 - Los activos propios se guardan en el navegador (`propios`) y siempre se muestran como estimación del usuario.
 - Los cinco escenarios están en `ESCS` (`app.js`), en la cabecera de la tabla `#t-heat`, en las claves `esc.*` de `i18n/` y en `data/supuestos.json`.
 - Las claves de `data/mercado.json` que usan las alarmas están en el desplegable `#al-ind`.

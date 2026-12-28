@@ -10,7 +10,7 @@ const fallos = [];
 const mal = (t) => fallos.push(t);
 
 // Campos que son códigos internos o datos, no texto: deben ser idénticos en los dos idiomas.
-const COMUNES = new Set(['id', 'url', 'bloque_id', 'escenario_id', 'tipo', 'clave', 'fiabilidad', 'perfil', 'postura', 'direccion', 'medida', 'modo', 'grupo']);
+const COMUNES = new Set(['id', 'url', 'bloque_id', 'escenario_id', 'tipo', 'clave', 'fiabilidad', 'perfil', 'postura', 'direccion', 'medida', 'modo', 'grupo', 'icono']);
 const ES_FECHA = /^\d{4}-\d{2}-\d{2}$/;
 // Códigos cuyo texto se busca con una clave formada en el código: T('tipo.' + r.tipo), etc.
 const CON_CLAVE = {calendario: {tipo: 'tipo.', fiabilidad: 'fiabilidad.'}, expertos: {postura: 'postura.'}, mercado: {modo: 'modo.'}, reparto: {perfil: 'perfil.'}, activos: {grupo: 'grupo.'}, supuestos: {escenario_id: 'esc.'}};
@@ -50,7 +50,11 @@ for (const x of mercado) if (!Number.isFinite(x.valor) || !x.fuente || !ES_FECHA
 // Cada activo del catálogo tiene sus rentabilidades en todos los escenarios, y nadie usa un activo que no existe.
 const activos = await json('data/activos.json') || [], supuestos = await json('data/supuestos.json') || [], reparto = await json('data/reparto.json') || [];
 const escenarios = [...new Set(supuestos.map((x) => x.escenario_id))], ids = activos.map((x) => x.id);
+const iconos = await json('data/iconos.json') || [];
+for (const x of iconos) if (!/^[MmLlHhVvCcSsAaZz\d .-]+$/.test(x.trazo)) mal('data/iconos.json, ' + x.id + ': el trazo solo admite un dibujo SVG de líneas (atributo d de <path>)');
+if (!iconos.some((x) => x.id === 'generico')) mal('data/iconos.json: falta el icono generico');
 for (const x of activos) {
+  if (x.icono && !iconos.some((i) => i.id === x.icono)) mal('data/activos.json, ' + x.id + ': el icono ' + x.icono + ' no está en data/iconos.json');
   if (!/^[a-z0-9_]+$/.test(x.id) || x.id.startsWith('propio_') || ids.indexOf(x.id) !== ids.lastIndexOf(x.id)) mal('data/activos.json, ' + x.id + ': el id debe ser único y llevar solo minúsculas sin tilde, números y _');
   for (const e of escenarios) {
     const filas = supuestos.filter((r) => r.bloque_id === x.id && r.escenario_id === e);

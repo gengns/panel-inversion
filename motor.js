@@ -1,8 +1,8 @@
 // Motor mínimo: carga los datos de la carpeta data/, guarda carteras y alarmas
 // en este navegador, aplica el idioma y redibuja la página. No hace falta tocarlo para cambiar datos o textos.
 (function () {
-  var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadena", "calendario", "demografia", "emergentes", "empleo", "expertos", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "supuestos", "tendencias"];
-  var COMPARTIDOS = ["objetivos", "supuestos"]; // solo números y nombres propios: valen para todos los idiomas
+  var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadena", "calendario", "demografia", "emergentes", "empleo", "expertos", "iconos", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "supuestos", "tendencias"];
+  var COMPARTIDOS = ["iconos", "objetivos", "supuestos"]; // solo números, dibujos y nombres propios: valen para todos los idiomas
   var IDIOMAS = ["es", "en"]; // el primero lee data/; los demás, data/<idioma>/
   var datos = {}, textos = {}, piezas = new Map(), calcs = {}, draws = {}, cache = {}, hechos = new Map();
   var CLAVE = 'panel-inversion:';
