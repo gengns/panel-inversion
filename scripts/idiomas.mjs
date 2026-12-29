@@ -130,6 +130,8 @@ for (const n of lista('DATOS')) {
   });
 }
 // «Cadenas»: cada cifra con su fuente, su fecha y su enlace; los dos idiomas, y cada eslabón colgado de otro de una capa anterior.
+// Cifras de «A fondo»: cada una con fuente, enlace, fecha y estado conocidos.
+for (const n of ['ano2026', 'cifrasia']) for (const x of await json('data/' + n + '.json') || []) if (!x.fuente || !/^https:\/\//.test(x.url) || !ES_FECHA.test(x.fecha) || !('cad.estado.' + x.estado in es)) mal('data/' + n + '.json, ' + x.id + ': falta la fuente, el enlace https, la fecha o el estado');
 for (const c of await json('data/cadenas.json') || []) {
   const donde = 'data/cadenas.json, ' + c.id, porId = new Map(c.nodos.map((n) => [n.id, n])), num = (v) => v === null || (Number.isFinite(v) && v >= 0);
   const textos = (x, campos, que) => ['es', 'en'].forEach((l) => campos.forEach((k) => { if (typeof (k ? x[l]?.[k] : x[l]) !== 'string' || !(k ? x[l][k] : x[l]).trim()) mal(que + ': falta el texto en ' + l); }));

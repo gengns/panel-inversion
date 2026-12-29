@@ -51,6 +51,7 @@ Lo más habitual es tocar solo `data/`:
 - `historico.json`: lo peor, lo típico y lo mejor que ha pasado con cada activo; lo escribe `scripts/historico.mjs`, no lo edites a mano
 - `series.json` y `jst.json`: las series del gráfico de la pestaña «Histórico»; los escribe el mismo script
 - `correlaciones.json`: la tabla de correlaciones, ya calculada; la escribe el mismo script
+- `ano2026.json` y `cifrasia.json`: «La cadena de la IA en cifras», en «A fondo»; a mano, cada cifra con su fuente, su fecha, su enlace y el mismo `estado` que en `cadenas.json`. En `ano2026.json`, además, el periodo exacto (`desde`, `hasta`; un mes sin día es la media de ese mes) y la moneda
 - `cadenas.json`: la pestaña «Cadenas»; ver «Cadenas de dependencia»
 - `episodios.json`: las crisis marcadas en ese gráfico, con su mes y su fuente
 

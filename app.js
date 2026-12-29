@@ -2434,11 +2434,22 @@ dash.draw('cad', (el) => {
   if (foco) el.querySelector('[data-cad-nodo="' + foco + '"]')?.focus({preventScroll: true});
 });
 // Una cifra con su fuente, su fecha y cómo de comprobable es.
-function cadFuente(id, calculado) {
-  const f = cadena().fuentes[id], p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T(f.consulta ? 'cad.fuente.consulta' : 'cad.fuente', {fecha: F.date(f.fecha)}), [enlaceA(f.url, f[dash.idioma])]);
+const cadFuente = (id, calculado) => { const f = cadena().fuentes[id]; return conFuente(f, f[dash.idioma], calculado); };
+function conFuente(f, nombre, calculado) {
+  const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T(f.consulta ? 'cad.fuente.consulta' : 'cad.fuente', {fecha: F.date(f.fecha)}), [enlaceA(f.url, nombre)]);
   p.append(' ', pon('span', 'p27-chip' + (f.estado === 'publica' || f.estado === 'modelo' ? '' : ' p27-cad-ojo'), T('cad.estado.' + f.estado))); if (calculado) p.append(' ', pon('span', 'p27-chip', T('cad.calculado')));
   return p;
 }
+// «La cadena de la IA en cifras» (A fondo): lo que hizo cada activo, con su periodo y su moneda, y las cifras de cada eslabón, con su fuente.
+const anoDia = (f) => (f.length > 7 ? F.date(f) : T('ano.mes', {m: L().meses[f.slice(5) - 1], a: f.slice(0, 4)})), anoPeriodo = (r) => T('ano.periodo', {desde: anoDia(r.desde), hasta: anoDia(r.hasta)});
+const conCifra = (r, titulo, ...textos) => { const li = pon('li'); li.append(pon('b', '', titulo), ...textos.map((t) => pon('p', '', t)), conFuente(r, r.fuente)); return li; };
+const deMas = (d) => d.slice().sort((a, b) => b.cambio - a.cambio);
+dash.draw('c-2026', (el) => {
+  const d = listo(el, ['ano2026']); if (!d) return;
+  barras(el, deMas(d[0]).map((r) => ({label: r.activo, values: [{v: r.cambio, color: r.cambio < 0 ? 'var(--cds-chart-status-critical)' : C(0), name: T('ano.variacion')}], note: anoPeriodo(r) + ' · ' + r.moneda})), {fmt: F.spct, aria: T('ano.aria')});
+});
+dash.draw('ano-fuentes', (el) => { const d = listo(el, ['ano2026']); if (d) el.replaceChildren(...deMas(d[0]).map((r) => conCifra(r, r.activo + ': ' + F.spct(r.cambio), anoPeriodo(r) + '. ' + r.moneda + '.', r.mide + '.'))); });
+dash.draw('cifrasia', (el) => { const d = listo(el, ['cifrasia']); if (d) el.replaceChildren(...d[0].map((r) => conCifra(r, r.eslabon, r.dato))); });
 dash.draw('cad-det', (el) => {
   const c = cadena(), l = dash.idioma, porId = new Map(c.nodos.map((x) => [x.id, x])), n = porId.get(state.cad.nodo), v = cadNivel(n), s = [pon('h4', '', n[l].nombre), pon('p', '', n[l].que)];
   const enlaces = (clave, ns) => { s.push(pon('h5', '', T(clave))); if (!ns.length) { s.push(pon('p', 'p27-k', T('cad.det.nada'))); return; } const d = pon('div', 'p27-seg'); ns.forEach((x) => { const b = pon('button', 'p27-segb', x[l].nombre); b.type = 'button'; b.dataset.cadIr = x.id; d.append(b); }); s.push(d); };

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "imanes",
+  "eslabon": "Materias primas",
+  "dato": "La demanda de tierras raras para imanes crecería alrededor de un tercio hasta 2030, con las políticas actuales.",
+  "fuente": "AIE, informe sobre tierras raras",
+  "url": "https://www.iea.org/reports/rare-earth-elements/executive-summary",
+  "fecha": "2026-12-29",
+  "consulta": true,
+  "estado": "copia"
+ },
+ {
+  "id": "luz",
+  "eslabon": "Energía",
+  "dato": "El consumo eléctrico de los centros de datos creció un 17 % en 2025. Pasaría de 485 TWh en 2025 a unos 950 en 2030, casi el doble.",
+  "fuente": "AIE",
+  "url": "https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions",
+  "fecha": "2026-12-29",
+  "consulta": true,
+  "estado": "copia"
+ },
+ {
+  "id": "hbm",
+  "eslabon": "Memoria",
+  "dato": "Micron tiene vendida toda su memoria HBM de 2027 y espera que la memoria siga escasa en 2027 y 2028.",
+  "fuente": "Micron",
+  "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+  "fecha": "2026-12-17",
+  "consulta": false,
+  "estado": "empresa"
+ },
+ {
+  "id": "beneficio",
+  "eslabon": "Chips",
+  "dato": "Los analistas esperan que el beneficio del S&P 500 crezca un 16,4 % en 2027. Sin Nvidia ni Micron, sería un 9,5 %.",
+  "fuente": "FactSet",
+  "url": "https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4",
+  "fecha": "2026-12-18",
+  "consulta": false,
+  "estado": "privada"
+ },
+ {
+  "id": "gasto",
+  "eslabon": "Centros de datos",
+  "dato": "Las mayores empresas de nube de EE. UU. invertirían unos 800.000 millones de dólares en 2026 y, según el consenso de analistas, 1,1 billones en 2027.",
+  "fuente": "Goldman Sachs",
+  "url": "https://www.gspublishing.com/content/research/en/reports/2026/09/24/17991761-4354-496a-bf3a-26b281c829fc.html",
+  "fecha": "2026-09-24",
+  "consulta": false,
+  "estado": "privada"
+ },
+ {
+  "id": "pib",
+  "eslabon": "Economía",
+  "dato": "La inversión en IA explicó cerca de una cuarta parte del crecimiento mundial de 2026, y su aportación se reduciría a la mitad en 2027.",
+  "fuente": "Allianz Research",
+  "url": "https://www.allianz.com/en/economic_research/insights/publications/specials_fmo/261216-economic-outlook-2027.html",
+  "fecha": "2026-12-16",
+  "consulta": false,
+  "estado": "privada"
+ }
+]

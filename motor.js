@@ -1,7 +1,7 @@
 // Motor mínimo: carga los datos de la carpeta data/, guarda carteras y alarmas
 // en este navegador, aplica el idioma y redibuja la página. No hace falta tocarlo para cambiar datos o textos.
 (function () {
-  var DATOS = ["activos", "analisis", "bancos", "cadenas", "calendario", "correlaciones", "demografia", "emergentes", "empleo", "episodios", "escenarios", "expertos", "historico", "iconos", "informes", "jst", "lectura", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "series", "supuestos", "tendencias"];
+  var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadenas", "calendario", "cifrasia", "correlaciones", "demografia", "emergentes", "empleo", "episodios", "escenarios", "expertos", "historico", "iconos", "informes", "jst", "lectura", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "series", "supuestos", "tendencias"];
   var COMPARTIDOS = ["cadenas", "correlaciones", "escenarios", "historico", "iconos", "informes", "jst", "lectura", "objetivos", "series", "supuestos"]; // valen para todos los idiomas: solo números, fechas, dibujos y nombres propios; cadenas e informes llevan dentro sus textos en los dos
   var APARTE = ["archivo"]; // no se cargan al abrir la página, sino cuando se piden con dash.trae
   var IDIOMAS = ["es", "en"]; // el primero lee data/; los demás, data/<idioma>/

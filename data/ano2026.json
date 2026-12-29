@@ -1,0 +1,80 @@
+[
+ {
+  "id": "cloud",
+  "activo": "Software en la nube",
+  "cambio": 16.32,
+  "desde": "2025-12-31",
+  "hasta": "2026-09-30",
+  "moneda": "Dólares, con dividendos",
+  "mide": "Índice BVP Nasdaq Emerging Cloud. Tuvo un mal comienzo: a 31 de marzo perdía un 21,9 %",
+  "fuente": "Nasdaq",
+  "url": "https://indexes.nasdaqomx.com/docs/FS_EMCLOUDT.pdf",
+  "fecha": "2026-09-30",
+  "estado": "publica"
+ },
+ {
+  "id": "em",
+  "activo": "Bolsas emergentes",
+  "cambio": 10.87,
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30",
+  "moneda": "Dólares, con dividendos",
+  "mide": "Índice MSCI Emerging Markets",
+  "fuente": "MSCI",
+  "url": "https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-gross.pdf",
+  "fecha": "2026-11-30",
+  "estado": "publica"
+ },
+ {
+  "id": "sp",
+  "activo": "S&P 500 (bolsa de EE. UU.)",
+  "cambio": 7.29,
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30",
+  "moneda": "Dólares, sin dividendos",
+  "mide": "Cálculo propio: de 6.845,50 a 7.344,73 puntos",
+  "fuente": "S&P Dow Jones Indices, vía FRED",
+  "url": "https://fred.stlouisfed.org/series/SP500",
+  "fecha": "2026-11-30",
+  "estado": "publica"
+ },
+ {
+  "id": "oro",
+  "activo": "Oro",
+  "cambio": -16.4,
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30",
+  "moneda": "Dólares",
+  "mide": "Precio de referencia de Londres (LBMA, tarde)",
+  "fuente": "Consejo Mundial del Oro",
+  "url": "https://www.gold.org/goldhub/research/gold-outlook-2027",
+  "fecha": "2026-12-10",
+  "estado": "publica"
+ },
+ {
+  "id": "nifty",
+  "activo": "Servicios informáticos de la India",
+  "cambio": -11.72,
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30",
+  "moneda": "Rupias, sin dividendos",
+  "mide": "Índice Nifty IT",
+  "fuente": "NSE Indices",
+  "url": "https://www.niftyindices.com/Factsheet/ind_nifty_it.pdf",
+  "fecha": "2026-11-30",
+  "estado": "publica"
+ },
+ {
+  "id": "plata",
+  "activo": "Plata",
+  "cambio": -23.92,
+  "desde": "2025-12",
+  "hasta": "2026-11",
+  "moneda": "Dólares",
+  "mide": "Cálculo propio con el precio medio de cada mes: de 62,3 a 47,4 dólares por onza. Medido igual, el oro bajó un 11,3 %",
+  "fuente": "Banco Mundial",
+  "url": "https://www.worldbank.org/en/research/commodity-markets",
+  "fecha": "2026-12-02",
+  "estado": "publica"
+ }
+]

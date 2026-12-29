@@ -574,3 +574,5 @@ html:has(#juego:not([hidden])){scroll-padding-top:100px}
 @media(min-width:1500px){.p27-cad-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:start}.p27-cad-det{padding:0 0 0 var(--cds-gap-lg);border-top:0;border-left:1px solid var(--color-border-line)}}
 .p27 .p27-llena #cad{flex:none;min-height:0!important}
 @media print{.p27-cad-n{break-inside:avoid}}
+.p27-cifras{list-style:none;margin:var(--cds-gap-md) 0 0;padding:0;display:grid;gap:var(--cds-gap-md)}
+.p27-cifras p{margin:2px 0 0;font-size:var(--cds-font-size-caption)}
