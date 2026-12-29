@@ -1,12 +1,13 @@
 // Actualiza los datos automáticos de data/mercado.json y data/en/mercado.json con fuentes oficiales.
 // Solo cambia valor, fecha y, en la Letra, url. Los datos con modo "manual" no se tocan.
-// Cada fuente se lee bien una vez al día como mucho. Las que fallan se reintentan en la ejecución siguiente,
+// Cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00 de España
+// (`diaDeMercado`, en registro.mjs). Las que fallan se reintentan en la ejecución siguiente,
 // hasta INTENTOS veces al día. La cuenta se guarda en scripts/mercado-estado.json.
 // Uso: node scripts/mercado.mjs [carpeta de datos] [archivo de estado]
 // Sin dependencias; necesita Node 20 o posterior.
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {diaEnMadrid, motivo, resumen} from './registro.mjs';
+import {diaDeMercado, diaEnMadrid, HORA_MERCADO, motivo, resumen} from './registro.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const ARCHIVOS = [DATOS + '/mercado.json', DATOS + '/en/mercado.json'];
@@ -18,7 +19,8 @@ const DIAS_BOE = 15; // el BOE publica el resultado unas dos semanas después de
 const PAUSA_BOE_MS = 1000;
 const pausa = (ms) => new Promise((sigue) => setTimeout(sigue, ms));
 const hoy = diaEnMadrid(new Date());
-const ayer = new Date(Date.parse(hoy) - 864e5).toISOString().slice(0, 10);
+const jornada = diaDeMercado(new Date()); // antes de las 18:00 sigue contando la de ayer
+const anterior = new Date(Date.parse(jornada) - 864e5).toISOString().slice(0, 10);
 
 // Valores admisibles y salto máximo frente al dato guardado: en puntos, o en proporción si es relativo.
 const LIMITES = {
@@ -120,7 +122,7 @@ function elige(id, obs, guardado) {
 
 // {dia, intentos, leidas: fuentes ya leídas ese día, fallos: {fuente: días seguidos sin leerla}}
 const estado = {dia: '', intentos: 0, leidas: [], fallos: {}, ...await readFile(ESTADO, 'utf8').then(JSON.parse).catch(() => ({}))};
-if (estado.dia !== hoy) Object.assign(estado, {dia: hoy, intentos: 0, leidas: []});
+if (estado.dia !== jornada) Object.assign(estado, {dia: jornada, intentos: 0, leidas: []});
 
 const textos = await Promise.all(ARCHIVOS.map((a) => readFile(a, 'utf8')));
 const tablas = textos.map((t) => JSON.parse(t));
@@ -136,8 +138,8 @@ const LECTORES = [
 const pendientes = LECTORES.filter(([fuente]) => !estado.leidas.includes(fuente));
 if (!pendientes.length || estado.intentos >= INTENTOS) {
   await resumen(pendientes.length
-    ? 'Mercado: saltado, ya van ' + INTENTOS + ' intentos hoy (' + hoy + '); sin leer: ' + pendientes.map(([f]) => f).join(', ')
-    : 'Mercado: saltado, ya estaba leído hoy (' + hoy + ')', []);
+    ? 'Mercado: saltado, ya van ' + INTENTOS + ' intentos (' + jornada + '); sin leer: ' + pendientes.map(([f]) => f).join(', ')
+    : 'Mercado: saltado, ya está leída la del ' + jornada + '; la siguiente, a partir de las ' + HORA_MERCADO + ':00', []);
   process.exit();
 }
 estado.intentos++;
@@ -174,16 +176,16 @@ else {
 for (const l of lineas) {
   if (!l.fallo) { estado.leidas.push(l.fuente); delete estado.fallos[l.fuente]; continue; }
   let dias = estado.fallos[l.fuente] || [];
-  if (dias.at(-1) < ayer) dias = []; // un día sin fallo, o sin ninguna lectura, corta la cuenta
-  if (!dias.includes(hoy)) dias.push(hoy);
+  if (dias.at(-1) < anterior) dias = []; // un día sin fallo, o sin ninguna lectura, corta la cuenta
+  if (!dias.includes(jornada)) dias.push(jornada);
   estado.fallos[l.fuente] = dias;
-  // El día de hoy no cuenta como fallido mientras queden intentos.
-  const seguidos = dias.filter((d) => d < hoy || estado.intentos >= INTENTOS).length;
+  // El día en curso no cuenta como fallido mientras queden intentos.
+  const seguidos = dias.filter((d) => d < jornada || estado.intentos >= INTENTOS).length;
   if (seguidos) l.detalle += '; días seguidos sin leerla: ' + seguidos;
   if (l.fuente === 'BOE' && seguidos >= AVISO_BOE) l.detalle += '. Pregunta al propietario si la Letra pasa a manual';
 }
 await writeFile(ESTADO, JSON.stringify(estado, null, 1) + '\n');
 const fallidas = lineas.filter((l) => l.fallo);
-const intento = ' (' + hoy + ', intento ' + estado.intentos + ' de ' + INTENTOS + ')';
+const intento = ' (' + jornada + ', intento ' + estado.intentos + ' de ' + INTENTOS + ')';
 await resumen(fallidas.length ? 'Mercado: falló ' + fallidas.map((l) => l.fuente + ', ' + l.motivo).join('; ') + intento : 'Mercado: leído' + intento, lineas);
 if (!estado.leidas.length) process.exitCode = 1;

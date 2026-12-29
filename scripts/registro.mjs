@@ -4,6 +4,14 @@ import {appendFile} from 'node:fs/promises';
 // Fecha en España, AAAA-MM-DD.
 export const diaEnMadrid = (d) => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit'}).format(d);
 
+// Día de lectura del mercado: empieza a las 18:00 de España, cuando el BCE y el Bundesbank ya han publicado, y dura hasta
+// las 18:00 siguientes. Si ninguna ejecución cae entre las 18:00 y medianoche, la primera del día siguiente lee por ese día.
+export const HORA_MERCADO = 18;
+export function diaDeMercado(d) {
+  const dia = diaEnMadrid(d), hora = +new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Madrid', hour: '2-digit', hourCycle: 'h23'}).format(d);
+  return hora >= HORA_MERCADO ? dia : new Date(Date.parse(dia) - 864e5).toISOString().slice(0, 10);
+}
+
 // Causa de un fallo, en llano y con el código exacto.
 export function motivo(e) {
   const codigo = e.cause?.code || e.cause?.errors?.[0]?.code || '';

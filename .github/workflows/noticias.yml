@@ -10,7 +10,7 @@ on:
 permissions: {}
 
 jobs:
-  # Lee los canales y, si hoy aún no se han leído, los datos de mercado, y los guarda si cambian. Con un push no hace falta.
+  # Lee los canales y, desde las 18:00 de España y si aún no se han leído, los datos de mercado, y los guarda si cambian. Con un push no hace falta.
   actualizar:
     if: github.ref == 'refs/heads/main' && github.event_name != 'push'
     runs-on: ubuntu-latest
@@ -30,7 +30,7 @@ jobs:
       - name: Leer los canales
         run: node scripts/noticias.mjs
       - name: Leer los datos de mercado
-        if: ${{ !cancelled() }} # el script decide si toca: una lectura correcta y tres intentos al día como mucho
+        if: ${{ !cancelled() }} # el script decide si toca: a partir de las 18:00 de España, una lectura correcta y tres intentos al día como mucho
         run: node scripts/mercado.mjs
       - name: Guardar si hay cambios
         id: guardar
