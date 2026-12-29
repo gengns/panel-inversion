@@ -31,7 +31,7 @@
  },
  {
   "fuente": "Europa Press",
-  "canal": "https://www.europapress.es/rss/rss.aspx?ch=00136",
+  "canal": "https://www.europapress.es/rss/rss.aspx?ch=00136&num=50",
   "dominio": "europapress.es"
  }
 ]

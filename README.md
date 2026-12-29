@@ -228,7 +228,7 @@ Cada gráfico de líneas tiene en la esquina un botón «Pantalla completa». El
 
 ## Noticias automáticas
 
-`node scripts/noticias.mjs` (Node 20 o posterior, sin instalar nada) lee los canales de cada idioma (`data/fuentes.json` y `data/en/fuentes.json`) y reescribe `data/noticias.json` y `data/en/noticias.json` con los titulares de los últimos 7 días que encajan en algún bloque de la cartera, sin repetidos y 10 por medio como máximo. Si un canal falla, sigue con los demás y conserva lo que ya había.
+`node scripts/noticias.mjs` (Node 20 o posterior, sin instalar nada) lee los canales de cada idioma (`data/fuentes.json` y `data/en/fuentes.json`) y reescribe `data/noticias.json` y `data/en/noticias.json` con los titulares de los últimos 7 días que encajan en algún bloque de la cartera, sin repetidos y 10 por medio como máximo. Donde el canal lo permite se piden más titulares por lectura: Europa Press, 25 con `&num=50` en su dirección, y TechCrunch, su segunda página (`?paged=2`). El máximo por medio no cambia. Si un canal falla, sigue con los demás y conserva lo que ya había.
 
 Los titulares no se traducen: en español salen de prensa económica y en inglés, de organismos oficiales y de la sección de IA de TechCrunch. Solo se publican titular, medio, fecha y enlace. «Afecta a» es orientativo: sale de las palabras del titular, con las listas de `scripts/filtro.mjs`. La descripción que manda el medio no se usa, porque traía mucho ruido.
 

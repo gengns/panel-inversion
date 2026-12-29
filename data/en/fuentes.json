@@ -23,5 +23,10 @@
   "fuente": "TechCrunch",
   "canal": "https://techcrunch.com/category/artificial-intelligence/feed/",
   "dominio": "techcrunch.com"
+ },
+ {
+  "fuente": "TechCrunch",
+  "canal": "https://techcrunch.com/category/artificial-intelligence/feed/?paged=2",
+  "dominio": "techcrunch.com"
  }
 ]
