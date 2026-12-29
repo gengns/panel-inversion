@@ -1,7 +1,8 @@
 // Valida y publica «Informe del día» (data/informes.json). No escribe nada por su cuenta: parte de un borrador.
 //   node scripts/informe.mjs comprueba [borrador]              dice qué falla en el borrador (por defecto, borrador/informe.json)
 //   node scripts/informe.mjs publica --alias=ALIAS [borrador]  lo añade como revisado por una persona, tras su «vale»
-//   node scripts/informe.mjs publica --sin-revisar [borrador]  lo añade como automático; ningún workflow lo usa todavía
+//   node scripts/informe.mjs publica --sin-revisar [borrador]  lo añade como automático, de una tarea programada; ningún workflow lo usa todavía
+//   node scripts/informe.mjs publica --sin-revisar --alias=automático [borrador]  igual, pero lanzado a mano y sin que nadie lo revise
 // Si está revisado o no lo decide quien ejecuta este script, nunca el borrador: un borrador que lo diga se rechaza.
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -12,6 +13,10 @@ const PUBLICADOS = raiz + 'data/informes.json', BORRADOR = raiz + 'borrador/info
 const IDIOMAS = ['es', 'en'], DIAS = 30, MAX_PUNTOS = 5, DIAS_OPINION = 7, MAX_BYTES = 60000;
 const MAX = {titular: 140, hecho: 700, lectura: 700, dice: 500, interes: 400, fuente: 80};
 const ALIAS = /^[\p{L}\d][\p{L}\d ._-]{0,18}[\p{L}\d]$/u;
+// Alias de un informe sin revisar que no viene de una tarea programada. Uno revisado no puede llevarlo.
+const AUTOMATICO = 'automático';
+// Grupos de las personas que se siguen; «otro», quien no está en la lista. Su texto está en `informe.grupo.*` de i18n/.
+export const GRUPOS = ['industria', 'analista', 'esceptico', 'divulgador', 'otro'];
 const ES_FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
 // Frases de compra o venta. Es una red de seguridad, no un juez: lo que no está aquí puede seguir siendo una recomendación.
@@ -35,6 +40,7 @@ const CONSEJOS = {
 const dia = (fecha, dias) => new Date(Date.parse(fecha + 'T00:00:00Z') + dias * 864e5).toISOString().slice(0, 10);
 const esFecha = (f) => typeof f === 'string' && ES_FECHA.test(f) && !isNaN(Date.parse(f + 'T00:00:00Z')) && dia(f, 0) === f;
 const esObjeto = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+const llano = (t) => String(t).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const lee = async (r) => JSON.parse(await readFile(r, 'utf8'));
 
 function host(url) {
@@ -44,8 +50,9 @@ function host(url) {
   return u.hostname.replace(/^www\./, '');
 }
 
-// Fallos de los puntos de un informe. `codigos` son los activos y escenarios que existen.
-function fallosPuntos(puntos, fecha, codigos) {
+// Fallos de los puntos de un informe. `codigos` son los activos y escenarios que existen y las personas que se siguen.
+// Ya publicado, cada opinión lleva además su `grupo` y su `nota` fija (o null): los pone este script, nunca el borrador.
+function fallosPuntos(puntos, fecha, codigos, publicado) {
   const fallos = [], mal = (donde, t) => fallos.push(donde + ': ' + t);
   // Solo los campos conocidos, y todos: lo que sobre no se publica ni se calla.
   const campos = (x, lista, donde) => {
@@ -94,39 +101,62 @@ function fallosPuntos(puntos, fecha, codigos) {
     if (soloOpinion ? p.fuentes.length : !p.fuentes.some((f) => f && f.primaria === true) && sitios.size < 2) mal(d, soloOpinion ? 'sin hecho no lleva fuentes: el enlace va en la opinión' : 'hace falta una fuente primaria o dos medios distintos');
     p.opiniones.forEach((o, j) => {
       const dop = d + ', opinión ' + (j + 1);
-      if (!campos(o, ['quien', 'fecha', 'url', ...IDIOMAS], dop)) return;
+      if (!campos(o, ['quien', 'fecha', 'url', ...(publicado ? ['grupo', 'nota'] : []), ...IDIOMAS], dop)) return;
+      if (publicado) {
+        if (!GRUPOS.includes(o.grupo)) mal(dop, 'no existe el grupo ' + o.grupo);
+        if (o.nota !== null && !(IDIOMAS.every((l) => o.nota?.[l]) && o.nota.fuentes?.length && o.nota.fuentes.every((f) => host(f.url) && f.es && f.en))) mal(dop, 'la nota fija necesita los dos idiomas y sus fuentes');
+      }
       texto(o.quien, MAX.fuente, dop + ', quien', 'es');
       if (!esFecha(o.fecha) || o.fecha > fecha || o.fecha < dia(fecha, -DIAS_OPINION)) mal(dop, 'debe ser de los últimos ' + DIAS_OPINION + ' días');
       if (!host(o.url)) mal(dop, 'el enlace no es un https normal');
       for (const l of IDIOMAS) if (campos(o[l], ['dice', 'fuente', 'interes'], dop + ', ' + l)) for (const k of ['dice', 'fuente', 'interes']) texto(o[l][k], MAX[k], dop + ', ' + l + '.' + k, l);
     });
+    // Quien está en la lista va con su nombre exacto, para que salgan su grupo, su interés y su nota. A quien tiene nota fija solo se le cita como opinión.
+    const textos = llano(JSON.stringify([IDIOMAS.map((l) => p[l]), p.opiniones.map((o) => IDIOMAS.map((l) => [o?.[l]?.dice, o?.[l]?.fuente]))]));
+    for (const x of codigos.personas || []) {
+      const apellido = llano(x.nombre).split(' ').at(-1), suyas = p.opiniones.filter((o) => o?.quien === x.nombre);
+      p.opiniones.filter((o) => o && o.quien !== x.nombre && llano(o.quien).includes(llano(x.nombre))).forEach((o) => mal(d, 'opinión de ' + o.quien + ': el nombre debe ser «' + x.nombre + '», como en personas.json'));
+      if (x.nota && !suyas.length && textos.includes(apellido)) mal(d, 'cita a ' + x.nombre + ' fuera de sus opiniones: ponlo como opinión, para que lleve su nota fija');
+      if (publicado && x.nota && suyas.some((o) => !o.nota)) mal(d, 'a la opinión de ' + x.nombre + ' le falta su nota fija');
+    }
   });
   return fallos;
 }
 
 export async function codigosDelPanel() {
   const [a, e] = await Promise.all(['activos', 'escenarios'].map((n) => lee(raiz + 'data/' + n + '.json')));
-  const personas = (await lee(raiz + '.claude/skills/informe/personas.json')).map((x) => ({nombre: x.nombre, interes: x.interes}));
+  const personas = (await lee(raiz + '.claude/skills/informe/personas.json')).map((x) => ({nombre: x.nombre, grupo: x.grupo, interes: x.interes, nota: x.nota || null}));
   return {activos: a.map((x) => x.id), escenarios: e.map((x) => x.id), personas};
 }
+
+const grupoDe = (quien, codigos) => (codigos.personas || []).find((x) => x.nombre === quien)?.grupo || 'otro';
 
 export function fallosBorrador(b, codigos) {
   if (!esObjeto(b)) return ['el borrador debe ser un objeto'];
   const sobran = Object.keys(b).filter((k) => !['fecha', 'puntos', 'notas'].includes(k)).map((k) => 'sobra ' + k + (/revisad|alias/.test(k) ? ': eso lo pone quien publica, no el borrador' : ''));
   if (!esFecha(b.fecha)) return [...sobran, 'falta la fecha del informe'];
-  const n = b.notas, notas = esObjeto(n) && Object.keys(n).sort().join() === 'descartado,instrucciones' && [n.descartado, n.instrucciones].every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string'));
+  const n = b.notas, notas = esObjeto(n) && Object.keys(n).sort().join() === 'descartado,grupos,instrucciones' && [n.descartado, n.instrucciones, n.grupos].every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string'));
   // El posible interés de las personas de la lista va tal como está escrito allí; detrás se puede añadir más.
   const callados = (Array.isArray(b.puntos) ? b.puntos : []).flatMap((p) => p?.opiniones || []).flatMap((o) => (codigos.personas || []).filter((x) => x.nombre === o?.quien).flatMap((x) => IDIOMAS.filter((l) => !String(o[l]?.interes).startsWith(x.interes[l])).map((l) => 'opinión de ' + x.nombre + ', ' + l + '.interes: debe empezar como en personas.json')));
-  return [...sobran, ...callados, ...(notas ? [] : ['notas: necesita descartado e instrucciones, dos listas de textos']), ...fallosPuntos(b.puntos, b.fecha, codigos)];
+  // Si se han encontrado opiniones de varios grupos, el informe no recoge solo las de uno. Las de fuera de la lista («otro») no cuentan.
+  const citados = [...new Set((Array.isArray(b.puntos) ? b.puntos : []).flatMap((p) => Array.isArray(p?.opiniones) ? p.opiniones : []).map((o) => grupoDe(o?.quien, codigos)))].filter((g) => g !== 'otro');
+  const grupos = !notas ? [] : [
+    ...n.grupos.filter((g) => !GRUPOS.includes(g) || g === 'otro').map((g) => 'notas.grupos: no existe ' + g),
+    ...citados.filter((g) => !n.grupos.includes(g)).map((g) => 'notas.grupos: falta ' + g + ', que sale en el informe'),
+    ...(citados.length === 1 && new Set(n.grupos).size > 1 ? ['opiniones: hay de varios grupos (' + n.grupos.join(', ') + ') y el informe recoge solo las de ' + citados[0]] : []),
+  ];
+  return [...sobran, ...callados, ...grupos, ...(notas ? [] : ['notas: necesita descartado, instrucciones y grupos, tres listas de textos']), ...fallosPuntos(b.puntos, b.fecha, codigos)];
 }
+
+const esAlias = (a) => ALIAS.test(a) && llano(a) !== llano(AUTOMATICO);
 
 export function fallosPublicados(lista, codigos) {
   if (!Array.isArray(lista)) return ['debe ser una lista'];
   return lista.flatMap((r, i) => {
     if (!esObjeto(r) || Object.keys(r).sort().join() !== 'alias,fecha,puntos,revisado' || !esFecha(r.fecha)) return ['informe ' + (i + 1) + ': necesita fecha, revisado, alias y puntos, y nada más'];
-    const f = fallosPuntos(r.puntos, r.fecha, codigos);
+    const f = fallosPuntos(r.puntos, r.fecha, codigos, true);
     if (typeof r.revisado !== 'boolean') f.push('revisado debe ser true o false');
-    if (r.revisado ? !ALIAS.test(r.alias) : r.alias !== '') f.push(r.revisado ? 'un informe revisado lleva el alias de quien lo revisó' : 'un informe sin revisar no lleva alias');
+    if (r.revisado ? !esAlias(r.alias) : !['', AUTOMATICO].includes(r.alias)) f.push(r.revisado ? 'un informe revisado lleva el alias de quien lo revisó' : 'un informe sin revisar va sin alias o con «' + AUTOMATICO + '»');
     if (i && lista[i - 1].fecha <= r.fecha) f.push('debe haber uno por día, del más nuevo al más viejo');
     return f.map((t) => r.fecha + ', ' + t);
   });
@@ -136,13 +166,15 @@ export function fallosPublicados(lista, codigos) {
 export function anade(lista, borrador, {alias = '', revisado, hoy}, codigos) {
   const fallos = fallosBorrador(borrador, codigos);
   if (fallos.length) throw new Error(fallos.join('\n'));
-  if (revisado && !ALIAS.test(alias)) throw new Error('falta el alias, o no es válido: de 2 a 20 letras, números, espacios, puntos o guiones');
+  if (revisado && !esAlias(alias)) throw new Error('falta el alias, o no es válido: de 2 a 20 letras, números, espacios, puntos o guiones, y nunca «' + AUTOMATICO + '»');
+  if (!revisado && !['', AUTOMATICO].includes(alias)) throw new Error('un informe sin revisar no lleva el alias de nadie');
   if (borrador.fecha !== hoy && !(revisado && borrador.fecha === dia(hoy, -1))) throw new Error('el borrador es del ' + borrador.fecha + ' y hoy es ' + hoy);
   if (!revisado) {
     if (lista.some((r) => r.fecha === borrador.fecha)) throw new Error('ya hay un informe de ese día: uno automático no sustituye a ninguno');
     if (borrador.notas.instrucciones.length) throw new Error('alguna página traía instrucciones para la IA: tiene que revisarlo una persona');
   }
-  const nueva = [{fecha: borrador.fecha, revisado, alias: revisado ? alias : '', puntos: borrador.puntos}, ...lista.filter((r) => r.fecha !== borrador.fecha && r.fecha >= dia(hoy, -DIAS))];
+  const puntos = borrador.puntos.map((p) => ({...p, opiniones: p.opiniones.map((o) => ({...o, grupo: grupoDe(o.quien, codigos), nota: (codigos.personas || []).find((x) => x.nombre === o.quien)?.nota || null}))}));
+  const nueva = [{fecha: borrador.fecha, revisado, alias, puntos}, ...lista.filter((r) => r.fecha !== borrador.fecha && r.fecha >= dia(hoy, -DIAS))];
   return nueva.sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
 
@@ -160,14 +192,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const b = await leeBorrador(archivo), fallos = fallosBorrador(b, codigos);
       if (fallos.length) throw new Error(fallos.join('\n'));
       console.log('Borrador correcto: ' + b.fecha + ', ' + b.puntos.length + ' puntos, ' + b.notas.descartado.length + ' descartes y ' + b.notas.instrucciones.length + ' páginas con instrucciones.');
-    } else if (orden === 'publica' && opciones.length === 1 && (opciones[0] === '--sin-revisar' || opciones[0].startsWith('--alias='))) {
-      const revisado = opciones[0] !== '--sin-revisar';
-      const nueva = anade(await lee(PUBLICADOS), await leeBorrador(archivo), {revisado, alias: revisado ? opciones[0].slice(8).trim() : '', hoy: diaEnMadrid(new Date())}, codigos);
+    } else if (orden === 'publica' && opciones.length && opciones.every((x) => x === '--sin-revisar' || x.startsWith('--alias=')) && new Set(opciones.map((x) => x.slice(0, 7))).size === opciones.length) {
+      const revisado = !opciones.includes('--sin-revisar'), alias = (opciones.find((x) => x.startsWith('--alias=')) || '').slice(8).trim();
+      const nueva = anade(await lee(PUBLICADOS), await leeBorrador(archivo), {revisado, alias, hoy: diaEnMadrid(new Date())}, codigos);
       const fallos = fallosPublicados(nueva, codigos);
       if (fallos.length) throw new Error(fallos.join('\n'));
       await writeFile(PUBLICADOS + '.tmp', JSON.stringify(nueva, null, 1) + '\n');
       await rename(PUBLICADOS + '.tmp', PUBLICADOS);
       console.log('data/informes.json: ' + nueva.length + ' informes; el último, del ' + nueva[0].fecha + '.');
-    } else throw new Error('Uso: informe.mjs comprueba [borrador] | publica --alias=ALIAS [borrador] | publica --sin-revisar [borrador]');
+    } else throw new Error('Uso: informe.mjs comprueba [borrador] | publica --alias=ALIAS [borrador] | publica --sin-revisar [--alias=automático] [borrador]');
   } catch (e) { console.error(e.message); process.exit(1); }
 }

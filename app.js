@@ -1609,7 +1609,7 @@ dash.draw('noticias-fecha', (el) => {
 const DIAS_INFORME = 30, INFORME_ANTIGUO = 3;
 const informes = () => dash.data('informes').data.filter((r) => (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 <= DIAS_INFORME);
 function pintaInforme(r) {
-  const l = dash.idioma, quien = pon('p', 'p27-k', T(r.revisado ? 'informe.por' : 'informe.tarea', {fecha: F.date(r.fecha), alias: r.alias}));
+  const l = dash.idioma, quien = pon('p', 'p27-k', T(r.revisado ? 'informe.por' : r.alias ? 'informe.auto' : 'informe.tarea', {fecha: F.date(r.fecha), alias: r.alias}));
   const chips = pon('span', 'p27-chips'); chips.append(pon('span', 'p27-chip ' + (r.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(r.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
   if ((Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > INFORME_ANTIGUO) chips.append(pon('span', 'p27-chip p27-antiguo', T('informe.antiguo')));
   const caja = pon('div', 'p27-inf');
@@ -1627,7 +1627,11 @@ function pintaInforme(r) {
     if (x[l].hecho) s.append(parrafo('', T('informe.hecho', {fecha: F.date(x.fecha)}), x[l].hecho, x.fuentes.map((f) => enlaceA(f.url, f.primaria ? T('informe.primaria', {fuente: f[l]}) : f[l]))));
     x.opiniones.forEach((o) => {
       const p = parrafo('p27-inf-op', T('informe.opinion', {quien: o.quien, fecha: F.date(o.fecha)}), o[l].dice, [enlaceA(o.url, o[l].fuente)]);
-      p.append(pon('span', 'p27-k p27-inf-int', T('informe.interes', {v: o[l].interes}))); s.append(p);
+      p.firstChild.after(' ', pon('span', 'p27-chip p27-inf-grupo', T('informe.grupo.' + o.grupo)));
+      p.append(pon('span', 'p27-k p27-inf-int', T('informe.interes', {v: o[l].interes})));
+      // Nota fija de esa persona, con sus fuentes: acompaña cualquier cita suya.
+      if (o.nota) { const n = pon('span', 'p27-inf-int p27-inf-nota'); n.append(pon('strong', '', T('informe.nota')), ' ' + o.nota[l]); o.nota.fuentes.forEach((f, i) => n.append(i ? ' · ' : ' ', enlaceA(f.url, f[l]))); p.append(n); }
+      s.append(p);
     });
     s.append(parrafo('p27-inf-lec', T('informe.lectura'), x[l].lectura, []));
     const toca = [...x.activos.map((id) => activo(id)?.nombre || id), ...x.escenarios.map((id) => T('informe.escenario', {nombre: nomEsc(id)}))];

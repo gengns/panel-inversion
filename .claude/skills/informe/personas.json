@@ -1,6 +1,7 @@
 [
  {
   "nombre": "Juan Ramón Rallo",
+  "grupo": "divulgador",
   "perfil": "Economista y divulgador liberal.",
   "canal": "https://feeds.acast.com/public/shows/62754272a1fc7500122b7822",
   "dominio": "shows.acast.com",
@@ -11,10 +12,12 @@
   "interes": {
    "es": "Se financia en parte con las suscripciones, los donativos y la tienda de su canal.",
    "en": "Partly funded by the channel's memberships, donations and store."
-  }
+  },
+  "frecuencia": "Casi a diario."
  },
  {
   "nombre": "Patrick Boyle",
+  "grupo": "divulgador",
   "perfil": "Divulgador financiero.",
   "canal": "https://anchor.fm/s/fc0914e0/podcast/rss",
   "dominio": "podcasters.spotify.com",
@@ -25,10 +28,12 @@
   "interes": {
    "es": "Vende libros propios sobre finanzas y se financia en parte con los donativos de su canal.",
    "en": "Sells own books on finance and is partly funded by donations to the channel."
-  }
+  },
+  "frecuencia": "Alrededor de una vez por semana."
  },
  {
   "nombre": "Dragón Oro Plata",
+  "grupo": "divulgador",
   "perfil": "Según su propio perfil: inversor particular y creador de contenido sobre oro, plata, energía y macroeconomía. Publica un radar semanal de oro y plata.",
   "canal": "https://dragonoroplata.substack.com/feed",
   "dominio": "dragonoroplata.substack.com",
@@ -45,10 +50,12 @@
   "interes": {
    "es": "Invierte en oro y plata físicos y tiene un Patreon de pago con consultas personales.",
    "en": "Invests in physical gold and silver and runs a paid Patreon with one-on-one consultations."
-  }
+  },
+  "frecuencia": "Irregular; la última entrada vista es del 29 nov 2026."
  },
  {
   "nombre": "Daniel Muvdi",
+  "grupo": "divulgador",
   "perfil": "Según su perfil: Head of Markets de Quantfury y fundador de TrueAlphaPro y Bitfinanzas.",
   "canal": null,
   "otros": [
@@ -58,6 +65,185 @@
   "interes": {
    "es": "Trabaja para la plataforma de inversión Quantfury y promociona una plataforma de análisis de pago con cursos. Opera a corto plazo; este panel mira de 1 a 10 años.",
    "en": "Works for the investment platform Quantfury and promotes a paid analysis platform with courses. Trades short term; this dashboard looks 1 to 10 years ahead."
-  }
+  },
+  "frecuencia": "Sin canal que leer."
+ },
+ {
+  "nombre": "Leopold Aschenbrenner",
+  "grupo": "industria",
+  "perfil": "Gestor del fondo Situational Awareness y antiguo investigador de OpenAI.",
+  "canal": null,
+  "pagina": "https://situational-awareness.ai/",
+  "nota": {
+   "es": "Aschenbrenner gestiona un fondo apostado a la IA, Situational Awareness. A finales de julio de 2026, ese fondo vendió a Citadel la mayor parte de su cartera cotizada, tras fuertes pérdidas agravadas por el apalancamiento (invertir con dinero prestado).",
+   "en": "Aschenbrenner runs a fund that bets on AI, Situational Awareness. In late July 2026, that fund sold most of its publicly traded portfolio to Citadel after heavy losses made worse by leverage (investing with borrowed money).",
+   "fuentes": [
+    {
+     "es": "Reuters, en Yahoo Finance, 30 jul 2026",
+     "en": "Reuters, on Yahoo Finance, Jul 30, 2026",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/citadel-buys-most-situationals-stock-180422112.html"
+    },
+    {
+     "es": "TechCrunch, 30 jul 2026",
+     "en": "TechCrunch, Jul 30, 2026",
+     "url": "https://techcrunch.com/2026/07/30/ai-hedge-fund-situational-awareness-may-have-sold-its-public-portfolio-but-it-still-has-its-anthropic-shares/"
+    }
+   ]
+  },
+  "fuente": {
+   "es": "Ensayos «Situational Awareness»",
+   "en": "“Situational Awareness” essays"
+  },
+  "frecuencia": "Sin textos públicos nuevos desde junio de 2024. Sus cartas a inversores son confidenciales: no se buscan ni se usan copias.",
+  "interes": {
+   "es": "Gestiona un fondo que invierte en empresas de IA y que tiene acciones de Anthropic.",
+   "en": "Runs a fund that invests in AI companies and holds shares in Anthropic."
+  },
+  "interes_fuentes": [
+   "https://finance.yahoo.com/markets/stocks/articles/citadel-buys-most-situationals-stock-180422112.html"
+  ]
+ },
+ {
+  "nombre": "Dario Amodei",
+  "grupo": "industria",
+  "perfil": "Consejero delegado y cofundador de Anthropic.",
+  "canal": null,
+  "pagina": "https://darioamodei.com/",
+  "fuente": {
+   "es": "Web de Dario Amodei",
+   "en": "Dario Amodei's website"
+  },
+  "frecuencia": "Irregular, unas pocas veces al año; el último texto es de noviembre de 2026. La página da el mes, no el día.",
+  "interes": {
+   "es": "Dirige Anthropic, que vende modelos de IA, y es uno de sus fundadores. Este informe se genera con Claude, un modelo de Anthropic.",
+   "en": "Runs Anthropic, which sells AI models, and is one of its founders. This report is generated with Claude, an Anthropic model."
+  },
+  "interes_fuentes": [
+   "https://darioamodei.com/",
+   "https://darioamodei.com/essay/the-adolescence-of-technology"
+  ]
+ },
+ {
+  "nombre": "Sam Altman",
+  "grupo": "industria",
+  "perfil": "Consejero delegado de OpenAI.",
+  "canal": "https://blog.samaltman.com/posts.atom",
+  "dominio": "blog.samaltman.com",
+  "fuente": {
+   "es": "Blog de Sam Altman",
+   "en": "Sam Altman's blog"
+  },
+  "frecuencia": "Muy irregular; la última entrada vista es del 10 abr 2026.",
+  "interes": {
+   "es": "Dirige OpenAI. Según Reuters, no tiene acciones directas de OpenAI, pero sí participaciones por más de 2.000 millones de dólares en empresas que han hecho negocios con ella (valor a 31 dic 2025).",
+   "en": "Runs OpenAI. According to Reuters, holds no direct equity in OpenAI but has stakes worth more than $2 billion in companies that have done business with it (value as of Dec 31, 2025)."
+  },
+  "interes_fuentes": [
+   "https://finance.yahoo.com/news/openai-chief-altman-over-2-192342692.html"
+  ]
+ },
+ {
+  "nombre": "Epoch AI",
+  "grupo": "analista",
+  "perfil": "Organización sin ánimo de lucro que publica datos sobre la IA.",
+  "canal": "https://epochai.substack.com/feed",
+  "dominio": "epochai.substack.com",
+  "solo_titular": true,
+  "pagina": "https://epoch.ai/latest",
+  "fuente": {
+   "es": "Epoch AI",
+   "en": "Epoch AI"
+  },
+  "frecuencia": "Alrededor de una vez por semana en el boletín; más a menudo en su web.",
+  "interes": {
+   "es": "Vive sobre todo de donativos; el mayor donante es Coefficient Giving. Ha cobrado por trabajos para OpenAI, Google DeepMind, xAI y Anthropic, y recibió 200.000 dólares de Leopold Aschenbrenner para un proyecto.",
+   "en": "Funded mostly by donations; its largest donor is Coefficient Giving. It has done work for OpenAI, Google DeepMind, xAI and Anthropic, and received $200,000 from Leopold Aschenbrenner for one project."
+  },
+  "interes_fuentes": [
+   "https://epoch.ai/about/transparency"
+  ]
+ },
+ {
+  "nombre": "Dwarkesh Patel",
+  "grupo": "analista",
+  "perfil": "Autor de un pódcast de entrevistas y de un blog, sobre todo de IA.",
+  "canal": "https://www.dwarkesh.com/feed",
+  "dominio": "www.dwarkesh.com",
+  "solo_titular": true,
+  "fuente": {
+   "es": "Boletín de Dwarkesh Patel",
+   "en": "Dwarkesh Patel's newsletter"
+  },
+  "frecuencia": "Alrededor de una vez por semana.",
+  "interes": {
+   "es": "Se financia con patrocinadores, y ha invertido en MatX, una empresa de chips de IA.",
+   "en": "Funded by sponsors, and an investor in MatX, an AI chip startup."
+  },
+  "interes_fuentes": [
+   "https://www.dwarkesh.com/p/advertise",
+   "https://www.dwarkesh.com/p/reiner-pope"
+  ]
+ },
+ {
+  "nombre": "Paul Kedrosky",
+  "grupo": "esceptico",
+  "perfil": "Inversor de capital riesgo (SK Ventures) y analista.",
+  "canal": "https://paulkedrosky.com/rss/",
+  "dominio": "paulkedrosky.com",
+  "fuente": {
+   "es": "Web de Paul Kedrosky",
+   "en": "Paul Kedrosky's website"
+  },
+  "frecuencia": "Casi a diario.",
+  "interes": {
+   "es": "Asesora a fondos de inversión, es socio de un fondo de capital riesgo, tiene acciones de Anthropic y vende un servicio de análisis por suscripción.",
+   "en": "Advises investment funds, is a partner in a venture capital fund, holds shares in Anthropic and sells a subscription research service."
+  },
+  "interes_fuentes": [
+   "https://paulkedrosky.com/disclosures/",
+   "https://paulkedrosky.com/about/"
+  ]
+ },
+ {
+  "nombre": "Ed Zitron",
+  "grupo": "esceptico",
+  "perfil": "Autor del boletín Where's Your Ed At y presentador del pódcast Better Offline.",
+  "canal": "https://www.wheresyoured.at/rss/",
+  "dominio": "www.wheresyoured.at",
+  "fuente": {
+   "es": "Boletín Where's Your Ed At",
+   "en": "Where's Your Ed At newsletter"
+  },
+  "frecuencia": "Alrededor de dos veces por semana, parte de pago.",
+  "interes": {
+   "es": "Vende suscripciones a su boletín, muy crítico con la IA, y tiene un libro anunciado para 2027. Su empresa, EZPR, vende análisis a fondos de inversión.",
+   "en": "Sells subscriptions to a newsletter that is highly critical of AI, and has a book announced for 2027. Zitron's company, EZPR, sells research to investment funds."
+  },
+  "interes_fuentes": [
+   "https://www.wheresyoured.at/about/",
+   "https://www.wheresyoured.at/membership/",
+   "https://ezpr.com/"
+  ]
+ },
+ {
+  "nombre": "Gary Marcus",
+  "grupo": "esceptico",
+  "perfil": "Profesor emérito de la Universidad de Nueva York y autor de libros sobre la IA.",
+  "canal": "https://garymarcus.substack.com/feed",
+  "dominio": "garymarcus.substack.com",
+  "solo_titular": true,
+  "fuente": {
+   "es": "Boletín Marcus on AI",
+   "en": "Marcus on AI newsletter"
+  },
+  "frecuencia": "Cada dos días, más o menos.",
+  "interes": {
+   "es": "Vende libros propios críticos con la IA actual y ha fundado dos empresas de IA: Geometric.AI, comprada por Uber, y Robust.AI.",
+   "en": "Sells own books critical of today's AI and founded two AI companies: Geometric.AI, acquired by Uber, and Robust.AI."
+  },
+  "interes_fuentes": [
+   "http://garymarcus.com/",
+   "https://substack.com/@garymarcus"
+  ]
  }
 ]

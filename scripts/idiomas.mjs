@@ -2,7 +2,7 @@
 // Uso: node scripts/idiomas.mjs
 import {readFile, readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {fallosPublicados} from './informe.mjs';
+import {codigosDelPanel, fallosPublicados, GRUPOS as GRUPOS_INFORME} from './informe.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const lee = (r) => readFile(raiz + r, 'utf8');
@@ -197,7 +197,10 @@ for (const t of tablas) {
 for (const id of [...enCadenas, ...[...html.matchAll(/data-draw="tabla-fuente" data-id="([^"]+)"/g)].map((m) => m[1])]) if (!tablas.some((t) => t.id === id)) mal('data/tablas.json: falta la tabla ' + id);
 // «Informe del día»: los mismos límites que al publicarlo (scripts/informe.mjs).
 const informes = await json('data/informes.json');
-if (informes) fallosPublicados(informes, {activos: ids, escenarios: inflacion.map((x) => x.id)}).forEach((f) => mal('data/informes.json, ' + f));
+const {personas} = await codigosDelPanel();
+if (informes) fallosPublicados(informes, {activos: ids, escenarios: inflacion.map((x) => x.id), personas}).forEach((f) => mal('data/informes.json, ' + f));
+for (const g of GRUPOS_INFORME) if (!('informe.grupo.' + g in es)) mal('i18n: falta la clave informe.grupo.' + g);
+for (const x of personas) if (!GRUPOS_INFORME.includes(x.grupo) || x.grupo === 'otro' || !x.interes?.es || !x.interes?.en || (x.nota && !(x.nota.es && x.nota.en && x.nota.fuentes?.length))) mal('personas.json, ' + x.nombre + ': falta el grupo, el interés en los dos idiomas o la fuente de su nota');
 // «dedicada» es del medio, no del canal: todos los canales de un medio llevan la misma marca.
 for (const r of ['data/fuentes.json', 'data/en/fuentes.json']) {
   const f = await json(r) || [];

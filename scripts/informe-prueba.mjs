@@ -12,7 +12,7 @@ const bueno = () => ({
     fuentes: [{es: 'BCE', en: 'ECB', url: 'https://www.ecb.europa.eu/x', primaria: true}],
     opiniones: [{quien: codigos.personas[0].nombre, fecha: '2026-12-25', url: 'https://example.com/a', es: {dice: 'Cree que el euro es débil.', fuente: 'Pódcast', interes: codigos.personas[0].interes.es}, en: {dice: 'Thinks the euro is weak.', fuente: 'Podcast', interes: codigos.personas[0].interes.en}}],
   }],
-  notas: {descartado: [], instrucciones: []},
+  notas: {descartado: [], instrucciones: [], grupos: [codigos.personas[0].grupo]},
 });
 const p = (f) => (b) => f(b.puntos[0]);
 const MALOS = {
@@ -38,6 +38,12 @@ const MALOS = {
   'debe empezar como en personas.json': p((x) => { x.opiniones[0].es.interes = 'Ninguno.'; }),
   'lista de 0 a 5': (b) => { b.puntos = Array(6).fill(b.puntos[0]); },
   'notas': (b) => { delete b.notas; },
+  'sobra grupo': p((x) => { x.opiniones[0].grupo = 'analista'; }),
+  'solo las de': (b) => { b.notas.grupos.push('esceptico'); },
+  'notas.grupos: falta': (b) => { b.notas.grupos = []; },
+  'notas.grupos: no existe': (b) => { b.notas.grupos.push('otro'); },
+  'como en personas.json': p((x) => { x.opiniones[0].quien += ', economista'; }),
+  'lleve su nota fija': p((x) => { x.es.lectura = 'Aschenbrenner cree que habrá más chips.'; }),
 };
 const fallos = [];
 const espera = (nombre, ok) => { if (!ok) fallos.push(nombre); };
@@ -52,13 +58,24 @@ espera('un punto solo con una opinión', !fallosBorrador(opinion, codigos).lengt
 espera('un informe sin nada relevante', !fallosBorrador({...bueno(), puntos: []}, codigos).length);
 
 const mano = {revisado: true, alias: 'Prueba', hoy: HOY}, sola = {revisado: false, hoy: HOY};
+const con = (nombre) => { const x = codigos.personas.find((y) => y.nombre === nombre); return {quien: nombre, fecha: '2026-12-25', url: 'https://example.com/b', es: {dice: 'Ve límites.', fuente: 'Blog', interes: x.interes.es}, en: {dice: 'Sees limits.', fuente: 'Blog', interes: x.interes.en}}; };
+const dos = bueno(); dos.puntos[0].opiniones = [con('Leopold Aschenbrenner'), con('Paul Kedrosky')]; dos.notas.grupos = ['industria', 'esceptico'];
+espera('opiniones de dos grupos: ' + fallosBorrador(dos, codigos), !fallosBorrador(dos, codigos).length);
+const [industria, esceptico] = anade([], dos, sola, codigos)[0].puntos[0].opiniones;
+espera('cada opinión lleva su grupo', industria.grupo === 'industria' && esceptico.grupo === 'esceptico');
+espera('Aschenbrenner lleva siempre su nota fija', /Citadel/.test(industria.nota?.es) && /Citadel/.test(industria.nota?.en) && industria.nota.fuentes.length > 0 && esceptico.nota === null);
+const sinNota = anade([], dos, sola, codigos); sinNota[0].puntos[0].opiniones[0].nota = null;
+espera('sin su nota fija no se publica', fallosPublicados(sinNota, codigos).some((f) => f.includes('nota fija')));
+espera('un informe automático no lleva el alias de nadie', /alias de nadie/.test(lanza(() => anade([], bueno(), {...sola, alias: 'Prueba'}, codigos))));
+espera('«automático» marca uno sin revisar', !fallosPublicados(anade([], bueno(), {...sola, alias: 'automático'}, codigos), codigos).length);
+espera('«automático» no vale como revisado', /alias/.test(lanza(() => anade([], bueno(), {...mano, alias: 'Automatico'}, codigos))));
 const lista = anade([{fecha: '2026-11-01', revisado: true, alias: 'Prueba', puntos: []}], bueno(), mano, codigos);
 espera('se publica, sin las notas y sin los de más de 30 días', lista.length === 1 && lista[0].alias === 'Prueba' && !('notas' in lista[0]) && !fallosPublicados(lista, codigos).length);
 espera('uno sin revisar queda marcado', anade([], bueno(), sola, codigos)[0].revisado === false);
 espera('uno sin revisar no sustituye a otro', /no sustituye/.test(lanza(() => anade(lista, bueno(), sola, codigos))));
-espera('uno sin revisar con instrucciones ocultas se para', /instrucciones/.test(lanza(() => anade([], {...bueno(), notas: {descartado: [], instrucciones: ['x']}}, sola, codigos))));
+espera('uno sin revisar con instrucciones ocultas se para', /instrucciones/.test(lanza(() => anade([], {...bueno(), notas: {descartado: [], instrucciones: ['x'], grupos: [codigos.personas[0].grupo]}}, sola, codigos))));
 espera('sin alias no hay revisado', /alias/.test(lanza(() => anade([], bueno(), {...mano, alias: ''}, codigos))));
 espera('un borrador viejo no se publica', /hoy es/.test(lanza(() => anade([], bueno(), {...mano, hoy: '2027-01-02'}, codigos))));
 
 if (fallos.length) { console.error(fallos.map((f) => 'FALLO  ' + f).join('\n')); process.exit(1); }
-console.log('Informe del día: ' + (Object.keys(MALOS).length + 10) + ' pruebas correctas.');
+console.log('Informe del día: ' + (Object.keys(MALOS).length + 17) + ' pruebas correctas.');

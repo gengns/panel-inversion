@@ -68,14 +68,29 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | Archivo | Para qué |
 |---|---|
 | `.claude/skills/informe/SKILL.md` | El comando: qué busca, cómo verifica y sus reglas contra instrucciones ocultas en las páginas |
-| `.claude/skills/informe/personas.json` | Las personas que se siguen, con su fuente escrita y su posible interés. Con `canal: null` no se leen: entran solo si se pega su texto. Con `solo_titular` se usan solo título, fecha y enlace |
+| `.claude/skills/informe/personas.json` | Las personas que se siguen, con su fuente escrita y su posible interés. Con `canal: null` no se leen: se abre su `pagina` o, si no tienen, entran solo si se pega su texto. Con `solo_titular` se usan solo título, fecha y enlace |
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, fechas fuera de plazo, campos de más, un idioma a medias y frases de compra o venta |
 | `borrador/informe.json` | El borrador, con lo descartado y las páginas que traían instrucciones. No se sube |
 
-Cada informe lleva `revisado`. Con `true`, la página dice «Análisis generado con IA y revisado por una persona antes de publicarse»; con `false`, «Generado automáticamente con IA, sin revisión humana. Puede contener errores». Lo decide quien ejecuta `scripts/informe.mjs`, nunca el borrador. Los informes sin revisar están preparados, pero nada los publica todavía: el diseño elegido, sin activar, está en `CLAUDE.md` y sus pasos en `PENDIENTES.md`. El script comprueba la forma, no que lo escrito sea verdad.
+Cada informe lleva `revisado`. Con `true`, la página dice «Análisis generado con IA y revisado por una persona antes de publicarse»; con `false`, «Generado automáticamente con IA, sin revisión humana. Puede contener errores». Lo decide quien ejecuta `scripts/informe.mjs`, nunca el borrador. Uno sin revisar va sin alias (tarea programada) o con el alias «automático» (`--sin-revisar --alias=automático`, lanzado a mano), que nunca vale para uno revisado. Ninguna tarea programada los publica todavía: el diseño elegido, sin activar, está en `CLAUDE.md` y sus pasos en `PENDIENTES.md`. El script comprueba la forma, no que lo escrito sea verdad.
+
+### Personas y grupos
+
+Cada persona tiene un grupo, que sale junto a su opinión. Si se encuentran opiniones de varios grupos, un informe no recoge solo las de uno (`notas.grupos` del borrador lo declara y `scripts/informe.mjs` lo comprueba). El posible interés de cada una está en `personas.json`, con las páginas de donde sale (`interes_fuentes`), abiertas el 29 dic 2026.
+
+| Grupo | Personas | Cómo se leen |
+|---|---|---|
+| Dentro de la industria de la IA | Leopold Aschenbrenner, Dario Amodei | Abriendo su web: no tienen RSS con contenido. Aschenbrenner no publica textos en abierto desde junio de 2024 y sus cartas a inversores son confidenciales |
+| | Sam Altman | Atom de su blog |
+| Analistas | Epoch AI, Dwarkesh Patel | RSS de su boletín, solo el titular; de Epoch AI, además, su web |
+| Escépticos del gasto en IA | Paul Kedrosky, Ed Zitron | RSS de su web |
+| | Gary Marcus | RSS de su boletín, solo el titular |
+| Economía y mercados | Juan Ramón Rallo, Patrick Boyle, Dragón Oro Plata, Daniel Muvdi | Como hasta ahora |
+
+Cualquier cita de Aschenbrenner lleva una nota fija sobre su fondo, tomada de [Reuters](https://finance.yahoo.com/markets/stocks/articles/citadel-buys-most-situationals-stock-180422112.html) y, para el efecto del apalancamiento, de [TechCrunch](https://techcrunch.com/2026/07/30/ai-hedge-fund-situational-awareness-may-have-sold-its-public-portfolio-but-it-still-has-its-anthropic-shares/). La pone el script al publicar.
 
 ### Condiciones de uso de las fuentes de las personas
 
@@ -83,9 +98,14 @@ Leídas el 29 dic 2026. El panel es de uso particular y no comercial. El RSS de 
 
 | Fuente | Qué dicen las condiciones | Qué se hace |
 |---|---|---|
-| Substack (Dragón Oro Plata) | Los [términos](https://substack.com/tos) (6 oct 2026) prohíben rastrear o extraer cualquier parte de Substack, a mano o con programas, y copiar o publicar lo ajeno sin permiso de su autor. No mencionan el RSS, que la propia Substack ofrece en cada boletín, y su `robots.txt` no veta `/feed` | **Con esa duda, se queda** (decisión del propietario). Se usan solo el titular, la fecha y el enlace |
+| Substack (Dragón Oro Plata y, desde el 29 dic 2026, Epoch AI, Dwarkesh Patel y Gary Marcus) | Los [términos](https://substack.com/tos) (6 oct 2026) prohíben rastrear o extraer cualquier parte de Substack, a mano o con programas, y copiar o publicar lo ajeno sin permiso de su autor. No mencionan el RSS, que la propia Substack ofrece en cada boletín, y su `robots.txt` no veta `/feed` | **Con esa duda, se queda** (decisión del propietario). Se usan solo el titular, la fecha y el enlace |
 | Acast (Juan Ramón Rallo) | Las [condiciones para creadores](https://www.acast.com/en/legal/terms-and-conditions-for-creators-standard) prohíben entrar en la plataforma con robots u otros medios automáticos, pero son un contrato con quien publica el pódcast. No se han encontrado condiciones para quien lee el RSS. El `robots.txt` de `shows.acast.com` lo permite todo | **Con esa duda.** Se usan el titular, la fecha, el enlace y la descripción del episodio, resumida con palabras propias |
 | Spotify for Creators (Patrick Boyle) | Las [condiciones](https://www.spotify.com/us/legal/spotify-for-creators-terms/) (8 dic 2025) dan permiso para un uso personal y no comercial, sin redistribuir, y las [normas de uso](https://www.spotify.com/us/legal/user-guidelines/) de Spotify prohíben recoger información con medios automáticos. En lo leído no se menciona a quien lee el RSS público de un pódcast | **Con esa duda.** Igual que con Acast |
+| Web de Epoch AI | Sus trabajos llevan [licencia CC BY](https://epoch.ai/about): se pueden usar citando la fuente y los autores | Se abre su web y se resume con palabras propias, con su enlace |
+| Web de Paul Kedrosky | Sus [condiciones](https://paulkedrosky.com/terms-of-service/) dejan ver una copia temporal para uso personal y no comercial, y prohíben copiar o mostrar en público sus materiales. No mencionan el RSS que ofrece la propia web, y su `robots.txt` no lo veta | **Con esa duda.** Se usan el titular, la fecha, el enlace y un resumen con palabras propias, nunca el texto |
+| Where's Your Ed At (Ed Zitron) | No se ha encontrado una página de condiciones. Su `robots.txt` no veta el RSS. Parte del boletín es de pago | **Con esa duda.** Igual que con Kedrosky, y solo lo que es gratuito |
+| Webs de Dario Amodei y de Leopold Aschenbrenner | No se han encontrado condiciones de uso. Sus `robots.txt` dejan leer las páginas | Se resumen con palabras propias, con su enlace |
+| Blog de Sam Altman (Posthaven) | Las condiciones de Posthaven piden entrar con una cuenta y no se han podido leer. El `robots.txt` del blog no veta el canal Atom | **Con esa duda.** Igual que con Kedrosky |
 
 ## Cadenas de dependencia
 
