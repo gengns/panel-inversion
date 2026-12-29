@@ -87,9 +87,13 @@ Leídas el 29 dic 2026. El panel es de uso particular y no comercial. El RSS de 
 
 ## Cadenas de dependencia
 
-`data/cadenas.json` se escribe a mano, con los dos idiomas dentro. Cada eslabón dice de cuál cuelga, cuánto pesa en su coste y las tres respuestas sobre el riesgo de estrechez; lo que no tiene fuente se queda en `null` y la página pone «sin dato». Cada fuente lleva `estado`: `publica`, `modelo` (estimación con método público), `privada` (sin comprobar) `empresa` (lo dice la propia empresa) o `copia` (leída en una copia, pendiente de comprobar en el original). `node scripts/idiomas.mjs` comprueba que no falte ninguna.
+`data/cadenas.json` se escribe a mano, con los dos idiomas dentro. Cada eslabón dice de cuál cuelga, cuánto pesa en su coste y las tres respuestas sobre el riesgo de estrechez; lo que no tiene fuente se queda en `null` y la página pone «sin dato». Cada fuente lleva `estado`: `publica`, `modelo` (estimación con método público), `privada` (sin comprobar) `empresa` (lo dice la propia empresa), `prensa` (leído en la prensa) o `copia` (leída en una copia, pendiente de comprobar en el original). `node scripts/idiomas.mjs` comprueba que no falte ninguna.
 
 Por ahora está el centro de datos de IA. Su reparto del coste sale de la hoja de cálculo de [Epoch AI](https://epoch.ai/data-insights/ai-datacenter-cost-breakdown), y los porcentajes se calculan aquí a partir de ella. Epoch AI y la Agencia Internacional de la Energía publican estos datos con licencia CC BY (citando la fuente); los del USGS son públicos. De Counterpoint, IDC, TrendForce, Turner & Townsend, BloombergNEF y Global Market Insights solo se citan cifras sueltas ya publicadas en abierto, con su enlace; sus condiciones de uso están sin revisar.
+
+La memoria (HBM y DRAM convencional) lleva además tres fichas: `fabrica` (cuotas por empresas y por países donde se fabrica, con su medida y su fecha; sin cuota por países, las fábricas conocidas), `comercio` (medidas anotadas a mano, con `efecto`: `vigente`, `confirmar` o `no`, y la fecha en que se revisaron) y `precio`. En los demás eslabones pone que todavía no se ha buscado.
+
+**Precios de la memoria.** Son cifras sueltas del índice de [3DCenter](https://www.3dcenter.org/artikel/speicherkrise-preisindex-dezember-2026), que lo calcula con las ofertas de Geizhals. Las [condiciones de 3DCenter](https://www.3dcenter.org/impressum/copyright), leídas el 29 dic 2026, permiten usar su información sin fin comercial y con un enlace, y prohíben copiar sus artículos, tablas o imágenes: por eso se publican solo los valores de octubre y diciembre, no la serie. **Duda abierta:** las condiciones de Geizhals no se han podido leer, porque su web rechaza la lectura automática, y no se sabe si ponen límites a estas cifras.
 
 ## Añadir un activo al catálogo
 

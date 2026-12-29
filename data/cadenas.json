@@ -128,6 +128,132 @@
     "url": "https://www.gminsights.com/industry-analysis/data-center-cooling-market",
     "fecha": "2026-09-01",
     "estado": "privada"
+   },
+   "tf_dram": {
+    "es": "TrendForce, ingresos por DRAM del 3.er trimestre",
+    "en": "TrendForce, Q3 DRAM revenue",
+    "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+    "fecha": "2026-12-01",
+    "estado": "privada"
+   },
+   "evertiq": {
+    "es": "TrendForce, ingresos por DRAM del 2.º trimestre, citado por Evertiq",
+    "en": "TrendForce, Q2 DRAM revenue, cited by Evertiq",
+    "url": "https://evertiq.com/news/2026-09-07-dram-industry-revenue-surges-595-in-q2-as-supply-lags-demand",
+    "fecha": "2026-09-07",
+    "estado": "privada"
+   },
+   "tf_contrato": {
+    "es": "TrendForce, precios de contrato",
+    "en": "TrendForce, contract prices",
+    "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
+    "fecha": "2026-09-30",
+    "estado": "privada"
+   },
+   "samsung_hbm": {
+    "es": "Directivo de Samsung a Reuters, citado por TrendForce",
+    "en": "Samsung executive to Reuters, cited by TrendForce",
+    "url": "https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/",
+    "fecha": "2026-09-29",
+    "estado": "empresa"
+   },
+   "idc_pc": {
+    "es": "IDC, ordenadores y móviles",
+    "en": "IDC, PCs and smartphones",
+    "url": "https://www.idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027/",
+    "fecha": "2026-12-02",
+    "estado": "privada"
+   },
+   "micron": {
+    "es": "Micron, informe anual del ejercicio cerrado el 3 sep 2026",
+    "en": "Micron, annual report for the fiscal year ended Sep 3, 2026",
+    "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+    "fecha": "2026-09-03",
+    "estado": "empresa"
+   },
+   "hynix_m15x": {
+    "es": "Directivo de SK hynix a Reuters, en The Star",
+    "en": "SK hynix executive to Reuters, in The Star",
+    "url": "https://www.thestar.com.my/tech/tech-news/2026/01/15/exclusive-sk-hynix-speeds-up-new-chip-fab-opening-to-meet-memory-demand-executive-says",
+    "fecha": "2026-01-15",
+    "estado": "empresa"
+   },
+   "cheonan": {
+    "es": "The Kyunghyang Shinmun",
+    "en": "The Kyunghyang Shinmun",
+    "url": "https://www.khan.co.kr/en/article/202606232334007",
+    "fecha": "2026-06-23",
+    "estado": "prensa"
+   },
+   "asan": {
+    "es": "Samsung, citada por bdnews24",
+    "en": "Samsung, cited by bdnews24",
+    "url": "https://bdnews24.com/business/vnmrk5fckf",
+    "fecha": "2026-11-12",
+    "estado": "empresa"
+   },
+   "pyeongtaek": {
+    "es": "The Korea Times",
+    "en": "The Korea Times",
+    "url": "https://www.koreatimes.co.kr/business/tech-science/20260212/samsung-electronics-begins-hbm4-shipping-for-1st-time",
+    "fecha": "2026-02-12",
+    "estado": "prensa"
+   },
+   "dc_oct": {
+    "es": "3DCenter, índice de octubre con precios de Geizhals",
+    "en": "3DCenter, October index with Geizhals prices",
+    "url": "https://www.3dcenter.org/artikel/speicherkrise-preisindex-oktober-2026",
+    "fecha": "2026-10-17",
+    "estado": "privada"
+   },
+   "dc_dic": {
+    "es": "3DCenter, índice de diciembre con precios de Geizhals",
+    "en": "3DCenter, December index with Geizhals prices",
+    "url": "https://www.3dcenter.org/artikel/speicherkrise-preisindex-dezember-2026",
+    "fecha": "2026-12-20",
+    "estado": "privada"
+   },
+   "fr_hbm": {
+    "es": "Registro Federal de EE. UU., norma de la HBM",
+    "en": "US Federal Register, HBM rule",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2024-12-05/html/2024-28270.htm",
+    "fecha": "2024-12-05",
+    "estado": "publica"
+   },
+   "ecfr_742": {
+    "es": "Reglamento de exportación de EE. UU., § 742.6, texto vigente",
+    "en": "US export regulations, § 742.6, current text",
+    "url": "https://www.ecfr.gov/current/title-15/section-742.6",
+    "fecha": "2026-12-22",
+    "estado": "publica"
+   },
+   "ecfr_736": {
+    "es": "Reglamento de exportación de EE. UU., parte 736, texto vigente",
+    "en": "US export regulations, part 736, current text",
+    "url": "https://www.ecfr.gov/current/title-15/part-736",
+    "fecha": "2026-12-22",
+    "estado": "publica"
+   },
+   "fr_veu": {
+    "es": "Registro Federal de EE. UU., autorizaciones en China",
+    "en": "US Federal Register, authorizations in China",
+    "url": "https://www.federalregister.gov/documents/2025/09/02/2025-16735/revocation-of-validated-end-user-authorizations-in-the-peoples-republic-of-china",
+    "fecha": "2025-09-02",
+    "estado": "publica"
+   },
+   "fr_arancel": {
+    "es": "Registro Federal de EE. UU., arancel a los semiconductores",
+    "en": "US Federal Register, semiconductor tariff",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf",
+    "fecha": "2026-01-20",
+    "estado": "publica"
+   },
+   "licencias": {
+    "es": "Reuters, en The Star, con fuentes anónimas",
+    "en": "Reuters, in The Star, with anonymous sources",
+    "url": "https://www.thestar.com.my/business/business-news/2025/12/30/us-approves-samsung-sk-hynix-chipmaking-tool-shipments-to-china-for-2026-sources-say",
+    "fecha": "2025-12-30",
+    "estado": "prensa"
    }
   },
   "nodos": [
@@ -265,8 +391,132 @@
       "es": "SK hynix espera que la escasez de memoria dure hasta finales de 2030. Lo dice quien la vende.",
       "en": "SK hynix expects the memory shortage to last until the end of 2030. This comes from a company that sells it.",
       "fuente": "skhynix"
+     },
+     {
+      "es": "La HBM ocupa cerca del 20 % de la capacidad mundial de fabricar DRAM y rozaría el 30 % en 2027. Lo dice un directivo de Samsung, que la vende.",
+      "en": "HBM takes up about 20% of the world’s DRAM manufacturing capacity and would come close to 30% in 2027. This comes from an executive at Samsung, which sells it.",
+      "fuente": "samsung_hbm"
      }
-    ]
+    ],
+    "fabrica": {
+     "empresas": {
+      "medida": "ingresos",
+      "periodo": {
+       "es": "3.er trimestre de 2026",
+       "en": "Q3 2026"
+      },
+      "reparto": [
+       {
+        "nombre": "SK hynix",
+        "valor": 44
+       },
+       {
+        "nombre": "Samsung",
+        "valor": 35
+       },
+       {
+        "nombre": "Micron",
+        "valor": 21
+       }
+      ],
+      "es": "Es una estimación privada de Counterpoint, leída en prensa: su web no se deja abrir.",
+      "en": "This is a private estimate by Counterpoint, read in the press: its own website could not be opened.",
+      "fuente": "counterpoint"
+     },
+     "paises": null,
+     "sitios": [
+      {
+       "pais": "kr",
+       "es": "SK hynix, Cheongju (planta M15X): en enero anunció que empezaba en febrero de 2026.",
+       "en": "SK hynix, Cheongju (M15X plant): in January it said it would start in February 2026.",
+       "fuente": "hynix_m15x"
+      },
+      {
+       "pais": "kr",
+       "es": "Samsung, Cheonan: encapsulado de la HBM.",
+       "en": "Samsung, Cheonan: HBM packaging.",
+       "fuente": "cheonan"
+      },
+      {
+       "pais": "tw",
+       "es": "Micron: amplía la capacidad de DRAM y HBM que ya tiene.",
+       "en": "Micron: expanding the DRAM and HBM capacity it already has.",
+       "fuente": "micron"
+      },
+      {
+       "pais": "sg",
+       "previsto": true,
+       "es": "Micron: encapsulado de la HBM, desde principios de 2027.",
+       "en": "Micron: HBM packaging, from early 2027.",
+       "fuente": "micron"
+      },
+      {
+       "pais": "kr",
+       "previsto": true,
+       "es": "Samsung, Asan: encapsulado de la HBM, desde junio de 2028.",
+       "en": "Samsung, Asan: HBM packaging, from June 2028.",
+       "fuente": "asan"
+      },
+      {
+       "pais": "kr",
+       "previsto": true,
+       "es": "Samsung, Pyeongtaek (planta P5): a pleno funcionamiento en 2028.",
+       "en": "Samsung, Pyeongtaek (P5 plant): in full operation in 2028.",
+       "fuente": "pyeongtaek"
+      },
+      {
+       "pais": "jp",
+       "previsto": true,
+       "es": "Micron, Hiroshima: ampliación para DRAM, incluida la HBM, desde finales de 2028.",
+       "en": "Micron, Hiroshima: expansion for DRAM, including HBM, from late 2028.",
+       "fuente": "micron"
+      },
+      {
+       "pais": "us",
+       "previsto": true,
+       "es": "SK hynix, West Lafayette (Indiana): HBM desde el 3.er trimestre de 2029.",
+       "en": "SK hynix, West Lafayette (Indiana): HBM from Q3 2029.",
+       "fuente": "skhynix"
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. exige licencia para enviar HBM a China, Macao y otros países con embargo de armas estadounidense, o a empresas con sede allí. A las empresas de esos países se les deniega, salvo excepción. Rige desde diciembre de 2024.",
+      "en": "The US requires a license to ship HBM to China, Macau and other countries under a US arms embargo, or to companies based there. For companies from those countries the default answer is no. In force since December 2024.",
+      "fuente": [
+       "fr_hbm",
+       "ecfr_742"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "Permiso temporal para que empresas de otros países trabajen con HBM en China si el producto final sale de allí. La norma de 2024 le ponía fin el 31 de diciembre de 2026, pero en el texto vigente ese apartado está vacío desde el 1 de enero de 2026. No se sabe si sigue valiendo ni si se renovará.",
+      "en": "Temporary permit for companies from other countries to work with HBM in China if the final product leaves the country. The 2024 rule set it to end on December 31, 2026, but in the current text that section has been empty since January 1, 2026. It is not known whether it still applies or will be renewed.",
+      "fuente": [
+       "fr_hbm",
+       "ecfr_736"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "no",
+      "es": "Arancel de EE. UU. del 25 % a ciertos semiconductores, desde el 15 de enero de 2026. Su anexo solo incluye chips de cálculo de una potencia determinada, o aparatos que los lleven: la memoria suelta queda fuera. Sí puede pagarlo un chip de IA con su memoria dentro.",
+      "en": "US 25% tariff on certain semiconductors, since January 15, 2026. Its annex only covers computing chips within a set range of performance, or devices that contain them: memory sold on its own is left out. An AI chip with its memory inside may pay it.",
+      "fuente": [
+       "fr_arancel"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública: la HBM se vende por contrato entre empresas.",
+      "en": "No public series was found: HBM is sold under contracts between companies."
+     }
+    }
    },
    {
     "id": "empaquetado",
@@ -313,7 +563,7 @@
       "peso": {
        "valor": 14.1,
        "min": 11.6,
-       "max": 18.0,
+       "max": 18,
        "fuente": "epoch_b200",
        "calculado": true,
        "es": "Sobre lo que cuesta fabricar un chip B200 de Nvidia, no sobre su precio de venta. Rango: el mínimo y el máximo de esta pieza, con las demás en su valor central.",
@@ -335,7 +585,9 @@
      "ambito": "pais",
      "es": "Taiwán tenía el 69 % de la capacidad de fabricar chips de menos de 10 nm en 2022, y Corea del Sur, el 31 %.",
      "en": "Taiwan had 69% of the capacity to make chips below 10 nm in 2022, and South Korea had 31%.",
-     "fuente": "sia"
+     "fuente": "sia",
+     "pais": "tw",
+     "ano": 2022
     },
     "sustituto": null,
     "plazo": {
@@ -363,6 +615,11 @@
      },
      {
       "id": "hbm",
+      "peso": null,
+      "motivo": "maquina"
+     },
+     {
+      "id": "dram",
       "peso": null,
       "motivo": "maquina"
      }
@@ -399,13 +656,216 @@
     ]
    },
    {
+    "id": "dram",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "servidores",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "DRAM convencional",
+     "que": "La memoria de trabajo de los servidores. Es de la misma familia que la de los ordenadores y los móviles."
+    },
+    "en": {
+     "nombre": "Conventional DRAM",
+     "que": "The working memory of servers. It belongs to the same family as the memory in PCs and phones."
+    },
+    "primero": {
+     "valor": 37.8,
+     "tres": 87.1,
+     "ambito": "empresa",
+     "calculado": true,
+     "es": "Samsung ingresó el 37,8 % del mercado en el 3.er trimestre de 2026. Con SK hynix (28,7 %) y Micron (20,6 %) suman el 87,1 %. Incluye la HBM.",
+     "en": "Samsung took 37.8% of market revenue in Q3 2026. With SK hynix (28.7%) and Micron (20.6%), they add up to 87.1%. HBM is included.",
+     "fuente": "tf_dram"
+    },
+    "sustituto": null,
+    "plazo": {
+     "anos": 1.9,
+     "es": "Construir una fábrica de chips llevó de media 1,9 años desde el inicio de las obras (1990–2020), sin contar permisos ni diseño.",
+     "en": "Building a chip plant took 1.9 years on average from the start of works (1990–2020), not counting permits or design.",
+     "fuente": "cset"
+    },
+    "fabrica": {
+     "empresas": {
+      "medida": "ingresos",
+      "periodo": {
+       "es": "3.er trimestre de 2026",
+       "en": "Q3 2026"
+      },
+      "reparto": [
+       {
+        "nombre": "Samsung",
+        "valor": 37.8
+       },
+       {
+        "nombre": "SK hynix",
+        "valor": 28.7
+       },
+       {
+        "nombre": "Micron",
+        "valor": 20.6
+       }
+      ],
+      "resto": 12.9,
+      "es": "Incluye la HBM: no hay un reparto público solo de la DRAM convencional.",
+      "en": "HBM is included: there is no public breakdown for conventional DRAM alone.",
+      "fuente": "tf_dram",
+      "notas": [
+       {
+        "es": "La china CXMT tenía el 9,5 % en el 2.º trimestre de 2026. Su dato del 3.º no se ha encontrado y no se mezclan trimestres.",
+        "en": "China’s CXMT had 9.5% in Q2 2026. Its Q3 figure was not found, and quarters are not mixed.",
+        "fuente": "evertiq"
+       }
+      ]
+     },
+     "paises": {
+      "medida": "capacidad",
+      "ano": 2022,
+      "reparto": [
+       {
+        "pais": "kr",
+        "valor": 52
+       },
+       {
+        "pais": "tw",
+        "valor": 20
+       },
+       {
+        "pais": "cn",
+        "valor": 18
+       },
+       {
+        "pais": "jp",
+        "valor": 7
+       },
+       {
+        "pais": "us",
+        "valor": 3
+       }
+      ],
+      "es": "Es de 2022, el dato más reciente encontrado, y desde entonces puede haber cambiado bastante. Cuenta dónde está la fábrica, no de dónde es la empresa.",
+      "en": "It is from 2022, the latest figure found, and may have changed a lot since then. It counts where the plant is, not where the company is from.",
+      "fuente": "sia",
+      "notas": [
+       {
+        "es": "Un ejemplo de la diferencia: Micron es estadounidense, pero la mayor parte de su DRAM de 2026 salió de Taiwán.",
+        "en": "An example of the difference: Micron is a US company, but most of its 2026 DRAM came from Taiwan.",
+        "fuente": "micron"
+       }
+      ]
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. retiró a las filiales chinas de Samsung y SK hynix la autorización general para recibir material estadounidense sin pedir licencia. Rige desde el 31 de diciembre de 2025. La norma no dice qué memoria hace cada fábrica.",
+      "en": "The US withdrew the general authorization that let the Chinese subsidiaries of Samsung and SK hynix receive US items without a license. In force since December 31, 2025. The rule does not say which memory each plant makes.",
+      "fuente": [
+       "fr_veu"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "vigente",
+      "es": "China no deja que los operadores de sus infraestructuras críticas compren productos de Micron, desde mayo de 2023. Lo cuenta la propia Micron; la decisión china original no se ha leído.",
+      "en": "China does not allow operators of its critical infrastructure to buy Micron products, since May 2023. This is Micron’s own account; the original Chinese decision has not been read.",
+      "fuente": [
+       "micron"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "Licencias anuales para que Samsung y SK hynix llevaran maquinaria de EE. UU. a sus fábricas chinas en 2026. Solo lo cuenta la prensa, con fuentes anónimas; no se ha encontrado un documento oficial ni nada sobre 2027.",
+      "en": "Annual licenses for Samsung and SK hynix to bring US equipment to their Chinese plants in 2026. Only the press reports it, with anonymous sources; no official document was found, nor anything about 2027.",
+      "fuente": [
+       "licencias"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "no",
+      "es": "Arancel de EE. UU. del 25 % a ciertos semiconductores, desde el 15 de enero de 2026. Su anexo solo incluye chips de cálculo de una potencia determinada, o aparatos que los lleven: la memoria suelta queda fuera. Sí puede pagarlo un chip de IA con su memoria dentro.",
+      "en": "US 25% tariff on certain semiconductors, since January 15, 2026. Its annex only covers computing chips within a set range of performance, or devices that contain them: memory sold on its own is left out. An AI chip with its memory inside may pay it.",
+      "fuente": [
+       "fr_arancel"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "tienda": {
+      "base": {
+       "es": "Precio de tienda en Alemania, la oferta más barata de cada producto. Subida desde julio de 2025.",
+       "en": "Retail price in Germany, the cheapest offer for each product. Increase since July 2025."
+      },
+      "fechas": [
+       "2026-10",
+       "2026-12"
+      ],
+      "filas": [
+       {
+        "es": "DDR5, para ordenador de mesa",
+        "en": "DDR5, for desktop PCs",
+        "valores": [
+         459,
+         514
+        ]
+       },
+       {
+        "es": "SO-DIMM, para portátil",
+        "en": "SO-DIMM, for laptops",
+        "valores": [
+         317,
+         342
+        ]
+       },
+       {
+        "es": "SSD internos (otra memoria: NAND, no DRAM)",
+        "en": "Internal SSDs (a different memory: NAND, not DRAM)",
+        "valores": [
+         147,
+         150
+        ]
+       }
+      ],
+      "fuentes": [
+       "dc_oct",
+       "dc_dic"
+      ]
+     },
+     "contrato": {
+      "es": "Precio de contrato, entre empresas: TrendForce preveía que la DRAM convencional subiera entre un 10 % y un 15 % en el 4.º trimestre de 2026 respecto al 3.º. Es una previsión, no un dato.",
+      "en": "Contract price, between companies: TrendForce expected conventional DRAM to rise 10% to 15% in Q4 2026 from Q3. This is a forecast, not a measured figure.",
+      "fuente": "tf_contrato"
+     }
+    },
+    "consumo": [
+     {
+      "es": "La HBM y la DRAM de los ordenadores salen de las mismas obleas de silicio: lo que se dedica a una no se dedica a la otra. La HBM ocupa cerca del 20 % de la capacidad mundial de fabricar DRAM y rozaría el 30 % en 2027. Lo dice un directivo de Samsung, que la vende.",
+      "en": "HBM and the DRAM in PCs come from the same silicon wafers: what goes to one does not go to the other. HBM takes up about 20% of the world’s DRAM manufacturing capacity and would come close to 30% in 2027. This comes from an executive at Samsung, which sells it.",
+      "fuente": "samsung_hbm"
+     },
+     {
+      "es": "IDC prevé que se vendan un 13,9 % menos de ordenadores en 2026 y un 11,2 % menos en 2027, y un 14 % y un 12,6 % menos de móviles, sobre todo por la memoria. Es una previsión.",
+      "en": "IDC expects PC sales to fall 13.9% in 2026 and 11.2% in 2027, and smartphone sales to fall 14% and 12.6%, mainly because of memory. This is a forecast.",
+      "fuente": "idc_pc"
+     }
+    ],
+    "notas": []
+   },
+   {
     "id": "redes",
     "capa": 1,
     "padres": [
      {
       "id": "centro",
       "peso": {
-       "valor": 13.0,
+       "valor": 13,
        "min": 10.5,
        "max": 14.7,
        "fuente": "epoch_cd",
@@ -592,7 +1052,9 @@
      "calculado": true,
      "es": "Chile extrajo cerca del 23 % del cobre del mundo en 2025. Con Congo y Perú suman el 49 %.",
      "en": "Chile mined about 23% of the world's copper in 2025. With Congo and Peru, they add up to 49%.",
-     "fuente": "usgs_cu"
+     "fuente": "usgs_cu",
+     "pais": "cl",
+     "ano": 2025
     },
     "sustituto": {
      "hay": true,
@@ -684,7 +1146,7 @@
       "peso": {
        "valor": 0.9,
        "min": 0.7,
-       "max": 1.0,
+       "max": 1,
        "fuente": "epoch_cd",
        "calculado": true,
        "es": "Sobre lo que cuesta construirlo. El rango sale de poner en la misma hoja el servidor más barato y el más caro de los que recoge.",

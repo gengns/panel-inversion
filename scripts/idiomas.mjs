@@ -156,7 +156,19 @@ for (const c of await json('data/cadenas.json') || []) {
     if (n.primero) { conFuente(n.primero, 'primero'); if (!(n.primero.valor > 0 && n.primero.valor <= 100) || !num(n.primero.tres) || (n.primero.tres !== null && n.primero.tres < n.primero.valor) || !['pais', 'empresa'].includes(n.primero.ambito)) mal(aqui + ': la cuota no es válida'); }
     if (n.sustituto) { conFuente(n.sustituto, 'sustituto'); if (typeof n.sustituto.hay !== 'boolean') mal(aqui + ': sustituto.hay debe ser true o false'); }
     if (n.plazo) { conFuente(n.plazo, 'plazo'); if (!(n.plazo.anos > 0)) mal(aqui + ': plazo.anos no es válido'); }
-    n.notas.forEach((x) => conFuente(x, 'nota'));
+    n.notas.forEach((x) => conFuente(x, 'nota')); (n.consumo || []).forEach((x) => conFuente(x, 'consumo'));
+    if (n.primero?.ambito === 'pais' && (!('cad.pais.' + n.primero.pais in es) || !(n.primero.ano > 2000))) mal(aqui + ': falta el país o el año de la cuota');
+    const reparto = (r, que) => { conFuente(r, que); (r.notas || []).forEach((x) => conFuente(x, que)); const suma = r.reparto.reduce((s, x) => s + x.valor, r.resto || 0); if (!('cad.medida.' + r.medida in es) || !(suma > 0 && suma <= 100.5) || r.reparto.some((x, i, a) => !(x.valor > 0) || (i && x.valor > a[i - 1].valor))) mal(aqui + ', ' + que + ': falta la medida, el reparto no va de mayor a menor o pasa de 100'); };
+    if (n.fabrica) {
+      const {empresas, paises, sitios = []} = n.fabrica; reparto(empresas, 'empresas'); if (!empresas.periodo?.es || !empresas.periodo?.en) mal(aqui + ', empresas: falta el periodo');
+      if (paises) { reparto(paises, 'países'); if (!(paises.ano > 2000)) mal(aqui + ', países: falta el año'); } else if (!sitios.length) mal(aqui + ': sin reparto por países hay que decir qué fábricas se conocen');
+      for (const x of [...(paises?.reparto || []), ...sitios]) if (!('cad.pais.' + x.pais in es)) mal(aqui + ': falta el nombre del país ' + x.pais);
+      sitios.forEach((x) => conFuente(x, 'fábrica'));
+    }
+    // Una medida en vigor se lee en un documento oficial o en el informe anual de la empresa; lo que solo cuenta la prensa queda «sin confirmar».
+    for (const x of n.comercio || []) { x.fuente.forEach((f) => conFuente({...x, fuente: f}, 'comercio')); if (!x.fuente.length || !('cad.com.' + x.efecto in es) || !ES_FECHA.test(x.revisado)) mal(aqui + ', comercio: falta la fuente, el efecto o la fecha de revisión'); if (x.efecto !== 'confirmar' && !x.fuente.some((f) => ['publica', 'empresa'].includes(c.fuentes[f]?.estado))) mal(aqui + ', comercio: una medida que no es «confirmar» necesita una fuente oficial'); }
+    if (n.precio?.sin) textos(n.precio.sin, [''], aqui + ', precio');
+    else if (n.precio) { const t = n.precio.tienda; conFuente(n.precio.contrato, 'precio de contrato'); textos(t.base, [''], aqui + ', precio'); t.filas.forEach((r) => { textos(r, [''], aqui + ', precio'); if (r.valores.length !== t.fechas.length || !r.valores.every(Number.isFinite)) mal(aqui + ', precio: faltan valores'); }); if (t.fuentes.length !== t.fechas.length || t.fuentes.some((f) => !Object.hasOwn(c.fuentes, f)) || t.fechas.some((f) => !/^\d{4}-\d{2}$/.test(f))) mal(aqui + ', precio: falta la fuente o el mes'); }
   }
 }
 // «Informe del día»: los mismos límites que al publicarlo (scripts/informe.mjs).

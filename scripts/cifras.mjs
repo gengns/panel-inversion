@@ -24,6 +24,10 @@ for (const n of ['emergentes', 'sectores', 'tendencias', 'expertos', 'senales', 
 }
 for (const r of refs.keys()) if (!usadas.has(r)) fallos.push('referencias.json, ' + r + ': no la usa ninguna cifra');
 for (const r of await json('ano2026')) { if (!FECHA.test(r.desde || '') || !r.moneda) fallos.push('ano2026.json, ' + r.id + ': falta el periodo o la moneda'); edad('ano2026.json, ' + r.id, r.hasta); }
+for (const c of await json('cadenas')) for (const n of c.nodos) {
+  if (n.precio?.tienda) edad('cadenas.json, ' + n.id + ', precio', n.precio.tienda.fechas.at(-1));
+  for (const x of n.comercio || []) if (dias(x.revisado) > 180) viejas.push('cadenas.json, ' + n.id + ', comercio: revisado hace ' + dias(x.revisado) + ' días');
+}
 for (const r of await json('mercado')) edad('mercado.json, ' + r.id, r.fecha);
 
 if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));
