@@ -129,6 +129,30 @@ for (const n of lista('DATOS')) {
     }
   });
 }
+// «Cadenas»: cada cifra con su fuente, su fecha y su enlace; los dos idiomas, y cada eslabón colgado de otro de una capa anterior.
+for (const c of await json('data/cadenas.json') || []) {
+  const donde = 'data/cadenas.json, ' + c.id, porId = new Map(c.nodos.map((n) => [n.id, n])), num = (v) => v === null || (Number.isFinite(v) && v >= 0);
+  const textos = (x, campos, que) => ['es', 'en'].forEach((l) => campos.forEach((k) => { if (typeof (k ? x[l]?.[k] : x[l]) !== 'string' || !(k ? x[l][k] : x[l]).trim()) mal(que + ': falta el texto en ' + l); }));
+  if (!ES_FECHA.test(c.fecha) || porId.size !== c.nodos.length) mal(donde + ': falta la fecha o hay un id repetido');
+  textos(c, ['nombre'], donde);
+  for (const [id, f] of Object.entries(c.fuentes)) { textos(f, [''], donde + ', fuente ' + id); if (!/^https:\/\//.test(f.url) || !ES_FECHA.test(f.fecha) || !('cad.estado.' + f.estado in es)) mal(donde + ', fuente ' + id + ': falta el enlace https, la fecha o el estado'); }
+  for (const n of c.nodos) {
+    const aqui = donde + ', ' + n.id, conFuente = (x, que) => { textos(x, [''], aqui + ', ' + que); if (!Object.hasOwn(c.fuentes, x.fuente)) mal(aqui + ', ' + que + ': falta la fuente'); };
+    textos(n, ['nombre', 'que'], aqui);
+    if (!n.padres.length !== (n.capa === 0)) mal(aqui + ': solo el producto final va sin eslabón del que colgar');
+    for (const p of n.padres) {
+      if (!(porId.get(p.id)?.capa < n.capa)) mal(aqui + ': cuelga de ' + p.id + ', que no existe o no está en una capa anterior');
+      if (!p.peso) { if (!('cad.sinpeso.' + p.motivo in es)) mal(aqui + ': falta el motivo de que no haya peso'); continue; }
+      const {valor, min, max} = p.peso; conFuente(p.peso, 'peso');
+      if (![valor, min, max].every((v) => num(v) && v <= 100) || (valor === null && min === null) || (valor !== null && (min > valor || max < valor)) || (max !== null && min > max)) mal(aqui + ': el peso o su rango no es válido');
+    }
+    if (n.grupo && (n.primero || n.sustituto || n.plazo)) mal(aqui + ': un conjunto de piezas no lleva respuestas');
+    if (n.primero) { conFuente(n.primero, 'primero'); if (!(n.primero.valor > 0 && n.primero.valor <= 100) || !num(n.primero.tres) || (n.primero.tres !== null && n.primero.tres < n.primero.valor) || !['pais', 'empresa'].includes(n.primero.ambito)) mal(aqui + ': la cuota no es válida'); }
+    if (n.sustituto) { conFuente(n.sustituto, 'sustituto'); if (typeof n.sustituto.hay !== 'boolean') mal(aqui + ': sustituto.hay debe ser true o false'); }
+    if (n.plazo) { conFuente(n.plazo, 'plazo'); if (!(n.plazo.anos > 0)) mal(aqui + ': plazo.anos no es válido'); }
+    n.notas.forEach((x) => conFuente(x, 'nota'));
+  }
+}
 // «Informe del día»: los mismos límites que al publicarlo (scripts/informe.mjs).
 const informes = await json('data/informes.json');
 if (informes) fallosPublicados(informes, {activos: ids, escenarios: inflacion.map((x) => x.id)}).forEach((f) => mal('data/informes.json, ' + f));

@@ -69,6 +69,7 @@
   <button type="button" role="tab" class="p27-tab" id="tab-plazo" aria-controls="plazo" data-tab="plazo" aria-selected="false" data-i18n="pestana.plazo"></button>
   <button type="button" role="tab" class="p27-tab" id="tab-historico" aria-controls="historico" data-tab="historico" aria-selected="false" data-i18n="pestana.historico"></button>
   <button type="button" role="tab" class="p27-tab" id="tab-hoy" aria-controls="hoy" data-tab="hoy" aria-selected="false" data-i18n="pestana.hoy"></button>
+  <button type="button" role="tab" class="p27-tab" id="tab-cadenas" aria-controls="cadenas" data-tab="cadenas" aria-selected="false" data-i18n="pestana.cadenas"></button>
   <button type="button" role="tab" class="p27-tab" id="tab-fondo" aria-controls="fondo" data-tab="fondo" aria-selected="false" data-i18n="pestana.fondo"></button>
 </div>
 
@@ -608,19 +609,39 @@
 </div></details>
 </section>
 
+<section class="p27-sec p27-panel" id="cadenas" data-panel="cadenas" role="tabpanel" aria-labelledby="tab-cadenas" hidden>
+  <h2 id="h-cadenas" data-i18n="cad.titulo"></h2>
+  <p class="p27-note" data-i18n="cad.nota"></p>
+  <div class="p27-card p27-pantalla" id="cad-pantalla">
+    <div class="p27-graf-cab"><h3 data-draw="cad-nombre"></h3><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+    <div class="p27-warn p27-cad-avisos"><strong data-i18n="cad.aviso.titulo"></strong><ul><li data-i18n="cad.aviso.coste"></li><li data-i18n="cad.aviso.inversion"></li><li data-i18n="cad.aviso.cifras"></li></ul></div>
+    <div class="p27-seg" id="cad-vista" data-draw="cad-vista" role="group" data-i18n-aria="cad.vista"><button type="button" class="p27-segb" data-cad-vista="coste" data-i18n="cad.vista.coste"></button><button type="button" class="p27-segb" data-cad-vista="estrechez" data-i18n="cad.vista.estrechez"></button></div>
+    <p class="p27-k" data-draw="cad-ayuda"></p>
+    <ul class="p27-cad-leyenda" data-draw="cad-leyenda" data-i18n-aria="cad.leyenda.aria"></ul>
+    <div class="p27-cad-cuerpo">
+      <div class="p27-lienzo p27-cad" id="cad" data-draw="cad" role="group" data-i18n-aria="cad.dibujo.aria"></div>
+      <div class="p27-cad-det" id="cad-det" data-draw="cad-det" role="status"></div>
+    </div>
+  </div>
+  <div class="p27-card" id="cad-metodo">
+    <h3 data-i18n="cad.metodo"></h3>
+    <p data-i18n="cad.metodo.1"></p>
+    <ol><li data-i18n="cad.q.primero"></li><li data-i18n="cad.q.sustituto"></li><li data-i18n="cad.q.plazo"></li></ol>
+    <p data-i18n="cad.metodo.2"></p>
+    <p data-i18n="cad.metodo.3"></p>
+    <p><b data-draw="cad-faltan"></b></p>
+    <details class="p27-more"><summary data-i18n="cad.fuentes"></summary><ul class="p27-cad-fuentes" data-draw="cad-fuentes"></ul></details>
+  </div>
+</section>
+
 <section class="p27-sec p27-panel" id="fondo" data-panel="fondo" role="tabpanel" aria-labelledby="tab-fondo" hidden>
   <h2 id="h-fondo" data-i18n="fondo.titulo"></h2>
+  <div class="p27-card" id="cadena">
+    <h3 data-i18n="cadena.titulo"></h3>
+    <p class="p27-note" data-i18n="cadena.intro"><a href="#cadenas" id="cadena-ir" data-i18n="pestana.cadenas"></a></p>
+  </div>
   <div class="p27-hero" data-draw="hero-expertos">—</div>
   <div class="p27-rejilla">
-  <details class="p27-acc p27-abre" id="cadena"><summary id="h-cadena" data-i18n="cadena.titulo"></summary><div class="p27-sec">
-  <p class="p27-note" data-i18n="cadena.nota"></p>
-  <div class="p27-chain" data-draw="cadena" data-source="cadena">—</div>
-  <div class="p27-card" id="c-2026-card" data-embeddable>
-    <h3 id="h-2026" data-i18n="ano.titulo"></h3>
-    <div class="p27-chart" data-draw="c-2026" data-source="ano2026">—</div>
-    <p class="p27-k" data-i18n="ano.nota"></p>
-  </div>
-</div></details>
   <details class="p27-acc p27-abre" id="bancos"><summary id="h-bancos" data-i18n="bancos.titulo"></summary><div class="p27-sec">
   <div class="p27-two">
     <div class="p27-card" id="c-bancos-card" data-embeddable>

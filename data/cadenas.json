@@ -1,0 +1,740 @@
+[
+ {
+  "id": "centro_datos",
+  "fecha": "2026-12-29",
+  "es": {
+   "nombre": "Centro de datos de IA"
+  },
+  "en": {
+   "nombre": "AI data center"
+  },
+  "fuentes": {
+   "epoch_cd": {
+    "es": "Epoch AI, hoja de cálculo del modelo",
+    "en": "Epoch AI, model spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1-iqUky_cR4Kvmv9pLs67ChQLlCfSXVqV955ARmx2ypc/edit",
+    "fecha": "2026-05-14",
+    "estado": "modelo"
+   },
+   "epoch_b200": {
+    "es": "Epoch AI, coste de fabricar un B200",
+    "en": "Epoch AI, cost of making a B200",
+    "url": "https://epoch.ai/data-insights/b200-cost-breakdown",
+    "fecha": "2025-12-10",
+    "estado": "modelo"
+   },
+   "epoch_cuota": {
+    "es": "Epoch AI, cuota de chips de IA por diseñador",
+    "en": "Epoch AI, AI chip market share by designer",
+    "url": "https://epoch.ai/graphs/ai-chip-market-share-by-designer",
+    "fecha": "2026-12-23",
+    "estado": "modelo"
+   },
+   "tt": {
+    "es": "Turner & Townsend, citado por ConstructConnect",
+    "en": "Turner & Townsend, cited by ConstructConnect",
+    "url": "https://news.constructconnect.com/data-center-construction-input-costs-rise-significantly",
+    "fecha": "2026-09-02",
+    "estado": "privada"
+   },
+   "counterpoint": {
+    "es": "Counterpoint Research, citado por The Korea Times",
+    "en": "Counterpoint Research, cited by The Korea Times",
+    "url": "https://www.koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits",
+    "fecha": "2026-12-13",
+    "estado": "privada"
+   },
+   "skhynix": {
+    "es": "SK hynix, citada por The Korea Times",
+    "en": "SK hynix, cited by The Korea Times",
+    "url": "https://koreatimes.co.kr/business/20260828/sk-hynix-to-start-us-ai-chip-output-in-2029-sees-memory-shortage-through-2030",
+    "fecha": "2026-08-28",
+    "estado": "empresa"
+   },
+   "cset": {
+    "es": "CSET, Universidad de Georgetown",
+    "en": "CSET, Georgetown University",
+    "url": "https://cset.georgetown.edu/wp-content/uploads/CSET-No-Permits-No-Fabs.pdf",
+    "fecha": "2021-10-01",
+    "estado": "publica"
+   },
+   "sia": {
+    "es": "SIA y BCG",
+    "en": "SIA and BCG",
+    "url": "https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf",
+    "fecha": "2024-05-01",
+    "estado": "publica"
+   },
+   "asml": {
+    "es": "ASML",
+    "en": "ASML",
+    "url": "https://www.asml.com/en/products/euv-lithography-systems",
+    "fecha": "2026-12-29",
+    "estado": "empresa",
+    "consulta": true
+   },
+   "asml_memoria": {
+    "es": "ASML, memoria anual de 2025",
+    "en": "ASML, 2025 annual report",
+    "url": "https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf",
+    "fecha": "2025-12-31",
+    "estado": "empresa"
+   },
+   "trendforce": {
+    "es": "Inversores citados por Economic Daily News y TrendForce",
+    "en": "Investors cited by Economic Daily News and TrendForce",
+    "url": "https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands/",
+    "fecha": "2026-06-15",
+    "estado": "privada"
+   },
+   "idc": {
+    "es": "IDC",
+    "en": "IDC",
+    "url": "https://www.idc.com/resource-center/blog/ethernet-switch-market-surges-51-4-to-22-3b-in-3q26-as-ai-infrastructure-demand-drives-record-datacenter-spending/",
+    "fecha": "2026-12-10",
+    "estado": "privada"
+   },
+   "aie_red": {
+    "es": "Agencia Internacional de la Energía, redes de transporte",
+    "en": "International Energy Agency, transmission grids",
+    "url": "https://www.iea.org/reports/building-the-future-transmission-grid",
+    "fecha": "2025-02-01",
+    "estado": "copia"
+   },
+   "aie_min": {
+    "es": "Agencia Internacional de la Energía, minerales críticos 2026",
+    "en": "International Energy Agency, critical minerals 2026",
+    "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf",
+    "fecha": "2026-07-01",
+    "estado": "publica"
+   },
+   "usgs_cu": {
+    "es": "USGS, cobre",
+    "en": "USGS, copper",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "bnef": {
+    "es": "BloombergNEF, resumen público",
+    "en": "BloombergNEF, public summary",
+    "url": "https://about.bnef.com/insights/industry-and-buildings/global-gas-turbine-manufacturing-outlook-crunch-for-now/",
+    "fecha": "2026-09-10",
+    "estado": "privada"
+   },
+   "gmi": {
+    "es": "Global Market Insights",
+    "en": "Global Market Insights",
+    "url": "https://www.gminsights.com/industry-analysis/data-center-cooling-market",
+    "fecha": "2026-09-01",
+    "estado": "privada"
+   }
+  },
+  "nodos": [
+   {
+    "id": "centro",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Centro de datos de IA",
+     "que": "Un centro típico de 1 GW en Estados Unidos. Construirlo costaría unos 38.000 millones de dólares, según un modelo de Epoch AI."
+    },
+    "en": {
+     "nombre": "AI data center",
+     "que": "A typical 1 GW site in the United States. Building it would cost about $38 billion, according to a model by Epoch AI."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El modelo es una estimación: no describe ningún centro concreto y no incluye los gastos de cada año, como la electricidad.",
+      "en": "The model is an estimate: it does not describe any specific site and leaves out yearly expenses such as electricity.",
+      "fuente": "epoch_cd"
+     }
+    ]
+   },
+   {
+    "id": "servidores",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "centro",
+      "peso": {
+       "valor": 55.9,
+       "min": 50.2,
+       "max": 64.2,
+       "fuente": "epoch_cd",
+       "calculado": true,
+       "es": "Sobre lo que cuesta construirlo. El rango sale de poner en la misma hoja el servidor más barato y el más caro de los que recoge.",
+       "en": "Of the cost to build it. The range comes from putting the cheapest and the priciest server listed in the same spreadsheet."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Servidores",
+     "que": "Los armarios de ordenadores que hacen los cálculos de la IA, con sus chips dentro."
+    },
+    "en": {
+     "nombre": "Servers",
+     "que": "The racks of computers that run the AI, with the chips inside."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "chip",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "servidores",
+      "peso": null,
+      "motivo": "precio"
+     }
+    ],
+    "es": {
+     "nombre": "Chip de IA",
+     "que": "El procesador que hace los cálculos, con su memoria y su encapsulado."
+    },
+    "en": {
+     "nombre": "AI chip",
+     "que": "The processor that does the computing, with its memory and packaging."
+    },
+    "primero": {
+     "valor": 63,
+     "tres": 93,
+     "ambito": "empresa",
+     "es": "Nvidia diseñó el 63 % de la potencia de cálculo vendida en el 2.º trimestre de 2026. Es la cuota de quien diseña, no de quien fabrica.",
+     "en": "Nvidia designed 63% of the computing power sold in Q2 2026. This is the share of the designer, not the manufacturer.",
+     "fuente": "epoch_cuota"
+    },
+    "sustituto": {
+     "hay": true,
+     "es": "Los chips propios de Google fueron el 25 % de lo vendido en ese trimestre, y Amazon y AMD tienen los suyos.",
+     "en": "Google's own chips were 25% of what was sold that quarter, and Amazon and AMD have theirs.",
+     "fuente": "epoch_cuota"
+    },
+    "plazo": null,
+    "notas": []
+   },
+   {
+    "id": "hbm",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "chip",
+      "peso": {
+       "valor": 45.5,
+       "min": 44.6,
+       "max": 47.1,
+       "fuente": "epoch_b200",
+       "calculado": true,
+       "es": "Sobre lo que cuesta fabricar un chip B200 de Nvidia, no sobre su precio de venta. Rango: el mínimo y el máximo de esta pieza, con las demás en su valor central.",
+       "en": "Of the cost to make one Nvidia B200 chip, not of its selling price. Range: this part's low and high estimate, with the others at their central value."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Memoria HBM",
+     "que": "Memoria muy rápida, apilada en capas junto al procesador."
+    },
+    "en": {
+     "nombre": "HBM memory",
+     "que": "Very fast memory, stacked in layers next to the processor."
+    },
+    "primero": {
+     "valor": 44,
+     "tres": 100,
+     "ambito": "empresa",
+     "es": "SK hynix ingresó el 44 % del mercado en el 3.er trimestre de 2026. Con Samsung (35 %) y Micron (21 %) suman el total.",
+     "en": "SK hynix took 44% of market revenue in Q3 2026. With Samsung (35%) and Micron (21%), they make up the whole market.",
+     "fuente": "counterpoint"
+    },
+    "sustituto": null,
+    "plazo": {
+     "anos": 1.9,
+     "es": "Construir una fábrica de chips llevó de media 1,9 años desde el inicio de las obras (1990–2020), sin contar permisos ni diseño.",
+     "en": "Building a chip plant took 1.9 years on average from the start of works (1990–2020), not counting permits or design.",
+     "fuente": "cset"
+    },
+    "notas": [
+     {
+      "es": "SK hynix espera que la escasez de memoria dure hasta finales de 2030. Lo dice quien la vende.",
+      "en": "SK hynix expects the memory shortage to last until the end of 2030. This comes from a company that sells it.",
+      "fuente": "skhynix"
+     }
+    ]
+   },
+   {
+    "id": "empaquetado",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "chip",
+      "peso": {
+       "valor": 17.2,
+       "min": 15.9,
+       "max": 18.5,
+       "fuente": "epoch_b200",
+       "calculado": true,
+       "es": "Sobre lo que cuesta fabricar un chip B200 de Nvidia, no sobre su precio de venta. Rango: el mínimo y el máximo de esta pieza, con las demás en su valor central.",
+       "en": "Of the cost to make one Nvidia B200 chip, not of its selling price. Range: this part's low and high estimate, with the others at their central value."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Empaquetado avanzado",
+     "que": "Une el procesador y la memoria en una sola pieza. El de TSMC se llama CoWoS."
+    },
+    "en": {
+     "nombre": "Advanced packaging",
+     "que": "Joins the processor and the memory into a single part. TSMC's version is called CoWoS."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "A mediados de 2026 faltaba cerca de un 20 % para cubrir la demanda de CoWoS, y se esperaba que la diferencia bajara al 10 % a final de año.",
+      "en": "In mid-2026, CoWoS supply fell about 20% short of demand, and the gap was expected to narrow to 10% by year-end.",
+      "fuente": "trendforce"
+     }
+    ]
+   },
+   {
+    "id": "logico",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "chip",
+      "peso": {
+       "valor": 14.1,
+       "min": 11.6,
+       "max": 18.0,
+       "fuente": "epoch_b200",
+       "calculado": true,
+       "es": "Sobre lo que cuesta fabricar un chip B200 de Nvidia, no sobre su precio de venta. Rango: el mínimo y el máximo de esta pieza, con las demás en su valor central.",
+       "en": "Of the cost to make one Nvidia B200 chip, not of its selling price. Range: this part's low and high estimate, with the others at their central value."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Procesador",
+     "que": "La pieza de silicio que calcula, fabricada con la tecnología más avanzada."
+    },
+    "en": {
+     "nombre": "Processor die",
+     "que": "The piece of silicon that computes, made with the most advanced technology."
+    },
+    "primero": {
+     "valor": 69,
+     "tres": 100,
+     "ambito": "pais",
+     "es": "Taiwán tenía el 69 % de la capacidad de fabricar chips de menos de 10 nm en 2022, y Corea del Sur, el 31 %.",
+     "en": "Taiwan had 69% of the capacity to make chips below 10 nm in 2022, and South Korea had 31%.",
+     "fuente": "sia"
+    },
+    "sustituto": null,
+    "plazo": {
+     "anos": 1.9,
+     "es": "Construir una fábrica de chips llevó de media 1,9 años desde el inicio de las obras (1990–2020), sin contar permisos ni diseño.",
+     "en": "Building a chip plant took 1.9 years on average from the start of works (1990–2020), not counting permits or design.",
+     "fuente": "cset"
+    },
+    "notas": [
+     {
+      "es": "El mismo informe calcula que la parte de Taiwán bajaría al 47 % en 2032 si se hacen las fábricas anunciadas.",
+      "en": "The same report estimates Taiwan's share would fall to 47% by 2032 if the announced plants are built.",
+      "fuente": "sia"
+     }
+    ]
+   },
+   {
+    "id": "euv",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "logico",
+      "peso": null,
+      "motivo": "maquina"
+     },
+     {
+      "id": "hbm",
+      "peso": null,
+      "motivo": "maquina"
+     }
+    ],
+    "es": {
+     "nombre": "Litografía EUV",
+     "que": "Las máquinas que dibujan los circuitos más finos sobre el silicio."
+    },
+    "en": {
+     "nombre": "EUV lithography",
+     "que": "The machines that print the finest circuits onto silicon."
+    },
+    "primero": {
+     "valor": 100,
+     "tres": null,
+     "ambito": "empresa",
+     "es": "ASML es el único fabricante de estas máquinas.",
+     "en": "ASML is the only maker of these machines.",
+     "fuente": "asml"
+    },
+    "sustituto": {
+     "hay": false,
+     "es": "No hay otra máquina EUV: ASML dice que la tecnología es exclusiva suya.",
+     "en": "There is no other EUV machine: ASML says the technology is unique to it.",
+     "fuente": "asml"
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Su producción está limitada por la capacidad de un proveedor clave, Carl Zeiss SMT.",
+      "en": "Its output is limited by the capacity of one key supplier, Carl Zeiss SMT.",
+      "fuente": "asml_memoria"
+     }
+    ]
+   },
+   {
+    "id": "redes",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "centro",
+      "peso": {
+       "valor": 13.0,
+       "min": 10.5,
+       "max": 14.7,
+       "fuente": "epoch_cd",
+       "calculado": true,
+       "es": "Sobre lo que cuesta construirlo. El rango sale de poner en la misma hoja el servidor más barato y el más caro de los que recoge. Incluye también almacenamiento, programas y otros gastos de instalación.",
+       "en": "Of the cost to build it. The range comes from putting the cheapest and the priciest server listed in the same spreadsheet. It also includes storage, software and other installation costs."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Redes internas",
+     "que": "Los cables y conmutadores que conectan los servidores entre sí."
+    },
+    "en": {
+     "nombre": "Internal networks",
+     "que": "The cables and switches that connect the servers to each other."
+    },
+    "primero": {
+     "valor": 20.3,
+     "tres": null,
+     "ambito": "empresa",
+     "es": "Nvidia ingresó el 20,3 % en conmutadores Ethernet para centros de datos en el 3.er trimestre de 2026. No incluye otras tecnologías de red.",
+     "en": "Nvidia took 20.3% of revenue in data center Ethernet switches in Q3 2026. Other network technologies are not included.",
+     "fuente": "idc"
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": []
+   },
+   {
+    "id": "edificio",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "centro",
+      "peso": {
+       "valor": 30.2,
+       "min": 24.5,
+       "max": 34.1,
+       "fuente": "epoch_cd",
+       "calculado": true,
+       "es": "Sobre lo que cuesta construirlo. El rango sale de poner en la misma hoja el servidor más barato y el más caro de los que recoge.",
+       "en": "Of the cost to build it. The range comes from putting the cheapest and the priciest server listed in the same spreadsheet."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Edificio, energía y refrigeración",
+     "que": "La obra completa, sin los servidores ni las redes internas."
+    },
+    "en": {
+     "nombre": "Building, power and cooling",
+     "que": "The full construction, without the servers or internal networks."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "electrico",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "edificio",
+      "peso": {
+       "valor": null,
+       "min": 48,
+       "max": 54,
+       "fuente": "tt",
+       "calculado": false,
+       "es": "Sobre el coste de la obra, sin servidores ni redes. La fuente da solo un rango.",
+       "en": "Of the construction cost, without servers or networks. The source only gives a range."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Sistema eléctrico",
+     "que": "Transformadores, cuadros, baterías y generadores que reparten la electricidad."
+    },
+    "en": {
+     "nombre": "Electrical system",
+     "que": "Transformers, switchgear, batteries and generators that distribute power."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "transformadores",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "electrico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Transformadores",
+     "que": "Adaptan la tensión de la red a la que usa el centro."
+    },
+    "en": {
+     "nombre": "Transformers",
+     "que": "Convert grid voltage to the level the site uses."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Conseguir un transformador grande llevaba hasta cuatro años. Es el plazo de entrega, no lo que se tarda en ampliar una fábrica, y por eso no responde a la tercera pregunta.",
+      "en": "Getting a large transformer took up to four years. That is the delivery time, not the time to expand a factory, so it does not answer the third question.",
+      "fuente": "aie_red"
+     },
+     {
+      "es": "China vendió una cuarta parte de los transformadores exportados en 2023. Es la cuota de las exportaciones, no de la producción.",
+      "en": "China sold one quarter of the transformers exported in 2023. That is a share of exports, not of production.",
+      "fuente": "aie_red"
+     }
+    ]
+   },
+   {
+    "id": "acero",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "transformadores",
+      "peso": {
+       "valor": null,
+       "min": 20,
+       "max": null,
+       "fuente": "aie_red",
+       "calculado": false,
+       "es": "Sobre el coste de un transformador. La fuente dice «más del 20 %».",
+       "en": "Of the cost of a transformer. The source says “more than 20%”."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Acero eléctrico",
+     "que": "El acero especial del núcleo de los transformadores."
+    },
+    "en": {
+     "nombre": "Electrical steel",
+     "que": "The special steel in the core of transformers."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Su precio se duplicó entre 2021 y 2023.",
+      "en": "Its price doubled between 2021 and 2023.",
+      "fuente": "aie_red"
+     }
+    ]
+   },
+   {
+    "id": "cobre",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "transformadores",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Cobre",
+     "que": "El metal de los cables y de las bobinas de los transformadores."
+    },
+    "en": {
+     "nombre": "Copper",
+     "que": "The metal in cables and transformer windings."
+    },
+    "primero": {
+     "valor": 23,
+     "tres": 49,
+     "ambito": "pais",
+     "calculado": true,
+     "es": "Chile extrajo cerca del 23 % del cobre del mundo en 2025. Con Congo y Perú suman el 49 %.",
+     "en": "Chile mined about 23% of the world's copper in 2025. With Congo and Peru, they add up to 49%.",
+     "fuente": "usgs_cu"
+    },
+    "sustituto": {
+     "hay": true,
+     "es": "El aluminio lo sustituye en cables y equipos eléctricos.",
+     "en": "Aluminum replaces it in cables and electrical equipment.",
+     "fuente": "usgs_cu"
+    },
+    "plazo": {
+     "anos": 17,
+     "es": "Una mina nueva tarda unos 17 años desde que se descubre hasta que produce.",
+     "en": "A new mine takes about 17 years from discovery to production.",
+     "fuente": "aie_min"
+    },
+    "notas": []
+   },
+   {
+    "id": "refrigeracion",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "edificio",
+      "peso": {
+       "valor": null,
+       "min": 22,
+       "max": 33,
+       "fuente": "tt",
+       "calculado": false,
+       "es": "Sobre el coste de la obra, sin servidores ni redes. La fuente da solo un rango. Es toda la parte mecánica, sobre todo refrigeración.",
+       "en": "Of the construction cost, without servers or networks. The source only gives a range. It covers all mechanical systems, mostly cooling."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Refrigeración",
+     "que": "Los equipos de aire y de líquido que sacan el calor."
+    },
+    "en": {
+     "nombre": "Cooling",
+     "que": "The air and liquid equipment that removes heat."
+    },
+    "primero": {
+     "valor": 17.5,
+     "tres": null,
+     "ambito": "empresa",
+     "es": "Vertiv tenía el 17,5 % del mercado en 2025. Los cinco primeros sumaban el 41,3 %.",
+     "en": "Vertiv had 17.5% of the market in 2025. The top five added up to 41.3%.",
+     "fuente": "gmi"
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": []
+   },
+   {
+    "id": "estructura",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "edificio",
+      "peso": {
+       "valor": null,
+       "min": 9,
+       "max": 14,
+       "fuente": "tt",
+       "calculado": false,
+       "es": "Sobre el coste de la obra, sin servidores ni redes. La fuente da solo un rango.",
+       "en": "Of the construction cost, without servers or networks. The source only gives a range."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Estructura del edificio",
+     "que": "Cimientos, muros y cubierta."
+    },
+    "en": {
+     "nombre": "Building shell",
+     "que": "Foundations, walls and roof."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": []
+   },
+   {
+    "id": "suelo",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "centro",
+      "peso": {
+       "valor": 0.9,
+       "min": 0.7,
+       "max": 1.0,
+       "fuente": "epoch_cd",
+       "calculado": true,
+       "es": "Sobre lo que cuesta construirlo. El rango sale de poner en la misma hoja el servidor más barato y el más caro de los que recoge.",
+       "en": "Of the cost to build it. The range comes from putting the cheapest and the priciest server listed in the same spreadsheet."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Suelo y conexión a la red",
+     "que": "El terreno, las subestaciones y la fibra."
+    },
+    "en": {
+     "nombre": "Land and grid connection",
+     "que": "The land, the substations and the fiber."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "turbinas",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "centro",
+      "peso": null,
+      "motivo": "fuera"
+     }
+    ],
+    "es": {
+     "nombre": "Turbinas de gas",
+     "que": "Generan electricidad para los centros que no pueden esperar a la red. No forman parte del coste de este modelo."
+    },
+    "en": {
+     "nombre": "Gas turbines",
+     "que": "Generate electricity for sites that cannot wait for the grid. They are not part of the cost in this model."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Los plazos de entrega de las turbinas avanzadas se han alargado. Las ampliaciones anunciadas subirían la producción más de un 50 % hasta 2030.",
+      "en": "Delivery times for advanced turbines have grown longer. Announced expansions would raise output by more than 50% by 2030.",
+      "fuente": "bnef"
+     }
+    ]
+   }
+  ]
+ }
+]

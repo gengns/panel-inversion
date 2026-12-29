@@ -51,9 +51,10 @@ Lo más habitual es tocar solo `data/`:
 - `historico.json`: lo peor, lo típico y lo mejor que ha pasado con cada activo; lo escribe `scripts/historico.mjs`, no lo edites a mano
 - `series.json` y `jst.json`: las series del gráfico de la pestaña «Histórico»; los escribe el mismo script
 - `correlaciones.json`: la tabla de correlaciones, ya calculada; la escribe el mismo script
+- `cadenas.json`: la pestaña «Cadenas»; ver «Cadenas de dependencia»
 - `episodios.json`: las crisis marcadas en ese gráfico, con su mes y su fuente
 
-Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `escenarios.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json`, `correlaciones.json`, `iconos.json` e `informes.json` valen para los dos idiomas.
+Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `escenarios.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json`, `correlaciones.json`, `iconos.json`, `informes.json` y `cadenas.json` valen para los dos idiomas.
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
 
@@ -80,6 +81,12 @@ Leídas el 29 dic 2026. El panel es de uso particular y no comercial. El RSS de 
 | Substack (Dragón Oro Plata) | Los [términos](https://substack.com/tos) (6 oct 2026) prohíben rastrear o extraer cualquier parte de Substack, a mano o con programas, y copiar o publicar lo ajeno sin permiso de su autor. No mencionan el RSS, que la propia Substack ofrece en cada boletín, y su `robots.txt` no veta `/feed` | **Con esa duda, se queda** (decisión del propietario). Se usan solo el titular, la fecha y el enlace |
 | Acast (Juan Ramón Rallo) | Las [condiciones para creadores](https://www.acast.com/en/legal/terms-and-conditions-for-creators-standard) prohíben entrar en la plataforma con robots u otros medios automáticos, pero son un contrato con quien publica el pódcast. No se han encontrado condiciones para quien lee el RSS. El `robots.txt` de `shows.acast.com` lo permite todo | **Con esa duda.** Se usan el titular, la fecha, el enlace y la descripción del episodio, resumida con palabras propias |
 | Spotify for Creators (Patrick Boyle) | Las [condiciones](https://www.spotify.com/us/legal/spotify-for-creators-terms/) (8 dic 2025) dan permiso para un uso personal y no comercial, sin redistribuir, y las [normas de uso](https://www.spotify.com/us/legal/user-guidelines/) de Spotify prohíben recoger información con medios automáticos. En lo leído no se menciona a quien lee el RSS público de un pódcast | **Con esa duda.** Igual que con Acast |
+
+## Cadenas de dependencia
+
+`data/cadenas.json` se escribe a mano, con los dos idiomas dentro. Cada eslabón dice de cuál cuelga, cuánto pesa en su coste y las tres respuestas sobre el riesgo de estrechez; lo que no tiene fuente se queda en `null` y la página pone «sin dato». Cada fuente lleva `estado`: `publica`, `modelo` (estimación con método público), `privada` (sin comprobar) `empresa` (lo dice la propia empresa) o `copia` (leída en una copia, pendiente de comprobar en el original). `node scripts/idiomas.mjs` comprueba que no falte ninguna.
+
+Por ahora está el centro de datos de IA. Su reparto del coste sale de la hoja de cálculo de [Epoch AI](https://epoch.ai/data-insights/ai-datacenter-cost-breakdown), y los porcentajes se calculan aquí a partir de ella. Epoch AI y la Agencia Internacional de la Energía publican estos datos con licencia CC BY (citando la fuente); los del USGS son públicos. De Counterpoint, IDC, TrendForce, Turner & Townsend, BloombergNEF y Global Market Insights solo se citan cifras sueltas ya publicadas en abierto, con su enlace; sus condiciones de uso están sin revisar.
 
 ## Añadir un activo al catálogo
 

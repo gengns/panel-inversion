@@ -15,7 +15,6 @@ const F = {
   pct2: (v) => pc(L().f2(v)),
   pct3: (v) => pc(L().f3(v)),
   spct: (v) => pc(L().s1(v)),
-  spct0: (v) => pc(L().s0(v)),
   eur: (v) => { const t = L().f0(Math.abs(v)); return (v < 0 && /[1-9]/.test(t) ? '-' : '') + T('formato.euros', {v: t}); },
   por: (v) => T('formato.veces', {v: v < 10 ? L().f2(v) : v < 100 ? L().f1(v) : L().f0(v)}),
   veces: (v) => L().f1(v) + '×',
@@ -38,7 +37,7 @@ const pick = (rows, expr) => {
   return rows.find((r) => String(r[col]) === val) || null;
 };
 const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
-const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false};
+const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false, cad: {vista: 'coste', nodo: 'centro'}};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -265,7 +264,7 @@ dash.draw('c-pob', (el) => {
 
 
 
-const PESTANAS = ['cartera', 'plazo', 'historico', 'hoy', 'fondo'];
+const PESTANAS = ['cartera', 'plazo', 'historico', 'hoy', 'cadenas', 'fondo'];
 const GRUPOS = ['seguro', 'bolsa', 'apuestas', 'propio'];
 // El catálogo sale de data/activos.json; los activos propios, del navegador de cada persona.
 const catalogo = () => dash.data('activos').data.concat(guardadas('propios').map((p) => ({id: p.id, grupo: 'propio', nombre: p.nombre, que_es: T('propio.que_es', {bien: F.pct(p.bien), normal: F.pct(p.normal), mal: F.pct(p.mal)})})));
@@ -2113,28 +2112,7 @@ dash.draw('hero-expertos', (el) => {
   Object.keys(CHIP).reverse().forEach((p) => { const n = d[0].filter((r) => r.postura === p).length; if (n) v.append(pon('span', 'p27-chip ' + CHIP[p], T('hero.expertos.uno', {postura: T('postura.' + p), n: n}))); });
   el.replaceChildren(pon('span', 'p27-hero-k', T('hero.expertos', {n: d[0].length})), v);
 });
-dash.draw('cadena', (el) => {
-  const d = listo(el, ['cadena']); if (!d) return;
-  el.replaceChildren();
-  d[0].slice().sort((a, b) => a.orden - b.orden).forEach((r) => {
-    const c = document.createElement('div'); c.className = 'p27-step';
-    const h = document.createElement('div'); h.className = 'p27-step-h';
-    const n = document.createElement('span'); n.className = 'p27-step-n'; n.textContent = r.orden;
-    h.append(n, document.createTextNode(r.eslabon));
-    const a = document.createElement('p'); a.textContent = r.que_es;
-    const b = document.createElement('p'); b.className = 'p27-cuello'; b.textContent = T('cadena.cuello', {v: r.cuello});
-    const e = document.createElement('p'); e.textContent = r.dato;
-    const k = document.createElement('p'); k.className = 'p27-k'; k.textContent = T('cadena.bloque', {v: r.bloque});
-    c.append(h, a, b, e, k); el.append(c);
-  });
-});
 
-dash.draw('c-2026', (el) => {
-  const d = listo(el, ['ano2026']); if (!d) return;
-  const rows = d[0].slice().sort((a, b) => b.cambio - a.cambio);
-  barras(el, rows.map((r) => ({label: r.activo, values: [{v: r.cambio, color: r.cambio < 0 ? 'var(--cds-chart-status-critical)' : C(0), name: T('ano.variacion')}], note: r.periodo + ' · ' + r.eslabon})),
-    {fmt: F.spct0, aria: T('ano.aria')});
-});
 
 
 let _tienda = null;
@@ -2175,7 +2153,7 @@ function sincroniza() {
   document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2183,7 +2161,7 @@ const CLAVE_SESION = 'panel-inversion:sesion';
 let _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, cad: state.cad, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
   let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
@@ -2201,6 +2179,7 @@ function recupera() {
   }
   if (s.part && Array.isArray(s.part.puestos)) { const hay = partidasGuardadas(); state.part.puestos = s.part.puestos.slice(0, MAX_COMP).map((id, i, todos) => (hay.some((p) => p.r.id === id) && todos.indexOf(id) === i ? id : null)); }
   state.juego = juegoLee(s.juego);
+  if (s.cad && ['coste', 'estrechez'].includes(s.cad.vista)) { state.cad.vista = s.cad.vista; if (cadena().nodos.some((n) => n.id === s.cad.nodo)) state.cad.nodo = s.cad.nodo; }
   if (s.cor && ['mensual', 'anual'].includes(s.cor.vista)) {
     state.cor.vista = s.cor.vista;
     const p = corPar(s.cor.a, s.cor.b); if (p) { state.cor.a = p.a; state.cor.b = p.b; }
@@ -2392,6 +2371,112 @@ document.querySelectorAll('#al-add').forEach((btn) => {
     if (!ind || !isFinite(nivel)) { aviso(false); return; }
     guarda('alarmas', 'a' + Date.now(), {indicador: ind, condicion: cond === 'baja' ? 'baja' : 'sube', nivel: nivel, creado: new Date().toISOString()});
   });
+});
+// --- Cadenas de dependencia (data/cadenas.json). Cada eslabón cuelga de uno o más de una capa anterior (`padres`), con su peso en el coste de ese y no en el del producto: no se multiplican.
+const CAD = ['cad-nombre', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-faltan', 'cad-fuentes'];
+const CAD_PREGUNTAS = ['primero', 'sustituto', 'plazo'], CAD_CUOTA = 60, CAD_ANOS = 3; // los límites del método, que se explican en la página
+const cadena = () => dash.data('cadenas').data[0];
+// Las tres respuestas de un eslabón: true, false o null si no hay dato. El nivel es cuántas son true.
+const cadResponde = (n) => [n.primero && n.primero.valor > CAD_CUOTA, n.sustituto && !n.sustituto.hay, n.plazo && n.plazo.anos > CAD_ANOS];
+function cadNivel(n) { const r = cadResponde(n); return {r: r, si: r.filter((x) => x === true).length, faltan: r.filter((x) => x === null).length}; }
+const cadPregunta = (n) => n.capa > 0 && !n.grupo; // al producto final y a los conjuntos de piezas no se les pregunta: se pregunta por sus piezas
+const cadClase = (v) => (v.faltan === 3 ? 'nada' : v.si);
+const cadPct = (v) => pc(F.int(v));
+const cadMedio = (p) => p.valor ?? (p.max == null ? p.min : (p.min + p.max) / 2); // para el grosor
+const cadRango = (p, largo) => (p.max == null ? T('cad.peso.masde', {v: cadPct(p.min)}) : T(largo ? 'cad.peso.entre' : 'cad.peso.rango', {min: largo ? cadPct(p.min) : F.int(p.min), max: cadPct(p.max)}));
+const cadPeso = (p) => (p.valor == null ? cadRango(p) : cadPct(p.valor));
+const cadCuenta = (v) => (v.faltan === 3 ? T('cad.todo_falta') : T('cad.cuenta', {si: v.si}) + (v.faltan ? ' · ' + (v.faltan === 1 ? T('cad.faltan.1') : T('cad.faltan.varios', {n: v.faltan})) : ''));
+const cadMarca = (r) => { const s = pon('span', 'p27-cad-m p27-cad-m-' + (r === null ? 'nada' : r ? 'si' : 'no'), r === null ? '?' : r ? '✓' : '–'); s.setAttribute('aria-hidden', 'true'); return s; };
+dash.draw('cad-nombre', (el) => { const c = cadena(); el.textContent = T('cad.fecha', {nombre: c[dash.idioma].nombre, fecha: F.date(c.fecha)}); });
+dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cadVista === state.cad.vista ? 'true' : 'false')); });
+dash.draw('cad-ayuda', (el) => { el.textContent = T('cad.ayuda.' + state.cad.vista); });
+dash.draw('cad-leyenda', (el) => {
+  el.hidden = state.cad.vista === 'coste'; if (el.hidden) { el.replaceChildren(); return; }
+  const li = (muestra, texto) => { const x = pon('li'); x.append(muestra, texto); return x; };
+  el.replaceChildren(li(cadMarca(true), T('cad.ley.si')), li(cadMarca(false), T('cad.ley.no')), li(cadMarca(null), T('cad.ley.nada')),
+    ...[0, 1, 2, 3, 'nada'].map((k) => li(pon('span', 'p27-cad-c p27-cad-n-' + k), T('cad.nivel.' + k))));
+});
+dash.draw('cad', (el) => {
+  const w = el.clientWidth; if (!w) return;
+  const c = cadena(), l = dash.idioma, porId = new Map(c.nodos.map((n) => [n.id, n])), hijos = (id) => c.nodos.filter((n) => n.padres[0]?.id === id), coste = state.cad.vista === 'coste', ancho = w >= 860;
+  const foco = el.contains(document.activeElement) ? document.activeElement.dataset.cadNodo : null, llena = !!el.closest('.p27-llena');
+  const pos = new Map(), capas = 1 + d3.max(c.nodos, (n) => n.capa), svg = d3.create('svg').attr('class', 'p27-cad-l').attr('aria-hidden', 'true');
+  let alto;
+  if (ancho) { // en columnas: cada hoja ocupa una fila y cada eslabón queda centrado con los que cuelgan de él
+    const hojas = c.nodos.filter((n) => !hijos(n.id).length).length, fila = llena ? Math.max(66, Math.min(84, (window.innerHeight - 260) / hojas)) : 66, hueco = 58, wn = (w - hueco * (capas - 1)) / capas, hn = 56; let k = 0;
+    const coloca = (n) => { const hs = hijos(n.id).map(coloca), y = hs.length ? (hs[0] + hs[hs.length - 1]) / 2 : fila * (k++ + 0.5); pos.set(n.id, {x: n.capa * (wn + hueco), y: y, w: wn, h: hn}); return y; };
+    coloca(c.nodos[0]); alto = hojas * fila;
+  } else { // en el móvil, una lista de arriba abajo, con sangría
+    const paso = 24, hn = 54, fila = 64; let k = 0;
+    const coloca = (n) => { pos.set(n.id, {x: n.capa * paso, y: fila * (k++ + 0.5), w: w - n.capa * paso, h: hn}); hijos(n.id).forEach(coloca); };
+    coloca(c.nodos[0]); alto = k * fila;
+  }
+  const escala = ancho ? 0.36 : 0.2, grosor = (p) => (p.peso ? Math.max(2, cadMedio(p.peso) * escala) : 1.5);
+  c.nodos.forEach((padre) => {
+    const a = pos.get(padre.id), suyos = c.nodos.flatMap((n) => n.padres.filter((p) => p.id === padre.id).map((p) => ({n: n, p: p, g: grosor(p)}))).filter((x) => ancho || x.n.padres[0] === x.p).sort((x, y) => pos.get(x.n.id).y - pos.get(y.n.id).y);
+    let sale = a.y - d3.sum(suyos, (x) => x.g + 1) / 2;
+    if (!ancho && suyos.length) svg.append('path').attr('class', 'p27-cad-tronco').attr('d', `M${a.x + 9},${a.y + a.h / 2}V${pos.get(suyos[suyos.length - 1].n.id).y}`);
+    suyos.forEach((x) => {
+      const b = pos.get(x.n.id), y0 = sale + x.g / 2, x0 = a.x + a.w, mx = (x0 + b.x) / 2; sale += x.g + 1;
+      svg.append('path').attr('class', 'p27-cad-e' + (x.p.peso ? '' : ' p27-cad-sin') + ([x.n.id, padre.id].includes(state.cad.nodo) ? ' p27-cad-suya' : '')).attr('d', ancho ? `M${x0},${y0}C${mx},${y0} ${mx},${b.y} ${b.x},${b.y}` : `M${a.x + 9},${b.y}H${b.x}`).style('stroke-width', x.g);
+    });
+  });
+  const cajas = c.nodos.map((n) => {
+    const p = pos.get(n.id), v = cadNivel(n), b = pon('button', 'p27-cad-n' + (coste || !cadPregunta(n) ? '' : ' p27-cad-n-' + cadClase(v) + (v.faltan ? ' p27-cad-n-falta' : ''))), primero = n.padres[0], pesoTxt = !primero ? T('cad.producto') : primero.peso ? cadPeso(primero.peso) : T('cad.sinpeso.' + primero.motivo);
+    b.type = 'button'; b.dataset.cadNodo = n.id; b.setAttribute('aria-pressed', n.id === state.cad.nodo ? 'true' : 'false'); b.setAttribute('aria-controls', 'cad-det');
+    Object.assign(b.style, {left: p.x + 'px', top: p.y - p.h / 2 + 'px', width: p.w + 'px', height: p.h + 'px'});
+    const d = pon('span', 'p27-cad-d'); b.append(pon('span', 'p27-cad-t', n[l].nombre), d);
+    if (!coste && n.grupo) d.append(T('cad.grupo')); else if (coste || !n.capa) d.append(primero && primero.peso ? pon('b', '', pesoTxt) : pesoTxt); else d.append(...v.r.map(cadMarca), ' ' + (v.faltan === 3 ? T('cad.todo_falta') : T('cad.nodo.' + v.faltan, {si: v.si})));
+    b.setAttribute('aria-label', n[l].nombre + '. ' + (!primero ? pesoTxt : coste ? T('cad.det.peso') + ': ' + (primero.peso ? T('cad.det.peso.de', {peso: pesoTxt, nombre: porId.get(primero.id)[l].nombre}) : pesoTxt) : n.grupo ? T('cad.grupo') : T('cad.det.riesgo') + ': ' + cadCuenta(v)));
+    return b;
+  });
+  svg.attr('width', w).attr('height', alto); el.classList.toggle('p27-cad-coste', coste); el.style.height = alto + 'px'; el.replaceChildren(svg.node(), ...cajas);
+  if (foco) el.querySelector('[data-cad-nodo="' + foco + '"]')?.focus({preventScroll: true});
+});
+// Una cifra con su fuente, su fecha y cómo de comprobable es.
+function cadFuente(id, calculado) {
+  const f = cadena().fuentes[id], p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T(f.consulta ? 'cad.fuente.consulta' : 'cad.fuente', {fecha: F.date(f.fecha)}), [enlaceA(f.url, f[dash.idioma])]);
+  p.append(' ', pon('span', 'p27-chip' + (f.estado === 'publica' || f.estado === 'modelo' ? '' : ' p27-cad-ojo'), T('cad.estado.' + f.estado))); if (calculado) p.append(' ', pon('span', 'p27-chip', T('cad.calculado')));
+  return p;
+}
+dash.draw('cad-det', (el) => {
+  const c = cadena(), l = dash.idioma, porId = new Map(c.nodos.map((x) => [x.id, x])), n = porId.get(state.cad.nodo), v = cadNivel(n), s = [pon('h4', '', n[l].nombre), pon('p', '', n[l].que)];
+  const enlaces = (clave, ns) => { s.push(pon('h5', '', T(clave))); if (!ns.length) { s.push(pon('p', 'p27-k', T('cad.det.nada'))); return; } const d = pon('div', 'p27-seg'); ns.forEach((x) => { const b = pon('button', 'p27-segb', x[l].nombre); b.type = 'button'; b.dataset.cadIr = x.id; d.append(b); }); s.push(d); };
+  if (n.capa) {
+    s.push(pon('h5', '', T('cad.det.peso')));
+    n.padres.forEach((p) => {
+      const nombre = porId.get(p.id)[l].nombre;
+      if (!p.peso) { const t = pon('p'); t.append(pon('b', '', T('cad.det.sobre', {nombre: nombre})), ' ', T('cad.sinpeso.largo.' + p.motivo)); s.push(t); return; }
+      const t = pon('p'); t.append(pon('b', '', T('cad.det.peso.de', {peso: cadPeso(p.peso), nombre: nombre})), p.peso.valor == null ? '. ' : ' (' + cadRango(p.peso, true) + '). ', p.peso[l]); s.push(t, cadFuente(p.peso.fuente, p.peso.calculado));
+    });
+    if (n.grupo) s.push(pon('h5', '', T('cad.det.riesgo')), pon('p', '', T('cad.grupo.largo')));
+    const tit = pon('h5', '', T('cad.det.riesgo') + ': '); tit.append(pon('span', 'p27-cad-niv p27-cad-n-' + cadClase(v), T('cad.nivel.' + cadClase(v)))); if (v.faltan && v.faltan < 3) tit.append(' · ' + (v.faltan === 1 ? T('cad.faltan.1') : T('cad.faltan.varios', {n: v.faltan})));
+    const ol = pon('ol', 'p27-cad-q');
+    CAD_PREGUNTAS.forEach((q, i) => { const li = pon('li'), x = n[q], p = pon('p'), r = v.r[i]; p.append(cadMarca(r), ' ', T('cad.q.' + q), ' ', pon('b', '', T('cad.r.' + (r === null ? 'nada' : r ? 'si' : 'no')) + (x && c.fuentes[x.fuente].estado === 'empresa' ? T('cad.r.empresa') : '') + '.'), ' ', x ? x[l] : T('cad.r.nada.largo'), x && x.ambito ? ' ' + T('cad.ambito.' + x.ambito) : ''); li.append(p); if (x) li.append(cadFuente(x.fuente, x.calculado)); ol.append(li); });
+    if (!n.grupo) s.push(tit, ol);
+  } else s.push(pon('p', 'p27-k', T('cad.det.producto')));
+  if (n.notas.length) { s.push(pon('h5', '', T('cad.det.notas'))); n.notas.forEach((x) => s.push(pon('p', '', x[l]), cadFuente(x.fuente))); }
+  enlaces('cad.det.depende', c.nodos.filter((x) => x.padres.some((p) => p.id === n.id)));
+  if (n.capa) enlaces('cad.det.dependen', n.padres.map((p) => porId.get(p.id)));
+  el.replaceChildren(...s);
+});
+dash.draw('cad-faltan', (el) => { const ns = cadena().nodos.filter(cadPregunta), ps = cadena().nodos.flatMap((n) => n.padres).filter((p) => p.peso || ['dato', 'precio'].includes(p.motivo)); el.textContent = T('cad.faltan', {n: d3.sum(ns, (n) => cadNivel(n).faltan), total: ns.length * 3, p: ps.filter((p) => !p.peso).length, ptotal: ps.length}); });
+dash.draw('cad-fuentes', (el) => { el.replaceChildren(...Object.keys(cadena().fuentes).map((id) => { const li = pon('li'); li.append(cadFuente(id)); return li; })); });
+function cadElige(id) { state.cad.nodo = id; dash.draw('cad'); dash.draw('cad-det'); recuerda(); }
+document.getElementById('cadena-ir').addEventListener('click', (e) => { e.preventDefault(); abre('cadenas'); document.getElementById('tab-cadenas').focus(); });
+document.getElementById('cad-vista').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-vista]'); if (!b) return; state.cad.vista = b.dataset.cadVista; CAD.forEach((n) => dash.draw(n)); recuerda(); });
+document.getElementById('cad').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cad-nodo]'); if (!b) return; cadElige(b.dataset.cadNodo);
+  // Si el detalle queda fuera de la vista, se acerca: entero en el móvil y, en pantallas anchas, lo justo para que se vea sin perder el dibujo.
+  const det = document.getElementById('cad-det'), falta = det.getBoundingClientRect().top - window.innerHeight + 320;
+  if (falta <= 0) return; if (window.innerWidth < 700) det.scrollIntoView({block: 'start'}); else (_llena ? _llena.caja : window).scrollBy(0, falta);
+});
+document.getElementById('cad-det').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-ir]'); if (!b) return; cadElige(b.dataset.cadIr); document.querySelector('[data-cad-nodo="' + state.cad.nodo + '"]')?.focus({preventScroll: true}); });
+// Con las flechas se recorre la cadena: izquierda, de qué cuelga; derecha, el primero que cuelga de él; arriba y abajo, el anterior y el siguiente.
+document.getElementById('cad').addEventListener('keydown', (e) => {
+  const id = e.target.dataset.cadNodo; if (!id) return; const ns = cadena().nodos, i = ns.findIndex((n) => n.id === id);
+  const n = {ArrowLeft: () => ns.find((x) => x.id === ns[i].padres[0]?.id), ArrowRight: () => ns.find((x) => x.padres.some((p) => p.id === id)), ArrowUp: () => ns[i - 1], ArrowDown: () => ns[i + 1]}[e.key]; if (!n) return;
+  e.preventDefault(); const otro = n(); if (otro) document.querySelector('#cad [data-cad-nodo="' + otro.id + '"]').focus();
 });
 // --- Pantalla completa. La caja `.p27-pantalla` del gráfico (con su leyenda, sus controles y sus avisos) ocupa la ventana y, si el navegador deja, toda la pantalla.
 // Es la misma caja, no una copia: el tramo, la lectura y lo elegido no cambian. Dentro, `.p27-no-llena` se quita y `.p27-solo-llena` y `.p27-llena-t` aparecen;
