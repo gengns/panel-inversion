@@ -140,7 +140,7 @@ dash.draw('tabla', (body) => {
 // De dónde sale una cifra: los enlaces de data/referencias.json, con su fecha.
 function refs(ids) {
   const p = pon('p', 'p27-k p27-de', T('refs.titulo')), R = dash.data('referencias').data;
-  ids.forEach((id, i) => { const f = R.find((x) => x.id === id); if (f) p.append(i ? ' · ' : '', enlaceA(f.url, f[dash.idioma]), ' (' + F.date(f.fecha) + ')'); });
+  ids.forEach((id, i) => { const f = R.find((x) => x.id === id); if (f) p.append(i ? ' · ' : '', enlaceA(f.url, f[dash.idioma]), ' (' + (f.fecha.length > 7 ? F.date(f.fecha) : F.date(f.fecha + '-01').replace(/\b0?1,? /, '')) + ')'); });
   return p;
 }
 dash.draw('refs', (el) => { const d = listo(el, [el.dataset.source, 'referencias']); if (d) el.replaceChildren(refs([...new Set(d[0].flatMap((r) => r.ref || []))])); });

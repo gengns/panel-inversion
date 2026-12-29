@@ -3,23 +3,22 @@
 import {readFile} from 'node:fs/promises';
 
 const DIAS = 30, json = async (n) => JSON.parse(await readFile(new URL('../data/' + n + '.json', import.meta.url), 'utf8'));
-const FECHA = /^\d{4}-\d{2}(-\d{2})?$/, fallos = [], viejas = [];
+const FECHA = /^\d{4}-\d{2}(-\d{2})?$/, fallos = [], viejas = [], pendientes = [];
 const dias = (f) => Math.floor((Date.now() - Date.parse(f.length > 7 ? f : new Date(Date.UTC(+f.slice(0, 4), +f.slice(5), 0)).toISOString().slice(0, 10))) / 864e5);
 const edad = (donde, f) => { if (!FECHA.test(f || '')) fallos.push(donde + ': falta la fecha'); else if (dias(f) > DIAS) viejas.push(donde + ': la cifra es del ' + f + ' (' + dias(f) + ' días)'); };
 const refs = new Map((await json('referencias')).map((r) => [r.id, r])), usadas = new Set();
-for (const r of refs.values()) if (!r.es || !r.en || !/^https:\/\//.test(r.url) || !/^\d{4}-\d{2}-\d{2}$/.test(r.fecha)) fallos.push('referencias.json, ' + r.id + ': falta el nombre, el enlace https o la fecha');
+for (const r of refs.values()) if (!r.es || !r.en || !/^https:\/\//.test(r.url) || !FECHA.test(r.fecha)) fallos.push('referencias.json, ' + r.id + ': falta el nombre, el enlace https o la fecha');
 
 // Un texto habla de una subida o bajada en bolsa si junta un porcentaje con una de estas palabras.
 const MUEVE = /(^|[^\p{L}])(perdía|perdió|bajaba|bajó|cayó|caía|caen|cayeron|subía|subió|ganaba|ganó|caída de)(?!\p{L})/iu, PCT = /\d\s?%/;
-// Con cifra y sin fuente todavía: solo las que ya nombran la suya en el propio dato.
-const NOMBRADAS = new Set(['empleo']);
 for (const n of ['emergentes', 'sectores', 'tendencias', 'expertos', 'senales', 'bancos', 'macro', 'demografia', 'manada', 'empleo', 'objetivos', 'calendario']) for (const r of await json(n)) {
   const donde = n + '.json, ' + r.id, texto = Object.entries(r).filter(([k, v]) => typeof v === 'string' && !['id', 'fecha', 'cuando', 'titulo', 'desde', 'hasta'].includes(k)).map(([, v]) => v).join(' ');
   (r.ref || []).forEach((id) => { usadas.add(id); if (!refs.has(id)) fallos.push(donde + ': la fuente ' + id + ' no está en referencias.json'); });
   const cifra = Object.values(r).some((v) => typeof v === 'number') || PCT.test(texto);
-  if (cifra && !(r.ref || []).length && !(NOMBRADAS.has(n) && r.fuente)) fallos.push(donde + ': tiene una cifra sin fuente (ref)');
+  if (cifra && !(r.ref || []).length && !(r.estado === 'pendiente' && r.fuente)) fallos.push(donde + ': tiene una cifra sin fuente (ref)');
   if (Number.isFinite(r.caida) || (PCT.test(texto) && MUEVE.test(texto))) for (const k of ['desde', 'hasta']) if (!FECHA.test(r[k] || '')) fallos.push(donde + ': es una cifra de mercado y le falta el periodo (' + k + ')');
   if (r.desde && r.hasta && r.desde > r.hasta) fallos.push(donde + ': el periodo termina antes de empezar');
+  if (r.estado === 'pendiente') pendientes.push(donde);
   if (r.hasta) edad(donde, r.hasta);
   if (n === 'objetivos') edad(donde, r.fecha);
 }
@@ -27,6 +26,7 @@ for (const r of refs.keys()) if (!usadas.has(r)) fallos.push('referencias.json, 
 for (const r of await json('ano2026')) { if (!FECHA.test(r.desde || '') || !r.moneda) fallos.push('ano2026.json, ' + r.id + ': falta el periodo o la moneda'); edad('ano2026.json, ' + r.id, r.hasta); }
 for (const r of await json('mercado')) edad('mercado.json, ' + r.id, r.fecha);
 
+if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));
 viejas.forEach((t) => console.log((process.env.GITHUB_ACTIONS ? '::warning::' : 'AVISO  ') + t));
 fallos.forEach((t) => console.error('FALTA  ' + t));
 console.log(fallos.length ? fallos.length + ' problemas.' : 'Cifras: todas con fuente, fecha y periodo; ' + viejas.length + ' con más de ' + DIAS + ' días.');

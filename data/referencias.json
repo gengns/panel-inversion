@@ -362,5 +362,26 @@
   "en": "RMIT",
   "url": "https://www.rmit.edu.au/news/acumen/should-you-trust-a-chatbots-stock-tips",
   "fecha": "2026-10-28"
+ },
+ {
+  "id": "nyfed",
+  "es": "Reserva Federal de Nueva York",
+  "en": "Federal Reserve Bank of New York",
+  "url": "https://www.newyorkfed.org/research/college-labor-market",
+  "fecha": "2026-11-02"
+ },
+ {
+  "id": "stanford",
+  "es": "Stanford, «Canaries in the Coal Mine?», págs. 3 y 10–11 del PDF",
+  "en": "Stanford, “Canaries in the Coal Mine?”, PDF pages 3 and 10–11",
+  "url": "https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf",
+  "fecha": "2026-08-12"
+ },
+ {
+  "id": "iza",
+  "es": "IZA, documento 18945",
+  "en": "IZA, paper 18945",
+  "url": "https://www.iza.org/publications/dp/18945/",
+  "fecha": "2026-09"
  }
 ]

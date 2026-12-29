@@ -54,41 +54,56 @@
   "indicador": "Empleo de 22 a 25 años en las profesiones más expuestas a la IA",
   "valor": -11,
   "unidad": "% desde nov 2022 hasta jun 2026",
-  "fuente": "Stanford Digital Economy Lab con datos de ADP"
+  "fuente": "Stanford Digital Economy Lab con datos de ADP",
+  "ref": [
+   "stanford"
+  ]
  },
  {
   "id": "joven_no_expuesto",
   "indicador": "Empleo de 22 a 25 años en las profesiones menos expuestas",
   "valor": 10,
   "unidad": "% desde nov 2022 hasta jun 2026",
-  "fuente": "Stanford Digital Economy Lab con datos de ADP"
+  "fuente": "Stanford Digital Economy Lab con datos de ADP",
+  "ref": [
+   "stanford"
+  ]
  },
  {
   "id": "paro_grad",
   "indicador": "Paro de recién titulados en EE. UU.",
-  "valor": 5.7,
-  "unidad": "%, junio de 2026",
-  "fuente": "Reserva Federal de Nueva York"
+  "valor": 5.2,
+  "unidad": "%, septiembre de 2026",
+  "fuente": "Reserva Federal de Nueva York",
+  "ref": [
+   "nyfed",
+   "iza"
+  ]
  },
  {
   "id": "paro_total",
   "indicador": "Paro general en EE. UU.",
-  "valor": 4.1,
-  "unidad": "%, junio de 2026",
-  "fuente": "Reserva Federal de Nueva York"
+  "valor": 4.0,
+  "unidad": "%, septiembre de 2026",
+  "fuente": "Reserva Federal de Nueva York",
+  "ref": [
+   "nyfed"
+  ]
  },
  {
   "id": "wef_nuevos",
   "indicador": "Empleos nuevos previstos en el mundo",
   "valor": 170,
   "unidad": "millones",
-  "fuente": "Foro Económico Mundial"
+  "fuente": "Foro Económico Mundial",
+  "estado": "pendiente"
  },
  {
   "id": "wef_perdidos",
   "indicador": "Empleos desplazados previstos en el mundo",
   "valor": 92,
   "unidad": "millones",
-  "fuente": "Foro Económico Mundial"
+  "fuente": "Foro Económico Mundial",
+  "estado": "pendiente"
  }
 ]
