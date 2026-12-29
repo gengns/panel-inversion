@@ -128,6 +128,8 @@ for (const n of lista('DATOS')) {
     }
   });
 }
+const lectura = await json('data/lectura.json') || {};
+for (const i of ['es', 'en']) if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(lectura[i])) mal('data/lectura.json: falta la hora de la última lectura en ' + i);
 // Los que se cargan aparte: cada titular del archivo, con su fecha, su enlace y temas que tienen texto.
 const aparte = lista('APARTE');
 for (const n of aparte) for (const r of ['data/' + n + '.json', 'data/en/' + n + '.json']) for (const x of await json(r) || []) {

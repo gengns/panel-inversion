@@ -39,6 +39,7 @@ Lo más habitual es tocar solo `data/`:
 - `analisis.json`: noticias elegidas y comentadas a mano, con fecha, fuente y enlace; el script no lo toca
 - `noticias.json`: titulares automáticos; lo escribe `scripts/noticias.mjs`, no lo edites a mano
 - `archivo.json`: titulares de los últimos 30 días, por temas; lo escribe el mismo script
+- `lectura.json`: hora de la última lectura de los canales en cada idioma; lo escribe el mismo script y sale en «Últimos titulares»
 - `fuentes.json`: canales RSS de los que salen las noticias; los de inglés están en `data/en/fuentes.json`
 - `calendario.json`: fechas de 2027
 - `activos.json`: el catálogo de activos; ver «Añadir un activo al catálogo»
@@ -239,7 +240,7 @@ El mismo script guarda en `data/archivo.json` y `data/en/archivo.json` los titul
 
 Para corregir un titular mal clasificado, cambia las listas, apunta el titular en `scripts/filtro-ejemplos.json` con lo que debe salir y ejecuta `node scripts/filtro-prueba.mjs`, que falla si alguno de los ejemplos deja de cumplirse. El workflow lo ejecuta antes de publicar.
 
-En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda en `main` los titulares (y los datos de mercado, una vez al día) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
+En GitHub, `.github/workflows/noticias.yml` se ejecuta varias veces al día, cuando GitHub lo lanza: está pedido cada 30 minutos, pero GitHub retrasa o se salta la mayoría (4 de unas 60 entre el 27 y el 29 de diciembre de 2026). Guarda en `main` los titulares (y los datos de mercado, una vez al día) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 
 ### Condiciones de uso de cada medio
 

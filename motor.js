@@ -1,8 +1,8 @@
 // Motor mínimo: carga los datos de la carpeta data/, guarda carteras y alarmas
 // en este navegador, aplica el idioma y redibuja la página. No hace falta tocarlo para cambiar datos o textos.
 (function () {
-  var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadena", "calendario", "correlaciones", "demografia", "emergentes", "empleo", "episodios", "escenarios", "expertos", "historico", "iconos", "jst", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "series", "supuestos", "tendencias"];
-  var COMPARTIDOS = ["correlaciones", "escenarios", "historico", "iconos", "jst", "objetivos", "series", "supuestos"]; // solo números, dibujos y nombres propios: valen para todos los idiomas
+  var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadena", "calendario", "correlaciones", "demografia", "emergentes", "empleo", "episodios", "escenarios", "expertos", "historico", "iconos", "jst", "lectura", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "series", "supuestos", "tendencias"];
+  var COMPARTIDOS = ["correlaciones", "escenarios", "historico", "iconos", "jst", "lectura", "objetivos", "series", "supuestos"]; // solo números, fechas, dibujos y nombres propios: valen para todos los idiomas
   var APARTE = ["archivo"]; // no se cargan al abrir la página, sino cuando se piden con dash.trae
   var IDIOMAS = ["es", "en"]; // el primero lee data/; los demás, data/<idioma>/
   var datos = {}, textos = {}, piezas = new Map(), calcs = {}, draws = {}, cache = {}, hechos = new Map();

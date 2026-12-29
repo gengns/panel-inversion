@@ -1,6 +1,7 @@
 // Actualiza los titulares de cada idioma con sus canales RSS:
 //   español: data/fuentes.json    -> data/noticias.json (7 días) y data/archivo.json (30 días, por temas)
 //   inglés:  data/en/fuentes.json -> data/en/noticias.json y data/en/archivo.json
+// Apunta la hora de la última lectura de cada idioma en data/lectura.json.
 // Uso: node scripts/noticias.mjs [carpeta de datos]
 // Sin dependencias; necesita Node 20 o posterior.
 import {readFile, writeFile, rename} from 'node:fs/promises';
@@ -119,8 +120,15 @@ async function actualiza(idioma, carpeta, ahora) {
 }
 
 const ahora = new Date();
+const LECTURA = DATOS + '/lectura.json';
+const lectura = await readFile(LECTURA, 'utf8').then(JSON.parse).catch(() => ({}));
 let respuestas = 0;
-for (const [idioma, carpeta] of IDIOMAS) respuestas += await actualiza(idioma, carpeta, ahora);
+for (const [idioma, carpeta] of IDIOMAS) {
+  const bien = await actualiza(idioma, carpeta, ahora);
+  if (bien) lectura[idioma] = ahora.toISOString().slice(0, 16) + 'Z'; // si no responde ningún canal, no cuenta como lectura
+  respuestas += bien;
+}
+await guarda(LECTURA, JSON.stringify(lectura) + '\n');
 await resumen('Noticias', lineas);
 // Un idioma sin canales no impide guardar el otro; solo es un error si no responde ninguno.
 if (!respuestas) process.exitCode = 1;

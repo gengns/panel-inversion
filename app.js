@@ -1567,6 +1567,14 @@ dash.draw('noticias-fecha', (el) => {
   el.textContent = g.status === 'ok' && g.data.length ? F.date(d3.max(g.data, (r) => String(r.fecha))) : '—';
 });
 
+// Hora de la última lectura de los canales de este idioma, en hora de España.
+dash.draw('lectura', (el) => {
+  const g = dash.data('lectura'), d = new Date(g.status === 'ok' ? g.data[dash.idioma] : NaN);
+  if (isNaN(d)) { el.textContent = '—'; return; }
+  const en = (o, loc) => new Intl.DateTimeFormat(loc, {timeZone: 'Europe/Madrid', ...o}).format(d);
+  el.textContent = T('noticias.lectura', {fecha: F.date(en({year: 'numeric', month: '2-digit', day: '2-digit'}, 'en-CA')), hora: en({hour: 'numeric', minute: '2-digit'}, dash.idioma === 'es' ? 'es-ES' : 'en-US')});
+});
+
 // --- Archivo de 30 días: se descarga al abrir su desplegable. Titulares tal como los publica cada medio, sin resumir ni traducir.
 const TEMAS_ARCHIVO = ['ia', 'tipos', 'energia', 'metales', 'emergentes'], PASO_ARCHIVO = 20;
 state.archivo = {tema: '', ver: PASO_ARCHIVO};
