@@ -1,5 +1,59 @@
 [
  {
+  "id": "n17708baf05",
+  "fecha": "2026-12-29",
+  "titular": "Calma en las Bolsas europeas, que esquivan las tensiones geopolíticas y comerciales",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-29/la-bolsa-y-el-ibex-35.html"
+ },
+ {
+  "id": "n5d5e275d16",
+  "fecha": "2026-12-29",
+  "titular": "El revés más inquietante del bum de la inteligencia artificial",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-29/el-reves-mas-inquietante-del-bum-de-la-inteligencia-artificial.html"
+ },
+ {
+  "id": "n88d74e0671",
+  "fecha": "2026-12-29",
+  "titular": "El Ibex 35 se mantiene plano en la media sesión en los 19.500 puntos, con el crudo en más de 90 dólares",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-mantiene-plano-media-sesion-19500-puntos-crudo-mas-90-dolares-20261229122734.html"
+ },
+ {
+  "id": "n8f1b8f5523",
+  "fecha": "2026-12-29",
+  "titular": "Así ha sido 2026: del repunte de inflación por la subida del petróleo al desahucio de Maricarmen en plena crisis de la vivienda",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-29/asi-ha-sido-2026-del-repunte-de-inflacion-por-la-subida-del-petroleo-al-desahucio-de-maricarmen-en-plena-crisis-de-la-vivienda.html"
+ },
+ {
+  "id": "nc331eddd5e",
+  "fecha": "2026-12-29",
+  "titular": "Euríbor hoy, 29 de diciembre | El euríbor diario sube al 3,380% y confirma la tendencia al alza del mes",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/euribor/2026/12/29/euribor-hoy-29-diciembre-euribor-diario-sube-3-380-confirma-tendencia-alza-mes.html"
+ },
+ {
+  "id": "ne2eafca2a7",
+  "fecha": "2026-12-29",
+  "titular": "El consumo de luz para IA se dispara mientras el PP plantea derogar el decreto de centros de datos",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-29/el-consumo-de-luz-para-ia-se-dispara-mientras-el-pp-plantea-derogar-el-decreto-de-centros-de-datos.html"
+ },
+ {
   "id": "n43b73224bf",
   "fecha": "2026-12-28",
   "titular": "Telefónica continúa la venta de activos en el exterior con la red de cobre de Brasil y dos 'contact centers' en Alemania",
@@ -234,6 +288,15 @@
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-26/mecenas-de-la-ia-asesor-de-trump-y-promotor-de-chatbots-pornograficos-quien-es-marc-andreessen.html"
  },
  {
+  "id": "n754c000793",
+  "fecha": "2026-12-26",
+  "titular": "La falta de electricidad amenaza con desenchufar la fiebre de la IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-26/la-falta-de-electricidad-amenaza-con-desenchufar-la-fiebre-de-la-ia.html"
+ },
+ {
   "id": "nc0fe6f4692",
   "fecha": "2026-12-26",
   "titular": "Así será la economía mundial en 2027, el año de la verdad para la inteligencia artificial",
@@ -351,15 +414,6 @@
   "url": "https://www.expansion.com/mercados/2026/12/24/son-valores-espanoles-bolsa-baten-multinacionales-ibex.html"
  },
  {
-  "id": "nec3a6cfab5",
-  "fecha": "2026-12-24",
-  "titular": "El PP afronta la liquidación de Sareb, su propia creación, asumiendo 27.800 millones de deuda pública",
-  "por_que": "",
-  "afecta": "Deuda pública",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/companias/2026-12-24/el-pp-afronta-la-liquidacion-de-la-sareb-su-propia-creacion-asumiendo-27800-millones-de-deuda-publica.html"
- },
- {
   "id": "n026720aba2",
   "fecha": "2026-12-23",
   "titular": "¿Se puede gravar el pensamiento de una inteligencia artificial?",
@@ -367,32 +421,5 @@
   "afecta": "Infraestructura de IA",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/fiscal/2026/12/23/gravar-pensamiento-inteligencia-artificial.html"
- },
- {
-  "id": "n09a83de493",
-  "fecha": "2026-12-23",
-  "titular": "Trump analiza si firmará los controles a la exportación de chips avalados por el Congreso",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/economia/2026/12/23/trump-analiza-firmara-controles-exportacion-chips-avalados-congreso.html"
- },
- {
-  "id": "n5c3fcfeca2",
-  "fecha": "2026-12-23",
-  "titular": "Los robots estadounidenses superarán a los chinos en 2027",
-  "por_que": "",
-  "afecta": "Emergentes",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/opinion/2026-12-23/los-robots-estadounidenses-superaran-a-los-chinos-en-2027.html"
- },
- {
-  "id": "nf499ab28f3",
-  "fecha": "2026-12-22",
-  "titular": "China eclipsará a Japón en la repatriación de capitales",
-  "por_que": "",
-  "afecta": "Emergentes",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/opinion/2026-12-22/china-eclipsara-a-japon-en-la-repatriacion-de-capitales.html"
  }
 ]
