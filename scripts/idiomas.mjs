@@ -92,10 +92,10 @@ for (const s of await json('data/series.json') || []) {
 const jst = await json('data/jst.json') || {paises: []};
 datado(jst, 'data/jst.json');
 if (!jst.cita || jst.licencia !== 'CC BY-NC-SA 4.0' || !/^https:\/\//.test(jst.licencia_url)) mal('data/jst.json: falta la cita o la licencia CC BY-NC-SA 4.0');
-// Cada serie del gráfico tiene su color en los dos temas: el del activo (SERIE_ACTIVO, en app.js) o `--serie-*`, en base.css.
-const estilos = await lee('base.css'), conActivo = (app.match(/SERIE_ACTIVO = \{([^}]*)\}/) || [])[1] || '';
-for (const id of [...(await json('data/series.json') || []).filter((s) => s.familia !== 'ajuste').map((s) => s.id), ...jst.paises.flatMap((p) => ['bolsa_' + p.pais, 'deuda_' + p.pais])]) {
-  if (!new RegExp('\\b' + id + ':').test(conActivo) && estilos.split('--serie-' + id.toLowerCase() + ':').length !== 3) mal('base.css: falta el color --serie-' + id.toLowerCase() + ' en uno de los dos temas');
+// Cada serie del gráfico tiene su color en los dos temas: `--serie-*`, en base.css. La bolsa y la deuda de un país comparten el suyo.
+const estilos = await lee('base.css');
+for (const id of [...(await json('data/series.json') || []).filter((s) => s.familia !== 'ajuste').map((s) => s.id), ...jst.paises.map((p) => p.pais)]) {
+  if (estilos.split('--serie-' + id.toLowerCase() + ':').length !== 3) mal('base.css: falta el color --serie-' + id.toLowerCase() + ' en uno de los dos temas');
 }
 for (const p of jst.paises) if (!('pais.' + p.pais in es)) mal('data/jst.json: falta el texto pais.' + p.pais);
 // Las correlaciones: entre −1 y 1, todos los pares y cada activo con sus textos.

@@ -245,9 +245,9 @@
 .p27-graf-leyenda .p27-oculta svg{opacity:.4}
 .p27-graf-leyenda .p27-oculta .p27-ok,.p27-graf-leyenda .p27-oculta .p27-bad{color:inherit}
 .p27-graf-leyenda .p27-elegida .p27-graf-l{background:var(--color-bg)}
-.p27-resaltando .p27-elegida path{stroke-width:4!important}
+.p27-resaltando .p27-elegida path:not(.p27-dato){stroke-width:4!important}
 .p27-resaltando .p27-elegida .p27-abanico-tipico{stroke-width:6!important;stroke-dasharray:0 9}
-.p27-resaltando .p27-abanico-b path{stroke-width:1!important}
+.p27-resaltando .p27-abanico-b path:not(.p27-dato){stroke-width:1!important}
 /* Negrita simulada: la de verdad cambia el ancho, la leyenda salta de línea y el gráfico se mueve bajo el cursor. */
 .p27-resaltando .p27-leg2 .p27-elegida,.p27-row.p27-elegida .p27-lab{color:var(--color-fg);text-shadow:0 0 .7px currentColor}
 .p27-comp-b.p27-elegida,.p27-abanico-series .p27-segb.p27-elegida{box-shadow:0 0 0 2px var(--color-panel),0 0 0 4px var(--serie)}

@@ -310,7 +310,7 @@
  "graf.fuentes": "Fuentes y licencias",
  "graf.fuera": "Ninguna de las series elegidas tiene datos en ese periodo.",
  "graf.hasta": "Hasta",
- "graf.lectura": "Pasa el cursor por el gráfico, o tócalo, para leer los valores. El eje vertical se ajusta a lo que se ve y no siempre empieza en 0. Al desplazarte o acercar, la base 100 se recalcula cuando sueltas. Los puntos son datos anuales: la línea entre ellos solo los une. Con el teclado: flechas para leer (de año en año o, con menos de tres años a la vista, de mes en mes), + y − para acercar y alejar, RePág y AvPág para desplazarte, y 0 para verlo todo.",
+ "graf.lectura": "Pasa el cursor por el gráfico, o tócalo, para leer los valores. El eje vertical se ajusta a lo que se ve y no siempre empieza en 0. Al desplazarte o acercar, la base 100 se recalcula cuando sueltas. Los círculos (EE. UU.), cuadrados (Alemania) y triángulos (España) son datos anuales: la línea entre ellos solo los une. Si no caben todos, se marca uno de cada varios. Con el teclado: flechas para leer (de año en año o, con menos de tres años a la vista, de mes en mes), + y − para acercar y alejar, RePág y AvPág para desplazarte, y 0 para verlo todo.",
  "graf.lee": "Leer los valores como",
  "graf.lee.anual": "Rentabilidad anual media",
  "graf.lee.valor": "Valor de 100 €",

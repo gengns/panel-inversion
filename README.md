@@ -152,7 +152,7 @@ El tramo son años enteros, uno como mínimo, y se elige con los desplegables, c
 
 En la leyenda, un clic oculta o muestra una serie y un doble clic, o «Solo esta», la deja sola. Los valores se leen como 100 € invertidos, como veces lo invertido o como rentabilidad anual media, y el eje vertical cambia con la lectura; la rentabilidad anual es un número por serie, no una línea, así que ahí el eje se queda en veces. Se pueden elegir hasta 8 series, para que los colores se distingan.
 
-Liquidez, deuda alemana a 5 años, oro, plata y cobre llevan el mismo color que en el resto de la página. Los índices de metales, los precios y la bolsa y la deuda por países tienen colores propios (`--serie-*`, en `base.css`), porque no son ningún activo del catálogo.
+Los colores (`--serie-*`, en `base.css`) siguen lo que representa cada serie: oro dorado, plata gris, cobre cobrizo y, en cada país, uno de su bandera; Alemania va en negro en el tema claro y en blanco en el oscuro. La bolsa y la deuda de un país comparten color y marca (círculo, EE. UU.; cuadrado, Alemania; triángulo, España) y se distinguen por el trazo: continuo o a rayas.
 
 | Series | Fuente | Periodo |
 |---|---|---|
@@ -181,7 +181,7 @@ Debajo del gráfico, apagado por defecto. Con el tramo de años elegido y el pla
 - Si a una serie le falta un año, la línea se corta ahí: no se inventa el hueco.
 - **Metales:** se publican a base 100, no como precios en dólares. Los precios de origen son de terceros: si alguno reclama, se retiran.
 
-**Para añadir un país de JST** (Reino Unido `GBR`, Francia `FRA`, Italia `ITA`, Japón `JPN`…): pon su código en `PAISES`, en `scripts/historico.mjs`; añade `pais.GBR` a `i18n/es.json` y `en.json` y sus colores `--serie-bolsa_gbr` y `--serie-deuda_gbr` a `base.css`, en los dos temas, y ejecuta el script.
+**Para añadir un país de JST** (Reino Unido `GBR`, Francia `FRA`, Italia `ITA`, Japón `JPN`…): pon su código en `PAISES`, en `scripts/historico.mjs`; añade `pais.GBR` a `i18n/es.json` y `en.json` y su color `--serie-gbr` a `base.css`, en los dos temas, y su marca a `MARCA_PAIS`, en `app.js`, y ejecuta el script.
 
 ### Las correlaciones
 

@@ -361,7 +361,7 @@ function altoDe(caja, normal, otros = 0) {
   const llena = caja.closest('.p27-llena'); caja.style.setProperty('--otros', otros + 'px');
   return llena ? Math.max(200, caja.clientHeight - otros) : normal;
 }
-const trazo = (s, ancho = 26) => { const g = d3.create('svg').attr('width', ancho).attr('height', 8).attr('aria-hidden', 'true'); g.append('line').attr('x2', ancho).attr('y1', 4).attr('y2', 4).style('stroke', s.color).style('stroke-width', 3).style('stroke-dasharray', s.dash || null); return g.node(); };
+const trazo = (s, ancho = 26) => { const g = d3.create('svg').attr('width', ancho).attr('height', 8).attr('aria-hidden', 'true'); g.append('line').attr('x2', ancho).attr('y1', 4).attr('y2', 4).style('stroke', s.color).style('stroke-width', 3).style('stroke-dasharray', s.dash || null); if (s.marca) g.style('overflow', 'visible').append('path').attr('class', 'p27-dato').attr('d', d3.symbol(s.marca, 50)()).attr('transform', 'translate(' + ancho / 2 + ',4)').style('fill', s.color); return g.node(); };
 // --- Resaltar una línea. En cada gráfico (`n`, su dibujo) se resalta la que está más cerca del cursor o del dedo, la señalada en sus botones o en su leyenda, o la elegida con las flechas.
 // Con un clic queda fijada (`fija`) y manda sobre lo que se señale (`pasa`), hasta otro clic en ella, en otra línea o fuera.
 // Cada dibujo deja en ponVista() su svg, su recuadro de valores, los puntos de sus líneas en píxeles, `lee(px)`, `relee()`, `calla()` y `orden()`: las series de arriba abajo en el punto que se lee.
@@ -1025,15 +1025,10 @@ dash.calc('largas', {
 const esMedia = (s, m) => !!s.medias && s.medias.some(([a, b]) => anoDe(m) >= a && anoDe(m) <= b); // años en que la fuente usa precios medios, no de cierre
 const dibujables = () => dash.data('largas').data.filter((s) => s.familia !== 'ajuste');
 const nomSerie = (s) => (s.pais ? T('serie.' + s.familia, {pais: T('pais.' + s.pais)}) : T('serie.' + s.id));
-// Las series que son un activo del catálogo llevan su color, para que sea el mismo en toda la página; las demás, uno propio (`--serie-*`, en base.css).
-// Las que comparten trazo tienen colores bien distintos: `scripts/idiomas.mjs` comprueba que a ninguna le falte el suyo.
-const SERIE_ACTIVO = {liquidez: 'liquidez', bund: 'bonos', oro: 'oro', plata: 'plata', cobre: 'cobre'};
-const TRAZO_SERIE = {bolsa: null, deuda: '7 4', precios: '2 3', metales: '12 3 2 3'};
-const colorSerie = (s) => {
-  const a = SERIE_ACTIVO[s.id] && activo(SERIE_ACTIVO[s.id]);
-  if (a) return {color: colorActivo(a), dash: s.id === 'cobre' ? TRAZOS[4] : TRAZOS[puesto(a) % TRAZOS.length]}; // plata y cobre se parecen: distinto trazo
-  return {color: 'var(--serie-' + s.id.toLowerCase() + ', var(--color-fg-muted))', dash: TRAZO_SERIE[s.familia]};
-};
+// Cada serie tiene su color (`--serie-*`, en base.css) y su trazo. La bolsa y la deuda de un país comparten color y marca, y se distinguen por el trazo.
+const TRAZO_SERIE = {oro: '2 3', plata: '12 3 2 3', cobre: '4 2', preciosos: '12 3 2 3 2 3', basicos: '4 2 4 6', liquidez: '16 3 5 3', bund: '14 4', ipc_de: '6 2 1 2', ipca: '8 2 2 2 2 2', bolsa: null, deuda: '7 4'};
+const MARCA_PAIS = {USA: d3.symbolCircle, DEU: d3.symbolSquare, ESP: d3.symbolTriangle}; // la de sus datos anuales
+const colorSerie = (s) => ({color: 'var(--serie-' + (s.pais || s.id).toLowerCase() + ', var(--color-fg-muted))', dash: TRAZO_SERIE[s.pais ? s.familia : s.id], marca: s.pais ? MARCA_PAIS[s.pais] || d3.symbolDiamond : null});
 const muestraSerie = (s, ancho) => trazo(colorSerie(s), ancho);
 const finGraf = () => d3.max(dibujables(), (s) => s.pts[s.pts.length - 1].m);
 let _grafBase = null; // mientras se arrastra, se pellizca o gira la rueda, el mes que valía 100 al empezar: se recalcula al soltar
@@ -1146,6 +1141,11 @@ const grafZoom = {
 };
 dash.draw('graf-tramo', (el) => botonesTramo(el, grafZoom));
 dash.draw('graf-ayuda', (el) => { el.textContent = T(grafZoom.lleno() ? 'zoom.ayuda.todo' : 'zoom.ayuda.cerca'); });
+// Los datos anuales, con la marca de su país; `hueca` dice cuáles van sin rellenar. Si no caben, una de cada varias y siempre la última: más pequeñas no se distinguiría su forma.
+function marcasDatos(g, q, ps, x, y, pxAno, hueca) {
+  const cada = Math.ceil(10 / pxAno);
+  ps.filter((p, i) => (ps.length - 1 - i) % cada === 0).forEach((p) => { const h = hueca && hueca(p); g.append('path').attr('class', 'p27-dato' + (h ? ' p27-hueco' : '')).attr('d', d3.symbol(q.marca, 46)()).attr('transform', 'translate(' + x(p) + ',' + y(p) + ')').style(h ? 'stroke' : 'fill', q.color); });
+}
 // Las marcas del eje de fechas según lo que se ve: años o décadas; con menos de 8 años, también trimestres; con menos de 3, meses.
 // Devuelve rótulos {x, t, fila, ancla} y rayas {x, larga}; los que no caben se saltan. Cada año empieza en el diciembre anterior, donde parten todas las series.
 function ejeFechas(ini, fin, x, ancho, w) {
@@ -1218,7 +1218,7 @@ dash.draw('graf', (el) => {
     const tramos = [];
     q.vals.forEach((p, i) => { const media = esMedia(q.s, p.m), t = tramos[tramos.length - 1]; if (t && t.media === media) t.ps.push(p); else tramos.push({media: media, ps: i ? [q.vals[i - 1], p] : [p]}); });
     tramos.forEach((t) => { const l = r.append('path').attr('d', linea(t.ps)).style('fill', 'none').style('stroke', q.color).style('stroke-width', 2).style('stroke-dasharray', q.dash); if (t.media) l.attr('class', 'p27-media'); });
-    if (q.s.anual) q.vals.filter((p) => p.y != null).forEach((p) => { const media = esMedia(q.s, p.m); r.append('circle').attr('class', media ? 'p27-hueco' : null).attr('cx', x(p.m)).attr('cy', y(p.y)).attr('r', (total > 40 && w < 600 ? 1.5 : 2.5) + (media ? 1 : 0)).style(media ? 'stroke' : 'fill', q.color); });
+    if (q.s.anual) marcasDatos(r, q, q.vals.filter((p) => p.y != null), (p) => x(p.m), (p) => y(p.y), x(12) - x(0), (p) => esMedia(q.s, p.m));
   });
   // El rótulo va encima de las líneas, para que no lo tachen.
   if (hayZona) svg.append('g').attr('class', 'p27-sindatos').append('text').attr('class', 'p27-tick').attr('x', w - mr - 4).attr('y', h - mb - 8).attr('text-anchor', 'end').text(T('graf.zona', {a: anoDe(corte)}));
@@ -1349,6 +1349,7 @@ dash.draw('abanico', (el) => {
   con.filter((q) => q !== sel).concat(sel).forEach((q) => {
     const g = svg.append('g').attr('class', 'p27-serie').attr('data-serie', q.s.id);
     g.append('path').attr('d', raya('y')(q.previo)).style('fill', 'none').style('stroke', q.color).style('stroke-width', q === sel ? 2.5 : 1.5).style('stroke-dasharray', q.dash);
+    if (q.marca) marcasDatos(g, q, q.previo, (p) => x(p.t), (p) => y(p.y), x(1) - x(0));
     g.append('path').attr('class', 'p27-abanico-tipico').attr('d', raya('p50')(q.anos)).style('stroke', q.color).style('stroke-width', q === sel ? 4 : 2.5);
   });
   svg.append('line').attr('class', 'p27-abanico-corte').attr('x1', x(0)).attr('x2', x(0)).attr('y1', mt - 6).attr('y2', h - mb);

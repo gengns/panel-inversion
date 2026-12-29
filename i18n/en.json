@@ -310,7 +310,7 @@
  "graf.fuentes": "Sources and licenses",
  "graf.fuera": "None of the chosen series has data for that period.",
  "graf.hasta": "To",
- "graf.lectura": "Hover over the chart, or tap it, to read the values. The vertical axis adjusts to what is visible and does not always start at 0. When you move or zoom, the starting point of 100 is recalculated once you let go. Dots are yearly data: the line between them only joins them up. With the keyboard: arrow keys to read (year by year or, with fewer than three years in view, month by month), + and − to zoom in and out, Page Up and Page Down to move, and 0 to see everything.",
+ "graf.lectura": "Hover over the chart, or tap it, to read the values. The vertical axis adjusts to what is visible and does not always start at 0. When you move or zoom, the starting point of 100 is recalculated once you let go. Circles (US), squares (Germany) and triangles (Spain) are yearly data: the line between them only joins them up. If they don’t all fit, only one in every few is marked. With the keyboard: arrow keys to read (year by year or, with fewer than three years in view, month by month), + and − to zoom in and out, Page Up and Page Down to move, and 0 to see everything.",
  "graf.lee": "Read values as",
  "graf.lee.anual": "Average yearly return",
  "graf.lee.valor": "Value of €100",
