@@ -105,8 +105,8 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 | BOE | [Aviso legal](https://www.boe.es/informacion/aviso_legal/index.php): permite reutilizar, también con fines comerciales | leído el 27 dic 2026 |
 | EIA | [Copyrights and reuse](https://www.eia.gov/about/copyrights_reuse.php): dominio público, citando la fuente y la fecha | leído el 27 dic 2026 |
 | Tesoro de EE. UU. | [Avisos del sitio](https://home.treasury.gov/subfooter/site-policies-and-notices): no dice nada expreso; es un dato del Gobierno federal | sin revisar |
-| S&P 500 | [Aviso de S&P Dow Jones Indices en FRED](https://fred.stlouisfed.org/series/SP500): prohíbe reproducirlo sin permiso escrito | sin revisar |
-| Nasdaq Composite | [Aviso de Nasdaq en FRED](https://fred.stlouisfed.org/series/NASDAQCOM): exige permiso previo | sin revisar |
+| S&P 500 | [Aviso de S&P Dow Jones Indices en FRED](https://fred.stlouisfed.org/series/SP500): prohíbe reproducirlo sin permiso escrito | Se muestra solo el último cierre, copiado a mano y con su fuente; no se publican series. Decisión del propietario: se mantiene mientras la web sea de uso particular y no comercial. La web y el repositorio son públicos, pero el enlace solo se comparte con conocidos. Revisar si eso cambia (más difusión, publicidad o cobro). |
+| Nasdaq Composite | [Aviso de Nasdaq en FRED](https://fred.stlouisfed.org/series/NASDAQCOM): exige permiso previo | Se muestra solo el último cierre, copiado a mano y con su fuente; no se publican series. Decisión del propietario: se mantiene mientras la web sea de uso particular y no comercial. La web y el repositorio son públicos, pero el enlace solo se comparte con conocidos. Revisar si eso cambia (más difusión, publicidad o cobro). |
 | Oro (CNBC) y mediana de objetivos (Reuters, en Yahoo Finance) | Cifras sueltas citadas de una noticia | sin revisar |
 
 ## Comparar carteras

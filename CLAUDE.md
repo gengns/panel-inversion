@@ -52,6 +52,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 ## Forma de trabajar
 
 - Los cambios van directos a `main`: enseña el diff en local, con capturas en claro y oscuro si cambia algo a la vista, espera el «vale» del propietario y entonces haz commit y push. Sin ramas ni pull requests salvo que los pida.
+- El panel es de uso particular y no comercial. No se retira información útil por precaución con las condiciones de uso de una fuente sin preguntar antes al propietario: se documenta la duda en el README y él decide.
 - Cuando fusiones o descartes una rama, bórrala también en GitHub y en local (`git fetch --prune`).
 - Antes de subir, `git pull --rebase`: el workflow guarda noticias en `main` cada 30 minutos y datos de mercado una vez al día.
 - Después de cada push, comprueba la publicación: espera un minuto, descarga con `curl` los archivos cambiados que publica el workflow (no `README.md`, `CLAUDE.md` ni `scripts/`) desde `https://gengns.github.io/panel-inversion/`, con `?v=<commit>` para evitar la caché, y compáralos con los del commit (`git show <commit>:<archivo>`). Si alguno no coincide, espera otro minuto y repite; si a los cinco sigue igual, avisa al propietario. Di siempre el resultado.

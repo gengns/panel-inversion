@@ -12,4 +12,4 @@ Ideas aparcadas y comprobaciones por hacer. Ninguna se empieza sin que el propie
 | **«Opiniones a seguir»:** últimos vídeos de canales de YouTube por RSS, solo titular y enlace | 29 dic 2026 | El propietario no ha elegido los canales | La lista de canales |
 | **Pantalla completa y gesto de atrás en un teléfono real**, sobre todo en iPhone | 29 dic 2026 | Solo se ha probado en un móvil simulado | Que alguien lo pruebe y diga qué pasa |
 | **Probar la página en Firefox y Safari** | 29 dic 2026 | Solo se ha probado en Chromium | Que se pruebe en los dos y se anote qué falla |
-| **Condiciones de uso «sin revisar» del README**, sobre todo S&P 500 y Nasdaq, cuyos avisos piden permiso previo | 29 dic 2026 | Pendiente del propietario | Que el propietario las revise. Si hay dudas, la alternativa es quitar esas dos cifras y dejar solo el enlace a la fuente |
+| **Condiciones de uso «sin revisar» del README:** oro, mediana de objetivos de Reuters, Tesoro de EE. UU. y medios de noticias | 29 dic 2026 | Pendiente del propietario | Que el propietario las revise |
