@@ -56,6 +56,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Antes de subir, `git pull --rebase`: el workflow guarda noticias en `main` cada 30 minutos y datos de mercado una vez al día.
 - Después de cada push, comprueba la publicación: espera un minuto, descarga con `curl` los archivos cambiados que publica el workflow (no `README.md`, `CLAUDE.md` ni `scripts/`) desde `https://gengns.github.io/panel-inversion/`, con `?v=<commit>` para evitar la caché, y compáralos con los del commit (`git show <commit>:<archivo>`). Si alguno no coincide, espera otro minuto y repite; si a los cinco sigue igual, avisa al propietario. Di siempre el resultado.
 - «Deshaz el último cambio» significa `git revert` y push, sin reescribir el historial. Se refiere al último cambio del propietario, no a los commits «Actualiza las noticias», «Actualiza los datos de mercado» o «Anota la lectura de los datos de mercado».
+- Los pendientes nuevos se apuntan en `PENDIENTES.md`, no solo en la memoria local: una línea con la fecha, por qué se aparca y qué lo desbloquearía, sin datos personales. No empieces ninguno sin que el propietario lo pida y, al hacerlo o descartarlo, borra su línea.
 - Si añades un archivo a la raíz que la página necesite, añádelo también a la lista que copian `.github/workflows/noticias.yml` y `.gitlab-ci.yml`.
 
 ## Antes de enseñar un cambio

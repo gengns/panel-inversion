@@ -31,6 +31,7 @@ y abre <http://localhost:8000>.
 | `motor.js` | Carga de datos y guardado en el navegador; rara vez hay que tocarlo |
 | `data/*.json` | Los datos en español, un archivo por tema |
 | `data/en/*.json` | Los mismos datos con los textos en inglés |
+| [`PENDIENTES.md`](PENDIENTES.md) | Ideas aparcadas y comprobaciones por hacer: por qué y qué las desbloquearía |
 
 Lo más habitual es tocar solo `data/`:
 
