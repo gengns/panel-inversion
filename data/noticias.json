@@ -1,12 +1,30 @@
 [
  {
-  "id": "n17708baf05",
+  "id": "n2ac9eccb89",
   "fecha": "2026-12-29",
-  "titular": "Calma en las Bolsas europeas, que esquivan las tensiones geopolíticas y comerciales",
+  "titular": "Lula nombra a Rossano Maranhão como nuevo consejero delegado de Banco do Brasil",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-lula-nombra-rossano-maranho-nuevo-consejero-delegado-banco-do-brasil-20261229205130.html"
+ },
+ {
+  "id": "n437c8cd86a",
+  "fecha": "2026-12-29",
+  "titular": "Los CEOs de Anthropic, Google, Meta, OpenAI y SpaceX comparecerán en el Congreso de EEUU en febrero",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/noticia-ceos-anthropic-google-meta-openai-spacex-compareceran-congreso-eeuu-febrero-20261229192656.html"
+ },
+ {
+  "id": "n55d7ddd3ac",
+  "fecha": "2026-12-29",
+  "titular": "El Ibex 35 cierra en tablas en los 19.500 puntos con el crudo en 90 dólares ante la incertidumbre geopolítica",
   "por_que": "",
   "afecta": "Bolsa europea",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-29/la-bolsa-y-el-ibex-35.html"
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-cierra-tablas-19500-puntos-crudo-90-dolares-incertidumbre-geopolitica-20261229180456.html"
  },
  {
   "id": "n5d5e275d16",
@@ -36,6 +54,15 @@
   "url": "https://elpais.com/economia/2026-12-29/asi-ha-sido-2026-del-repunte-de-inflacion-por-la-subida-del-petroleo-al-desahucio-de-maricarmen-en-plena-crisis-de-la-vivienda.html"
  },
  {
+  "id": "nc0ed0b23e1",
+  "fecha": "2026-12-29",
+  "titular": "Seúl acusa a Corea del Norte de robar un récord de más de 6.500 millones en criptomonedas durante este año",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-seul-acusa-corea-norte-robar-record-mas-6500-millones-criptomonedas-ano-20261229183932.html"
+ },
+ {
   "id": "nc331eddd5e",
   "fecha": "2026-12-29",
   "titular": "Euríbor hoy, 29 de diciembre | El euríbor diario sube al 3,380% y confirma la tendencia al alza del mes",
@@ -43,6 +70,15 @@
   "afecta": "Liquidez",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/mercados/euribor/2026/12/29/euribor-hoy-29-diciembre-euribor-diario-sube-3-380-confirma-tendencia-alza-mes.html"
+ },
+ {
+  "id": "ncef7409219",
+  "fecha": "2026-12-29",
+  "titular": "Google reconoce haber sido víctima de un ciberataque que robó código de sus principales modelos de IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/29/6b33e27efdddff8d2a8b4597.html"
  },
  {
   "id": "ne2eafca2a7",
@@ -153,15 +189,6 @@
   "url": "https://www.europapress.es/economia/finanzas-00340/noticia-santander-asset-management-estrena-plataforma-etf-tres-fondos-ligados-deuda-euro-sp-500-20261228125353.html"
  },
  {
-  "id": "nb406d57c51",
-  "fecha": "2026-12-28",
-  "titular": "El Ibex sube un 0,1% en la apertura y se sitúa en los 19.546 puntos tras el ataque de EEUU A Cuba",
-  "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-sube-01-apertura-situa-19546-puntos-ataque-eeuu-cuba-20261228091225.html"
- },
- {
   "id": "nf0f7ecbe03",
   "fecha": "2026-12-28",
   "titular": "Singapur imputa a Megaspeed, en el centro del escándalo de Nvidia, por comercio ilegal de chips",
@@ -178,15 +205,6 @@
   "afecta": "Bolsa mundial",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/empresas/2026/12/28/ferrovial-agita-wall-street-relevar-goldman-sachs-bofa-broker.html"
- },
- {
-  "id": "nf897b51d6a",
-  "fecha": "2026-12-28",
-  "titular": "Wall Street arranca en rojo la sesión tras el ataque de EEUU a Cuba",
-  "por_que": "",
-  "afecta": "Bolsa mundial",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-wall-street-arranca-rojo-sesion-ataque-eeuu-cuba-20261228154748.html"
  },
  {
   "id": "n15713d903e",
@@ -324,15 +342,6 @@
   "url": "https://www.elmundo.es/economia/empresas/2026/12/25/6b2c087fe9cf4a09318b4570.html"
  },
  {
-  "id": "nb30ac610fa",
-  "fecha": "2026-12-25",
-  "titular": "Trump asegura que firmará la ley para restringir la exportación de chips avanzados de IA",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/internacional/noticia-trump-asegura-firmara-ley-restringir-exportacion-chips-avanzados-ia-20261225065818.html"
- },
- {
   "id": "ne757002b05",
   "fecha": "2026-12-25",
   "titular": "Siete 'startups' españolas que no dependen de la IA para dejar huella",
@@ -360,15 +369,6 @@
   "url": "https://www.elmundo.es/economia/empresas/2026/12/24/6b2d29fdfc6c8393658b456d.html"
  },
  {
-  "id": "n2b9ed05cbf",
-  "fecha": "2026-12-24",
-  "titular": "El Ibex 35 prolonga el 'rally navideño' y despide la semana por encima de 19.500 puntos",
-  "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-anota-subida-035-sesion-consolida-encima-19500-puntos-20261224143058.html"
- },
- {
   "id": "n51b93e29ff",
   "fecha": "2026-12-24",
   "titular": "Balance monetario 2026: entre la euforia tecnológica y la cautela de los bancos centrales",
@@ -387,15 +387,6 @@
   "url": "https://www.elmundo.es/economia/2026/12/24/6b2d2fe5fc6c834a598b4593.html"
  },
  {
-  "id": "n84c85baeb8",
-  "fecha": "2026-12-24",
-  "titular": "Trump asegura que promulgará la ley de chips a pesar de la oposición de China",
-  "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/2026/12/24/6b2d66a7e9cf4a4e218b4594.html"
- },
- {
   "id": "na42dd3c033",
   "fecha": "2026-12-24",
   "titular": "La ciberamenaza de la IA ya está aquí",
@@ -412,6 +403,15 @@
   "afecta": "Bolsa europea",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/mercados/2026/12/24/son-valores-espanoles-bolsa-baten-multinacionales-ibex.html"
+ },
+ {
+  "id": "nec3a6cfab5",
+  "fecha": "2026-12-24",
+  "titular": "El PP afronta la liquidación de Sareb, su propia creación, asumiendo 27.800 millones de deuda pública",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/companias/2026-12-24/el-pp-afronta-la-liquidacion-de-la-sareb-su-propia-creacion-asumiendo-27800-millones-de-deuda-publica.html"
  },
  {
   "id": "n026720aba2",
