@@ -5,7 +5,7 @@
   "bloque": "Liquidez y Letras del Tesoro",
   "pct": 30,
   "euros": 15000,
-  "razon": "Paga en torno al 3 % a un año sin riesgo de bolsa; es la reserva para comprar si hay caídas."
+  "razon": "La Letra española a 12 meses paga un {letra12}, sin riesgo de bolsa; es la reserva para comprar si hay caídas."
  },
  {
   "id": "defensivo-bonos",
@@ -29,7 +29,7 @@
   "bloque": "Infraestructura de IA: chips, energía y refrigeración",
   "pct": 5,
   "euros": 2500,
-  "razon": "Donde va el gasto de más de un billón de dólares; también lo más volátil."
+  "razon": "Donde irían 1,1 billones de dólares de gasto en 2027, según el consenso que cita Goldman Sachs; también lo más volátil."
  },
  {
   "id": "defensivo-emergentes",
@@ -61,7 +61,7 @@
   "bloque": "Liquidez y Letras del Tesoro",
   "pct": 15,
   "euros": 7500,
-  "razon": "Paga en torno al 3 % a un año sin riesgo de bolsa; es la reserva para comprar si hay caídas."
+  "razon": "La Letra española a 12 meses paga un {letra12}, sin riesgo de bolsa; es la reserva para comprar si hay caídas."
  },
  {
   "id": "equilibrado-bonos",
@@ -85,7 +85,7 @@
   "bloque": "Infraestructura de IA: chips, energía y refrigeración",
   "pct": 12,
   "euros": 6000,
-  "razon": "Donde va el gasto de más de un billón de dólares; también lo más volátil."
+  "razon": "Donde irían 1,1 billones de dólares de gasto en 2027, según el consenso que cita Goldman Sachs; también lo más volátil."
  },
  {
   "id": "equilibrado-emergentes",
@@ -117,7 +117,7 @@
   "bloque": "Liquidez y Letras del Tesoro",
   "pct": 5,
   "euros": 2500,
-  "razon": "Paga en torno al 3 % a un año sin riesgo de bolsa; es la reserva para comprar si hay caídas."
+  "razon": "La Letra española a 12 meses paga un {letra12}, sin riesgo de bolsa; es la reserva para comprar si hay caídas."
  },
  {
   "id": "crecimiento-bonos",
@@ -141,7 +141,7 @@
   "bloque": "Infraestructura de IA: chips, energía y refrigeración",
   "pct": 25,
   "euros": 12500,
-  "razon": "Donde va el gasto de más de un billón de dólares; también lo más volátil."
+  "razon": "Donde irían 1,1 billones de dólares de gasto en 2027, según el consenso que cita Goldman Sachs; también lo más volátil."
  },
  {
   "id": "crecimiento-emergentes",

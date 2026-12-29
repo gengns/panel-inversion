@@ -2,9 +2,12 @@
  {
   "id": "s1",
   "senal": "Gasto de las grandes tecnológicas",
-  "hoy": "Más de 1 billón de dólares previsto para 2027",
+  "hoy": "1,1 billones de dólares previstos para 2027, según el consenso de analistas",
   "mirar": "Si alguna recorta su cifra en los resultados de enero y febrero",
-  "por_que": "Toda la cadena, de la energía a los actuadores, vive de ese gasto."
+  "por_que": "Toda la cadena, de la energía a los actuadores, vive de ese gasto.",
+  "ref": [
+   "goldman_ia"
+  ]
  },
  {
   "id": "s2",
@@ -16,30 +19,44 @@
  {
   "id": "s3",
   "senal": "Crédito de empresas con peor calificación",
-  "hoy": "Allianz prevé que su diferencial suba a 400 puntos básicos en 2027",
+  "hoy": "Allianz prevé que su diferencial en EE. UU. suba a 400 puntos básicos en 2027; en Europa, casi sin cambios",
   "mirar": "Un ensanchamiento rápido",
-  "por_que": "Muchos centros de datos se financian con deuda; si se encarece, se frenan."
+  "por_que": "Muchos centros de datos se financian con deuda; si se encarece, se frenan.",
+  "ref": [
+   "allianz"
+  ],
+  "hasta": "2026-12-16"
  },
  {
   "id": "s4",
   "senal": "Concentración de beneficios",
-  "hoy": "Nvidia y Micron, casi la mitad del crecimiento esperado",
+  "hoy": "Nvidia y Micron, cerca del 42 % del crecimiento esperado en 2027 (cálculo propio con datos de FactSet)",
   "mirar": "Un tropiezo en sus resultados",
-  "por_que": "El índice entero depende de dos compañías."
+  "por_que": "El índice entero depende de dos compañías.",
+  "ref": [
+   "factset"
+  ],
+  "hasta": "2026-12-18"
  },
  {
   "id": "s5",
   "senal": "Recomendaciones repetidas",
-  "hoy": "La mitad de las recomendaciones de los chatbots cae en 10 valores",
+  "hoy": "Un chatbot recomendó los mismos cinco valores casi todos los días durante 20 meses",
   "mirar": "Que todo el mundo cite los mismos nombres",
-  "por_que": "Cuando ya han comprado todos, quedan pocos compradores nuevos y muchas ventas posibles."
+  "por_que": "Cuando ya han comprado todos, quedan pocos compradores nuevos y muchas ventas posibles.",
+  "ref": [
+   "rmit"
+  ]
  },
  {
   "id": "s6",
   "senal": "Tierras raras",
   "hoy": "Tregua hasta el 10 de julio de 2027; ley de chips pendiente",
   "mirar": "Nuevos controles chinos a la exportación",
-  "por_que": "Sin imanes no hay motores ni actuadores."
+  "por_que": "Sin imanes no hay motores ni actuadores.",
+  "ref": [
+   "tregua"
+  ]
  },
  {
   "id": "s7",
@@ -50,9 +67,14 @@
  },
  {
   "id": "s8",
-  "senal": "Correcciones del Nasdaq",
-  "hoy": "Tres en 2026",
+  "senal": "Correcciones del Nasdaq 100",
+  "hoy": "Tres caídas de más del 10 % en 2026; la última, sin recuperar a 28 de diciembre",
   "mirar": "Que las caídas dejen de recuperarse",
-  "por_que": "Hasta ahora cada caída se ha comprado; el día que no, cambia el régimen."
+  "por_que": "El índice recuperó las dos primeras en semanas; si la tercera no se recupera, cambia el régimen.",
+  "ref": [
+   "nasdaq100"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-12-28"
  }
 ]

@@ -3,97 +3,141 @@
   "id": "saas",
   "sector": "Cloud software (SaaS)",
   "direccion": "presionado",
-  "dato": "The SaaS index was down almost 40% at one point in the year; AI agents make cheaper what used to be sold by license.",
-  "caida": -40,
-  "periodo": "in 2026, to April 9"
+  "dato": "The BVP Nasdaq Emerging Cloud Index was down 21.9% for the year at March 31; by September 30 it was up 16.3%. AI agents make cheaper what used to be sold by license.",
+  "caida": null,
+  "periodo": "",
+  "ref": [
+   "nube"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-09-30"
  },
  {
   "id": "servicenow",
   "sector": "ServiceNow",
   "direccion": "presionado",
-  "dato": "One of the biggest falls among large software companies.",
-  "caida": -50,
-  "periodo": "over twelve months, to February 2026"
+  "dato": "The market fears AI agents will reduce per-employee licenses; even so, its revenue is growing more than 20%.",
+  "caida": -48.5,
+  "periodo": "in 2026, at December 23",
+  "ref": [
+   "servicenow"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-12-23"
  },
  {
   "id": "salesforce",
   "sector": "Salesforce",
   "direccion": "presionado",
-  "dato": "Cut almost half of its customer service staff by using AI agents.",
-  "caida": -42,
-  "periodo": "over twelve months, to February 2026"
+  "dato": "In 2025 it said AI had let it cut customer support from 9,000 to about 5,000 people. In 2026 a weak revenue forecast has weighed on it.",
+  "caida": -40.3,
+  "periodo": "in 2026, at December 24",
+  "ref": [
+   "salesforce",
+   "salesforce_plantilla"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-12-24"
  },
  {
   "id": "it_india",
   "sector": "Indian IT services (Nifty IT)",
   "direccion": "presionado",
-  "dato": "Worst Indian sector of 2026; AI is estimated to take between 2% and 3% a year off revenue from traditional services.",
-  "caida": -25,
-  "periodo": "since January 2026"
+  "dato": "AI is estimated to possibly take between 2% and 3% a year off revenue from traditional services over the next couple of years.",
+  "caida": -11.7,
+  "periodo": "from Dec 31, 2025 to Nov 30, 2026, in rupees",
+  "ref": [
+   "niftyit",
+   "icici"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30"
  },
  {
   "id": "roberthalf",
-  "sector": "Robert Half (recruitment)",
+  "sector": "Recruitment (Robert Half and ManpowerGroup)",
   "direccion": "presionado",
-  "dato": "Fewer office vacancies; the sector has rebounded since April but is still far from its highs.",
-  "caida": -50,
-  "periodo": "to February 2026"
- },
- {
-  "id": "manpower",
-  "sector": "ManpowerGroup (temporary work)",
-  "direccion": "presionado",
-  "dato": "Not a single positive year since 2021.",
-  "caida": -30,
-  "periodo": "to February 2026"
+  "dato": "They fell in early 2026 on fear of AI and rebounded strongly: at August 18, Robert Half was up 94% from its February low and ManpowerGroup 120% from its March low. They are still far from their level of early 2022.",
+  "caida": null,
+  "periodo": "",
+  "ref": [
+   "personal"
+  ],
+  "desde": "2026-02-01",
+  "hasta": "2026-08-18"
  },
  {
   "id": "consultoras",
-  "sector": "Consulting firms and advertising agencies",
+  "sector": "Accenture (consulting)",
   "direccion": "presionado",
-  "dato": "They are among the S&P 500 stocks that lost more than 40% in 2026.",
-  "caida": null,
-  "periodo": ""
+  "dato": "In late July it was down 45% for the year; it has recovered much of that since.",
+  "caida": -17.5,
+  "periodo": "in 2026, at December 18",
+  "ref": [
+   "accenture",
+   "accenture_julio"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-12-18"
  },
  {
   "id": "legal",
   "sector": "Legal and data services",
   "direccion": "presionado",
-  "dato": "Thomson Reuters hit its lowest level in almost five years on fears about AI in its legal business.",
+  "dato": "Thomson Reuters fell almost 18% during the February 3 session, on track for its lowest close since June 2021, after Anthropic launched an AI legal tool.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "thomson"
+  ],
+  "desde": "2026-02-03",
+  "hasta": "2026-02-03"
  },
  {
   "id": "chips",
   "sector": "Chips and memory",
   "direccion": "beneficiado",
-  "dato": "Earnings of emerging-market chipmakers are expected to grow 45% in 2027 after almost tripling.",
+  "dato": "Earnings of Korean companies, where chips weigh heavily, would grow nearly 50% in 2027, after more than 250% in 2026.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "ashmore"
+  ],
+  "hasta": "2026-11-30"
  },
  {
   "id": "energia",
   "sector": "Energy and power grids",
   "direccion": "beneficiado",
-  "dato": "GE Vernova has an order backlog of $197 billion and expects at least $250 billion in 2027.",
+  "dato": "GE Vernova had an order backlog of $197 billion at September 30 and expects at least $250 billion by the end of 2027.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "gevernova",
+   "gevernova_2027"
+  ]
  },
  {
   "id": "refrigeracion",
   "sector": "Cooling and data centers",
   "direccion": "beneficiado",
-  "dato": "Vertiv expects sales of $14.65 billion in 2026 and its orders more than doubled.",
+  "dato": "Vertiv expects sales of about $14.65 billion in 2026, and its orders more than doubled in the third quarter.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "vertiv"
+  ]
  },
  {
   "id": "ciber",
   "sector": "Cybersecurity",
   "direccion": "beneficiado",
-  "dato": "AI-powered attacks are growing: a leading model beat a hardened test network 12 times out of 12.",
+  "dato": "A leading model beat the hardest test network of the UK institute AISI in all 12 attempts. Its safeguards were off and nobody was defending the network.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "aisi"
+  ]
  },
  {
   "id": "robotica",
@@ -101,6 +145,9 @@
   "direccion": "beneficiado",
   "dato": "Moog expects sales of $4.95 billion in its 2027 fiscal year and its 12-month backlog is up 14%.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "moog"
+  ]
  }
 ]

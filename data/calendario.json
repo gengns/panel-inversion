@@ -55,9 +55,12 @@
   "cuando": "27 ene",
   "titulo": "Resultados de ASML",
   "tipo": "resultados",
-  "porque": "Sus pedidos anticipan cuánta capacidad de chips se va a construir; China pesa cerca del 20 % de sus ventas.",
+  "porque": "Sus pedidos anticipan cuánta capacidad de chips se va a construir; la empresa calcula que China pesa cerca del 20 % de sus ventas de 2026.",
   "clave": "no",
-  "fiabilidad": "confirmada"
+  "fiabilidad": "confirmada",
+  "ref": [
+   "asml"
+  ]
  },
  {
   "id": "c07",
@@ -85,9 +88,13 @@
   "cuando": "Finales de febrero",
   "titulo": "Resultados de Nvidia",
   "tipo": "resultados",
-  "porque": "Junto con Micron explica casi la mitad del crecimiento de beneficios esperado en el S&P 500.",
+  "porque": "Junto con Micron explica cerca del 42 % del crecimiento de beneficios esperado en el S&P 500 en 2027.",
   "clave": "si",
-  "fiabilidad": "aproximada"
+  "fiabilidad": "aproximada",
+  "ref": [
+   "factset"
+  ],
+  "hasta": "2026-12-18"
  },
  {
   "id": "c10",
@@ -95,9 +102,12 @@
   "cuando": "Primeros de marzo",
   "titulo": "China fija su objetivo de crecimiento",
   "tipo": "politica",
-  "porque": "Se espera en torno al 4,5 %; marcará cuánto estímulo hay para los emergentes.",
+  "porque": "ING lo espera en torno al 4,5 %; marcará cuánto estímulo hay para los emergentes.",
   "clave": "no",
-  "fiabilidad": "aproximada"
+  "fiabilidad": "aproximada",
+  "ref": [
+   "ing_china"
+  ]
  },
  {
   "id": "c11",

@@ -1,0 +1,366 @@
+[
+ {
+  "id": "fed",
+  "es": "Reserva Federal",
+  "en": "Federal Reserve",
+  "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+  "fecha": "2026-12-09"
+ },
+ {
+  "id": "bce",
+  "es": "BCE, reproducido por IEU Monitoring",
+  "en": "ECB, reproduced by IEU Monitoring",
+  "url": "https://ieu-monitoring.com/editorial/ecb-raises-key-interest-rates-by-25-basis-points-as-energy-shock-persists/1256958/",
+  "fecha": "2026-12-17"
+ },
+ {
+  "id": "ing_bce",
+  "es": "ING",
+  "en": "ING",
+  "url": "https://think.ing.com/articles/ecb-press-conference-sends-hawkish-signals/",
+  "fecha": "2026-12-17"
+ },
+ {
+  "id": "boj",
+  "es": "Al Jazeera",
+  "en": "Al Jazeera",
+  "url": "https://www.aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995",
+  "fecha": "2026-12-18"
+ },
+ {
+  "id": "boj_encuesta",
+  "es": "Encuesta de Reuters, en investingLive",
+  "en": "Reuters poll, on investingLive",
+  "url": "https://investinglive.com/central-banks/all-70-economists-expect-a-boj-hike-this-month-but-dovish-board-picks-could-slow-2027/",
+  "fecha": "2026-12-09"
+ },
+ {
+  "id": "pboc",
+  "es": "Reuters, en Yahoo Finance",
+  "en": "Reuters, on Yahoo Finance",
+  "url": "https://finance.yahoo.com/economy/policy/articles/china-holds-lending-benchmarks-december-015236643.html",
+  "fecha": "2026-12-21"
+ },
+ {
+  "id": "fmi",
+  "es": "FMI, en un resumen de Australian Industry Group",
+  "en": "IMF, in a summary by Australian Industry Group",
+  "url": "https://www.australianindustrygroup.com.au/news-insights/research-economics/economics-intelligence/2026/global-forecasts-october-2026/",
+  "fecha": "2026-10-13"
+ },
+ {
+  "id": "allianz",
+  "es": "Allianz Research (PDF)",
+  "en": "Allianz Research (PDF)",
+  "url": "https://www.allianz.com/content/dam/onemarketing/azcom/Allianz_com/economic-research/publications/specials/en/2026/december/Economic-outlook-Q4-2026-Allianz.pdf",
+  "fecha": "2026-12-16"
+ },
+ {
+  "id": "casas",
+  "es": "Reuters, en Yahoo Finance",
+  "en": "Reuters, on Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/world-indices/articles/factbox-major-brokerages-expect-p-093505993.html",
+  "fecha": "2026-12-15"
+ },
+ {
+  "id": "ubs_7700",
+  "es": "investingLive",
+  "en": "investingLive",
+  "url": "https://investinglive.com/stocks/where-will-the-s-p-500-end-2027-we-put-the-wisdom-of-the-crowd-to-the-test/",
+  "fecha": "2026-12-25"
+ },
+ {
+  "id": "jpm",
+  "es": "investingLive",
+  "en": "investingLive",
+  "url": "https://investinglive.com/stocks/icymi-jpmorgan-cuts-2027-s-p-500-target-to-7-700-weeks-after-setting-it-at-8-200/",
+  "fecha": "2026-12-15"
+ },
+ {
+  "id": "goldman_pib",
+  "es": "investingLive",
+  "en": "investingLive",
+  "url": "https://investinglive.com/news/goldman-sachs-trims-2027-us-gdp-forecast-to-2-0-from-2-3/",
+  "fecha": "2026-12-14"
+ },
+ {
+  "id": "goldman_ia",
+  "es": "Goldman Sachs",
+  "en": "Goldman Sachs",
+  "url": "https://www.gspublishing.com/content/research/en/reports/2026/09/24/17991761-4354-496a-bf3a-26b281c829fc.html",
+  "fecha": "2026-09-24"
+ },
+ {
+  "id": "factset",
+  "es": "FactSet",
+  "en": "FactSet",
+  "url": "https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4",
+  "fecha": "2026-12-18"
+ },
+ {
+  "id": "dalio_deuda",
+  "es": "24/7 Wall St.",
+  "en": "24/7 Wall St.",
+  "url": "https://247wallst.com/investing/2026/10/16/billionaire-ray-dalio-says-an-ai-fueled-4-4-trillion-debt-crisis-is-coming/",
+  "fecha": "2026-10-16"
+ },
+ {
+  "id": "dalio",
+  "es": "Fortune",
+  "en": "Fortune",
+  "url": "https://fortune.com/2026/12/16/ray-dalio-says-heavily-indebted-countries-like-the-u-s-wont-default-instead-theyll-devalue-their-currency-as-inflation-runs-rampant/",
+  "fecha": "2026-12-16"
+ },
+ {
+  "id": "oro",
+  "es": "Consejo Mundial del Oro",
+  "en": "World Gold Council",
+  "url": "https://www.gold.org/goldhub/research/gold-outlook-2027",
+  "fecha": "2026-12-10"
+ },
+ {
+  "id": "deuda",
+  "es": "Al Jazeera",
+  "en": "Al Jazeera",
+  "url": "https://www.aljazeera.com/economy/2026/8/19/us-national-debt-passes-record-40-trillion",
+  "fecha": "2026-08-19"
+ },
+ {
+  "id": "ormuz",
+  "es": "The Global Eye, que cita a Vortexa y CNN",
+  "en": "The Global Eye, citing Vortexa and CNN",
+  "url": "https://theglobaleye.it/2026/12/19/hormuz-non-basta-piu-liran-sposta-la-guerra-del-petrolio-fuori-dal-golfo-hormuz-is-no-longer-enough-iran-moves-the-oil-war-outside-the-gulf/",
+  "fecha": "2026-12-19"
+ },
+ {
+  "id": "nasdaq100",
+  "es": "Cálculo propio con datos de Nasdaq, vía FRED",
+  "en": "Own calculation with Nasdaq data, via FRED",
+  "url": "https://fred.stlouisfed.org/series/NASDAQ100",
+  "fecha": "2026-12-28"
+ },
+ {
+  "id": "sp500",
+  "es": "Cálculo propio con datos de S&P Dow Jones Indices, vía FRED",
+  "en": "Own calculation with S&P Dow Jones Indices data, via FRED",
+  "url": "https://fred.stlouisfed.org/series/SP500",
+  "fecha": "2026-11-30"
+ },
+ {
+  "id": "despidos",
+  "es": "CFO Dive, con datos de Challenger",
+  "en": "CFO Dive, with Challenger data",
+  "url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
+  "fecha": "2026-12-03"
+ },
+ {
+  "id": "despidos_total",
+  "es": "Trend and Ticker, con datos de Challenger",
+  "en": "Trend and Ticker, with Challenger data",
+  "url": "https://trendandticker.com/news/markets/capital-markets/2026-12-03/challenger-november-job-cuts-75321-ai-layoffs",
+  "fecha": "2026-12-03"
+ },
+ {
+  "id": "ataques",
+  "es": "TechCrunch",
+  "en": "TechCrunch",
+  "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/",
+  "fecha": "2026-12-14"
+ },
+ {
+  "id": "tregua",
+  "es": "AP, en WFSB",
+  "en": "AP, on WFSB",
+  "url": "https://www.wfsb.com/2026/12/23/us-china-agree-extend-trade-truce-6-months/?outputType=amp",
+  "fecha": "2026-12-23"
+ },
+ {
+  "id": "pew",
+  "es": "Pew Research, con datos de la ONU",
+  "en": "Pew Research, with UN data",
+  "url": "https://www.pewresearch.org/short-reads/2025/07/09/5-facts-about-how-the-worlds-population-is-expected-to-change-by-2100/",
+  "fecha": "2025-07-09"
+ },
+ {
+  "id": "msci",
+  "es": "MSCI (PDF)",
+  "en": "MSCI (PDF)",
+  "url": "https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-gross.pdf",
+  "fecha": "2026-11-30"
+ },
+ {
+  "id": "redwheel",
+  "es": "Redwheel, en Portfolio Adviser",
+  "en": "Redwheel, in Portfolio Adviser",
+  "url": "https://portfolio-adviser.com/em-outlook-there-has-never-been-a-more-dangerous-time-to-close-your-eyes-and-buy-the-index/",
+  "fecha": "2026-12-17"
+ },
+ {
+  "id": "aberdeen",
+  "es": "Aberdeen",
+  "en": "Aberdeen",
+  "url": "https://www.aberdeeninvestments.com/en-us/institutional/insights-and-research/emerging-markets-outlook-2027",
+  "fecha": "2026-12-11"
+ },
+ {
+  "id": "ashmore",
+  "es": "Ashmore (PDF)",
+  "en": "Ashmore (PDF)",
+  "url": "https://www.ashmoregroup.com/document/2027-outlook-emerging-markets-waiting-pivots-summary",
+  "fecha": "2026-11-30"
+ },
+ {
+  "id": "ubs_em",
+  "es": "UBS, en Yahoo Finance",
+  "en": "UBS, on Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/world-indices/articles/ubs-says-emerging-markets-more-231535916.html",
+  "fecha": "2026-11-16"
+ },
+ {
+  "id": "nsdl",
+  "es": "Cálculo propio con datos del NSDL, el depositario indio",
+  "en": "Own calculation with data from NSDL, the Indian depository",
+  "url": "https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6",
+  "fecha": "2026-12-29"
+ },
+ {
+  "id": "nifty50",
+  "es": "Univest",
+  "en": "Univest",
+  "url": "https://univest.in/blogs/stock-market-outlook-2027-earnings-oil-prices-fpi-flows-next-leg-of-rally-nifty-sensex-targets-29-december-2026",
+  "fecha": "2026-12-29"
+ },
+ {
+  "id": "ing_china",
+  "es": "ING",
+  "en": "ING",
+  "url": "https://think.ing.com/articles/10-questions-for-china-in-2027",
+  "fecha": "2026-11-12"
+ },
+ {
+  "id": "nube",
+  "es": "Nasdaq (PDF)",
+  "en": "Nasdaq (PDF)",
+  "url": "https://indexes.nasdaqomx.com/docs/FS_EMCLOUDT.pdf",
+  "fecha": "2026-09-30"
+ },
+ {
+  "id": "servicenow",
+  "es": "Yahoo Finance",
+  "en": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/stocks/articles/servicenow-shed-50-2026-wells-123549384.html",
+  "fecha": "2026-12-23"
+ },
+ {
+  "id": "salesforce",
+  "es": "24/7 Wall St.",
+  "en": "24/7 Wall St.",
+  "url": "https://247wallst.com/investing/2026/12/28/salesforce-suffers-40-year-to-date-downturn-multiple-analysts-express-conviction-that-90-gains-emerge-from-here/",
+  "fecha": "2026-12-28"
+ },
+ {
+  "id": "salesforce_plantilla",
+  "es": "NBC News",
+  "en": "NBC News",
+  "url": "https://www.nbcnews.com/business/business-news/salesforce-ceo-confirms-4000-layoffs-need-less-heads-ai-rcna228703",
+  "fecha": "2025-09-02"
+ },
+ {
+  "id": "niftyit",
+  "es": "NSE Indices (PDF)",
+  "en": "NSE Indices (PDF)",
+  "url": "https://www.niftyindices.com/Factsheet/ind_nifty_it.pdf",
+  "fecha": "2026-11-30"
+ },
+ {
+  "id": "icici",
+  "es": "ICICI Direct (PDF)",
+  "en": "ICICI Direct (PDF)",
+  "url": "https://www.icicidirect.com/mailcontent/idirect_itsectorupdate_march26.pdf",
+  "fecha": "2026-03-26"
+ },
+ {
+  "id": "personal",
+  "es": "Bloomberg, en Staffing Industry Analysts",
+  "en": "Bloomberg, in Staffing Industry Analysts",
+  "url": "https://www.staffingindustry.com/news/global-daily-news/staffing-stocks-defy-gravity-despite-ai-concerns",
+  "fecha": "2026-08-18"
+ },
+ {
+  "id": "accenture_julio",
+  "es": "BeInCrypto, en Yahoo Finance",
+  "en": "BeInCrypto, on Yahoo Finance",
+  "url": "https://finance.yahoo.com/markets/stocks/articles/10-stocks-lost-over-40-181945525.html",
+  "fecha": "2026-07-26"
+ },
+ {
+  "id": "accenture",
+  "es": "24/7 Wall St.",
+  "en": "24/7 Wall St.",
+  "url": "https://247wallst.com/investing/2026/12/18/acn-stock-falls-after-earnings-is-ai-eating-accentures-business/",
+  "fecha": "2026-12-18"
+ },
+ {
+  "id": "thomson",
+  "es": "Reuters, en Yahoo Finance",
+  "en": "Reuters, on Yahoo Finance",
+  "url": "https://finance.yahoo.com/news/anthropics-ai-tools-deepen-selloff-054551832.html",
+  "fecha": "2026-02-03"
+ },
+ {
+  "id": "gevernova",
+  "es": "GE Vernova",
+  "en": "GE Vernova",
+  "url": "https://www.gevernova.com/news/articles/ge-vernova-releases-third-quarter-2026-financial-results-announces-agreement-acquire",
+  "fecha": "2026-10-28"
+ },
+ {
+  "id": "gevernova_2027",
+  "es": "GE Vernova, transcripción (PDF)",
+  "en": "GE Vernova, transcript (PDF)",
+  "url": "https://www.gevernova.com/sites/default/files/goldman-sachs-industrials-and-materials-conference-2026-ge-vernova-transcript.pdf",
+  "fecha": "2026-12-03"
+ },
+ {
+  "id": "vertiv",
+  "es": "Comunicado de Vertiv, en Finviz",
+  "en": "Vertiv press release, on Finviz",
+  "url": "https://finviz.com/news/409734/vertiv-reports-strong-third-quarter-2026-with-net-sales-growth-of-61-organic-orders-growth-over-100-and-diluted-eps-growth-of-91-adjusted-diluted-eps-growth-of-78-raises-full-year-2026-guidance-across-all-key-metrics",
+  "fecha": "2026-10-28"
+ },
+ {
+  "id": "aisi",
+  "es": "AISI (Reino Unido)",
+  "en": "AISI (UK)",
+  "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date",
+  "fecha": "2026-12-01"
+ },
+ {
+  "id": "moog",
+  "es": "Panabee, con datos de la empresa",
+  "en": "Panabee, with company data",
+  "url": "https://www.panabee.com/news/moog-earnings-q4-2026",
+  "fecha": "2026-11-20"
+ },
+ {
+  "id": "asml",
+  "es": "TechWire Asia",
+  "en": "TechWire Asia",
+  "url": "https://techwireasia.com/2026/10/asml-china-sales-q3-2026/",
+  "fecha": "2026-10-15"
+ },
+ {
+  "id": "cfa",
+  "es": "CFA Institute",
+  "en": "CFA Institute",
+  "url": "https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/are-ai-investors-the-next-noise-traders",
+  "fecha": "2026-11-10"
+ },
+ {
+  "id": "rmit",
+  "es": "RMIT",
+  "en": "RMIT",
+  "url": "https://www.rmit.edu.au/news/acumen/should-you-trust-a-chatbots-stock-tips",
+  "fecha": "2026-10-28"
+ }
+]

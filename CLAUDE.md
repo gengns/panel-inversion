@@ -10,6 +10,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - No es asesoramiento financiero: no escribas recomendaciones de compra o venta ni quites el aviso de la cabecera.
 - Los supuestos (`data/supuestos.json`, `data/escenarios.json`, `data/reparto.json`) son inventados y deben seguir presentándose como supuestos («assumptions» en inglés), nunca como previsiones.
 - Cada dato real nuevo lleva su fuente y su fecha en el propio archivo de datos. No inventes cifras de mercado: si no hay fuente, no entra.
+- Toda cifra de rentabilidad o de mercado lleva fuente, fecha y periodo (`desde`, `hasta`, con su moneda si no es evidente); sin eso no se publica. Las fuentes están en `data/referencias.json` y cada dato las cita en `ref`. Antes de enlazar una página hay que abrirla y comprobar que dice lo que se le atribuye: no vale el resumen de un buscador ni lo que haya leído un agente. `node scripts/cifras.mjs` falla si falta algo, y entonces no se publica, y avisa de las cifras de mercado con más de 30 días: revísalas o dilo al propietario.
 - Los textos de `data/` no copian cifras de `mercado.json`: usan `{id}` (`{us10y}`, `{brent}`…), que la página cambia por el valor actual.
 - Los enlaces de `noticias.json` deben empezar por `https://`.
 - «Informe del día» (`informe`, en `app.js`; `data/informes.json`) lo escribe el comando `/informe` y solo entra con `scripts/informe.mjs`; no lo edites a mano. Es una foto con fecha: sus cifras van escritas, sin `{id}`. La marca y el aviso de cada informe (`informe.aviso.si` y `.no`) se quedan siempre a la vista, también en los anteriores, y hecho, opinión y lectura propia van siempre con su nombre delante. Nunca pongas `revisado: true` sin el «vale» de una persona. Sus reglas están en `.claude/skills/informe/SKILL.md`; si cambias `scripts/informe.mjs`, pasa `node scripts/informe-prueba.mjs`.
@@ -68,5 +69,5 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 
 ## Antes de enseñar un cambio
 
-- `node --check app.js motor.js`, `node scripts/idiomas.mjs` y, si cambia el filtro, `node scripts/filtro-prueba.mjs`
+- `node --check app.js motor.js`, `node scripts/idiomas.mjs`, `node scripts/cifras.mjs` y, si cambia el filtro, `node scripts/filtro-prueba.mjs`
 - Abre la página en local y comprueba, en los dos idiomas, las seis pestañas, mover el plazo y guardar y borrar una cartera, a 380, 1366 y 1920 px.

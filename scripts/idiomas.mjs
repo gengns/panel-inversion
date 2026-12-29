@@ -36,6 +36,10 @@ for (const m of (app + motor).matchAll(/\b[Tt]\(([^;\n]*)/g)) for (const c of m[
 for (const m of html.matchAll(/data-nota="([^"]+)"/g)) usadas.add(m[1] + '.hoy').add(m[1] + '.sin');
 for (const k of usadas) if (!(k in es)) mal('la página usa la clave ' + k + ', que no está en i18n/');
 
+// Cada formato de número que pide index.html existe en F (app.js); si no, la cifra sale sin signo ni unidad.
+const formatos = (app.match(/const F = \{([\s\S]*?)\n\};/) || [])[1] || '';
+for (const f of new Set([...html.matchAll(/data-fmt="([^"]+)"/g)].map((m) => m[1]))) if (!new RegExp('(^|[\\s{,])' + f + ':').test(formatos)) mal('index.html usa el formato ' + f + ', que no está en F (app.js)');
+
 // 3. index.html y app.js no llevan texto escrito a fuego.
 const suelto = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, '\n').split('\n').map((l) => l.trim()).filter((l) => /\p{L}/u.test(l));
 suelto.forEach((l) => mal('index.html: texto sin clave: ' + l.slice(0, 60)));

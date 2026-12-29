@@ -2,71 +2,117 @@
  {
   "id": "em_2026",
   "indicador": "MSCI Emergentes en 2026",
-  "valor": 13.4,
+  "valor": 10.9,
   "unidad": "%",
-  "nota": "Hasta el 21 de diciembre; llegó a subir un 26 % hasta mayo"
+  "nota": "Índice MSCI Emerging Markets, del 31 dic 2025 al 30 nov 2026, en dólares y con dividendos",
+  "ref": [
+   "msci"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30"
  },
  {
   "id": "sp_2026",
   "indicador": "S&P 500 en 2026",
-  "valor": 13.9,
+  "valor": 7.3,
   "unidad": "%",
-  "nota": "Hasta el 21 de diciembre"
+  "nota": "Del 31 dic 2025 al 30 nov 2026, en dólares y sin dividendos",
+  "ref": [
+   "sp500"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30"
  },
  {
   "id": "per_em",
   "indicador": "Emergentes",
   "valor": 7.9,
   "unidad": "veces beneficio",
-  "nota": "PER previsto según Redwheel; Aberdeen calcula un descuento menor, cercano al 40 %"
+  "nota": "PER previsto según Redwheel; Aberdeen calcula un descuento menor, cercano al 40 %",
+  "ref": [
+   "redwheel",
+   "aberdeen"
+  ],
+  "hasta": "2026-12-17"
  },
  {
   "id": "per_em_media",
   "indicador": "Emergentes, media histórica",
   "valor": 11.5,
   "unidad": "veces beneficio",
-  "nota": "Media de largo plazo según Redwheel"
+  "nota": "Media de largo plazo según Redwheel",
+  "ref": [
+   "redwheel"
+  ],
+  "hasta": "2026-12-17"
  },
  {
   "id": "per_world",
   "indicador": "MSCI World (desarrollados)",
   "valor": 16.8,
   "unidad": "veces beneficio",
-  "nota": "PER previsto según Redwheel"
+  "nota": "PER previsto según Redwheel",
+  "ref": [
+   "redwheel"
+  ],
+  "hasta": "2026-12-17"
  },
  {
   "id": "bpa_2026",
   "indicador": "Crecimiento del beneficio emergente en 2026",
   "valor": 72,
   "unidad": "%",
-  "nota": "Impulsado por los chips de memoria"
+  "nota": "Consenso de analistas que cita Aberdeen; impulsado por los chips de memoria",
+  "ref": [
+   "aberdeen"
+  ],
+  "hasta": "2026-12-11"
  },
  {
   "id": "bpa_2027",
   "indicador": "Crecimiento del beneficio emergente previsto para 2027",
-  "valor": 45,
+  "valor": 29,
   "unidad": "%",
-  "nota": "Consenso de analistas"
+  "nota": "Consenso que cita Ashmore; sin las tecnológicas de Corea y Taiwán, cerca del 13 %. UBS prevé algo menos: un 27 %",
+  "ref": [
+   "ashmore",
+   "ubs_em"
+  ],
+  "hasta": "2026-11-30"
  },
  {
   "id": "india_salidas",
   "indicador": "India: ventas netas de extranjeros, enero–octubre",
-  "valor": -29,
-  "unidad": "miles de millones $",
-  "nota": "El Nifty 50 está a un 1,5 % de recuperar las pérdidas del año"
+  "valor": -2951.5,
+  "unidad": "miles de millones de rupias",
+  "nota": "Solo acciones, en 2026",
+  "ref": [
+   "nsdl"
+  ],
+  "desde": "2026-01-01",
+  "hasta": "2026-10-31"
  },
  {
   "id": "india_entradas",
   "indicador": "India: compras netas de extranjeros desde el 1 de noviembre",
-  "valor": 17.3,
-  "unidad": "miles de millones $",
-  "nota": "Su baja exposición a la IA ayuda mientras la IA corrige"
+  "valor": 1893.8,
+  "unidad": "miles de millones de rupias",
+  "nota": "Hasta el 29 de diciembre. Aun así, el Nifty 50 bajaba un 2,9 % en 2026 a 28 de diciembre, en rupias y sin dividendos",
+  "ref": [
+   "nsdl",
+   "nifty50"
+  ],
+  "desde": "2026-11-01",
+  "hasta": "2026-12-28"
  },
  {
   "id": "china_obj",
   "indicador": "China: objetivo de crecimiento esperado para 2027",
   "valor": 4.5,
   "unidad": "%",
-  "nota": "Se anunciará en marzo; Pekín prioriza estabilidad sobre estímulo"
+  "nota": "Previsión de ING: «en torno al 4,5 %». Se anunciará en marzo",
+  "ref": [
+   "ing_china"
+  ]
  }
 ]

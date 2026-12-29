@@ -5,7 +5,10 @@
   "zona": "World",
   "a2026": 3.1,
   "a2027": 3.4,
-  "fuente": "IMF, October 2026"
+  "fuente": "IMF, October 2026",
+  "ref": [
+   "fmi"
+  ]
  },
  {
   "id": "pib_emerg",
@@ -13,7 +16,10 @@
   "zona": "Emerging and developing",
   "a2026": 3.7,
   "a2027": 4.4,
-  "fuente": "IMF, October 2026"
+  "fuente": "IMF, October 2026",
+  "ref": [
+   "fmi"
+  ]
  },
  {
   "id": "pib_china",
@@ -21,7 +27,10 @@
   "zona": "China",
   "a2026": 4.5,
   "a2027": 4.0,
-  "fuente": "IMF, October 2026"
+  "fuente": "IMF, October 2026",
+  "ref": [
+   "fmi"
+  ]
  },
  {
   "id": "pib_eeuu",
@@ -29,7 +38,10 @@
   "zona": "United States",
   "a2026": 2.3,
   "a2027": 2.3,
-  "fuente": "IMF, October 2026"
+  "fuente": "IMF, October 2026",
+  "ref": [
+   "fmi"
+  ]
  },
  {
   "id": "pib_avanz",
@@ -37,7 +49,10 @@
   "zona": "Advanced economies",
   "a2026": 2.1,
   "a2027": 1.8,
-  "fuente": "IMF, October 2026"
+  "fuente": "IMF, October 2026",
+  "ref": [
+   "fmi"
+  ]
  },
  {
   "id": "pib_euro",
@@ -45,7 +60,10 @@
   "zona": "Euro area",
   "a2026": 1.1,
   "a2027": 1.4,
-  "fuente": "ECB, December 2026"
+  "fuente": "ECB, December 2026",
+  "ref": [
+   "bce"
+  ]
  },
  {
   "id": "inf_mundo",
@@ -53,7 +71,10 @@
   "zona": "World",
   "a2026": 4.7,
   "a2027": 4.1,
-  "fuente": "IMF, October 2026"
+  "fuente": "IMF, October 2026",
+  "ref": [
+   "fmi"
+  ]
  },
  {
   "id": "inf_eeuu",
@@ -61,7 +82,10 @@
   "zona": "United States (PCE)",
   "a2026": 3.7,
   "a2027": 2.4,
-  "fuente": "Federal Reserve, December 2026"
+  "fuente": "Federal Reserve, December 2026",
+  "ref": [
+   "fed"
+  ]
  },
  {
   "id": "inf_euro",
@@ -69,6 +93,9 @@
   "zona": "Euro area",
   "a2026": 3.1,
   "a2027": 3.1,
-  "fuente": "ECB, December 2026"
+  "fuente": "ECB, December 2026",
+  "ref": [
+   "bce"
+  ]
  }
 ]

@@ -14,6 +14,7 @@ const F = {
   pct: (v) => pc(L().f1(v)),
   pct2: (v) => pc(L().f2(v)),
   pct3: (v) => pc(L().f3(v)),
+  spct0: (v) => pc(L().s0(v)),
   spct: (v) => pc(L().s1(v)),
   eur: (v) => { const t = L().f0(Math.abs(v)); return (v < 0 && /[1-9]/.test(t) ? '-' : '') + T('formato.euros', {v: t}); },
   por: (v) => T('formato.veces', {v: v < 10 ? L().f2(v) : v < 100 ? L().f1(v) : L().f0(v)}),
@@ -100,7 +101,7 @@ dash.draw('tabla', (body) => {
   const table = body.closest('table');
   if (!table) return;
   const g = dash.data(table.dataset.source);
-  const cols = Array.from(table.querySelectorAll('thead th')).map((th) => ({field: th.dataset.field, fmt: th.dataset.fmt, right: th.classList.contains('p27-r')}));
+  const cols = Array.from(table.querySelectorAll('thead th')).map((th) => ({field: th.dataset.field, refs: 'refs' in th.dataset, fmt: th.dataset.fmt, right: th.classList.contains('p27-r')}));
   body.replaceChildren();
   if (g.status !== 'ok') {
     if (g.status === 'error') {
@@ -129,11 +130,20 @@ dash.draw('tabla', (body) => {
         const s = document.createElement('span');
         s.className = 'p27-chip ' + (CHIP[v] || ''); s.textContent = T('postura.' + v); td.append(s);
       } else td.textContent = conMercado(show(c.fmt, v));
+      if (c.refs && r.ref) td.append(refs(r.ref));
       tr.append(td);
     });
     body.append(tr);
   });
 });
+
+// De dónde sale una cifra: los enlaces de data/referencias.json, con su fecha.
+function refs(ids) {
+  const p = pon('p', 'p27-k p27-de', T('refs.titulo')), R = dash.data('referencias').data;
+  ids.forEach((id, i) => { const f = R.find((x) => x.id === id); if (f) p.append(i ? ' · ' : '', enlaceA(f.url, f[dash.idioma]), ' (' + F.date(f.fecha) + ')'); });
+  return p;
+}
+dash.draw('refs', (el) => { const d = listo(el, [el.dataset.source, 'referencias']); if (d) el.replaceChildren(refs([...new Set(d[0].flatMap((r) => r.ref || []))])); });
 
 function listo(el, sources) {
   const gs = sources.map((s) => dash.data(s));
@@ -238,7 +248,7 @@ dash.draw('c-caidas', (el) => {
   const d = listo(el, ['sectores']); if (!d) return;
   const rows = d[0].filter((r) => r.caida != null).sort((a, b) => a.caida - b.caida);
   barras(el, rows.map((r) => ({label: r.sector, values: [{v: r.caida, color: 'var(--cds-chart-status-critical)', name: T('sectores.caida')}], note: r.periodo})),
-    {fmt: F.pct0, aria: T('sectores.aria')});
+    {fmt: F.pct, aria: T('sectores.aria')});
 });
 
 dash.draw('c-per', (el) => {
@@ -2093,7 +2103,7 @@ dash.draw('cal', (el) => {
     const t = document.createElement('div'); t.className = 'p27-ev-t'; t.textContent = (r.clave === 'si' && state.tipo !== 'clave' ? '★ ' : '') + r.titulo;
     const p = document.createElement('div'); p.className = 'p27-ev-p';
     p.textContent = T('tipo.' + r.tipo) + (r.fiabilidad && r.fiabilidad !== 'confirmada' ? ' · ' + T('fiabilidad.' + r.fiabilidad) : '') + (r.porque ? ' · ' + r.porque : '');
-    box.append(t, p); ev.append(dot, f, box); caja.append(ev);
+    box.append(t, p); if (r.ref) box.append(refs(r.ref)); ev.append(dot, f, box); caja.append(ev);
   });
 });
 

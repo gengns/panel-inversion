@@ -4,35 +4,50 @@
   "indicador": "Layoffs attributed to AI, January–November 2025",
   "valor": 54694,
   "unidad": "jobs",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "ia_2026",
   "indicador": "Layoffs attributed to AI, January–November 2026",
   "valor": 142393,
   "unidad": "jobs",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "total_2026",
   "indicador": "Total announced layoffs, January–November 2026",
   "valor": 692510,
   "unidad": "jobs",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos_total"
+  ]
  },
  {
   "id": "ia_nov",
   "indicador": "Layoffs attributed to AI in November 2026",
   "valor": 20992,
   "unidad": "jobs",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "total_nov",
   "indicador": "Layoffs announced in November 2026",
   "valor": 75321,
   "unidad": "jobs",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "joven_expuesto",

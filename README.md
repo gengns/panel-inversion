@@ -52,6 +52,7 @@ Lo más habitual es tocar solo `data/`:
 - `series.json` y `jst.json`: las series del gráfico de la pestaña «Histórico»; los escribe el mismo script
 - `correlaciones.json`: la tabla de correlaciones, ya calculada; la escribe el mismo script
 - `ano2026.json` y `cifrasia.json`: «La cadena de la IA en cifras», en «A fondo»; a mano, cada cifra con su fuente, su fecha, su enlace y el mismo `estado` que en `cadenas.json`. En `ano2026.json`, además, el periodo exacto (`desde`, `hasta`; un mes sin día es la media de ese mes) y la moneda
+- `referencias.json`: las fuentes de las demás cifras, con su enlace y su fecha; cada dato las cita en `ref`, y las de mercado llevan además su periodo (`desde`, `hasta`). `node scripts/cifras.mjs` falla si falta algo y avisa de las que tienen más de 30 días
 - `cadenas.json`: la pestaña «Cadenas»; ver «Cadenas de dependencia»
 - `episodios.json`: las crisis marcadas en ese gráfico, con su mes y su fuente
 
@@ -68,6 +69,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `.claude/skills/informe/SKILL.md` | El comando: qué busca, cómo verifica y sus reglas contra instrucciones ocultas en las páginas |
 | `.claude/skills/informe/personas.json` | Las personas que se siguen, con su fuente escrita y su posible interés. Con `canal: null` no se leen: entran solo si se pega su texto. Con `solo_titular` se usan solo título, fecha y enlace |
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
+| `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, fechas fuera de plazo, campos de más, un idioma a medias y frases de compra o venta |
 | `borrador/informe.json` | El borrador, con lo descartado y las páginas que traían instrucciones. No se sube |
 

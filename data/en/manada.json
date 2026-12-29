@@ -4,27 +4,39 @@
   "dato": "US investors who use AI tools",
   "valor": 51,
   "unidad": "%",
-  "fuente": "Investing.com survey of 938 investors, March 2026"
+  "fuente": "Investing.com survey of 938 investors, March 2026",
+  "ref": [
+   "cfa"
+  ]
  },
  {
   "id": "ideas",
   "dato": "Those who use them to generate investment ideas",
   "valor": 34,
   "unidad": "%",
-  "fuente": "Investing.com survey, March 2026"
+  "fuente": "Investing.com survey, March 2026",
+  "ref": [
+   "cfa"
+  ]
  },
  {
-  "id": "diez",
-  "dato": "ChatGPT and Gemini recommendations that fall on just 10 stocks",
-  "valor": 50,
-  "unidad": "%",
-  "fuente": "Study published in November 2026"
+  "id": "cinco",
+  "dato": "Stocks a chatbot recommended on most days for 20 months",
+  "valor": 5,
+  "unidad": "stocks",
+  "fuente": "Xu, Xuan and Zheng (2026), via RMIT",
+  "ref": [
+   "rmit"
+  ]
  },
  {
   "id": "atencion",
-  "dato": "Extra attention drawn by a stock recommended by a chatbot",
+  "dato": "Extra interest in a stock when a chatbot recommends it rather than an analyst",
   "valor": 50,
   "unidad": "%",
-  "fuente": "Xu, Xuan and Zheng (2026), via RMIT"
+  "fuente": "Xu, Xuan and Zheng (2026), via RMIT",
+  "ref": [
+   "rmit"
+  ]
  }
 ]

@@ -57,7 +57,7 @@
   "id": "n07",
   "fecha": "2026-12-10",
   "titular": "El Consejo Mundial del Oro ve un rebote del 10 % al 20 % si la economía empeora",
-  "por_que": "Tras caer un 16 % en el año, el oro vuelve a funcionar como seguro.",
+  "por_que": "El oro bajaba un 16,4 % en 2026 a 30 de noviembre, en dólares; si la economía empeora, suele buscarse como refugio.",
   "afecta": "Oro",
   "fuente": "World Gold Council",
   "url": "https://www.gold.org/news-and-events/press-releases/golds-2027-outlook-upside-potential-outweighs-downside-risks"
@@ -82,11 +82,11 @@
  },
  {
   "id": "n10",
-  "fecha": "2026-11-15",
-  "titular": "La mitad de las recomendaciones de ChatGPT y Gemini cae en solo diez valores",
+  "fecha": "2026-10-28",
+  "titular": "Un chatbot recomendó los mismos cinco valores casi todos los días durante 20 meses",
   "por_que": "Si muchos siguen la misma respuesta, las subidas y las caídas se amplifican.",
   "afecta": "Infraestructura de IA",
-  "fuente": "Crypto Briefing",
-  "url": "https://cryptobriefing.com/chatgpt-gemini-stock-picks-concentrated-10-stocks/"
+  "fuente": "RMIT",
+  "url": "https://www.rmit.edu.au/news/acumen/should-you-trust-a-chatbots-stock-tips"
  }
 ]

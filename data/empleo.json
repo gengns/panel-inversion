@@ -4,35 +4,50 @@
   "indicador": "Despidos atribuidos a la IA, enero–noviembre de 2025",
   "valor": 54694,
   "unidad": "empleos",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "ia_2026",
   "indicador": "Despidos atribuidos a la IA, enero–noviembre de 2026",
   "valor": 142393,
   "unidad": "empleos",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "total_2026",
   "indicador": "Despidos anunciados en total, enero–noviembre de 2026",
   "valor": 692510,
   "unidad": "empleos",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos_total"
+  ]
  },
  {
   "id": "ia_nov",
   "indicador": "Despidos atribuidos a la IA en noviembre de 2026",
   "valor": 20992,
   "unidad": "empleos",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "total_nov",
   "indicador": "Despidos anunciados en noviembre de 2026",
   "valor": 75321,
   "unidad": "empleos",
-  "fuente": "Challenger, Gray & Christmas"
+  "fuente": "Challenger, Gray & Christmas",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "joven_expuesto",

@@ -5,7 +5,10 @@
   "edad_mediana": 19,
   "pob_hoy": null,
   "pob_2100": null,
-  "nota": "La región más joven; 35 años en 2100"
+  "nota": "La región más joven; 35 años en 2100",
+  "ref": [
+   "pew"
+  ]
  },
  {
   "id": "mundo",
@@ -13,7 +16,10 @@
   "edad_mediana": 31,
   "pob_hoy": 8200,
   "pob_2100": 10200,
-  "nota": "Máximo de 10.300 millones en 2084"
+  "nota": "Máximo de 10.300 millones en 2084",
+  "ref": [
+   "pew"
+  ]
  },
  {
   "id": "latam",
@@ -21,7 +27,10 @@
   "edad_mediana": 32,
   "pob_hoy": null,
   "pob_2100": null,
-  "nota": ""
+  "nota": "",
+  "ref": [
+   "pew"
+  ]
  },
  {
   "id": "eeuu",
@@ -29,7 +38,10 @@
   "edad_mediana": 39,
   "pob_hoy": 347,
   "pob_2100": 421,
-  "nota": ""
+  "nota": "",
+  "ref": [
+   "pew"
+  ]
  },
  {
   "id": "europa",
@@ -37,7 +49,10 @@
   "edad_mediana": 43,
   "pob_hoy": null,
   "pob_2100": null,
-  "nota": "La región más envejecida"
+  "nota": "La región más envejecida",
+  "ref": [
+   "pew"
+  ]
  },
  {
   "id": "india",
@@ -45,7 +60,10 @@
   "edad_mediana": null,
   "pob_hoy": 1500,
   "pob_2100": 1500,
-  "nota": "Máximo de 1.700 millones en 2061"
+  "nota": "Máximo de 1.700 millones en 2061",
+  "ref": [
+   "pew"
+  ]
  },
  {
   "id": "china",
@@ -53,7 +71,10 @@
   "edad_mediana": null,
   "pob_hoy": 1400,
   "pob_2100": 633,
-  "nota": "Ya está menguando"
+  "nota": "Ya está menguando",
+  "ref": [
+   "pew"
+  ]
  },
  {
   "id": "mayores",
@@ -61,6 +82,9 @@
   "edad_mediana": null,
   "pob_hoy": 10,
   "pob_2100": 24,
-  "nota": "857 millones hoy; 2.400 millones en 2100"
+  "nota": "857 millones hoy; 2.400 millones en 2100",
+  "ref": [
+   "pew"
+  ]
  }
 ]

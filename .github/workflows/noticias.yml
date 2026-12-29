@@ -87,6 +87,8 @@ jobs:
           persist-credentials: false
       - name: Comprobar los textos en español e inglés
         run: node scripts/idiomas.mjs
+      - name: Comprobar que las cifras llevan fuente, fecha y periodo
+        run: node scripts/cifras.mjs
       - name: Comprobar el filtro de titulares
         run: node scripts/filtro-prueba.mjs
       - name: Reunir los archivos de la página

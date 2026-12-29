@@ -576,3 +576,5 @@ html:has(#juego:not([hidden])){scroll-padding-top:100px}
 @media print{.p27-cad-n{break-inside:avoid}}
 .p27-cifras{list-style:none;margin:var(--cds-gap-md) 0 0;padding:0;display:grid;gap:var(--cds-gap-md)}
 .p27-cifras p{margin:2px 0 0;font-size:var(--cds-font-size-caption)}
+.p27-de{margin:4px 0 0;font-weight:400;overflow-wrap:anywhere}
+.p27-de a{color:inherit}

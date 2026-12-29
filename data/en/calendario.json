@@ -55,9 +55,12 @@
   "cuando": "Jan 27",
   "titulo": "ASML earnings",
   "tipo": "resultados",
-  "porque": "Its orders show in advance how much chip capacity will be built; China accounts for about 20% of its sales.",
+  "porque": "Its orders show in advance how much chip capacity will be built; the company estimates China accounts for about 20% of its 2026 sales.",
   "clave": "no",
-  "fiabilidad": "confirmada"
+  "fiabilidad": "confirmada",
+  "ref": [
+   "asml"
+  ]
  },
  {
   "id": "c07",
@@ -85,9 +88,13 @@
   "cuando": "Late February",
   "titulo": "Nvidia earnings",
   "tipo": "resultados",
-  "porque": "Together with Micron it explains almost half of the earnings growth expected in the S&P 500.",
+  "porque": "Together with Micron it explains about 42% of the earnings growth expected in the S&P 500 in 2027.",
   "clave": "si",
-  "fiabilidad": "aproximada"
+  "fiabilidad": "aproximada",
+  "ref": [
+   "factset"
+  ],
+  "hasta": "2026-12-18"
  },
  {
   "id": "c10",
@@ -95,9 +102,12 @@
   "cuando": "Early March",
   "titulo": "China sets its growth target",
   "tipo": "politica",
-  "porque": "Expected to be around 4.5%; it will determine how much stimulus there is for emerging markets.",
+  "porque": "ING expects around 4.5%; it will determine how much stimulus there is for emerging markets.",
   "clave": "no",
-  "fiabilidad": "aproximada"
+  "fiabilidad": "aproximada",
+  "ref": [
+   "ing_china"
+  ]
  },
  {
   "id": "c11",

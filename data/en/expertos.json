@@ -3,8 +3,12 @@
   "id": "dalio",
   "experto": "Ray Dalio (Bridgewater)",
   "postura": "pesimista",
-  "tesis": "Believes heavily indebted countries will not default but will devalue their currencies; puts new net US debt in 2027 at about $4.4 trillion and still defends gold.",
-  "fecha": "Dec 16, 2026"
+  "tesis": "Believes heavily indebted countries will not default but will devalue their currencies, and still defends gold. In October he estimated that the whole US economy, not just the government, will issue about $4.4 trillion of net debt in 2027.",
+  "fecha": "Dec 16, 2026",
+  "ref": [
+   "dalio",
+   "dalio_deuda"
+  ]
  },
  {
   "id": "rosenberg",
@@ -17,15 +21,22 @@
   "id": "jpm",
   "experto": "JPMorgan",
   "postura": "cauto",
-  "tesis": "Cut its S&P 500 target to 7,700 from 8,200 and warns that Nvidia and Micron would contribute almost half of the index’s earnings growth.",
-  "fecha": "Dec 2026"
+  "tesis": "Cut its S&P 500 target to 7,700 from 8,200 because of rate rises and doubts about who funds AI. It does not rule out a mild fall in earnings in 2028.",
+  "fecha": "Dec 15, 2026",
+  "ref": [
+   "jpm"
+  ],
+  "hasta": "2026-12-15"
  },
  {
   "id": "allianz",
   "experto": "Allianz Research",
   "postura": "cauto",
   "tesis": "World GDP growth of 2.8% in 2027; the contribution of AI to growth halves; stocks positive but with narrower gains, with Europe better placed because of its low exposure to AI.",
-  "fecha": "Dec 16, 2026"
+  "fecha": "Dec 16, 2026",
+  "ref": [
+   "allianz"
+  ]
  },
  {
   "id": "capeco",
@@ -45,8 +56,12 @@
   "id": "wgc",
   "experto": "World Gold Council",
   "postura": "cauto",
-  "tesis": "Gold moves sideways if nothing changes and rebounds by 10% to 20% if the economy worsens; central bank purchases above 700 tonnes.",
-  "fecha": "Dec 10, 2026"
+  "tesis": "Gold moves sideways if nothing changes, rebounds by 10% to 20% if the economy worsens and falls by 10% to 15% if rates and the dollar stay strong. It expects central banks to buy more than 700 tonnes in 2027.",
+  "fecha": "Dec 10, 2026",
+  "ref": [
+   "oro"
+  ],
+  "hasta": "2026-12-10"
  },
  {
   "id": "dolan",
@@ -59,8 +74,11 @@
   "id": "fmi",
   "experto": "International Monetary Fund",
   "postura": "constructivo",
-  "tesis": "World growth of 3.4% in 2027 against 3.1% in 2026; its risks include a stock market correction linked to AI and fiscal and trade tensions.",
-  "fecha": "Oct 2026"
+  "tesis": "World growth of 3.4% in 2027 against 3.1% in 2026; its risks include conflicts, uncertainty about AI and fiscal and trade tensions.",
+  "fecha": "Oct 2026",
+  "ref": [
+   "fmi"
+  ]
  },
  {
   "id": "roubini",
@@ -73,14 +91,23 @@
   "id": "goldman",
   "experto": "Goldman Sachs",
   "postura": "constructivo",
-  "tesis": "Target of 8,700 for the S&P 500, although it lowered its US GDP forecast for 2027 from 2.3% to 2.0%.",
-  "fecha": "Dec 2026"
+  "tesis": "Target of 8,700 for the S&P 500, although it lowered its US GDP forecast for 2027 from 2.3% to 2.0% and sees a 20% chance of recession within a year.",
+  "fecha": "Dec 14, 2026",
+  "ref": [
+   "casas",
+   "goldman_pib"
+  ],
+  "hasta": "2026-12-15"
  },
  {
   "id": "deutsche",
   "experto": "Deutsche Bank",
   "postura": "constructivo",
-  "tesis": "The highest Wall Street target for the S&P 500 in 2027: 9,000 points.",
-  "fecha": "Dec 2026"
+  "tesis": "The highest S&P 500 target for 2027 among the firms Reuters tracks: 9,000 points.",
+  "fecha": "Dec 2026",
+  "ref": [
+   "casas"
+  ],
+  "hasta": "2026-12-15"
  }
 ]

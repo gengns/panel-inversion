@@ -3,97 +3,141 @@
   "id": "saas",
   "sector": "Software en la nube (SaaS)",
   "direccion": "presionado",
-  "dato": "El índice de SaaS llegó a caer casi un 40 % en el año; los agentes de IA abaratan lo que antes se vendía por licencia.",
-  "caida": -40,
-  "periodo": "en 2026, a 9 de abril"
+  "dato": "El índice BVP Nasdaq Emerging Cloud perdía un 21,9 % en el año a 31 de marzo; a 30 de septiembre ya ganaba un 16,3 %. Los agentes de IA abaratan lo que antes se vendía por licencia.",
+  "caida": null,
+  "periodo": "",
+  "ref": [
+   "nube"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-09-30"
  },
  {
   "id": "servicenow",
   "sector": "ServiceNow",
   "direccion": "presionado",
-  "dato": "Una de las mayores caídas entre las grandes del software.",
-  "caida": -50,
-  "periodo": "en doce meses, a febrero de 2026"
+  "dato": "El mercado teme que los agentes de IA reduzcan las licencias por empleado; aun así, sus ingresos crecen más de un 20 %.",
+  "caida": -48.5,
+  "periodo": "en 2026, a 23 de diciembre",
+  "ref": [
+   "servicenow"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-12-23"
  },
  {
   "id": "salesforce",
   "sector": "Salesforce",
   "direccion": "presionado",
-  "dato": "Recortó casi la mitad de su plantilla de atención al cliente con agentes de IA.",
-  "caida": -42,
-  "periodo": "en doce meses, a febrero de 2026"
+  "dato": "En 2025 dijo haber reducido su atención al cliente de 9.000 a unas 5.000 personas gracias a la IA. En 2026 le ha pesado una previsión de ingresos floja.",
+  "caida": -40.3,
+  "periodo": "en 2026, a 24 de diciembre",
+  "ref": [
+   "salesforce",
+   "salesforce_plantilla"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-12-24"
  },
  {
   "id": "it_india",
   "sector": "Servicios informáticos de la India (Nifty IT)",
   "direccion": "presionado",
-  "dato": "Peor sector indio de 2026; se estima que la IA resta entre un 2 % y un 3 % anual a los ingresos de servicios tradicionales.",
-  "caida": -25,
-  "periodo": "desde enero de 2026"
+  "dato": "Se estima que la IA podría restar entre un 2 % y un 3 % anual a los ingresos de los servicios tradicionales en los próximos dos años.",
+  "caida": -11.7,
+  "periodo": "del 31 dic 2025 al 30 nov 2026, en rupias",
+  "ref": [
+   "niftyit",
+   "icici"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30"
  },
  {
   "id": "roberthalf",
-  "sector": "Robert Half (selección de personal)",
+  "sector": "Selección de personal (Robert Half y ManpowerGroup)",
   "direccion": "presionado",
-  "dato": "Menos vacantes de oficina; el sector rebotó desde abril pero sigue lejos de sus máximos.",
-  "caida": -50,
-  "periodo": "a febrero de 2026"
- },
- {
-  "id": "manpower",
-  "sector": "ManpowerGroup (trabajo temporal)",
-  "direccion": "presionado",
-  "dato": "Sin un solo año en positivo desde 2021.",
-  "caida": -30,
-  "periodo": "a febrero de 2026"
+  "dato": "Cayeron a principios de 2026 por el miedo a la IA y rebotaron con fuerza: a 18 de agosto, Robert Half subía un 94 % desde su mínimo de febrero y ManpowerGroup, un 120 % desde el de marzo. Siguen lejos del nivel de principios de 2022.",
+  "caida": null,
+  "periodo": "",
+  "ref": [
+   "personal"
+  ],
+  "desde": "2026-02-01",
+  "hasta": "2026-08-18"
  },
  {
   "id": "consultoras",
-  "sector": "Consultoras y agencias de publicidad",
+  "sector": "Accenture (consultoría)",
   "direccion": "presionado",
-  "dato": "Figuran entre los valores del S&P 500 que perdieron más de un 40 % en 2026.",
-  "caida": null,
-  "periodo": ""
+  "dato": "A finales de julio perdía un 45 % en el año; desde entonces ha recuperado buena parte.",
+  "caida": -17.5,
+  "periodo": "en 2026, a 18 de diciembre",
+  "ref": [
+   "accenture",
+   "accenture_julio"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-12-18"
  },
  {
   "id": "legal",
   "sector": "Servicios jurídicos y de datos",
   "direccion": "presionado",
-  "dato": "Thomson Reuters tocó mínimos de casi cinco años por el temor a la IA en su negocio jurídico.",
+  "dato": "Thomson Reuters cayó casi un 18 % durante la sesión del 3 de febrero, camino de su cierre más bajo desde junio de 2021, tras lanzar Anthropic una herramienta jurídica de IA.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "thomson"
+  ],
+  "desde": "2026-02-03",
+  "hasta": "2026-02-03"
  },
  {
   "id": "chips",
   "sector": "Chips y memoria",
   "direccion": "beneficiado",
-  "dato": "Se espera que el beneficio de los fabricantes de chips emergentes crezca un 45 % en 2027 tras casi triplicarse.",
+  "dato": "El beneficio de las empresas de Corea, con mucho peso de los chips, crecería cerca de un 50 % en 2027, tras más de un 250 % en 2026.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "ashmore"
+  ],
+  "hasta": "2026-11-30"
  },
  {
   "id": "energia",
   "sector": "Energía y redes eléctricas",
   "direccion": "beneficiado",
-  "dato": "GE Vernova tiene 197.000 millones de dólares en cartera de pedidos y prevé al menos 250.000 en 2027.",
+  "dato": "GE Vernova tenía 197.000 millones de dólares en cartera de pedidos a 30 de septiembre y prevé al menos 250.000 a finales de 2027.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "gevernova",
+   "gevernova_2027"
+  ]
  },
  {
   "id": "refrigeracion",
   "sector": "Refrigeración y centros de datos",
   "direccion": "beneficiado",
-  "dato": "Vertiv prevé ventas de 14.650 millones de dólares en 2026 y sus pedidos más que se duplicaron.",
+  "dato": "Vertiv prevé ventas de unos 14.650 millones de dólares en 2026, y sus pedidos se más que duplicaron en el tercer trimestre.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "vertiv"
+  ]
  },
  {
   "id": "ciber",
   "sector": "Ciberseguridad",
   "direccion": "beneficiado",
-  "dato": "Los ataques con IA crecen: un modelo puntero superó 12 de 12 veces una red de prueba reforzada.",
+  "dato": "Un modelo puntero superó en sus 12 intentos la red de prueba más difícil del instituto británico AISI. Tenía las protecciones desactivadas y nadie defendía la red.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "aisi"
+  ]
  },
  {
   "id": "robotica",
@@ -101,6 +145,9 @@
   "direccion": "beneficiado",
   "dato": "Moog prevé ventas de 4.950 millones de dólares en su ejercicio 2027 y su cartera a 12 meses sube un 14 %.",
   "caida": null,
-  "periodo": ""
+  "periodo": "",
+  "ref": [
+   "moog"
+  ]
  }
 ]

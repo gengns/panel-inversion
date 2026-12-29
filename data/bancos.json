@@ -7,7 +7,10 @@
   "movimiento": "Subida de 0,25 puntos",
   "fecha": "2026-12-09",
   "previsto2027": 4.6,
-  "origen_prevision": "Mediana de las previsiones de la propia Fed para fin de 2027"
+  "origen_prevision": "Mediana de las previsiones de la propia Fed para fin de 2027",
+  "ref": [
+   "fed"
+  ]
  },
  {
   "id": "bce",
@@ -17,7 +20,12 @@
   "movimiento": "Subida de 0,25 puntos, la tercera del año",
   "fecha": "2026-12-17",
   "previsto2027": null,
-  "origen_prevision": "Sin cifra de consenso: Allianz espera más subidas e ING apuesta en contra"
+  "origen_prevision": "Sin cifra de consenso: Allianz espera más subidas e ING apuesta en contra",
+  "ref": [
+   "bce",
+   "allianz",
+   "ing_bce"
+  ]
  },
  {
   "id": "boj",
@@ -27,7 +35,11 @@
   "movimiento": "Subida de 0,25 puntos, la tercera del año",
   "fecha": "2026-12-18",
   "previsto2027": 2.0,
-  "origen_prevision": "Encuesta de Reuters: 2 % antes de 2028"
+  "origen_prevision": "Encuesta de Reuters: mediana del 2 % a finales de 2027",
+  "ref": [
+   "boj",
+   "boj_encuesta"
+  ]
  },
  {
   "id": "pboc",
@@ -35,8 +47,11 @@
   "tipo": 3.0,
   "detalle": "Tipo preferencial de préstamos a 1 año",
   "movimiento": "Sin cambios desde hace 19 meses",
-  "fecha": "2026-12-20",
-  "previsto2027": 2.9,
-  "origen_prevision": "Barclays espera una rebaja de 0,10 puntos en 2027"
+  "fecha": "2026-12-21",
+  "previsto2027": null,
+  "origen_prevision": "Sin previsión para este tipo: Barclays espera una rebaja de 0,10 puntos en 2027, pero del tipo oficial",
+  "ref": [
+   "pboc"
+  ]
  }
 ]

@@ -4,27 +4,39 @@
   "dato": "Inversores de EE. UU. que usan herramientas de IA",
   "valor": 51,
   "unidad": "%",
-  "fuente": "Encuesta de Investing.com a 938 inversores, marzo de 2026"
+  "fuente": "Encuesta de Investing.com a 938 inversores, marzo de 2026",
+  "ref": [
+   "cfa"
+  ]
  },
  {
   "id": "ideas",
   "dato": "Los que las usan para generar ideas de inversión",
   "valor": 34,
   "unidad": "%",
-  "fuente": "Encuesta de Investing.com, marzo de 2026"
+  "fuente": "Encuesta de Investing.com, marzo de 2026",
+  "ref": [
+   "cfa"
+  ]
  },
  {
-  "id": "diez",
-  "dato": "Recomendaciones de ChatGPT y Gemini que caen en solo 10 valores",
-  "valor": 50,
-  "unidad": "%",
-  "fuente": "Estudio publicado en noviembre de 2026"
+  "id": "cinco",
+  "dato": "Valores que un chatbot recomendó casi todos los días durante 20 meses",
+  "valor": 5,
+  "unidad": "valores",
+  "fuente": "Xu, Xuan y Zheng (2026), vía RMIT",
+  "ref": [
+   "rmit"
+  ]
  },
  {
   "id": "atencion",
-  "dato": "Atención extra que atrae un valor recomendado por un chatbot",
+  "dato": "Interés extra por un valor cuando lo recomienda un chatbot y no un analista",
   "valor": 50,
   "unidad": "%",
-  "fuente": "Xu, Xuan y Zheng (2026), vía RMIT"
+  "fuente": "Xu, Xuan y Zheng (2026), vía RMIT",
+  "ref": [
+   "rmit"
+  ]
  }
 ]

@@ -57,7 +57,7 @@
   "id": "n07",
   "fecha": "2026-12-10",
   "titular": "The World Gold Council sees a rebound of 10% to 20% if the economy worsens",
-  "por_que": "After falling 16% in the year, gold works as insurance again.",
+  "por_que": "Gold was down 16.4% in 2026 at November 30, in dollars; if the economy worsens, it is often sought as a safe haven.",
   "afecta": "Gold",
   "fuente": "World Gold Council",
   "url": "https://www.gold.org/news-and-events/press-releases/golds-2027-outlook-upside-potential-outweighs-downside-risks"
@@ -82,11 +82,11 @@
  },
  {
   "id": "n10",
-  "fecha": "2026-11-15",
-  "titular": "Half of ChatGPT and Gemini recommendations fall on just ten stocks",
+  "fecha": "2026-10-28",
+  "titular": "A chatbot recommended the same five stocks on most days for 20 months",
   "por_que": "If many people follow the same answer, rises and falls are amplified.",
   "afecta": "AI infrastructure",
-  "fuente": "Crypto Briefing",
-  "url": "https://cryptobriefing.com/chatgpt-gemini-stock-picks-concentrated-10-stocks/"
+  "fuente": "RMIT",
+  "url": "https://www.rmit.edu.au/news/acumen/should-you-trust-a-chatbots-stock-tips"
  }
 ]

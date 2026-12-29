@@ -2,9 +2,12 @@
  {
   "id": "s1",
   "senal": "Spending by the big tech companies",
-  "hoy": "More than $1 trillion expected for 2027",
+  "hoy": "$1.1 trillion expected for 2027, by analyst consensus",
   "mirar": "Whether any of them cuts its figure in the January and February earnings",
-  "por_que": "The whole chain, from energy to actuators, lives off that spending."
+  "por_que": "The whole chain, from energy to actuators, lives off that spending.",
+  "ref": [
+   "goldman_ia"
+  ]
  },
  {
   "id": "s2",
@@ -16,30 +19,44 @@
  {
   "id": "s3",
   "senal": "Credit of lower-rated companies",
-  "hoy": "Allianz expects its spread to rise to 400 basis points in 2027",
+  "hoy": "Allianz expects its US spread to rise to 400 basis points in 2027; in Europe, almost no change",
   "mirar": "A rapid widening",
-  "por_que": "Many data centers are financed with debt; if it gets more expensive, they slow down."
+  "por_que": "Many data centers are financed with debt; if it gets more expensive, they slow down.",
+  "ref": [
+   "allianz"
+  ],
+  "hasta": "2026-12-16"
  },
  {
   "id": "s4",
   "senal": "Concentration of earnings",
-  "hoy": "Nvidia and Micron, almost half of expected growth",
+  "hoy": "Nvidia and Micron, about 42% of the growth expected in 2027 (own calculation with FactSet data)",
   "mirar": "A stumble in their earnings",
-  "por_que": "The whole index depends on two companies."
+  "por_que": "The whole index depends on two companies.",
+  "ref": [
+   "factset"
+  ],
+  "hasta": "2026-12-18"
  },
  {
   "id": "s5",
   "senal": "Repeated recommendations",
-  "hoy": "Half of chatbot recommendations fall on 10 stocks",
+  "hoy": "A chatbot recommended the same five stocks on most days for 20 months",
   "mirar": "Everyone quoting the same names",
-  "por_que": "Once everyone has bought, few new buyers are left and many sales are possible."
+  "por_que": "Once everyone has bought, few new buyers are left and many sales are possible.",
+  "ref": [
+   "rmit"
+  ]
  },
  {
   "id": "s6",
   "senal": "Rare earths",
   "hoy": "Truce until July 10, 2027; chip bill pending",
   "mirar": "New Chinese export controls",
-  "por_que": "Without magnets there are no motors or actuators."
+  "por_que": "Without magnets there are no motors or actuators.",
+  "ref": [
+   "tregua"
+  ]
  },
  {
   "id": "s7",
@@ -50,9 +67,14 @@
  },
  {
   "id": "s8",
-  "senal": "Nasdaq corrections",
-  "hoy": "Three in 2026",
+  "senal": "Nasdaq 100 corrections",
+  "hoy": "Three falls of more than 10% in 2026; the latest not recovered at December 28",
   "mirar": "Falls that no longer recover",
-  "por_que": "So far every fall has been bought; the day it is not, the regime changes."
+  "por_que": "The index recovered from the first two within weeks; if it does not recover from the third, the regime changes.",
+  "ref": [
+   "nasdaq100"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-12-28"
  }
 ]

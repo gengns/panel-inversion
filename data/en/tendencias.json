@@ -2,61 +2,97 @@
  {
   "id": "t1",
   "tendencia": "Spending on AI data centers",
-  "dato": "More than $1 trillion expected in 2027",
-  "lectura": "It supports chips, energy and cooling; the risk is that AI revenue does not justify it."
+  "dato": "The largest US cloud companies would spend $1.1 trillion in 2027, by analyst consensus",
+  "lectura": "It supports chips, energy and cooling; the risk is that AI revenue does not justify it.",
+  "ref": [
+   "goldman_ia"
+  ]
  },
  {
   "id": "t2",
   "tendencia": "Rising interest rates",
   "dato": "The Fed, the ECB and the Bank of Japan raised rates in December",
-  "lectura": "Cash and short-term debt pay again; it puts pressure on the highest valuations."
+  "lectura": "Cash and short-term debt pay again; it puts pressure on the highest valuations.",
+  "ref": [
+   "fed",
+   "bce",
+   "boj"
+  ]
  },
  {
   "id": "t3",
   "tendencia": "Expensive government debt",
   "dato": "10-year US Treasury at {us10y}; federal debt of more than $40 trillion",
-  "lectura": "It is Dalio’s central argument for gold and for diversifying currencies."
+  "lectura": "It is Dalio’s central argument for gold and for diversifying currencies.",
+  "ref": [
+   "deuda"
+  ]
  },
  {
   "id": "t4",
   "tendencia": "Energy and the Strait of Hormuz",
-  "dato": "Brent at ${brent}; crude passing through Hormuz fell to about 60% of its pre-war level",
-  "lectura": "It keeps inflation high in Europe and constrains the ECB."
+  "dato": "Brent at ${brent}; in early December about 60% of the pre-war volume of crude was passing through Hormuz",
+  "lectura": "It keeps inflation high in Europe and constrains the ECB.",
+  "ref": [
+   "ormuz"
+  ]
  },
  {
   "id": "t5",
   "tendencia": "AI correction in the stock market",
-  "dato": "Third Nasdaq correction of 2026, down about 18% since October",
-  "lectura": "The market already separates winners from losers; concentration in a few stocks continues."
+  "dato": "Third fall of more than 10% in the Nasdaq 100 in 2026: at December 28 it was still 10.6% below its record of October 6",
+  "lectura": "The market already separates winners from losers; concentration in a few stocks continues.",
+  "ref": [
+   "nasdaq100"
+  ],
+  "desde": "2026-10-06",
+  "hasta": "2026-12-28"
  },
  {
   "id": "t6",
   "tendencia": "AI and office jobs",
-  "dato": "AI is already the second most cited reason for layoffs in the US",
-  "lectura": "It mainly affects junior roles in software, support and administration."
+  "dato": "In November, AI was the second most cited reason for layoffs in the US",
+  "lectura": "It mainly affects junior roles in software, support and administration.",
+  "ref": [
+   "despidos"
+  ]
  },
  {
   "id": "t7",
   "tendencia": "AI-powered cyberattacks",
-  "dato": "Dozens of companies and public bodies with networks down in late 2026",
-  "lectura": "More spending on cybersecurity and a risk of a regulatory brake on AI."
+  "dato": "At least 80 US government systems attacked with an AI tool in December; in a separate wave, seven states took their unemployment sites offline",
+  "lectura": "More spending on cybersecurity and a risk of a regulatory brake on AI.",
+  "ref": [
+   "ataques"
+  ]
  },
  {
   "id": "t8",
   "tendencia": "US and China",
   "dato": "Trade truce extended to July 10, 2027",
-  "lectura": "The chip bill is still waiting to be signed and Beijing is considering a response using rare earths."
+  "lectura": "The chip bill is still waiting to be signed and Beijing is considering a response using rare earths.",
+  "ref": [
+   "tregua"
+  ]
  },
  {
   "id": "t9",
   "tendencia": "Gold",
-  "dato": "Fell 16% to November after setting a record in January",
-  "lectura": "Central banks keep buying; it works as insurance if the economy worsens."
+  "dato": "Down 16.4% in 2026 at November 30, in dollars, after setting a record in January",
+  "lectura": "Central banks keep buying; it works as insurance if the economy worsens.",
+  "ref": [
+   "oro"
+  ],
+  "desde": "2025-12-31",
+  "hasta": "2026-11-30"
  },
  {
   "id": "t10",
   "tendencia": "Aging",
   "dato": "People over 65 will go from 10% to 24% of the world population in 2100",
-  "lectura": "Less labor in China and Europe; more in India and Africa; it drives automation."
+  "lectura": "Less labor in China and Europe; more in India and Africa; it drives automation.",
+  "ref": [
+   "pew"
+  ]
  }
 ]

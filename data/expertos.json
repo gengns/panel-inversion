@@ -3,8 +3,12 @@
   "id": "dalio",
   "experto": "Ray Dalio (Bridgewater)",
   "postura": "pesimista",
-  "tesis": "Cree que los países muy endeudados no impagarán sino que devaluarán su moneda; calcula unos 4,4 billones de dólares de deuda neta nueva de EE. UU. en 2027 y sigue defendiendo el oro.",
-  "fecha": "16 dic 2026"
+  "tesis": "Cree que los países muy endeudados no impagarán sino que devaluarán su moneda, y sigue defendiendo el oro. En octubre calculó que toda la economía de EE. UU., no solo el Gobierno, emitirá unos 4,4 billones de dólares de deuda neta en 2027.",
+  "fecha": "16 dic 2026",
+  "ref": [
+   "dalio",
+   "dalio_deuda"
+  ]
  },
  {
   "id": "rosenberg",
@@ -17,15 +21,22 @@
   "id": "jpm",
   "experto": "JPMorgan",
   "postura": "cauto",
-  "tesis": "Recortó su objetivo del S&P 500 a 7.700 desde 8.200 y avisa de que Nvidia y Micron aportarían casi la mitad del crecimiento del beneficio del índice.",
-  "fecha": "dic 2026"
+  "tesis": "Recortó su objetivo del S&P 500 a 7.700 desde 8.200 por las subidas de tipos y las dudas sobre quién financia la IA. No descarta una caída suave de los beneficios en 2028.",
+  "fecha": "15 dic 2026",
+  "ref": [
+   "jpm"
+  ],
+  "hasta": "2026-12-15"
  },
  {
   "id": "allianz",
   "experto": "Allianz Research",
   "postura": "cauto",
   "tesis": "PIB mundial del 2,8 % en 2027; la aportación de la IA al crecimiento se reduce a la mitad; bolsa positiva pero más estrecha, con Europa mejor situada por su baja exposición a la IA.",
-  "fecha": "16 dic 2026"
+  "fecha": "16 dic 2026",
+  "ref": [
+   "allianz"
+  ]
  },
  {
   "id": "capeco",
@@ -45,8 +56,12 @@
   "id": "wgc",
   "experto": "World Gold Council",
   "postura": "cauto",
-  "tesis": "Oro lateral si nada cambia y rebote del 10 % al 20 % si la economía se deteriora; compras de bancos centrales por encima de 700 toneladas.",
-  "fecha": "10 dic 2026"
+  "tesis": "Oro lateral si nada cambia, rebote del 10 % al 20 % si la economía se deteriora y caída del 10 % al 15 % si los tipos y el dólar siguen fuertes. Espera que los bancos centrales compren más de 700 toneladas en 2027.",
+  "fecha": "10 dic 2026",
+  "ref": [
+   "oro"
+  ],
+  "hasta": "2026-12-10"
  },
  {
   "id": "dolan",
@@ -59,8 +74,11 @@
   "id": "fmi",
   "experto": "Fondo Monetario Internacional",
   "postura": "constructivo",
-  "tesis": "Crecimiento mundial del 3,4 % en 2027 frente al 3,1 % de 2026; entre sus riesgos, una corrección bursátil ligada a la IA y las tensiones fiscales y comerciales.",
-  "fecha": "oct 2026"
+  "tesis": "Crecimiento mundial del 3,4 % en 2027 frente al 3,1 % de 2026; entre sus riesgos, los conflictos, la incertidumbre sobre la IA y las tensiones fiscales y comerciales.",
+  "fecha": "oct 2026",
+  "ref": [
+   "fmi"
+  ]
  },
  {
   "id": "roubini",
@@ -73,14 +91,23 @@
   "id": "goldman",
   "experto": "Goldman Sachs",
   "postura": "constructivo",
-  "tesis": "Objetivo de 8.700 para el S&P 500, aunque rebajó su previsión de PIB de EE. UU. para 2027 del 2,3 % al 2,0 %.",
-  "fecha": "dic 2026"
+  "tesis": "Objetivo de 8.700 para el S&P 500, aunque rebajó su previsión de PIB de EE. UU. para 2027 del 2,3 % al 2,0 % y ve un 20 % de probabilidad de recesión en un año.",
+  "fecha": "14 dic 2026",
+  "ref": [
+   "casas",
+   "goldman_pib"
+  ],
+  "hasta": "2026-12-15"
  },
  {
   "id": "deutsche",
   "experto": "Deutsche Bank",
   "postura": "constructivo",
-  "tesis": "El objetivo más alto de Wall Street para el S&P 500 en 2027: 9.000 puntos.",
-  "fecha": "dic 2026"
+  "tesis": "El objetivo más alto de las casas que sigue Reuters para el S&P 500 en 2027: 9.000 puntos.",
+  "fecha": "dic 2026",
+  "ref": [
+   "casas"
+  ],
+  "hasta": "2026-12-15"
  }
 ]

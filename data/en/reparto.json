@@ -5,7 +5,7 @@
   "bloque": "Cash and short-term government bills",
   "pct": 30,
   "euros": 15000,
-  "razon": "Pays around 3% over one year without stock market risk; it is the reserve for buying if prices fall."
+  "razon": "The Spanish 12-month Treasury bill pays {letra12}, without stock market risk; it is the reserve for buying if prices fall."
  },
  {
   "id": "defensivo-bonos",
@@ -29,7 +29,7 @@
   "bloque": "AI infrastructure: chips, energy and cooling",
   "pct": 5,
   "euros": 2500,
-  "razon": "Where more than a trillion dollars of spending is going; also the most volatile."
+  "razon": "Where $1.1 trillion of spending would go in 2027, by the consensus Goldman Sachs cites; also the most volatile."
  },
  {
   "id": "defensivo-emergentes",
@@ -61,7 +61,7 @@
   "bloque": "Cash and short-term government bills",
   "pct": 15,
   "euros": 7500,
-  "razon": "Pays around 3% over one year without stock market risk; it is the reserve for buying if prices fall."
+  "razon": "The Spanish 12-month Treasury bill pays {letra12}, without stock market risk; it is the reserve for buying if prices fall."
  },
  {
   "id": "equilibrado-bonos",
@@ -85,7 +85,7 @@
   "bloque": "AI infrastructure: chips, energy and cooling",
   "pct": 12,
   "euros": 6000,
-  "razon": "Where more than a trillion dollars of spending is going; also the most volatile."
+  "razon": "Where $1.1 trillion of spending would go in 2027, by the consensus Goldman Sachs cites; also the most volatile."
  },
  {
   "id": "equilibrado-emergentes",
@@ -117,7 +117,7 @@
   "bloque": "Cash and short-term government bills",
   "pct": 5,
   "euros": 2500,
-  "razon": "Pays around 3% over one year without stock market risk; it is the reserve for buying if prices fall."
+  "razon": "The Spanish 12-month Treasury bill pays {letra12}, without stock market risk; it is the reserve for buying if prices fall."
  },
  {
   "id": "crecimiento-bonos",
@@ -141,7 +141,7 @@
   "bloque": "AI infrastructure: chips, energy and cooling",
   "pct": 25,
   "euros": 12500,
-  "razon": "Where more than a trillion dollars of spending is going; also the most volatile."
+  "razon": "Where $1.1 trillion of spending would go in 2027, by the consensus Goldman Sachs cites; also the most volatile."
  },
  {
   "id": "crecimiento-emergentes",
