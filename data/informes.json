@@ -1,1 +1,155 @@
-[]
+[
+ {
+  "fecha": "2026-12-30",
+  "revisado": false,
+  "alias": "automático",
+  "puntos": [
+   {
+    "fecha": "2026-12-29",
+    "activos": [
+     "bonos",
+     "oro",
+     "global",
+     "ia"
+    ],
+    "escenarios": [
+     "estanflacion",
+     "pinchazo"
+    ],
+    "es": {
+     "titular": "La deuda de EE. UU. a diez años paga más del 5 %",
+     "hecho": "El interés de la deuda pública de EE. UU. a diez años cerró el 29 de diciembre en el 5,07 %, según el Tesoro. El 15 de diciembre estaba en el 4,84 %. No estaba tan alto desde el 3 de diciembre, cuando marcó el 5,08 %. La deuda a treinta años paga el 5,46 %, el nivel más alto del mes.",
+     "lectura": "Si el interés se quedara cerca del 5 % durante años, encarecería las hipotecas, la deuda de las empresas y la de los propios Estados, y las acciones y el oro tendrían un competidor que paga más. Podría llevar la contraria una economía más débil o una inflación más baja, que harían bajar los tipos. Dos semanas de subidas en días con poca actividad dicen poco por sí solas."
+    },
+    "en": {
+     "titular": "US ten-year debt now pays more than 5%",
+     "hecho": "The yield on ten-year US government debt closed at 5.07% on December 29, according to the Treasury. On December 15 it was 4.84%. It had not been this high since December 3, when it was 5.08%. Thirty-year debt pays 5.46%, the highest level this month.",
+     "lectura": "If the yield stayed close to 5% for years, it would make mortgages, company debt and government debt itself more expensive, and stocks and gold would face a competitor that pays more. A weaker economy or lower inflation could prove this wrong by bringing rates down. Two weeks of increases on days with little trading say little on their own."
+    },
+    "fuentes": [
+     {
+      "es": "Tesoro de EE. UU.",
+      "en": "US Treasury",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+      "primaria": true
+     },
+     {
+      "es": "Kiplinger",
+      "en": "Kiplinger",
+      "url": "https://www.kiplinger.com/investing/stocks/stocks-drop-as-treasury-yields-rise-stock-market-today",
+      "primaria": false
+     }
+    ],
+    "opiniones": []
+   },
+   {
+    "fecha": "2026-12-29",
+    "activos": [
+     "oro",
+     "global",
+     "europa",
+     "emergentes"
+    ],
+    "escenarios": [
+     "estanflacion"
+    ],
+    "es": {
+     "titular": "Aviso de otro petrolero alcanzado en el estrecho de Ormuz",
+     "hecho": "El UKMTO, el centro británico que avisa a los barcos de la zona, comunicó el 29 de diciembre que un proyectil sin identificar había alcanzado la víspera a un petrolero que salía por el estrecho de Ormuz, cerca de Jasab (Omán). Hubo un incendio a bordo, ya apagado, y ningún herido. Aun así, el petróleo bajó algo el día 29.",
+     "lectura": "Antes de la guerra pasaba por Ormuz casi una quinta parte del crudo del mundo. Si los ataques siguieran durante años, la energía y los seguros de los barcos podrían quedarse caros y sostener la inflación, sobre todo en los países que importan petróleo. Un acuerdo entre EE. UU. e Irán llevaría la contraria, y que el precio no subiera sugiere que el mercado ya contaba con parte del riesgo."
+    },
+    "en": {
+     "titular": "Another tanker reported hit in the Strait of Hormuz",
+     "hecho": "UKMTO, the British center that warns ships in the area, reported on December 29 that an unidentified projectile had hit a tanker the day before as it left through the Strait of Hormuz, near Khasab, Oman. There was a fire on board, now extinguished, and no one was hurt. Even so, oil fell slightly on the 29th.",
+     "lectura": "Before the war, almost one-fifth of the world's crude oil passed through Hormuz. If the attacks went on for years, energy and ship insurance could stay expensive and keep inflation up, especially in countries that import oil. A deal between the US and Iran would point the other way, and the fact that the price did not rise suggests the market had already counted on part of the risk."
+    },
+    "fuentes": [
+     {
+      "es": "Reuters, en Arab News",
+      "en": "Reuters, in Arab News",
+      "url": "https://www.arabnews.pk/middle-east/tanker-attacked-off-iraq-another-in-hormuz-ukmto-says-3011388",
+      "primaria": false
+     },
+     {
+      "es": "Roya News",
+      "en": "Roya News",
+      "url": "https://en.royanews.tv/news/77742",
+      "primaria": false
+     },
+     {
+      "es": "Reuters, en Baird Maritime (precio del petróleo)",
+      "en": "Reuters, in Baird Maritime (oil price)",
+      "url": "https://www.bairdmaritime.com/shipping/tankers/fresh-hormuz-tanker-attacks-fail-to-lift-oil-prices",
+      "primaria": false
+     },
+     {
+      "es": "Charles Schwab (precio del petróleo)",
+      "en": "Charles Schwab (oil price)",
+      "url": "https://www.schwab.com/learn/story/stock-market-update-open",
+      "primaria": false
+     }
+    ],
+    "opiniones": []
+   },
+   {
+    "fecha": "2026-12-23",
+    "activos": [
+     "ia",
+     "global"
+    ],
+    "escenarios": [
+     "ia_sigue",
+     "manada",
+     "pinchazo"
+    ],
+    "es": {
+     "titular": "Dos miradas al gasto en IA",
+     "hecho": "",
+     "lectura": "Las dos opiniones miran cosas distintas: una, cuánta capacidad se instala; la otra, si alguien la paga con ingresos. Podrían ser ciertas a la vez. De 1 a 10 años, lo que contaría es si los ingresos crecen antes de que venza la deuda. Con el dinero más caro, ese plazo se acortaría; con chips más eficientes, se alargaría."
+    },
+    "en": {
+     "titular": "Two views on AI spending",
+     "hecho": "",
+     "lectura": "The two opinions look at different things: one, how much capacity is being installed; the other, whether anyone is paying for it with revenue. Both could be true at once. Over 1 to 10 years, what would matter is whether revenue grows before the debt comes due. Costlier money would shorten that window; more efficient chips would lengthen it."
+    },
+    "fuentes": [],
+    "opiniones": [
+     {
+      "quien": "Epoch AI",
+      "fecha": "2026-12-23",
+      "url": "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout",
+      "es": {
+       "dice": "Calcula que Nvidia vendió unos 200.000 chips Rubin en su primer trimestre a la venta. Espera que la capacidad que vende Nvidia siga creciendo mucho en el próximo año: más del triple sobre el papel, o cerca del doble si el chip rinde menos de lo anunciado, como apuntan algunas pruebas.",
+       "fuente": "Web de Epoch AI",
+       "interes": "Vive sobre todo de donativos; el mayor donante es Coefficient Giving. Ha cobrado por trabajos para OpenAI, Google DeepMind, xAI y Anthropic, y recibió 200.000 dólares de Leopold Aschenbrenner para un proyecto."
+      },
+      "en": {
+       "dice": "Estimates that Nvidia sold about 200,000 Rubin chips in their first quarter on sale. Expects the computing capacity Nvidia sells to keep growing fast over the next year: more than triple on paper, or close to double if the chip performs below its specifications, as some tests suggest.",
+       "fuente": "Epoch AI's website",
+       "interes": "Funded mostly by donations; its largest donor is Coefficient Giving. It has done work for OpenAI, Google DeepMind, xAI and Anthropic, and received $200,000 from Leopold Aschenbrenner for one project."
+      },
+      "grupo": "analista",
+      "nota": null
+     },
+     {
+      "quien": "Ed Zitron",
+      "fecha": "2026-12-23",
+      "url": "https://www.wheresyoured.at/the-2026-haters-guide-to-the-ai-bubble/",
+      "es": {
+       "dice": "Sostiene que hay una burbuja: las grandes tecnológicas no dicen con claridad cuánto ingresan gracias a la IA, y los centros de datos se levantan con cientos de miles de millones de dólares de deuda, cada vez más cara.",
+       "fuente": "Boletín Where's Your Ed At",
+       "interes": "Vende suscripciones a su boletín, muy crítico con la IA, y tiene un libro anunciado para 2027. Su empresa, EZPR, vende análisis a fondos de inversión."
+      },
+      "en": {
+       "dice": "Argues that there is a bubble: big tech companies do not say clearly how much revenue AI brings them, and data centers are being built with hundreds of billions of dollars of debt that is getting more expensive.",
+       "fuente": "Where's Your Ed At newsletter",
+       "interes": "Sells subscriptions to a newsletter that is highly critical of AI, and has a book announced for 2027. Zitron's company, EZPR, sells research to investment funds."
+      },
+      "grupo": "esceptico",
+      "nota": null
+     }
+    ]
+   }
+  ]
+ }
+]
