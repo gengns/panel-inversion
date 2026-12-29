@@ -18,5 +18,10 @@
   "fuente": "BEA",
   "canal": "https://www.bea.gov/rss/rss.xml",
   "dominio": "bea.gov"
+ },
+ {
+  "fuente": "TechCrunch",
+  "canal": "https://techcrunch.com/category/artificial-intelligence/feed/",
+  "dominio": "techcrunch.com"
  }
 ]

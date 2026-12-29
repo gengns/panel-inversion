@@ -10,6 +10,11 @@
   "dominio": "expansion.com"
  },
  {
+  "fuente": "Expansión",
+  "canal": "https://e00-expansion.uecdn.es/rss/economia-digital.xml",
+  "dominio": "expansion.com"
+ },
+ {
   "fuente": "Cinco Días",
   "canal": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada",
   "dominio": "cincodias.elpais.com"

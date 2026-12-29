@@ -228,7 +228,7 @@ Cada gráfico de líneas tiene en la esquina un botón «Pantalla completa». El
 
 `node scripts/noticias.mjs` (Node 20 o posterior, sin instalar nada) lee los canales de cada idioma (`data/fuentes.json` y `data/en/fuentes.json`) y reescribe `data/noticias.json` y `data/en/noticias.json` con los titulares de los últimos 7 días que encajan en algún bloque de la cartera, 10 por medio como máximo. Si un canal falla, sigue con los demás y conserva lo que ya había.
 
-Los titulares no se traducen: en español salen de prensa económica y en inglés, de organismos oficiales. Solo se publican titular, medio, fecha y enlace. La descripción que manda el medio se usa para clasificar y no se guarda. «Afecta a» sale de una tabla de palabras clave que está al principio del script: es orientativo.
+Los titulares no se traducen: en español salen de prensa económica y en inglés, de organismos oficiales y de la sección de IA de TechCrunch. Solo se publican titular, medio, fecha y enlace. La descripción que manda el medio se usa para clasificar y no se guarda. «Afecta a» sale de una tabla de palabras clave que está al principio del script: es orientativo.
 
 En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda en `main` los titulares (y los datos de mercado, una vez al día) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 
@@ -236,7 +236,8 @@ En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda e
 
 | Medio | Condiciones | Estado |
 |---|---|---|
-| Expansión | [Términos y condiciones de uso](https://www.expansion.com/corporativo/terminos-condiciones-uso.html) y [página de RSS](https://www.expansion.com/rss.html) | sin revisar |
+| Expansión (Mercados, Economía y Economía digital) | La [página de RSS](https://www.expansion.com/rss.html) ofrece los titulares y presenta el formato como una forma de usarlos en otras webs, pero los [términos](https://www.expansion.com/corporativo/terminos-condiciones-uso.html) (3.4) prohíben reproducir contenidos sin permiso escrito | leído el 29 dic 2026, con esa duda. Se publican solo titular, medio, fecha y enlace. Decisión del propietario: se mantiene mientras la web sea de uso particular y no comercial. La web y el repositorio son públicos, pero el enlace solo se comparte con conocidos. Revisar si eso cambia (más difusión, publicidad o cobro). |
+| TechCrunch (sección de IA) | [Condiciones del RSS](https://techcrunch.com/rss-terms-of-use/): permite mostrar lo que trae el canal citando a TechCrunch y enlazando al artículo; prohíbe añadir publicidad, quitar la cita o los enlaces y modificar el contenido. Puede retirar el permiso cuando quiera | leído el 29 dic 2026 |
 | El Mundo | [Términos y condiciones de uso](https://www.elmundo.es/registro/avisolegal.html) | sin revisar |
 | Europa Press | [Aviso legal](https://www.europapress.es/avisolegal.html) | sin revisar |
 | El País | [Página de RSS](https://elpais.com/info/rss/) (enlace sin comprobar) | sin revisar |

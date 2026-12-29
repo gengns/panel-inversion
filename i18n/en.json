@@ -584,7 +584,7 @@
  "notas.titulo": "Sources and limits of the data",
  "noticias.afecta": "Affects: {v}",
  "noticias.mas": "See more headlines",
- "noticias.nota": "Headlines collected automatically from official sources; the asset they affect is only a guide. The most recent is from {1}.",
+ "noticias.nota": "Headlines collected automatically from official sources and the press; the asset they affect is only a guide. The most recent is from {1}.",
  "noticias.titulo": "Latest headlines",
  "noticias.vacio": "There are no recent headlines that fit any asset.",
  "orden": "Sort by",
