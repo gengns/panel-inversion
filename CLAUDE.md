@@ -13,6 +13,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Los textos de `data/` no copian cifras de `mercado.json`: usan `{id}` (`{us10y}`, `{brent}`…), que la página cambia por el valor actual.
 - Los enlaces de `noticias.json` deben empezar por `https://`.
 - Los titulares se clasifican solo por su texto, en `scripts/filtro.mjs`: palabras seguras, ambiguas con contexto y exclusiones. Cada fallo que se corrija se añade a `scripts/filtro-ejemplos.json`. No se resumen ni se reescriben.
+- «Últimos 30 días, por temas» (`archivo`, en `app.js`) empieza cerrado y su archivo se carga al abrirlo (`APARTE`, en `motor.js`). El aviso `archivo.aviso` se queda siempre a la vista dentro. Los temas están en `TEMAS` (`scripts/filtro.mjs`), en `TEMAS_ARCHIVO` (`app.js`) y en `archivo.tema.*` de `i18n/`.
 - Mientras se use `data/jst.json` (CC BY-NC-SA 4.0), la web no puede tener uso comercial: ni publicidad, ni cobros, ni enlaces de afiliado. No quites su cita ni su licencia.
 - No añadas datos personales de nadie (posiciones reales, órdenes, nombres).
 - Los valores de los datos se pintan con `textContent`, nunca con `innerHTML`.

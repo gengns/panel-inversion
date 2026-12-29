@@ -38,6 +38,7 @@ Lo más habitual es tocar solo `data/`:
 - `mercado.json`: precios y tipos, con su fuente y su fecha (también alimentan las alarmas); ver «Datos de mercado»
 - `analisis.json`: noticias elegidas y comentadas a mano, con fecha, fuente y enlace; el script no lo toca
 - `noticias.json`: titulares automáticos; lo escribe `scripts/noticias.mjs`, no lo edites a mano
+- `archivo.json`: titulares de los últimos 30 días, por temas; lo escribe el mismo script
 - `fuentes.json`: canales RSS de los que salen las noticias; los de inglés están en `data/en/fuentes.json`
 - `calendario.json`: fechas de 2027
 - `activos.json`: el catálogo de activos; ver «Añadir un activo al catálogo»
@@ -233,6 +234,8 @@ Los titulares no se traducen: en español salen de prensa económica y en inglé
 - **Palabras ambiguas** («oro», «cobre», «luz», «chip»…): solo cuentan si otra palabra del titular lo confirma («precio», «onza», «Nvidia»…).
 - **Exclusiones** («regla de oro», «red de cobre», «blue chip»…): esas frases se quitan antes de buscar.
 - **Repetidos:** si dos medios publican el mismo titular, o casi, con menos de cuatro días de diferencia, sale una vez.
+
+El mismo script guarda en `data/archivo.json` y `data/en/archivo.json` los titulares de los últimos 30 días que tratan de algún tema del panel: IA y chips, bancos centrales y tipos, energía, metales y emergentes (`TEMAS`, en `scripts/filtro.mjs`). Sin tope por medio, y con los de más de 30 días borrados. La página lo descarga solo al abrir «Últimos 30 días, por temas», en «Qué está pasando».
 
 Para corregir un titular mal clasificado, cambia las listas, apunta el titular en `scripts/filtro-ejemplos.json` con lo que debe salir y ejecuta `node scripts/filtro-prueba.mjs`, que falla si alguno de los ejemplos deja de cumplirse. El workflow lo ejecuta antes de publicar.
 

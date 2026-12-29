@@ -47,6 +47,15 @@ const BLOQUES = [
   [{es: 'Bolsa mundial', en: 'Global equities'}, [G.mundo]],
 ];
 
+// Temas del archivo de 30 días. Su texto está en i18n/, en `archivo.tema.*`.
+const TEMAS = [
+  ['ia', [G.chips, G.redes]],
+  ['tipos', [G.tipos, G.precios]],
+  ['energia', [G.energia]],
+  ['metales', [G.oro, G.metales, G.raras]],
+  ['emergentes', [G.emergentes]],
+];
+
 const llano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const patron = (palabras, marcas = 'u') => new RegExp('(?<![\\p{L}\\p{N}])(?:' + palabras.map((p) =>
   p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '\\p{L}*')).join('|') + ')(?![\\p{L}\\p{N}])', marcas);
@@ -61,6 +70,7 @@ const prepara = (grupos) => grupos.flatMap((g) => [
   }),
 ]);
 const LISTOS = BLOQUES.map(([nombre, grupos]) => [nombre, prepara(grupos)]);
+const TEMAS_LISTOS = TEMAS.map(([id, grupos]) => [id, prepara(grupos)]);
 const limpio = (titular) => llano(titular).replace(FUERA, ' ');
 
 export function bloques(titular, idioma) {
@@ -69,6 +79,11 @@ export function bloques(titular, idioma) {
 }
 // Vacío si no encaja en ninguno.
 export const afecta = (titular, idioma) => bloques(titular, idioma).join(', ').replace(/, ([^,]*)$/, idioma === 'en' ? ' and $1' : ' y $1');
+
+export function temas(titular) {
+  const t = limpio(titular);
+  return TEMAS_LISTOS.filter(([, pruebas]) => pruebas.some((p) => p(t))).map(([id]) => id);
+}
 
 // Repetidos: el mismo titular, o casi (cuatro de cada cinco palabras), en fechas cercanas. Con cifras distintas no es el mismo.
 const PARECIDO = 0.8, DIAS_REPETIDO = 3;

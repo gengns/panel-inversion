@@ -1567,6 +1567,49 @@ dash.draw('noticias-fecha', (el) => {
   el.textContent = g.status === 'ok' && g.data.length ? F.date(d3.max(g.data, (r) => String(r.fecha))) : '—';
 });
 
+// --- Archivo de 30 días: se descarga al abrir su desplegable. Titulares tal como los publica cada medio, sin resumir ni traducir.
+const TEMAS_ARCHIVO = ['ia', 'tipos', 'energia', 'metales', 'emergentes'], PASO_ARCHIVO = 20;
+state.archivo = {tema: '', ver: PASO_ARCHIVO};
+function pintaArchivo(el, filas) {
+  const a = state.archivo, botones = el.querySelector('.p27-archivo-temas'), caja = el.querySelector('.p27-archivo-l'), mas = el.querySelector('.p27-archivo-mas');
+  botones.replaceChildren(...['', ...TEMAS_ARCHIVO].map((t) => {
+    const n = t ? filas.filter((r) => r.temas.includes(t)).length : filas.length;
+    const b = pon('button', 'p27-segb', T('archivo.boton', {tema: t ? T('archivo.tema.' + t) : T('archivo.todos'), n: F.int(n)})); b.type = 'button'; b.dataset.tema = t;
+    b.setAttribute('aria-pressed', t === a.tema ? 'true' : 'false');
+    b.addEventListener('click', () => { a.tema = t; a.ver = PASO_ARCHIVO; pintaArchivo(el, filas); el.querySelector('[data-tema="' + t + '"]').focus(); });
+    return b;
+  }));
+  const suyas = a.tema ? filas.filter((r) => r.temas.includes(a.tema)) : filas;
+  caja.replaceChildren(...(suyas.length ? d3.groups(suyas.slice(0, a.ver), (r) => r.fecha).map(([fecha, rows]) => {
+    const dia = pon('section', 'p27-archivo-dia'), ul = pon('ul');
+    ul.append(...rows.map((r) => {
+      const li = pon('li', 'p27-new'), t = pon(/^https:\/\//.test(r.url) ? 'a' : 'span', 'p27-ev-t', r.titular);
+      if (t.tagName === 'A') { t.href = r.url; t.target = '_blank'; t.rel = 'noopener noreferrer'; }
+      li.append(t, pon('span', 'p27-k', r.fuente + ' · ' + r.temas.map((x) => T('archivo.tema.' + x)).join(' · ')));
+      return li;
+    }));
+    dia.append(pon('h4', 'p27-k', F.date(fecha)), ul);
+    return dia;
+  }) : [pon('p', 'p27-k', T('archivo.vacio'))]));
+  const quedan = suyas.length - a.ver;
+  mas.hidden = quedan <= 0; mas.textContent = T('archivo.mas', {n: F.int(Math.min(quedan, PASO_ARCHIVO))});
+  mas.onclick = () => {
+    const antes = a.ver; a.ver += PASO_ARCHIVO; pintaArchivo(el, filas);
+    caja.querySelectorAll('a')[antes]?.focus(); // sigue leyendo donde estaba, también con el teclado
+  };
+}
+dash.draw('archivo', (el) => {
+  const det = el.closest('details');
+  if (!det.dataset.listo) { det.dataset.listo = '1'; det.addEventListener('toggle', () => dash.draw('archivo')); }
+  if (!det.open) return;
+  const idioma = dash.idioma, estado = el.querySelector('.p27-archivo-estado'), cuerpo = el.querySelector('.p27-archivo-c');
+  if (el.dataset.cargado !== idioma) { cuerpo.hidden = true; estado.hidden = false; estado.textContent = T('archivo.cargando'); }
+  dash.trae('archivo').then((filas) => {
+    if (idioma !== dash.idioma) return;
+    el.dataset.cargado = idioma; estado.hidden = true; cuerpo.hidden = false; pintaArchivo(el, filas);
+  }).catch(() => { if (idioma === dash.idioma) { cuerpo.hidden = true; estado.hidden = false; estado.textContent = T('archivo.error'); } });
+});
+
 const guardadas = (id) => { const g = dash.data(id); return g.status === 'ok' && Array.isArray(g.data) ? g.data : []; };
 dash.draw('carteras', (el) => {
   const rows = guardadas('carteras');

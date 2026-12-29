@@ -3,6 +3,7 @@
 (function () {
   var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadena", "calendario", "correlaciones", "demografia", "emergentes", "empleo", "episodios", "escenarios", "expertos", "historico", "iconos", "jst", "macro", "manada", "mercado", "noticias", "objetivos", "reparto", "sectores", "senales", "series", "supuestos", "tendencias"];
   var COMPARTIDOS = ["correlaciones", "escenarios", "historico", "iconos", "jst", "objetivos", "series", "supuestos"]; // solo números, dibujos y nombres propios: valen para todos los idiomas
+  var APARTE = ["archivo"]; // no se cargan al abrir la página, sino cuando se piden con dash.trae
   var IDIOMAS = ["es", "en"]; // el primero lee data/; los demás, data/<idioma>/
   var datos = {}, textos = {}, piezas = new Map(), calcs = {}, draws = {}, cache = {}, hechos = new Map();
   var CLAVE = 'panel-inversion:';
@@ -46,15 +47,15 @@
   function lee(ruta) {
     return fetch(ruta).then(function (r) { if (!r.ok) throw new Error(ruta); return r.json(); });
   }
-  var turno = 0;
+  function ruta(n, idioma) { return 'data/' + (idioma !== IDIOMAS[0] && COMPARTIDOS.indexOf(n) < 0 ? idioma + '/' : '') + n + '.json'; }
+  var turno = 0, aparte = {};
   function carga(idioma) {
     var mio = ++turno, nuevos = {};
     return lee('i18n/' + idioma + '.json').then(function (tx) {
       if (mio !== turno) return false;
       if (!Object.keys(textos).length) { textos = tx; dash.idioma = idioma; aplicaTextos(); }
       return Promise.all(DATOS.map(function (n) {
-        var propio = idioma !== IDIOMAS[0] && COMPARTIDOS.indexOf(n) < 0;
-        return lee('data/' + (propio ? idioma + '/' : '') + n + '.json').then(function (j) { nuevos[n] = j; });
+        return lee(ruta(n, idioma)).then(function (j) { nuevos[n] = j; });
       })).then(function () {
         if (mio !== turno) return false;
         textos = tx; datos = nuevos; cache = {}; hechos = new Map(); dash.idioma = idioma;
@@ -75,6 +76,12 @@
       }
       if (datos[id]) return {status: 'ok', data: datos[id]};
       return {status: 'missing', data: []};
+    },
+    // Promesa con un archivo de APARTE en el idioma activo; si falla, la siguiente llamada lo vuelve a pedir.
+    trae: function (n) {
+      if (APARTE.indexOf(n) < 0) return Promise.reject(new Error(n));
+      var r = ruta(n, dash.idioma);
+      return aparte[r] || (aparte[r] = lee(r).catch(function (e) { delete aparte[r]; throw e; }));
     },
     calc: function (id, o) { calcs[id] = o; },
     draw: function (nombre, fn) {

@@ -128,7 +128,13 @@ for (const n of lista('DATOS')) {
     }
   });
 }
-const sobran = (await readdir(raiz + 'data/en')).filter((f) => f.endsWith('.json') && f !== 'fuentes.json' && (!lista('DATOS').includes(f.slice(0, -5)) || compartidos.includes(f.slice(0, -5))));
+// Los que se cargan aparte: cada titular del archivo, con su fecha, su enlace y temas que tienen texto.
+const aparte = lista('APARTE');
+for (const n of aparte) for (const r of ['data/' + n + '.json', 'data/en/' + n + '.json']) for (const x of await json(r) || []) {
+  if (!x.titular || !x.fuente || !ES_FECHA.test(x.fecha) || !/^https:\/\//.test(x.url) || !(x.temas || []).length) mal(r + ', ' + x.id + ': falta el titular, la fuente, la fecha, el enlace https o el tema');
+  for (const t of x.temas || []) if (!('archivo.tema.' + t in es)) mal(r + ', ' + x.id + ': falta el texto archivo.tema.' + t);
+}
+const sobran = (await readdir(raiz + 'data/en')).filter((f) => f.endsWith('.json') && f !== 'fuentes.json' && !aparte.includes(f.slice(0, -5)) && (!lista('DATOS').includes(f.slice(0, -5)) || compartidos.includes(f.slice(0, -5))));
 sobran.forEach((f) => mal('data/en/' + f + ': sobra, la página no lo carga'));
 
 if (fallos.length) { console.error(fallos.map((f) => 'FALTA  ' + f).join('\n') + '\n' + fallos.length + ' problemas.'); process.exit(1); }
