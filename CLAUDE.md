@@ -12,6 +12,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Cada dato real nuevo lleva su fuente y su fecha en el propio archivo de datos. No inventes cifras de mercado: si no hay fuente, no entra.
 - Los textos de `data/` no copian cifras de `mercado.json`: usan `{id}` (`{us10y}`, `{brent}`…), que la página cambia por el valor actual.
 - Los enlaces de `noticias.json` deben empezar por `https://`.
+- Los titulares se clasifican solo por su texto, en `scripts/filtro.mjs`: palabras seguras, ambiguas con contexto y exclusiones. Cada fallo que se corrija se añade a `scripts/filtro-ejemplos.json`. No se resumen ni se reescriben.
 - Mientras se use `data/jst.json` (CC BY-NC-SA 4.0), la web no puede tener uso comercial: ni publicidad, ni cobros, ni enlaces de afiliado. No quites su cita ni su licencia.
 - No añadas datos personales de nadie (posiciones reales, órdenes, nombres).
 - Los valores de los datos se pintan con `textContent`, nunca con `innerHTML`.
@@ -62,5 +63,5 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 
 ## Antes de enseñar un cambio
 
-- `node --check app.js motor.js` y `node scripts/idiomas.mjs`
+- `node --check app.js motor.js`, `node scripts/idiomas.mjs` y, si cambia el filtro, `node scripts/filtro-prueba.mjs`
 - Abre la página en local y comprueba, en los dos idiomas, las cuatro pestañas, mover el plazo y guardar y borrar una cartera, a 380, 1366 y 1920 px.

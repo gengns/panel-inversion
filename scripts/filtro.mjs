@@ -1,0 +1,89 @@
+// Clasifica un titular por sus palabras. Solo mira el titular: la descripción del medio trae demasiado ruido.
+// Las listas van en minúsculas y sin tildes. Se buscan palabras completas; un * al final admite cualquier terminación.
+// Cada fallo que se corrija aquí se apunta en scripts/filtro-ejemplos.json, para que filtro-prueba.mjs avise si vuelve.
+
+// Frases que se quitan del titular antes de buscar, porque dicen otra cosa.
+const EXCLUSIONES = [
+  'blue chip*', 'fed up', 'nvidia shield',
+  'regla* de oro', 'edad de oro', 'siglo de oro', 'medalla* de oro', 'balon de oro', 'broche de oro', 'oportunidad de oro', 'oro liquido', 'gold medal*', 'gold standard',
+  'medalla* de plata', 'bodas de plata', 'silver lining', 'red de cobre', 'redes de cobre',
+  'luz al final', 'luz verde', 'dar a luz', 'da a luz', 'a la luz', 'sale a la luz', 'olive oil', 'aceite de oliva',
+  'arma* nuclear*', 'guerra nuclear', 'submarino* nuclear*', 'familia nuclear', 'nuclear weapon*', 'nuclear war',
+  'bono social', 'bono cultural', 'bono joven', 'bono transporte',
+];
+
+// {si: palabras que bastan solas, con: {palabra ambigua: palabras que tienen que acompañarla en el titular}}
+const METAL = ['precio*', 'onza*', 'lingote*', 'refugio', 'metal*', 'cotiza*', 'maximo*', 'minimo*', 'sube*', 'baja*', 'cae*', 'repunta*', 'invertir', 'inversor*', 'mina*', 'mineria', 'tonelada*', 'demanda', 'arancel*', 'bancos centrales', 'price*', 'ounce*', 'bullion', 'rally', 'record high', 'mine*', 'mining', 'tariff*', 'demand', 'oro', 'plata', 'cobre', 'gold', 'silver', 'copper'];
+const LUZ = ['precio*', 'factura*', 'recibo*', 'tarifa*', 'megavatio*', 'electric*', 'mercado mayorista'];
+const CHIP = ['ia', 'ai', 'semiconductor*', 'nvidia', 'tsmc', 'asml', 'intel', 'amd', 'micron', 'samsung', 'huawei', 'export*', 'fabrica*', 'escasez', 'shortage*', 'crunch', 'china', 'taiwan', 'eeuu', 'trump', 'sector', 'industria', 'data center*', 'centro* de datos'];
+const DEFICIT = ['publico', 'fiscal', 'presupuest*', 'gobierno', 'estado', 'pib', 'deuda', 'budget', 'federal', 'government'];
+const DEPOSITO = ['banc*', 'remunera*', 'interes*', 'ahorro*', 'plazo', 'bce', 'rentab*', 'bank*', 'savings', 'rate*'];
+const BONO = ['deuda', 'tesoro', 'interes*', 'rentab*', 'eeuu', 'ee uu', 'aleman*', 'espanol*', 'mercado*', 'anos', 'inversor*', 'emision*', 'emite*', 'coloca*', 'bancos centrales', 'bce', 'fed', 'soberano*'];
+
+const G = {
+  chips: {si: ['chips', 'semiconductor*', 'nvidia', 'micron', 'tsmc', 'asml', 'openai', 'anthropic', 'centro* de datos', 'data center*', 'ia', 'ai', 'inteligencia artificial', 'artificial intelligence'], con: {chip: CHIP}},
+  redes: {si: ['red electrica', 'redes electricas', 'power grid*']},
+  emergentes: {si: ['emergentes', 'emerging markets', 'china', 'chino*', 'chinese', 'india', 'brasil', 'brazil', 'mexico', 'argentina', 'taiwan', 'corea', 'hang seng']},
+  raras: {si: ['tierras raras', 'rare earth*']},
+  oro: {si: ['metales preciosos', 'precious metals'], con: {oro: METAL, gold: METAL}},
+  metales: {si: ['litio', 'lithium', 'uranio', 'uranium', 'metales industriales'], con: {plata: METAL, silver: METAL, cobre: METAL, copper: METAL}},
+  deuda: {si: ['deuda publica', 'prima de riesgo', 'bund', 'treasury', 'treasuries', 'government bond*', 'sovereign debt'], con: {bono: BONO, bonos: BONO, 'deficit*': DEFICIT}},
+  precios: {si: ['inflacion', 'inflation', 'ipc', 'consumer price*', 'personal income and outlays']},
+  tipos: {si: ['tipos de interes', 'interest rate*', 'euribor', 'bce', 'ecb', 'fed', 'federal reserve', 'reserva federal', 'fomc', 'federal open market committee', 'monetary policy', 'politica monetaria', 'banco de japon', 'bank of japan', 'bancos centrales', 'central bank*']},
+  liquidez: {si: ['letras del tesoro', 'money market*'], con: {'deposito*': DEPOSITO}},
+  europa: {si: ['ibex*', 'euro stoxx', 'stoxx', 'dax', 'cac 40', 'bolsa espanola', 'bolsa europea', 'bolsas europeas', 'european equities', 'european stocks']},
+  mundo: {si: ['wall street', 's&p 500', 'nasdaq', 'dow jones', 'msci', 'bolsa mundial', 'bolsas mundiales', 'stock market*', 'arancel*', 'tariff*']},
+  energia: {si: ['petroleo', 'brent', 'opep', 'opec', 'gas natural', 'natural gas', 'ormuz', 'hormuz', 'electricidad', 'electricity', 'renovables', 'nuclear*', 'crude oil', 'oil price*'], con: {luz: LUZ, crudo: ['petroleo', 'barril*', 'precio*', 'iran', 'opep', 'ormuz']}},
+};
+
+// Bloques de la cartera: lo que sale en «Afecta a». Un titular lleva tres como mucho.
+const BLOQUES = [
+  [{es: 'Infraestructura de IA', en: 'AI infrastructure'}, [G.chips, G.redes]],
+  [{es: 'Emergentes', en: 'Emerging markets'}, [G.emergentes, G.raras]],
+  [{es: 'Oro', en: 'Gold'}, [G.oro]],
+  [{es: 'Deuda pública', en: 'Government bonds'}, [G.deuda, G.precios]],
+  [{es: 'Liquidez', en: 'Cash'}, [G.tipos, G.liquidez]],
+  [{es: 'Bolsa europea', en: 'European equities'}, [G.europa]],
+  [{es: 'Bolsa mundial', en: 'Global equities'}, [G.mundo]],
+];
+
+const llano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const patron = (palabras, marcas = 'u') => new RegExp('(?<![\\p{L}\\p{N}])(?:' + palabras.map((p) =>
+  p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '\\p{L}*')).join('|') + ')(?![\\p{L}\\p{N}])', marcas);
+
+const FUERA = patron(EXCLUSIONES, 'gu');
+const prepara = (grupos) => grupos.flatMap((g) => [
+  ((seguras) => (t) => seguras.test(t))(patron(g.si)),
+  // La palabra ambigua no puede ser su propio contexto: se quita antes de buscarlo.
+  ...Object.entries(g.con || {}).map(([p, contexto]) => {
+    const suya = patron([p], 'gu'), otras = patron(contexto.filter((c) => c !== p));
+    return (t) => t.search(suya) >= 0 && otras.test(t.replace(suya, ' '));
+  }),
+]);
+const LISTOS = BLOQUES.map(([nombre, grupos]) => [nombre, prepara(grupos)]);
+const limpio = (titular) => llano(titular).replace(FUERA, ' ');
+
+export function bloques(titular, idioma) {
+  const t = limpio(titular);
+  return LISTOS.filter(([, pruebas]) => pruebas.some((p) => p(t))).map(([n]) => n[idioma]).slice(0, 3);
+}
+// Vacío si no encaja en ninguno.
+export const afecta = (titular, idioma) => bloques(titular, idioma).join(', ').replace(/, ([^,]*)$/, idioma === 'en' ? ' and $1' : ' y $1');
+
+// Repetidos: el mismo titular, o casi (cuatro de cada cinco palabras), en fechas cercanas. Con cifras distintas no es el mismo.
+const PARECIDO = 0.8, DIAS_REPETIDO = 3;
+const palabras = (titular) => new Set(llano(titular).match(/[\p{L}\p{N}]+/gu) || []);
+const cifras = (s) => [...s].filter((p) => /\d/.test(p)).sort().join(' ');
+export function sinRepetidos(noticias) {
+  const vistas = [];
+  return noticias.filter((n) => {
+    const a = palabras(n.titular), dia = Date.parse(n.fecha);
+    const repetida = vistas.some((v) => {
+      if (Math.abs(dia - v.dia) > DIAS_REPETIDO * 864e5 || cifras(a) !== cifras(v.a)) return false;
+      const juntas = [...a].filter((p) => v.a.has(p)).length;
+      return juntas / (a.size + v.a.size - juntas) >= PARECIDO;
+    });
+    if (!repetida) vistas.push({a, dia});
+    return !repetida;
+  });
+}

@@ -1,21 +1,12 @@
 [
  {
-  "id": "n15044b9c17",
+  "id": "n43b73224bf",
   "fecha": "2026-12-28",
-  "titular": "Los mejores gestores de fondos españoles ganan hasta un 40%",
+  "titular": "Telefónica continúa la venta de activos en el exterior con la red de cobre de Brasil y dos 'contact centers' en Alemania",
   "por_que": "",
-  "afecta": "Oro",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/mercados/fondos/2026/12/27/mejores-gestores-fondos-espanoles-ganan-40.html"
- },
- {
-  "id": "n27c6d1bc04",
-  "fecha": "2026-12-28",
-  "titular": "Vincent Rouget (Westfield): “España está en lo más alto de la lista de ventas en nuestros centros comerciales”",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/companias/2026-12-28/vincent-rouget-westfield-espana-esta-en-lo-mas-alto-de-la-lista-de-ventas-en-nuestros-centros-comerciales.html"
+  "afecta": "Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/28/6b2121d6e85ece32248b45a4.html"
  },
  {
   "id": "n4c1403438d",
@@ -31,7 +22,7 @@
   "fecha": "2026-12-28",
   "titular": "Las Bolsas se sobreponen al bombardeo en La Habana y el Ibex mantiene los 19.500 puntos",
   "por_que": "",
-  "afecta": "Infraestructura de IA y Bolsa europea",
+  "afecta": "Bolsa europea",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-28/la-bolsa-y-el-ibex-35.html"
  },
@@ -63,13 +54,13 @@
   "url": "https://www.europapress.es/economia/noticia-indramind-adquiere-activos-graphext-ampliar-capacidades-ia-agentica-analisis-datos-20261228114130.html"
  },
  {
-  "id": "n77f2b84c18",
+  "id": "n733de075cf",
   "fecha": "2026-12-28",
-  "titular": "Atarse al mástil en 2027",
+  "titular": "Tensión bursátil en 2027 por los chips europeos y los de Estados Unidos",
   "por_que": "",
-  "afecta": "Deuda pública",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/fondos-y-planes/2026-12-28/atarse-al-mastil-en-2027.html"
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/inversion/2026/12/28/tension-bursatil-2027-chips-europeos-estados-unidos.html"
  },
  {
   "id": "n8c6b8088cc",
@@ -90,6 +81,15 @@
   "url": "https://www.europapress.es/internacional/noticia-taiwan-responde-trump-no-parte-china-defiende-alianza-eeuu-semiconductores-20261228064731.html"
  },
  {
+  "id": "n9d567ffaa6",
+  "fecha": "2026-12-28",
+  "titular": "Los valores del Ibex que afrontan 2027 más presionados por los bajistas",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2026/12/28/valores-ibex-afrontan-2027-presionados-bajistas.html"
+ },
+ {
   "id": "nb406d57c51",
   "fecha": "2026-12-28",
   "titular": "El Ibex sube un 0,1% en la apertura y se sitúa en los 19.546 puntos tras el ataque de EEUU A Cuba",
@@ -99,29 +99,11 @@
   "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-sube-01-apertura-situa-19546-puntos-ataque-eeuu-cuba-20261228091225.html"
  },
  {
-  "id": "nd282ff3624",
-  "fecha": "2026-12-28",
-  "titular": "El camino hacia la empresa autónoma desde una perspectiva empresarial",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/extras/2026-12-28/el-camino-hacia-la-empresa-autonoma-desde-una-perspectiva-empresarial.html"
- },
- {
-  "id": "ne22486589e",
-  "fecha": "2026-12-28",
-  "titular": "Santander AM anuncia su entrada en el mercado de ETF",
-  "por_que": "",
-  "afecta": "Deuda pública",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/mercados/fondos/2026/12/28/santander-am-anuncia-entrada-mercado-etf.html"
- },
- {
   "id": "nf0f7ecbe03",
   "fecha": "2026-12-28",
   "titular": "Singapur imputa a Megaspeed, en el centro del escándalo de Nvidia, por comercio ilegal de chips",
   "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
+  "afecta": "Infraestructura de IA",
   "fuente": "El País",
   "url": "https://elpais.com/economia/2026-12-28/singapur-imputa-a-megaspeed-en-el-centro-del-escandalo-de-nvidia.html"
  },
@@ -135,15 +117,6 @@
   "url": "https://www.expansion.com/empresas/2026/12/28/ferrovial-agita-wall-street-relevar-goldman-sachs-bofa-broker.html"
  },
  {
-  "id": "nf5c46c2539",
-  "fecha": "2026-12-28",
-  "titular": "Natalia Aguirre (Renta 4): “Somos positivos con Santander, Bankinter y BBVA”",
-  "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/podcasts/en-accion/2026/12/28/natalia-aguirre-renta-4-positivos-santander-bankinter-bbva.html"
- },
- {
   "id": "nf897b51d6a",
   "fecha": "2026-12-28",
   "titular": "Wall Street arranca en rojo la sesión tras el ataque de EEUU a Cuba",
@@ -151,6 +124,15 @@
   "afecta": "Bolsa mundial",
   "fuente": "Europa Press",
   "url": "https://www.europapress.es/economia/finanzas-00340/noticia-wall-street-arranca-rojo-sesion-ataque-eeuu-cuba-20261228154748.html"
+ },
+ {
+  "id": "n15713d903e",
+  "fecha": "2026-12-27",
+  "titular": "El control de Anthropic, insuficiente frente a agentes de IA “rebeldes”",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/economia/financial-times/2026/12/27/control-anthropic-insuficiente-frente-agentes-ia-rebeldes.html"
  },
  {
   "id": "n2a61182d96",
@@ -211,7 +193,7 @@
   "fecha": "2026-12-27",
   "titular": "EE UU castiga a China y Europa paga los platos rotos",
   "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
+  "afecta": "Emergentes",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/opinion/2026-12-27/ee-uu-castiga-a-china-y-europa-paga-los-platos-rotos.html"
  },
@@ -223,24 +205,6 @@
   "afecta": "Infraestructura de IA",
   "fuente": "El País",
   "url": "https://elpais.com/economia/2026-12-27/ee-uu-estrecha-el-control-sobre-el-punado-de-fabricantes-de-chips-que-cambiara-el-mundo.html"
- },
- {
-  "id": "nd0c0582ff7",
-  "fecha": "2026-12-27",
-  "titular": "NVIDIA Shield TV 2: todo lo que sabemos del esperado regreso del reproductor",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/smartlife/gadgets/2026-12-27/nvidia-shield-tv-2-todo-lo-que-sabemos-del-esperado-regreso-del-reproductor.html"
- },
- {
-  "id": "nf70201927b",
-  "fecha": "2026-12-27",
-  "titular": "Los grandes almacenes BHV de París cierran tras 170 años y dejan 650 empleos en el aire",
-  "por_que": "",
-  "afecta": "Emergentes",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/empresas/2026/12/27/6b3101d5e9cf4a23348b4576.html"
  },
  {
   "id": "n04a565f242",
@@ -261,15 +225,6 @@
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-26/mecenas-de-la-ia-asesor-de-trump-y-promotor-de-chatbots-pornograficos-quien-es-marc-andreessen.html"
  },
  {
-  "id": "n8256794eae",
-  "fecha": "2026-12-26",
-  "titular": "Luz al final del chip",
-  "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/mercados/2026/12/26/luz-final-chip.html"
- },
- {
   "id": "nc0fe6f4692",
   "fecha": "2026-12-26",
   "titular": "Así será la economía mundial en 2027, el año de la verdad para la inteligencia artificial",
@@ -277,15 +232,6 @@
   "afecta": "Infraestructura de IA",
   "fuente": "El País",
   "url": "https://elpais.com/economia/negocios/2026-12-26/asi-sera-la-economia-mundial-en-2027-el-ano-de-la-verdad-para-la-inteligencia-artificial.html"
- },
- {
-  "id": "nd3f0a8d50f",
-  "fecha": "2026-12-26",
-  "titular": "Cifras con letras: algunos de los mejores libros de economía de 2026",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El País",
-  "url": "https://elpais.com/economia/negocios/2026-12-26/cifras-con-letras-algunos-de-los-mejores-libros-de-economia-de-2026.html"
  },
  {
   "id": "nddbe305aa1",
@@ -310,7 +256,7 @@
   "fecha": "2026-12-25",
   "titular": "Trump asegura que firmará la ley para restringir la exportación de chips avanzados de IA",
   "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
+  "afecta": "Infraestructura de IA",
   "fuente": "Europa Press",
   "url": "https://www.europapress.es/internacional/noticia-trump-asegura-firmara-ley-restringir-exportacion-chips-avanzados-ia-20261225065818.html"
  },
@@ -346,9 +292,18 @@
   "fecha": "2026-12-24",
   "titular": "El Ibex 35 prolonga el 'rally navideño' y despide la semana por encima de 19.500 puntos",
   "por_que": "",
-  "afecta": "Emergentes y Bolsa europea",
+  "afecta": "Bolsa europea",
   "fuente": "Europa Press",
   "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-anota-subida-035-sesion-consolida-encima-19500-puntos-20261224143058.html"
+ },
+ {
+  "id": "n51b93e29ff",
+  "fecha": "2026-12-24",
+  "titular": "Balance monetario 2026: entre la euforia tecnológica y la cautela de los bancos centrales",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-24/balance-monetario-2026-entre-la-euforia-tecnologica-y-la-cautela-de-los-bancos-centrales.html"
  },
  {
   "id": "n658041991d",
@@ -369,13 +324,13 @@
   "url": "https://www.elmundo.es/economia/2026/12/24/6b2d66a7e9cf4a4e218b4594.html"
  },
  {
-  "id": "nc45a91a7bb",
+  "id": "na42dd3c033",
   "fecha": "2026-12-24",
-  "titular": "Países Bajos prohíbe a Meta vender sus gafas inteligentes en el país",
+  "titular": "La ciberamenaza de la IA ya está aquí",
   "por_que": "",
   "afecta": "Infraestructura de IA",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/noticia-paises-bajos-prohibe-meta-vender-gafas-inteligentes-pais-20261224162120.html"
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/economia/financial-times/2026/12/24/ciberamenaza-ia-aqui.html"
  },
  {
   "id": "ne6deca3d59",
@@ -387,30 +342,48 @@
   "url": "https://www.expansion.com/mercados/2026/12/24/son-valores-espanoles-bolsa-baten-multinacionales-ibex.html"
  },
  {
+  "id": "nec3a6cfab5",
+  "fecha": "2026-12-24",
+  "titular": "El PP afronta la liquidación de Sareb, su propia creación, asumiendo 27.800 millones de deuda pública",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/companias/2026-12-24/el-pp-afronta-la-liquidacion-de-la-sareb-su-propia-creacion-asumiendo-27800-millones-de-deuda-publica.html"
+ },
+ {
+  "id": "n026720aba2",
+  "fecha": "2026-12-23",
+  "titular": "¿Se puede gravar el pensamiento de una inteligencia artificial?",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/fiscal/2026/12/23/gravar-pensamiento-inteligencia-artificial.html"
+ },
+ {
   "id": "n09a83de493",
   "fecha": "2026-12-23",
   "titular": "Trump analiza si firmará los controles a la exportación de chips avalados por el Congreso",
   "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
+  "afecta": "Infraestructura de IA",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/economia/2026/12/23/trump-analiza-firmara-controles-exportacion-chips-avalados-congreso.html"
  },
  {
-  "id": "n1465d6b3ec",
+  "id": "n5c3fcfeca2",
   "fecha": "2026-12-23",
-  "titular": "Iberdrola: el ‘blue chip’ español que más brilla en Europa",
+  "titular": "Los robots estadounidenses superarán a los chinos en 2027",
   "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/mercados/2026/12/23/iberdrola-blue-chip-espanol-brilla-europa.html"
+  "afecta": "Emergentes",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-23/los-robots-estadounidenses-superaran-a-los-chinos-en-2027.html"
  },
  {
-  "id": "n284a0c9eb1",
-  "fecha": "2026-12-21",
-  "titular": "¿Cuál es el mejor banco del mundo en 2026? ‘The Banker’ elige a Banco Santander",
+  "id": "nf499ab28f3",
+  "fecha": "2026-12-22",
+  "titular": "China eclipsará a Japón en la repatriación de capitales",
   "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El País",
-  "url": "https://elpais.com/economia/2026-12-21/cual-es-el-mejor-banco-del-mundo-en-2026-the-banker-elige-a-banco-santander.html"
+  "afecta": "Emergentes",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-22/china-eclipsara-a-japon-en-la-repatriacion-de-capitales.html"
  }
 ]

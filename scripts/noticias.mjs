@@ -6,6 +6,7 @@
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {afecta, sinRepetidos} from './filtro.mjs';
 import {diaEnMadrid, motivo, resumen} from './registro.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
@@ -14,18 +15,6 @@ const DIAS = 7;
 const MAX_POR_FUENTE = 10; // para que un medio muy activo no tape a los demás
 const ESPERA_MS = 20000;
 const lineas = []; // resumen final, una por canal
-
-// Palabras clave por bloque de la cartera, en minúsculas y sin tildes.
-// Se buscan como palabras completas; un * al final admite cualquier terminación.
-const BLOQUES = [
-  [{es: 'Infraestructura de IA', en: 'AI infrastructure'}, ['ia', 'ai', 'inteligencia artificial', 'artificial intelligence', 'centros de datos', 'centro de datos', 'data center*', 'chip*', 'semiconductor*', 'nvidia', 'micron', 'tsmc', 'asml', 'openai', 'anthropic', 'red electrica', 'redes electricas']],
-  [{es: 'Emergentes', en: 'Emerging markets'}, ['emergentes', 'emerging markets', 'china', 'chino*', 'india', 'brasil', 'mexico', 'argentina', 'taiwan', 'corea', 'hang seng', 'tierras raras']],
-  [{es: 'Oro', en: 'Gold'}, ['oro', 'gold', 'metales preciosos', 'onza*']],
-  [{es: 'Deuda pública', en: 'Government bonds'}, ['deuda publica', 'bono*', 'prima de riesgo', 'bund', 'treasury', 'treasuries', 'deficit*', 'inflacion', 'inflation', 'ipc', 'consumer price*', 'personal income and outlays', 'government bond*', 'sovereign debt']],
-  [{es: 'Liquidez', en: 'Cash'}, ['letras del tesoro', 'tipos de interes', 'interest rate*', 'euribor', 'deposito*', 'bce', 'fed', 'reserva federal', 'fomc', 'federal open market committee', 'monetary policy', 'money market*', 'politica monetaria']],
-  [{es: 'Bolsa europea', en: 'European equities'}, ['ibex*', 'euro stoxx', 'stoxx', 'dax', 'cac 40', 'bolsa espanola', 'bolsa europea', 'bolsas europeas', 'european equities', 'european stocks']],
-  [{es: 'Bolsa mundial', en: 'Global equities'}, ['wall street', 's&p 500', 'nasdaq', 'dow jones', 'msci', 'bolsa mundial', 'bolsas mundiales', 'stock market*', 'aranceles', 'tariff*']],
-];
 
 const ENTIDADES = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', laquo: '«', raquo: '»', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', hellip: '…', ndash: '–', mdash: '—', euro: '€', iquest: '¿', iexcl: '¡', aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü', Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ'};
 const decodifica = (t) => t.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (todo, e) => {
@@ -43,15 +32,6 @@ const sinHtml = (t) => decodifica(t
   .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
   .replace(/<a\b[^>]*>\s*Leer\s*<\/a>/gi, ' ')
   .replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
-const llano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
-const PATRONES = BLOQUES.map(([bloque, palabras]) => [bloque, new RegExp('(?<![\\p{L}\\p{N}])(?:' + palabras.map((p) =>
-  p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*$/, '\\p{L}*')).join('|') + ')(?![\\p{L}\\p{N}])', 'u')]);
-function afecta(texto, idioma) {
-  const t = llano(texto).replace(/blue chips?/g, '');
-  const b = PATRONES.filter(([, re]) => re.test(t)).map(([n]) => n[idioma]).slice(0, 3);
-  return b.join(', ').replace(/, ([^,]*)$/, idioma === 'en' ? ' and $1' : ' y $1'); // vacío si no encaja en ninguno
-}
 
 function urlLimpia(texto, dominio) {
   let u;
@@ -77,8 +57,7 @@ async function leeCanal({fuente, canal, dominio}, idioma, ahora) {
     const cuando = new Date(campo(item, 'pubDate') || campo(item, 'dc:date'));
     if (!titular || !url || isNaN(cuando)) continue;
     if (cuando > ahora || ahora - cuando > DIAS * 864e5) continue;
-    // La descripción solo sirve para clasificar: no se guarda ni se publica.
-    const bloques = afecta(titular + ' ' + sinHtml(campo(item, 'description')), idioma);
+    const bloques = afecta(titular, idioma);
     if (!bloques) continue;
     noticias.push({
       id: 'n' + createHash('sha256').update(url).digest('hex').slice(0, 10),
@@ -114,19 +93,16 @@ async function actualiza(idioma, carpeta, ahora) {
   // Las ya publicadas siguen hasta cumplir los días: así un canal caído no pierde las suyas.
   const desde = diaEnMadrid(new Date(ahora - DIAS * 864e5));
   const medios = new Set(fuentes.map((f) => f.fuente));
-  const vigentes = anteriores.filter((n) => n.fecha >= desde && medios.has(n.fuente) && /^https:\/\//.test(n.url));
+  // Se vuelven a clasificar, por si han cambiado las palabras del filtro.
+  const vigentes = anteriores.filter((n) => n.fecha >= desde && medios.has(n.fuente) && /^https:\/\//.test(n.url))
+    .map((n) => ({...n, afecta: afecta(n.titular, idioma)})).filter((n) => n.afecta);
   const orden = (a, b) => b.fecha.localeCompare(a.fecha) || a.id.localeCompare(b.id);
   const porUrl = new Map();
   [...vigentes, ...nuevas].forEach((n) => porUrl.set(n.url, n)); // la versión recién leída sustituye a la guardada
-  // Tope por medio (se quedan las más recientes) y titulares repetidos, en una sola pasada.
-  const titulares = new Set(), porFuente = {};
-  const noticias = [...porUrl.values()]
-    .sort(orden)
-    .filter((n) => {
-      const t = llano(n.titular).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-      if (titulares.has(t) || (porFuente[n.fuente] || 0) >= MAX_POR_FUENTE) return false;
-      titulares.add(t); porFuente[n.fuente] = (porFuente[n.fuente] || 0) + 1; return true;
-    });
+  // Fuera los repetidos y, después, tope por medio: se quedan las más recientes.
+  const porFuente = {};
+  const noticias = sinRepetidos([...porUrl.values()].sort(orden))
+    .filter((n) => (porFuente[n.fuente] = (porFuente[n.fuente] || 0) + 1) <= MAX_POR_FUENTE);
 
   if (!noticias.length) { di('No hay noticias recientes: se deja el archivo como estaba.'); return bien; }
   const texto = JSON.stringify(noticias, null, 1);

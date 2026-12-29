@@ -226,9 +226,15 @@ Cada gráfico de líneas tiene en la esquina un botón «Pantalla completa». El
 
 ## Noticias automáticas
 
-`node scripts/noticias.mjs` (Node 20 o posterior, sin instalar nada) lee los canales de cada idioma (`data/fuentes.json` y `data/en/fuentes.json`) y reescribe `data/noticias.json` y `data/en/noticias.json` con los titulares de los últimos 7 días que encajan en algún bloque de la cartera, 10 por medio como máximo. Si un canal falla, sigue con los demás y conserva lo que ya había.
+`node scripts/noticias.mjs` (Node 20 o posterior, sin instalar nada) lee los canales de cada idioma (`data/fuentes.json` y `data/en/fuentes.json`) y reescribe `data/noticias.json` y `data/en/noticias.json` con los titulares de los últimos 7 días que encajan en algún bloque de la cartera, sin repetidos y 10 por medio como máximo. Si un canal falla, sigue con los demás y conserva lo que ya había.
 
-Los titulares no se traducen: en español salen de prensa económica y en inglés, de organismos oficiales y de la sección de IA de TechCrunch. Solo se publican titular, medio, fecha y enlace. La descripción que manda el medio se usa para clasificar y no se guarda. «Afecta a» sale de una tabla de palabras clave que está al principio del script: es orientativo.
+Los titulares no se traducen: en español salen de prensa económica y en inglés, de organismos oficiales y de la sección de IA de TechCrunch. Solo se publican titular, medio, fecha y enlace. «Afecta a» es orientativo: sale de las palabras del titular, con las listas de `scripts/filtro.mjs`. La descripción que manda el medio no se usa, porque traía mucho ruido.
+
+- **Palabras ambiguas** («oro», «cobre», «luz», «chip»…): solo cuentan si otra palabra del titular lo confirma («precio», «onza», «Nvidia»…).
+- **Exclusiones** («regla de oro», «red de cobre», «blue chip»…): esas frases se quitan antes de buscar.
+- **Repetidos:** si dos medios publican el mismo titular, o casi, con menos de cuatro días de diferencia, sale una vez.
+
+Para corregir un titular mal clasificado, cambia las listas, apunta el titular en `scripts/filtro-ejemplos.json` con lo que debe salir y ejecuta `node scripts/filtro-prueba.mjs`, que falla si alguno de los ejemplos deja de cumplirse. El workflow lo ejecuta antes de publicar.
 
 En GitHub, `.github/workflows/noticias.yml` lo ejecuta cada 30 minutos, guarda en `main` los titulares (y los datos de mercado, una vez al día) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 
