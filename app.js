@@ -2461,7 +2461,7 @@ function cadPais(n) {
 }
 function cadPaisTxt(n, largo) { // solo con la nacionalidad de las empresas (`origen`) el eslabón sigue en gris: no dice dónde se fabrica
   const p = cadPais(n), o = n.fabrica && n.fabrica.origen; if (o) return T('cad.nodo.origen', {pais: T('cad.pais.' + o.pais), v: cadPct(o.valor)}); if (!p) return T(p === null ? 'cad.todo_falta' : 'cad.sinbuscar');
-  return T('cad.nodo.pais', {pais: T('cad.pais.' + p.pais), v: p.hasta ? T('cad.peso.rango', {min: F.int(p.valor), max: cadPct(p.hasta)}) : cadPct(p.valor), ano: !p.ano ? (p.hasta ? T('cad.nodo.cifras') : largo ? p.cuando[dash.idioma] : T('cad.nodo.sinano')) : p.hasta ? p.ano + '–' + String(p.anoHasta).slice(2) : p.ano});
+  return T('cad.nodo.pais', {pais: T('cad.pais.' + p.pais), v: p.hasta ? T('cad.peso.rango', {min: F.int(p.valor), max: cadPct(p.hasta)}) : cadPct(p.valor), ano: !p.ano ? (p.hasta ? T('cad.nodo.cifras') : largo ? p.cuando[dash.idioma] : T('cad.nodo.sinano')) : p.hasta && p.anoHasta !== p.ano ? p.ano + '–' + String(p.anoHasta).slice(2) : p.ano});
 }
 const cadGravado = (n) => (n.comercio || []).some((x) => x.efecto === 'vigente');
 const cadViejo = (f) => { const d = new Date(f); d.setUTCMonth(d.getUTCMonth() + CAD_MESES); return Date.now() > d; };
@@ -2491,11 +2491,11 @@ dash.draw('cad', (el) => {
   const pos = new Map(), capas = 1 + d3.max(c.nodos, (n) => n.capa), svg = d3.create('svg').attr('class', 'p27-cad-l').attr('aria-hidden', 'true');
   let alto;
   if (ancho) { // en columnas: cada hoja ocupa una fila y cada eslabón queda centrado con los que cuelgan de él
-    const hojas = c.nodos.filter((n) => !hijos(n.id).length).length, fila = llena ? Math.max(66, Math.min(84, (window.innerHeight - 260) / hojas)) : 66, hueco = capas > 5 ? 34 : 58, wn = (w - hueco * (capas - 1)) / capas, hn = 56; let k = 0;
+    const hojas = c.nodos.filter((n) => !hijos(n.id).length).length, hueco = capas > 5 ? 34 : 58, wn = (w - hueco * (capas - 1)) / capas, hn = wn < 170 ? 88 : wn < 195 ? 72 : 56 /* en una caja estrecha los textos ocupan más líneas */, fila = llena ? Math.max(hn + 10, Math.min(84, (window.innerHeight - 260) / hojas)) : hn + 10; let k = 0;
     const coloca = (n) => { const hs = hijos(n.id).map(coloca), y = hs.length ? (hs[0] + hs[hs.length - 1]) / 2 : fila * (k++ + 0.5); pos.set(n.id, {x: n.capa * (wn + hueco), y: y, w: wn, h: hn}); return y; };
     coloca(c.nodos[0]); alto = hojas * fila;
   } else { // en el móvil, una lista de arriba abajo, con sangría
-    const paso = 24, hn = 54, fila = 64; let k = 0;
+    const paso = 24, hn = w - paso * (capas - 1) < 200 ? 72 : 54, fila = hn + 10; let k = 0;
     const coloca = (n) => { pos.set(n.id, {x: n.capa * paso, y: fila * (k++ + 0.5), w: w - n.capa * paso, h: hn}); hijos(n.id).forEach(coloca); };
     coloca(c.nodos[0]); alto = k * fila;
   }
@@ -2515,7 +2515,7 @@ dash.draw('cad', (el) => {
     b.type = 'button'; b.dataset.cadNodo = n.id; dash.marca(b, n.id === state.cad.nodo); b.setAttribute('aria-controls', 'cad-det');
     Object.assign(b.style, {left: p.x + 'px', top: p.y - p.h / 2 + 'px', width: p.w + 'px', height: p.h + 'px'});
     const d = pon('span', 'p27-cad-d'); b.append(pon('span', 'p27-cad-t', n[l].nombre), d);
-    if (!coste && n.grupo) d.append(T('cad.grupo')); else if (coste || !n.capa) d.append(primero && primero.peso ? pon('b', '', pesoTxt) : pesoTxt); else if (fabrica) d.append(paisTxt); else d.append(...v.r.map(cadMarca), ' ' + (v.faltan === 3 ? T('cad.todo_falta') : T(ancho && p.w < 200 ? 'cad.nodo.0' : v.dep && !v.faltan ? 'cad.nodo.depende' : 'cad.nodo.' + v.faltan, {si: v.si})));
+    if (!coste && n.grupo) d.append(T('cad.grupo')); else if (coste || !n.capa) d.append(primero && primero.peso ? pon('b', '', pesoTxt) : pesoTxt); else if (fabrica) { d.classList.add('p27-cad-d-pais'); d.append(paisTxt); } else d.append(...v.r.map(cadMarca), ' ' + (v.faltan === 3 ? T('cad.todo_falta') : T(ancho && p.w < 200 ? 'cad.nodo.0' : v.dep && !v.faltan ? 'cad.nodo.depende' : 'cad.nodo.' + v.faltan, {si: v.si})));
     b.setAttribute('aria-label', n[l].nombre + '. ' + (!primero ? pesoTxt : coste ? T('cad.det.peso') + ': ' + (primero.peso ? T('cad.det.peso.de', {peso: pesoTxt, nombre: porId.get(primero.id)[l].nombre}) : pesoTxt) : n.grupo ? T('cad.grupo') : fabrica ? T('cad.vista.fabrica') + ': ' + cadPaisTxt(n, true) : T('cad.det.riesgo') + ': ' + cadCuenta(v)) + (cadGravado(n) ? '. ' + T('cad.com.marca') : ''));
     if (cadGravado(n)) b.append(cadSello());
     return b;

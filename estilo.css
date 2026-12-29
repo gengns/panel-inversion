@@ -563,7 +563,8 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 .p27-cad-n:hover{border-color:var(--color-fg)}
 .p27-cad-n[aria-pressed="true"] .p27-cad-t{text-decoration:underline;text-underline-offset:2px}
 .p27-cad-t{font-weight:var(--cds-font-weight-medium)}
-.p27-cad-d{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;white-space:pre;font-variant-numeric:tabular-nums}
+.p27-cad-d{display:flex;flex-wrap:wrap;align-items:center;gap:3px;white-space:pre;font-variant-numeric:tabular-nums}
+.p27-cad-d-pais{display:block;white-space:normal}
 .p27-cad-n-0{background:var(--cad-0)}.p27-cad-n-1{background:var(--cad-1)}.p27-cad-n-2{background:var(--cad-2)}.p27-cad-n-3{background:var(--cad-3);color:var(--cad-3-txt)}
 .p27-cad-n-nada{background:var(--color-panel);border-style:dashed}
 .p27-cad-m{flex:none;display:inline-grid;place-items:center;width:15px;height:15px;font-size:11px;line-height:1;font-weight:700;border:1px solid currentColor;border-radius:3px}
@@ -578,7 +579,7 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 .p27-cad-cuerpo{display:flex;flex-direction:column;gap:var(--cds-gap-lg);min-width:0}
 .p27-cad-det{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line);overflow-wrap:anywhere}
 .p27-cad-det h4{margin:0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
-.p27-cad-p-kr{background:var(--pais-kr)}.p27-cad-p-tw{background:var(--pais-tw)}.p27-cad-p-cl{background:var(--pais-cl)}.p27-cad-p-cn{background:var(--pais-cn)}.p27-cad-p-nada{background:var(--pais-nada);border-style:dashed}
+.p27-cad-p-kr{background:var(--pais-kr)}.p27-cad-p-tw{background:var(--pais-tw)}.p27-cad-p-cl{background:var(--pais-cl)}.p27-cad-p-cn{background:var(--pais-cn)}.p27-cad-p-id{background:var(--pais-id)}.p27-cad-p-cd{background:var(--pais-cd)}.p27-cad-p-au{background:var(--pais-au)}.p27-cad-p-za{background:var(--pais-za)}.p27-cad-p-nada{background:var(--pais-nada);border-style:dashed}
 .p27-cad-sello{display:inline-grid;place-items:center;width:18px;height:18px;box-sizing:border-box;font-size:12px;line-height:1;font-weight:700;color:var(--color-bg);background:var(--color-fg);border:1px solid var(--color-bg);border-radius:50%}
 .p27-cad-n .p27-cad-sello{position:absolute;top:-7px;right:-5px}
 .p27-cad-fichas{columns:340px;column-gap:var(--cds-gap-md)}

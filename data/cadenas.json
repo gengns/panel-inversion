@@ -2488,5 +2488,1861 @@
     }
    }
   ]
+ },
+ {
+  "id": "coche",
+  "fecha": "2026-12-30",
+  "es": {
+   "nombre": "Coche eléctrico"
+  },
+  "en": {
+   "nombre": "Electric car"
+  },
+  "resumen": {
+   "es": "Lo que más pesa en el coste es el resto del coche y su montaje (51 %), y después la batería (36 %), según un cálculo de 2022 para EE. UU. La mayor estrechez conocida está mucho más atrás: en el litio y su refino, en la minería de níquel y en las tierras raras, su refino y sus imanes.",
+   "en": "The largest cost is the rest of the car and its assembly (51%), followed by the battery (36%), according to a 2022 estimate for the US. The tightest known links are much further back: lithium and its refining, nickel mining, and rare earths, their refining and their magnets.",
+   "coste": [
+    "resto",
+    "bateria"
+   ],
+   "estrechez": [
+    "litio",
+    "litio_ref",
+    "niquel",
+    "imanes",
+    "refino",
+    "mineria"
+   ]
+  },
+  "aviso_coste": {
+   "es": "Los pesos de las piezas del coche son un cálculo del ICCT para EE. UU. en 2022, no datos de hoy. La AIE sitúa ahora la batería entre una cuarta y una tercera parte del coste.",
+   "en": "The shares for the car's parts are an ICCT estimate for the US in 2022, not figures for today. The IEA now puts the battery at between one-quarter and one-third of the cost."
+  },
+  "fuentes": {
+   "icct": {
+    "es": "ICCT, costes de los coches eléctricos en EE. UU.",
+    "en": "ICCT, electric vehicle costs in the US",
+    "url": "https://theicct.org/wp-content/uploads/2022/10/ev-cost-benefits-2035-oct22.pdf",
+    "fecha": "2022-10-18",
+    "estado": "modelo"
+   },
+   "aie_ve": {
+    "es": "Agencia Internacional de la Energía, coches eléctricos 2026",
+    "en": "International Energy Agency, Global EV Outlook 2026",
+    "url": "https://iea.blob.core.windows.net/assets/857aa690-2a43-453f-9f12-147cc8f0a1dd/GlobalEVOutlook2026.pdf",
+    "fecha": "2026-05-19",
+    "estado": "publica"
+   },
+   "aie_min": {
+    "es": "Agencia Internacional de la Energía, minerales críticos 2026",
+    "en": "International Energy Agency, critical minerals 2026",
+    "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf",
+    "fecha": "2026-07-01",
+    "estado": "publica"
+   },
+   "aie_tr": {
+    "es": "Agencia Internacional de la Energía, tierras raras",
+    "en": "International Energy Agency, rare earths",
+    "url": "https://iea.blob.core.windows.net/assets/88d2b060-4c5b-46cc-8727-c60576cb937d/RareearthelementsPathwaystosecureanddiversifiedsupplychains.pdf",
+    "fecha": "2026-05-01",
+    "estado": "publica"
+   },
+   "usgs_tr": {
+    "es": "USGS, tierras raras",
+    "en": "USGS, rare earths",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "aie_plazos": {
+    "es": "Agencia Internacional de la Energía, minerales críticos (2021)",
+    "en": "International Energy Agency, critical minerals (2021)",
+    "url": "https://iea.blob.core.windows.net/assets/ffd2a83b-8c30-4e9d-980a-52b6d9a86fdc/TheRoleofCriticalMineralsinCleanEnergyTransitions.pdf",
+    "fecha": "2021-05-05",
+    "estado": "publica"
+   },
+   "bnef_mat": {
+    "es": "BloombergNEF, citada por EVXL",
+    "en": "BloombergNEF, cited by EVXL",
+    "url": "https://evxl.co/2026/12/07/bnef-battery-pack-prices-rise-2026-us-packs-16-percent/",
+    "fecha": "2026-12-07",
+    "estado": "privada_prensa"
+   },
+   "bnef_bt": {
+    "es": "BloombergNEF, citada por Battery-Tech Network",
+    "en": "BloombergNEF, cited by Battery-Tech Network",
+    "url": "https://battery-tech.net/why-battery-prices-stopped-falling-in-2026-and-who-pays-for-it/",
+    "fecha": "2026-12-13",
+    "estado": "privada_prensa"
+   },
+   "sne": {
+    "es": "SNE Research, citada por CnEVPost",
+    "en": "SNE Research, cited by CnEVPost",
+    "url": "https://cnevpost.com/2026/12/02/global-ev-battery-market-share-jan-oct-2026/",
+    "fecha": "2026-12-02",
+    "estado": "privada_prensa"
+   },
+   "usgs_cobalto": {
+    "es": "USGS, cobalto",
+    "en": "USGS, cobalt",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_grafito": {
+    "es": "USGS, grafito",
+    "en": "USGS, graphite",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-graphite.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_litio": {
+    "es": "USGS, litio",
+    "en": "USGS, lithium",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_manganeso": {
+    "es": "USGS, manganeso",
+    "en": "USGS, manganese",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-manganese.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_niquel": {
+    "es": "USGS, níquel",
+    "en": "USGS, nickel",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_china": {
+    "es": "USGS, anuario de China de 2023",
+    "en": "USGS, 2023 yearbook on China",
+    "url": "https://pubs.usgs.gov/myb/vol3/2023/myb3-2023-china.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "ue_2754": {
+    "es": "Unión Europea, reglamento 2024/2754, texto consolidado",
+    "en": "European Union, Regulation 2024/2754, consolidated text",
+    "url": "https://publications.europa.eu/resource/celex/02024R2754-20260211",
+    "fecha": "2026-02-11",
+    "estado": "publica"
+   },
+   "eeuu_301": {
+    "es": "Registro Federal de EE. UU., aranceles a China",
+    "en": "US Federal Register, tariffs on China",
+    "url": "https://www.federalregister.gov/documents/2024/09/18/2024-21217/notice-of-modification-chinas-acts-policies-and-practices-related-to-technology-transfer",
+    "fecha": "2024-09-18",
+    "estado": "publica"
+   },
+   "cset_cat": {
+    "es": "Catálogo de tecnologías de China, traducido por CSET",
+    "en": "China technology catalog, translated by CSET",
+    "url": "https://cset.georgetown.edu/wp-content/uploads/t0650_china_export_controls_july_2025_EN.pdf",
+    "fecha": "2025-07-15",
+    "estado": "copia"
+   },
+   "china_18": {
+    "es": "Ministerio de Comercio de China, anuncio n.º 18 de 2025",
+    "en": "China Ministry of Commerce, Announcement No. 18 of 2025",
+    "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html",
+    "fecha": "2025-04-04",
+    "estado": "publica"
+   },
+   "china_58": {
+    "es": "Anuncio n.º 58 de 2026, copiado por la Sociedad China de Tierras Raras",
+    "en": "Announcement No. 58 of 2026, copied by the Chinese Society of Rare Earths",
+    "url": "https://www.cs-re.org.cn/policy/a4681.html",
+    "fecha": "2026-11-11",
+    "estado": "copia"
+   },
+   "jetro": {
+    "es": "JETRO, organismo de comercio exterior de Japón",
+    "en": "JETRO, Japan's foreign trade agency",
+    "url": "https://www.jetro.go.jp/biznews/2026/11/dfd9100d347161f5.html",
+    "fecha": "2026-11-13",
+    "estado": "publica"
+   }
+  },
+  "nodos": [
+   {
+    "id": "coche",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Coche eléctrico",
+     "que": "Un coche que se mueve solo con la electricidad de su batería."
+    },
+    "en": {
+     "nombre": "Electric car",
+     "que": "A car that runs only on the electricity in its battery."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Según la AIE, la batería suele ser entre una cuarta y una tercera parte del coste de un coche eléctrico. Es menos que en el cálculo de 2022 que se usa en este dibujo: desde entonces han bajado las baterías.",
+      "en": "According to the IEA, the battery is typically between one-quarter and one-third of the cost of an electric car. That is less than in the 2022 estimate used in this chart: batteries have become cheaper since then.",
+      "fuente": "aie_ve"
+     },
+     {
+      "es": "Los cables de alta tensión, la refrigeración de la batería y el cable de carga suman cerca del 4 % del coste. No se dibujan.",
+      "en": "High-voltage cables, battery cooling and the charging cord add up to about 4% of the cost. They are not drawn.",
+      "fuente": "icct",
+      "calculado": true
+     },
+     {
+      "es": "Los minerales críticos de la batería son solo el 3 % del precio medio de un coche eléctrico. Aun así, sin ellos no hay batería.",
+      "en": "The critical minerals in the battery are only 3% of the average price of an electric car. Even so, there is no battery without them.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": [
+      {
+       "medida": "produccion",
+       "ano": 2025,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 70
+        }
+       ],
+       "resto": 30,
+       "es": "La AIE da dos cifras de 2025 en el mismo informe y no explica la diferencia. Esta es la de sus perspectivas.",
+       "en": "The IEA gives two figures for 2025 in the same report and does not explain the difference. This is the one in its outlook.",
+       "fuente": "aie_ve"
+      },
+      {
+       "medida": "produccion",
+       "ano": 2025,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 75
+        }
+       ],
+       "resto": 25,
+       "es": "Esta es la de su resumen: «casi el 75 %». Cuenta casi 22 millones de coches, incluidos los híbridos enchufables.",
+       "en": "This is the one in its summary: “nearly 75%.” It counts almost 22 million cars, including plug-in hybrids.",
+       "fuente": "aie_ve"
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "La UE cobra un arancel antisubvenciones a los coches eléctricos fabricados en China: entre el 7,8 % y el 35,3 %, según el fabricante, durante cinco años desde el 30 de octubre de 2024. Desde febrero de 2026 quedan exentos los que cumplan un compromiso aceptado por la Comisión.",
+      "en": "The EU charges an anti-subsidy duty on electric cars made in China: between 7.8% and 35.3%, depending on the maker, for five years from October 30, 2024. Since February 2026, cars covered by an undertaking accepted by the Commission are exempt.",
+      "fuente": [
+       "ue_2754"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 100 % a los coches eléctricos fabricados en China desde el 27 de septiembre de 2024. Sigue en su lista de aranceles de 2026.",
+      "en": "The US charges an additional 100% tariff on electric cars made in China since September 27, 2024. It is still in its 2026 tariff schedule.",
+      "fuente": [
+       "eeuu_301"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "bateria",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "coche",
+      "peso": {
+       "valor": 36,
+       "min": null,
+       "max": null,
+       "fuente": "icct",
+       "calculado": true,
+       "es": "Sobre el coste de fabricar un coche de unos 400 km de autonomía en EE. UU. Es un cálculo del ICCT para 2022, no un dato de hoy. La AIE sitúa hoy la batería entre una cuarta y una tercera parte del coste.",
+       "en": "Of the cost of building a car with a range of about 250 miles in the US. It is an ICCT estimate for 2022, not a figure for today. The IEA now puts the battery at between one-quarter and one-third of the cost."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Batería",
+     "que": "El paquete completo: las celdas, su caja, los cables y el control electrónico."
+    },
+    "en": {
+     "nombre": "Battery",
+     "que": "The full pack: the cells, their casing, the wiring and the electronic controls."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a las baterías de coche eléctrico fabricadas en China desde el 27 de septiembre de 2024. Sigue en su lista de aranceles de 2026.",
+      "en": "The US charges an additional 25% tariff on electric car batteries made in China since September 27, 2024. It is still in its 2026 tariff schedule.",
+      "fuente": [
+       "eeuu_301"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a baterías de litio. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on lithium batteries. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "En 2026, el paquete para coches eléctricos costó de media 104 dólares por kWh, un 2 % más que en 2025, descontada la inflación.",
+       "en": "In 2026, the pack for electric cars cost $104 per kWh on average, 2% more than in 2025 after inflation.",
+       "fuente": "bnef_mat"
+      },
+      {
+       "es": "En 2025, la media de todos los usos fue de 108 dólares por kWh, un 8 % menos que en 2024. En China los paquetes costaban un 30 % menos que en Norteamérica y un 35 % menos que en Europa.",
+       "en": "In 2025, the average across all uses was $108 per kWh, 8% less than in 2024. Packs in China cost 30% less than in North America and 35% less than in Europe.",
+       "fuente": "aie_min"
+      }
+     ]
+    }
+   },
+   {
+    "id": "celdas",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "bateria",
+      "peso": {
+       "valor": 75,
+       "min": null,
+       "max": null,
+       "fuente": "bnef_mat",
+       "calculado": true,
+       "es": "Sobre el precio del paquete para coches eléctricos en 2026: 78 de 104 dólares por kWh.",
+       "en": "Of the price of the pack for electric cars in 2026: $78 of $104 per kWh."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Celdas",
+     "que": "Las piezas que guardan la electricidad. Un coche lleva cientos o miles, según su tamaño."
+    },
+    "en": {
+     "nombre": "Cells",
+     "que": "The parts that store electricity. A car has hundreds or thousands, depending on their size."
+    },
+    "primero": {
+     "es": "China hizo el 80 % de las celdas de batería del mundo en 2025.",
+     "en": "China made 80% of the world's battery cells in 2025.",
+     "fuente": "aie_min",
+     "valor": 80,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Una fábrica nueva puede tardar más de cinco años desde que arranca hasta acercarse a su producción prevista. Es lo que tarda en rodar, no en ampliarse: por eso no contesta a la tercera pregunta.",
+      "en": "A new plant can take more than five years from the start of operations to get close to its planned output. That is the time to ramp up, not to expand, so it does not answer the third question.",
+      "fuente": "aie_ve"
+     },
+     {
+      "es": "Contando las baterías de todos los usos, las celdas fueron el 68 % del precio del paquete en 2026.",
+      "en": "Counting batteries for all uses, cells were 68% of the pack price in 2026.",
+      "fuente": "bnef_bt"
+     },
+     {
+      "es": "El cobre es algo más del 3 % del precio del paquete. En este dibujo no tiene eslabón propio, y tampoco el electrolito ni el separador.",
+      "en": "Copper is slightly over 3% of the pack price. It has no link of its own in this chart, and neither do the electrolyte or the separator.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": {
+      "medida": "baterias",
+      "periodo": {
+       "es": "enero–octubre de 2026",
+       "en": "January–October 2026"
+      },
+      "reparto": [
+       {
+        "nombre": "CATL",
+        "valor": 38.4
+       },
+       {
+        "nombre": "BYD",
+        "valor": 15.6
+       },
+       {
+        "nombre": "LG Energy Solution",
+        "valor": 7.8
+       },
+       {
+        "nombre": "Gotion",
+        "valor": 5.4
+       },
+       {
+        "nombre": "CALB",
+        "valor": 5.1
+       }
+      ],
+      "resto": 27.7,
+      "es": "Cuenta la capacidad de las baterías puestas en coches eléctricos, híbridos enchufables e híbridos.",
+      "en": "It counts the capacity of batteries installed in electric cars, plug-in hybrids and hybrids.",
+      "fuente": "sne",
+      "notas": [
+       {
+        "es": "Las empresas chinas pusieron casi el 75 % de las baterías de los coches eléctricos en 2025.",
+        "en": "Chinese companies supplied almost 75% of the batteries in electric cars in 2025.",
+        "fuente": "aie_ve"
+       }
+      ]
+     },
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 80
+       }
+      ],
+      "resto": 20,
+      "es": "Celdas de todos los usos, no solo para coches.",
+      "en": "Cells for all uses, not only cars.",
+      "fuente": "aie_min"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a baterías de litio. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on lithium batteries. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "En 2026, las celdas para coches eléctricos costaron de media 78 dólares por kWh.",
+       "en": "In 2026, cells for electric cars cost $78 per kWh on average.",
+       "fuente": "bnef_mat"
+      }
+     ]
+    }
+   },
+   {
+    "id": "catodo",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "celdas",
+      "peso": {
+       "valor": null,
+       "min": 25,
+       "max": 50,
+       "fuente": "aie_ve",
+       "calculado": false,
+       "es": "Sobre el coste de fabricar la celda en China en 2024: del 25 al 30 % si es de hierro y fosfato (LFP) y del 40 al 50 % si lleva níquel (NMC).",
+       "en": "Of the cost of making the cell in China in 2024: 25% to 30% if it uses iron and phosphate (LFP), and 40% to 50% if it contains nickel (NMC)."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Cátodo",
+     "que": "El material del polo positivo, donde va la mayor parte de los metales. Hay dos familias: con níquel o con hierro y fosfato (LFP)."
+    },
+    "en": {
+     "nombre": "Cathode",
+     "que": "The material of the positive side, where most of the metals go. There are two families: with nickel, or with iron and phosphate (LFP)."
+    },
+    "primero": {
+     "es": "China hizo cerca del 85 % del material de cátodo para coches eléctricos en 2025.",
+     "en": "China made about 85% of cathode material for electric cars in 2025.",
+     "fuente": "aie_ve",
+     "valor": 85,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "La concentración cambia con la familia: China hizo el 98 % del cátodo de hierro y fosfato y dos tercios del que lleva níquel en 2025.",
+      "en": "Concentration depends on the family: China made 98% of iron-phosphate cathode material and two-thirds of nickel-based material in 2025.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 85
+       }
+      ],
+      "resto": 15,
+      "es": "Material de cátodo para baterías de coche eléctrico.",
+      "en": "Cathode material for electric car batteries.",
+      "fuente": "aie_ve"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China exige permiso para sacar del país la tecnología con la que se fabrican los cátodos de hierro y fosfato, desde julio de 2025. Solo se ha leído una traducción de la lista oficial.",
+      "en": "China has required a permit to export the technology used to make iron-phosphate cathodes since July 2025. Only a translation of the official list was read.",
+      "fuente": [
+       "cset_cat"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a materiales de cátodo. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on cathode materials. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "anodo",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "celdas",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Ánodo",
+     "que": "El material del polo negativo. Casi siempre es grafito, sacado de una mina o fabricado."
+    },
+    "en": {
+     "nombre": "Anode",
+     "que": "The material of the negative side. It is almost always graphite, either mined or manufactured."
+    },
+    "primero": {
+     "es": "China hizo más del 90 % del material de ánodo en 2025.",
+     "en": "China made more than 90% of anode material in 2025.",
+     "fuente": "aie_min",
+     "valor": 90,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025,
+     "masde": true
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 90
+       }
+      ],
+      "resto": 10,
+      "es": "La fuente dice «más del 90 %», así que el resto es menos del 10 %.",
+      "en": "The source says “over 90%,” so the rest is less than 10%.",
+      "fuente": "aie_min"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China exige permiso para exportar grafito artificial de alta pureza y grafito natural en escamas y sus productos desde el 1 de diciembre de 2023. Se ha leído en un resumen del USGS, no en el anuncio original.",
+      "en": "China has required a permit to export high-purity artificial graphite, and natural flake graphite and its products, since December 1, 2023. It was read in a USGS summary, not in the original announcement.",
+      "fuente": [
+       "usgs_china"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a materiales de ánodo de grafito artificial. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on artificial graphite anode materials. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "litio_ref",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "catodo",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Refino de litio",
+     "que": "Convierte el mineral o la salmuera en los compuestos de litio que usa la batería."
+    },
+    "en": {
+     "nombre": "Lithium refining",
+     "que": "Turns the ore or brine into the lithium compounds the battery uses."
+    },
+    "primero": {
+     "es": "China refinó el 75 % del litio en 2025, frente al 70 % en 2024.",
+     "en": "China refined 75% of lithium in 2025, up from 70% in 2024.",
+     "fuente": "aie_min",
+     "valor": 75,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": {
+     "es": "Las baterías de sodio no llevan litio y ya se usan en algunos coches, pero guardan menos energía por kilo.",
+     "en": "Sodium batteries contain no lithium and are already used in some cars, but they store less energy per kilogram.",
+     "fuente": "aie_ve",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El litio es algo más del 4 % del precio del paquete de batería en 2025.",
+      "en": "Lithium is slightly over 4% of the price of the battery pack in 2025.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 75
+       }
+      ],
+      "resto": 25,
+      "es": "Litio refinado de todos los usos.",
+      "en": "Refined lithium for all uses.",
+      "fuente": "aie_min"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China exige permiso para sacar del país la tecnología con la que se obtiene litio a partir del mineral, desde julio de 2025. Solo se ha leído una traducción de la lista oficial.",
+      "en": "China has required a permit to export the technology used to extract lithium from ore since July 2025. Only a translation of the official list was read.",
+      "fuente": [
+       "cset_cat"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El carbonato de litio para baterías costó 9.000 dólares la tonelada de media en 2025, frente a 11.800 en 2024. Son contratos en EE. UU.",
+       "en": "Battery-grade lithium carbonate averaged $9,000 per metric ton in 2025, compared with $11,800 in 2024. These are US contracts.",
+       "fuente": "usgs_litio"
+      },
+      {
+       "es": "Entre el comienzo de 2025 y abril de 2026, el precio del litio subió alrededor del doble.",
+       "en": "Between the start of 2025 and April 2026, the price of lithium roughly doubled.",
+       "fuente": "aie_min"
+      }
+     ]
+    }
+   },
+   {
+    "id": "litio",
+    "capa": 5,
+    "padres": [
+     {
+      "id": "litio_ref",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Extracción de litio",
+     "que": "Saca el litio de minas de roca o de salmueras."
+    },
+    "en": {
+     "nombre": "Lithium mining",
+     "que": "Extracts lithium from rock mines or from brines."
+    },
+    "primero": {
+     "es": "Australia fue el primer productor en 2025, con cerca del 32 %.",
+     "en": "Australia was the largest producer in 2025, with about 32%.",
+     "fuente": "usgs_litio",
+     "valor": 32,
+     "ambito": "pais",
+     "pais": "au",
+     "ano": 2025,
+     "calculado": true
+    },
+    "sustituto": {
+     "es": "Las baterías de sodio no llevan litio y ya se usan en algunos coches, pero guardan menos energía por kilo.",
+     "en": "Sodium batteries contain no lithium and are already used in some cars, but they store less energy per kilogram.",
+     "fuente": "aie_ve",
+     "hay": false
+    },
+    "plazo": {
+     "es": "Las minas que abrieron entre 2010 y 2019 tardaron unos 4 años en Australia y unos 7 en Sudamérica, contando desde el descubrimiento. Ampliar una mina ya abierta suele llevar menos.",
+     "en": "Mines that opened between 2010 and 2019 took about 4 years in Australia and about 7 in South America, counting from discovery. Expanding an existing mine usually takes less.",
+     "fuente": "aie_plazos",
+     "anos": 4
+    },
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "au",
+        "valor": 32
+       },
+       {
+        "pais": "cn",
+        "valor": 21
+       },
+       {
+        "pais": "cl",
+        "valor": 19
+       },
+       {
+        "pais": "zw",
+        "valor": 10
+       },
+       {
+        "pais": "ar",
+        "valor": 8
+       }
+      ],
+      "resto": 10,
+      "es": "Contenido en litio. El total no incluye a EE. UU., que no publica su dato.",
+      "en": "Lithium content. The total excludes the US, whose figure is withheld.",
+      "fuente": "usgs_litio",
+      "calculado": true
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "Zimbabue suspendió en febrero de 2026 la exportación de concentrado de litio, según la AIE, y podría prohibirla en 2027. No se ha leído la norma.",
+      "en": "Zimbabwe suspended exports of lithium concentrate in February 2026, according to the IEA, and could ban them in 2027. The rule itself was not read.",
+      "fuente": [
+       "aie_min"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    },
+    "tablas": [
+     "africa"
+    ]
+   },
+   {
+    "id": "niquel_ref",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "catodo",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Refino de níquel",
+     "que": "Convierte el níquel en sulfato, la forma que usan las baterías."
+    },
+    "en": {
+     "nombre": "Nickel refining",
+     "que": "Turns nickel into sulfate, the form batteries use."
+    },
+    "primero": {
+     "es": "China hizo el 75 % del sulfato de níquel para baterías en 2025. Indonesia hizo el 10 %.",
+     "en": "China made 75% of battery-grade nickel sulfate in 2025. Indonesia made 10%.",
+     "fuente": "aie_min",
+     "valor": 75,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": {
+     "es": "Las baterías de hierro y fosfato no llevan níquel, y fueron el 55 % de las de coche eléctrico vendidas en 2025.",
+     "en": "Iron-phosphate batteries contain no nickel, and were 55% of electric car batteries sold in 2025.",
+     "fuente": "aie_min",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El sulfato de níquel es algo más del 3 % del precio del paquete de batería en 2025.",
+      "en": "Nickel sulfate is slightly over 3% of the price of the battery pack in 2025.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 75
+       },
+       {
+        "pais": "id",
+        "valor": 10
+       }
+      ],
+      "resto": 15,
+      "es": "Solo el sulfato para baterías, no todo el níquel refinado.",
+      "en": "Only battery-grade sulfate, not all refined nickel.",
+      "fuente": "aie_min"
+     }
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "niquel",
+    "capa": 5,
+    "padres": [
+     {
+      "id": "niquel_ref",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Minería de níquel",
+     "que": "Saca de la tierra el mineral de níquel. La mayor parte acaba en acero inoxidable, no en baterías."
+    },
+    "en": {
+     "nombre": "Nickel mining",
+     "que": "Takes nickel ore out of the ground. Most of it ends up in stainless steel, not in batteries."
+    },
+    "primero": {
+     "es": "Indonesia extrajo cerca del 67 % del níquel en 2025: 2,6 de 3,9 millones de toneladas.",
+     "en": "Indonesia mined about 67% of nickel in 2025: 2.6 of 3.9 million metric tons.",
+     "fuente": "usgs_niquel",
+     "valor": 67,
+     "ambito": "pais",
+     "pais": "id",
+     "ano": 2025,
+     "calculado": true
+    },
+    "sustituto": {
+     "es": "Las baterías de hierro y fosfato no llevan níquel, y fueron el 55 % de las de coche eléctrico vendidas en 2025.",
+     "en": "Iron-phosphate batteries contain no nickel, and were 55% of electric car batteries sold in 2025.",
+     "fuente": "aie_min",
+     "hay": true
+    },
+    "plazo": {
+     "es": "Las minas que abrieron entre 2010 y 2019 tardaron de media unos 13 años o casi 20, según el tipo de mineral, contando desde el descubrimiento. Ampliar una mina ya abierta suele llevar menos.",
+     "en": "Mines that opened between 2010 and 2019 took about 13 years or almost 20 on average, depending on the type of ore, counting from discovery. Expanding an existing mine usually takes less.",
+     "fuente": "aie_plazos",
+     "anos": 13
+    },
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "id",
+        "valor": 67
+       },
+       {
+        "pais": "ph",
+        "valor": 7
+       },
+       {
+        "pais": "ru",
+        "valor": 5
+       }
+      ],
+      "resto": 21,
+      "es": "Níquel de todos los usos.",
+      "en": "Nickel for all uses.",
+      "fuente": "usgs_niquel",
+      "calculado": true
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "todavia",
+      "es": "Filipinas propone prohibir la exportación de mineral sin procesar desde 2030.",
+      "en": "The Philippines proposes to ban exports of unprocessed ore starting in 2030.",
+      "fuente": [
+       "aie_min"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El níquel costó unos 15.000 dólares la tonelada de media en 2025, frente a 16.812 en 2024, en la Bolsa de Metales de Londres.",
+       "en": "Nickel averaged about $15,000 per metric ton in 2025, compared with $16,812 in 2024, on the London Metal Exchange.",
+       "fuente": "usgs_niquel"
+      }
+     ]
+    }
+   },
+   {
+    "id": "cobalto_ref",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "catodo",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Refino de cobalto",
+     "que": "Purifica el cobalto que sale de la mina hasta que sirve para baterías."
+    },
+    "en": {
+     "nombre": "Cobalt refining",
+     "que": "Purifies the cobalt that comes out of the mine until it can be used in batteries."
+    },
+    "primero": {
+     "es": "China refinó más del 75 % del cobalto en 2025.",
+     "en": "China refined more than 75% of cobalt in 2025.",
+     "fuente": "aie_min",
+     "valor": 75,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025,
+     "masde": true
+    },
+    "sustituto": {
+     "es": "Las baterías de hierro y fosfato no llevan cobalto, y fueron el 55 % de las de coche eléctrico vendidas en 2025.",
+     "en": "Iron-phosphate batteries contain no cobalt, and were 55% of electric car batteries sold in 2025.",
+     "fuente": "aie_min",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El sulfato de cobalto es alrededor del 2 % del precio del paquete de batería en 2025.",
+      "en": "Cobalt sulfate is about 2% of the price of the battery pack in 2025.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 75
+       }
+      ],
+      "resto": 25,
+      "es": "La fuente dice «más del 75 %», así que el resto es menos del 25 %.",
+      "en": "The source says “more than 75%,” so the rest is less than 25%.",
+      "fuente": "aie_min"
+     }
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "cobalto",
+    "capa": 5,
+    "padres": [
+     {
+      "id": "cobalto_ref",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Minería de cobalto",
+     "que": "Saca de la tierra el mineral de cobalto, casi siempre junto con cobre o níquel."
+    },
+    "en": {
+     "nombre": "Cobalt mining",
+     "que": "Takes cobalt ore out of the ground, almost always together with copper or nickel."
+    },
+    "primero": {
+     "es": "Las dos fuentes calculan la producción de 2025 por su cuenta y no llegan a la misma cifra. Las dos pasan del límite.",
+     "en": "Each source makes its own estimate of 2025 production, and they do not reach the same figure. Both are over the limit.",
+     "medidas": [
+      {
+       "es": "La República Democrática del Congo extrajo el 66 % del cobalto en 2025, según la AIE.",
+       "en": "The Democratic Republic of the Congo mined 66% of cobalt in 2025, according to the IEA.",
+       "fuente": "aie_min",
+       "valor": 66,
+       "ambito": "pais",
+       "pais": "cd",
+       "ano": 2025
+      },
+      {
+       "es": "Extrajo cerca del 73 %, según el USGS.",
+       "en": "It mined about 73%, according to the USGS.",
+       "fuente": "usgs_cobalto",
+       "valor": 73,
+       "ambito": "pais",
+       "pais": "cd",
+       "ano": 2025
+      }
+     ]
+    },
+    "sustituto": {
+     "es": "Las baterías de hierro y fosfato no llevan cobalto, y fueron el 55 % de las de coche eléctrico vendidas en 2025.",
+     "en": "Iron-phosphate batteries contain no cobalt, and were 55% of electric car batteries sold in 2025.",
+     "fuente": "aie_min",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": [
+      {
+       "medida": "produccion",
+       "ano": 2025,
+       "reparto": [
+        {
+         "pais": "cd",
+         "valor": 66
+        }
+       ],
+       "resto": 34,
+       "es": "Según la AIE. Dice también que Indonesia pasa del 15 %.",
+       "en": "According to the IEA. It also says Indonesia is over 15%.",
+       "fuente": "aie_min"
+      },
+      {
+       "medida": "produccion",
+       "ano": 2025,
+       "reparto": [
+        {
+         "pais": "cd",
+         "valor": 73
+        },
+        {
+         "pais": "id",
+         "valor": 14
+        }
+       ],
+       "resto": 13,
+       "es": "Según el USGS.",
+       "en": "According to the USGS.",
+       "fuente": "usgs_cobalto"
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "La República Democrática del Congo limita sus exportaciones de cobalto a 96.600 toneladas al año en 2026 y 2027, después de prohibirlas en febrero de 2025. Lo cuentan el USGS y la AIE; no se ha leído la decisión original.",
+      "en": "The Democratic Republic of the Congo limits its cobalt exports to 96,600 metric tons a year in 2026 and 2027, after banning them in February 2025. The USGS and the IEA report it; the original decision was not read.",
+      "fuente": [
+       "usgs_cobalto",
+       "aie_min"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El cobalto costó unos 15 dólares la libra de media en 2025, frente a 11,84 en 2024, en la Bolsa de Metales de Londres.",
+       "en": "Cobalt averaged about $15 per pound in 2025, compared with $11.84 in 2024, on the London Metal Exchange.",
+       "fuente": "usgs_cobalto"
+      },
+      {
+       "es": "En el primer trimestre de 2026 se acercó a 58.000 dólares la tonelada, más del triple que un año antes.",
+       "en": "In the first quarter of 2026 it approached $58,000 per metric ton, more than three times as high as a year earlier.",
+       "fuente": "aie_min"
+      }
+     ]
+    },
+    "tablas": [
+     "africa"
+    ]
+   },
+   {
+    "id": "manganeso_ref",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "catodo",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Refino de manganeso",
+     "que": "Convierte el manganeso en sulfato muy puro, la forma que usan las baterías."
+    },
+    "en": {
+     "nombre": "Manganese refining",
+     "que": "Turns manganese into very pure sulfate, the form batteries use."
+    },
+    "primero": {
+     "es": "China hizo más del 95 % del sulfato de manganeso para baterías en 2025.",
+     "en": "China made more than 95% of battery-grade manganese sulfate in 2025.",
+     "fuente": "aie_min",
+     "valor": 95,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025,
+     "masde": true
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El sulfato de manganeso es solo el 0,1 % del precio del paquete de batería en 2025.",
+      "en": "Manganese sulfate is only 0.1% of the price of the battery pack in 2025.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 95
+       }
+      ],
+      "resto": 5,
+      "es": "La fuente dice «más del 95 %», así que el resto es menos del 5 %.",
+      "en": "The source says “over 95%,” so the rest is less than 5%.",
+      "fuente": "aie_min"
+     }
+    },
+    "precio": {
+     "sueltos": [
+      {
+       "es": "En 2026 se han firmado contratos de sulfato de manganeso por más de 1.000 dólares la tonelada.",
+       "en": "In 2026, manganese sulfate contracts have been settled at over $1,000 per metric ton.",
+       "fuente": "aie_min"
+      }
+     ]
+    }
+   },
+   {
+    "id": "manganeso",
+    "capa": 5,
+    "padres": [
+     {
+      "id": "manganeso_ref",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Minería de manganeso",
+     "que": "Saca de la tierra el mineral de manganeso. Casi todo se usa para hacer acero."
+    },
+    "en": {
+     "nombre": "Manganese mining",
+     "que": "Takes manganese ore out of the ground. Almost all of it is used to make steel."
+    },
+    "primero": {
+     "es": "Sudáfrica fue el primer productor en 2025, con el 38 %.",
+     "en": "South Africa was the largest producer in 2025, with 38%.",
+     "fuente": "usgs_manganeso",
+     "valor": 38,
+     "ambito": "pais",
+     "pais": "za",
+     "ano": 2025,
+     "calculado": true
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El USGS dice que el manganeso no tiene un sustituto satisfactorio en sus usos principales, pero habla sobre todo del acero. No contesta a la pregunta para las baterías.",
+      "en": "The USGS says manganese has no satisfactory substitute in its major applications, but that refers mostly to steel. It does not answer the question for batteries.",
+      "fuente": "usgs_manganeso"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "za",
+        "valor": 38
+       },
+       {
+        "pais": "ga",
+        "valor": 25
+       },
+       {
+        "pais": "gh",
+        "valor": 10
+       },
+       {
+        "pais": "au",
+        "valor": 8
+       }
+      ],
+      "resto": 19,
+      "es": "Contenido en manganeso. La AIE da cifras casi iguales.",
+      "en": "Manganese content. The IEA gives almost the same figures.",
+      "fuente": "usgs_manganeso",
+      "calculado": true
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "todavia",
+      "es": "Gabón propone prohibir la exportación de mineral sin procesar desde 2029.",
+      "en": "Gabon proposes to ban exports of unprocessed ore starting in 2029.",
+      "fuente": [
+       "aie_min"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El mineral costó 4,50 dólares por cada 10 kilos de manganeso contenido en 2025, frente a 5,53 en 2024, puesto en China.",
+       "en": "The ore cost $4.50 for every 10 kilograms of contained manganese in 2025, compared with $5.53 in 2024, delivered to China.",
+       "fuente": "usgs_manganeso"
+      }
+     ]
+    },
+    "tablas": [
+     "africa"
+    ]
+   },
+   {
+    "id": "grafito",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "anodo",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Minería de grafito",
+     "que": "Saca de la tierra el grafito natural. El otro, el sintético, se fabrica con derivados del petróleo y del carbón."
+    },
+    "en": {
+     "nombre": "Graphite mining",
+     "que": "Takes natural graphite out of the ground. The other kind, synthetic graphite, is made from oil and coal products."
+    },
+    "primero": {
+     "es": "Las dos fuentes calculan la producción de 2025 por su cuenta. Las dos pasan del límite.",
+     "en": "Each source makes its own estimate of 2025 production. Both are over the limit.",
+     "medidas": [
+      {
+       "es": "China extrajo el 80 % del grafito natural en 2025, según la AIE.",
+       "en": "China mined 80% of natural graphite in 2025, according to the IEA.",
+       "fuente": "aie_min",
+       "valor": 80,
+       "ambito": "pais",
+       "pais": "cn",
+       "ano": 2025
+      },
+      {
+       "es": "Extrajo cerca del 82 %, según el USGS.",
+       "en": "It mined about 82%, according to the USGS.",
+       "fuente": "usgs_grafito",
+       "valor": 82,
+       "ambito": "pais",
+       "pais": "cn",
+       "ano": 2025
+      }
+     ]
+    },
+    "sustituto": {
+     "es": "El grafito sintético compite con el natural en las baterías. Eso no quita la concentración: China también domina el sintético.",
+     "en": "Synthetic graphite competes with natural graphite in batteries. That does not remove the concentration: China also dominates the synthetic kind.",
+     "fuente": "usgs_grafito",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El grafito es algo más del 4 % del precio del paquete de batería en 2025.",
+      "en": "Graphite is slightly over 4% of the price of the battery pack in 2025.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": [
+      {
+       "medida": "produccion",
+       "ano": 2025,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 80
+        }
+       ],
+       "resto": 20,
+       "es": "Según la AIE.",
+       "en": "According to the IEA.",
+       "fuente": "aie_min"
+      },
+      {
+       "medida": "produccion",
+       "ano": 2025,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 82
+        }
+       ],
+       "resto": 18,
+       "es": "Según el USGS.",
+       "en": "According to the USGS.",
+       "fuente": "usgs_grafito"
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % al grafito natural de China desde el 1 de enero de 2026.",
+      "en": "The US charges an additional 25% tariff on natural graphite from China since January 1, 2026.",
+      "fuente": [
+       "eeuu_301"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "China exige permiso para exportar grafito natural en escamas y sus productos desde el 1 de diciembre de 2023. Se ha leído en un resumen del USGS, no en el anuncio original.",
+      "en": "China has required a permit to export natural flake graphite and its products since December 1, 2023. It was read in a USGS summary, not in the original announcement.",
+      "fuente": [
+       "usgs_china"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El grafito en escamas que importó EE. UU. costó unos 1.000 dólares la tonelada de media en 2025, frente a 1.050 en 2024.",
+       "en": "Flake graphite imported by the US averaged about $1,000 per metric ton in 2025, compared with $1,050 in 2024.",
+       "fuente": "usgs_grafito"
+      }
+     ]
+    },
+    "tablas": [
+     "africa"
+    ]
+   },
+   {
+    "id": "motor",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "coche",
+      "peso": {
+       "valor": 3,
+       "min": null,
+       "max": null,
+       "fuente": "icct",
+       "calculado": true,
+       "es": "Sobre el coste de fabricar un coche de unos 400 km de autonomía en EE. UU. Es un cálculo del ICCT para 2022, no un dato de hoy.",
+       "en": "Of the cost of building a car with a range of about 250 miles in the US. It is an ICCT estimate for 2022, not a figure for today."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Motor",
+     "que": "Mueve las ruedas con la electricidad de la batería. El coste incluye la caja de cambios, muy sencilla."
+    },
+    "en": {
+     "nombre": "Motor",
+     "que": "Turns the wheels with electricity from the battery. The cost includes the gearbox, which is very simple."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "imanes",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "motor",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Imanes permanentes",
+     "que": "Imanes muy fuertes, hechos con tierras raras, que permiten motores pequeños con mucha fuerza."
+    },
+    "en": {
+     "nombre": "Permanent magnets",
+     "que": "Very strong magnets, made with rare earths, that allow small motors with a lot of force."
+    },
+    "primero": {
+     "es": "China hizo el 94 % de los imanes sinterizados en 2024, los que más se usan en coches eléctricos y aerogeneradores. Hacia 2005 hacía cerca del 50 %.",
+     "en": "In 2024 China made 94% of sintered magnets, the kind most used in electric cars and wind turbines. Around 2005 it made about 50%.",
+     "fuente": "aie_tr",
+     "valor": 94,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2024
+    },
+    "sustituto": {
+     "es": "Los imanes de ferrita no llevan tierras raras, pero rinden peor en motores compactos, como los de un coche.",
+     "en": "Ferrite magnets contain no rare earths, but they perform worse in compact motors such as those in a car.",
+     "fuente": "aie_tr",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Hay motores de inducción, que no llevan imanes. El ICCT los cita como posible segundo motor en coches con tracción a las cuatro ruedas.",
+      "en": "There are induction motors, which have no magnets. The ICCT mentions them as a possible second motor in cars with all-wheel drive.",
+      "fuente": "icct"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2024,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 94
+       },
+       {
+        "pais": "jp",
+        "valor": 5
+       }
+      ],
+      "resto": 1,
+      "es": "Imanes sinterizados de todos los usos, no solo para coches.",
+      "en": "Sintered magnets for all uses, not only cars.",
+      "fuente": "aie_tr"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los imanes permanentes de metal hechos en China desde el 1 de enero de 2026.",
+      "en": "The US charges an additional 25% tariff on metal permanent magnets made in China since January 1, 2026.",
+      "fuente": [
+       "eeuu_301"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "China exige licencia para exportar los imanes de samario y cobalto, y los de neodimio que llevan terbio o disprosio. Rige desde el 4 de abril de 2025. Los de neodimio sin esos dos metales no están en la lista.",
+      "en": "China requires a license to export samarium-cobalt magnets, and neodymium magnets that contain terbium or dysprosium. In force since April 4, 2025. Neodymium magnets without those two metals are not on the list.",
+      "fuente": [
+       "china_18"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "refino",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "imanes",
+      "peso": {
+       "valor": 40,
+       "min": null,
+       "max": null,
+       "fuente": "aie_min",
+       "calculado": false,
+       "es": "Las tierras raras son cerca del 40 % de lo que cuesta un imán permanente. Es un promedio de todos los usos.",
+       "en": "Rare earths are about 40% of the cost of a permanent magnet. It covers all uses."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Refino de tierras raras",
+     "que": "Separa y purifica los metales que salen de la mina hasta que sirven para hacer imanes."
+    },
+    "en": {
+     "nombre": "Rare earth refining",
+     "que": "Separates and purifies the metals that come out of the mine until they can be used to make magnets."
+    },
+    "primero": {
+     "es": "China refinó el 91 % de las tierras raras para imanes en 2024.",
+     "en": "China refined 91% of the rare earths used in magnets in 2024.",
+     "fuente": "aie_tr",
+     "valor": 91,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2024
+    },
+    "sustituto": {
+     "es": "Hay sustitutos para muchos usos, pero en general funcionan peor.",
+     "en": "Substitutes are available for many uses but are generally less effective.",
+     "fuente": "usgs_tr",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2024,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 91
+       }
+      ],
+      "resto": 9,
+      "es": "Solo las tierras raras que se usan en imanes.",
+      "en": "Only the rare earths used in magnets.",
+      "fuente": "aie_tr"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "China exige licencia para exportar siete tierras raras (samario, gadolinio, terbio, disprosio, lutecio, escandio e itrio), en metal, óxido o compuesto. Rige desde el 4 de abril de 2025. El neodimio y el praseodimio, los más usados en imanes, no están en esa lista.",
+      "en": "China requires a license to export seven rare earths (samarium, gadolinium, terbium, dysprosium, lutetium, scandium and yttrium) as metal, oxide or compound. In force since April 4, 2025. Neodymium and praseodymium, the ones most used in magnets, are not on that list.",
+      "fuente": [
+       "china_18"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El óxido de neodimio y praseodimio costó 69 dólares el kilo de media en 2025, frente a 55 en 2024.",
+       "en": "Neodymium-praseodymium oxide averaged $69 per kilogram in 2025, compared with $55 in 2024.",
+       "fuente": "usgs_tr"
+      }
+     ]
+    }
+   },
+   {
+    "id": "mineria",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "refino",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Minería de tierras raras",
+     "que": "Saca de la tierra el mineral del que salen estos metales."
+    },
+    "en": {
+     "nombre": "Rare earth mining",
+     "que": "Takes out of the ground the ore these metals come from."
+    },
+    "primero": {
+     "es": "Las dos cifras son de China y las dos fuentes son fiables, pero no cuentan lo mismo: una mide solo las tierras raras para imanes y se queda justo en el límite; la otra las mide todas y lo pasa.",
+     "en": "Both figures are for China and both sources are reliable, but they do not count the same thing: one covers only the rare earths for magnets and sits right at the limit; the other covers all of them and goes over it.",
+     "medidas": [
+      {
+       "es": "China extrajo el 60 % de las tierras raras para imanes en 2024, según la Agencia Internacional de la Energía.",
+       "en": "China mined 60% of the rare earths for magnets in 2024, according to the International Energy Agency.",
+       "fuente": "aie_tr",
+       "valor": 60,
+       "ambito": "pais",
+       "pais": "cn",
+       "ano": 2024
+      },
+      {
+       "es": "China extrajo el 69 % de todas las tierras raras en 2025: 270.000 de 390.000 toneladas, según el USGS.",
+       "en": "China mined 69% of all rare earths in 2025: 270,000 of 390,000 metric tons, according to the USGS.",
+       "fuente": "usgs_tr",
+       "valor": 69,
+       "ambito": "pais",
+       "pais": "cn",
+       "ano": 2025,
+       "calculado": true
+      }
+     ]
+    },
+    "sustituto": {
+     "es": "Hay sustitutos para muchos usos, pero en general funcionan peor.",
+     "en": "Substitutes are available for many uses but are generally less effective.",
+     "fuente": "usgs_tr",
+     "hay": false
+    },
+    "plazo": {
+     "es": "Los proyectos nuevos fuera de China y Myanmar tardan unos ocho años de media.",
+     "en": "New projects outside China and Myanmar take around eight years on average.",
+     "fuente": "aie_tr",
+     "anos": 8
+    },
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": [
+      {
+       "medida": "mina_imanes",
+       "ano": 2024,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 60
+        }
+       ],
+       "resto": 40,
+       "es": "Las tres primeras sumaban el 86 %.",
+       "en": "The top three added up to 86%.",
+       "fuente": "aie_tr"
+      },
+      {
+       "medida": "mina_todas",
+       "ano": 2025,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 69
+        },
+        {
+         "pais": "us",
+         "valor": 13
+        },
+        {
+         "pais": "au",
+         "valor": 7
+        },
+        {
+         "pais": "mm",
+         "valor": 6
+        }
+       ],
+       "resto": 5,
+       "es": "Estimación en toneladas de óxido.",
+       "en": "Estimate in metric tons of oxide.",
+       "fuente": "usgs_tr",
+       "calculado": true
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "electronica",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "coche",
+      "peso": {
+       "valor": 7,
+       "min": null,
+       "max": null,
+       "fuente": "icct",
+       "calculado": true,
+       "es": "Sobre el coste de fabricar un coche de unos 400 km de autonomía en EE. UU. Es un cálculo del ICCT para 2022, no un dato de hoy. Suma el inversor, los convertidores, el cargador y sus controles.",
+       "en": "Of the cost of building a car with a range of about 250 miles in the US. It is an ICCT estimate for 2022, not a figure for today. It adds up the inverter, the converters, the charger and their controls."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Electrónica de potencia",
+     "que": "Adapta la electricidad entre el enchufe, la batería y el motor."
+    },
+    "en": {
+     "nombre": "Power electronics",
+     "que": "Converts electricity between the plug, the battery and the motor."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "resto",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "coche",
+      "peso": {
+       "valor": 51,
+       "min": null,
+       "max": null,
+       "fuente": "icct",
+       "calculado": true,
+       "es": "Sobre el coste de fabricar un coche de unos 400 km de autonomía en EE. UU. Es un cálculo del ICCT para 2022, no un dato de hoy. El estudio lo calcula a partir de un coche de gasolina, con un 5 % menos porque montarlo es más barato.",
+       "en": "Of the cost of building a car with a range of about 250 miles in the US. It is an ICCT estimate for 2022, not a figure for today. The study works it out from a gasoline car, minus 5% because assembly is cheaper."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Resto del coche y montaje",
+     "que": "Carrocería, ruedas, asientos, pantallas y el trabajo de montarlo todo."
+    },
+    "en": {
+     "nombre": "Rest of the car and assembly",
+     "que": "Body, wheels, seats, screens and the work of putting it all together."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   }
+  ]
  }
 ]
