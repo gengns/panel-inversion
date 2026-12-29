@@ -888,7 +888,7 @@ dash.draw('filtros', (el) => {
     el.dataset.firma = firma;
     el.replaceChildren(...['', ...hay].map((g) => { const b = pon('button', 'p27-segb', g ? T('grupo.' + g) : T('filtro.todos')); b.type = 'button'; b.dataset.filtro = g; return b; }));
   }
-  el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === state.filtro ? 'true' : 'false'));
+  el.querySelectorAll('button').forEach((b) => dash.marca(b, b.dataset.filtro === state.filtro));
 });
 dash.draw('hero-plazo', (el) => {
   const rs = rangos(), corto = d3.least(rs, amplitud), largo = d3.greatest(rs, amplitud);
@@ -970,10 +970,10 @@ function tramoEscala(z, f, eje) {
 function botonesTramo(el, z) {
   const [l0, l1] = z.limites(), [a, b] = z.tramo();
   if (el.dataset.firma !== dash.idioma) {
-    el.dataset.firma = dash.idioma; el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('zoom.botones'));
+    el.dataset.firma = dash.idioma; el.dataset.unica = 'puede'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('zoom.botones'));
     el.replaceChildren(...[...TRAMOS, 0].map((n) => { const bt = pon('button', 'p27-segb', n ? T('zoom.ultimos', {n: n}) : T('zoom.todo')); bt.type = 'button'; bt.dataset.tramo = n; return bt; }));
   }
-  el.querySelectorAll('[data-tramo]').forEach((bt) => { const n = +bt.dataset.tramo; bt.hidden = n > l1 - l0; bt.setAttribute('aria-pressed', b === l1 && a === (n ? Math.max(l0, l1 - n + 1) : l0) ? 'true' : 'false'); });
+  el.querySelectorAll('[data-tramo]').forEach((bt) => { const n = +bt.dataset.tramo; bt.hidden = n > l1 - l0; dash.marca(bt, b === l1 && a === (n ? Math.max(l0, l1 - n + 1) : l0)); });
 }
 const pulsaTramo = (z) => (e) => { const b = e.target.closest('[data-tramo]'); if (!b) return; if (+b.dataset.tramo) tramoUltimos(z, +b.dataset.tramo); else tramoTodo(z); };
 // Si la página ya se estaba desplazando con la rueda, no se para al pasar por encima de un gráfico.
@@ -1137,7 +1137,7 @@ dash.draw('graf-series', (el) => {
   const g = state.graf;
   el.querySelectorAll('[data-serie-b]').forEach((b) => {
     const id = b.dataset.serieB, si = g.series.includes(id), oculta = si && g.ocultas.includes(id), nombre = nomSerie(dibujables().find((s) => s.id === id));
-    b.setAttribute('aria-pressed', si ? 'true' : 'false'); b.classList.toggle('p27-oculta-b', oculta); b.disabled = !si && g.series.length >= MAX_GRAF;
+    dash.marca(b, si); b.classList.toggle('p27-oculta-b', oculta); b.disabled = !si && g.series.length >= MAX_GRAF;
     b.setAttribute('aria-label', nombre + (oculta ? ' (' + T('graf.oculta') + ')' : ''));
   });
 });
@@ -1148,7 +1148,8 @@ dash.draw('graf-anos', (el) => {
   el.replaceChildren(...d3.range(de, a + 1).map((x) => { const o = pon('option', '', x); o.value = x; return o; }));
   el.value = desde ? g.desde : g.hasta || ultimo;
 });
-dash.draw('graf-ajustes', (el) => { el.querySelectorAll('input').forEach((i) => { i.checked = state.graf[i.name]; }); document.getElementById('graf-lee').value = state.graf.lee; });
+dash.draw('graf-ajustes', (el) => { el.querySelectorAll('input').forEach((i) => { i.checked = state.graf[i.name]; }); });
+dash.draw('graf-lee', (el) => { el.querySelectorAll('[data-lee]').forEach((b) => dash.marca(b, b.dataset.lee === state.graf.lee)); });
 // Desde qué fecha se compara. Estos avisos no cambian mientras se mueve el tramo, para que el gráfico no salte.
 dash.draw('graf-comun', (el) => {
   if (_grafBase != null) return;
@@ -1301,7 +1302,7 @@ dash.draw('graf-leyenda', (el) => {
   const datos = trazadas(), {ini, series, comun} = datos, g = state.graf, activa = document.activeElement, foco = el.contains(activa) ? activa.dataset.foco : null, solas = vistas(datos);
   el.replaceChildren(...series.map((q) => {
     const li = pon('li'), id = q.s.id, b = pon('button', 'p27-graf-l'), t = pon('span', '', nomSerie(q.s) + ': '); li.dataset.serie = id; li.classList.toggle('p27-oculta', q.oculta);
-    b.type = 'button'; b.dataset.oculta = id; b.dataset.foco = 'o-' + id; b.setAttribute('aria-pressed', q.oculta ? 'false' : 'true'); b.disabled = !q.ultimo;
+    b.type = 'button'; b.dataset.oculta = id; b.dataset.foco = 'o-' + id; dash.marca(b, !q.oculta); b.disabled = !q.ultimo;
     if (!q.ultimo) t.append(T(state.real && q.s.familia === 'precios' ? 'graf.descontada' : 'graf.sin_periodo'));
     else {
       t.append(frente(g.lee === 'anual' ? q.ultimo.y / q.primero.y : q.ultimo.y, g.lee === 'anual' ? 1 : 100, grafLee(q, q.ultimo, F.int)), ' ' + (g.lee === 'anual' ? T('graf.ra.tramo', {desde: mesTxt(q.primero.m), hasta: mesTxt(q.ultimo.m)}) : T('graf.en', {mes: mesTxt(q.ultimo.m)})));
@@ -1310,7 +1311,7 @@ dash.draw('graf-leyenda', (el) => {
       if (q.oculta) t.append(' · ', pon('b', '', T('graf.oculta')));
     }
     b.append(muestraSerie(q.s), t); li.append(b);
-    if (q.ultimo) { const s = pon('button', 'p27-link', T('graf.solo')); s.type = 'button'; s.dataset.solo = id; s.dataset.foco = 's-' + id; s.setAttribute('aria-label', T('graf.solo.aria', {serie: nomSerie(q.s)})); s.setAttribute('aria-pressed', solas.length === 1 && solas[0] === q && g.ocultas.length ? 'true' : 'false'); li.append(s); }
+    if (q.ultimo) { const s = pon('button', 'p27-link', T('graf.solo')); s.type = 'button'; s.dataset.solo = id; s.dataset.foco = 's-' + id; s.setAttribute('aria-label', T('graf.solo.aria', {serie: nomSerie(q.s)})); dash.marca(s, solas.length === 1 && solas[0] === q && g.ocultas.length); li.append(s); }
     return li;
   }));
   if (foco) { const f = Array.from(el.querySelectorAll('[data-foco]')).find((x) => x.dataset.foco === foco); if (f) f.focus({preventScroll: true}); }
@@ -1370,7 +1371,7 @@ dash.draw('abanico', (el) => {
   en('anuales-txt').textContent = T('abanico.anuales', {lista: anuales.map((q) => T('abanico.parte', {serie: nomSerie(q.s), mes: mesTxt(q.u), desde: q.s.comprobado[0], hasta: q.s.comprobado[1]})).join('; ')});
   const lista = en('series'), foco = lista.contains(document.activeElement) ? document.activeElement.dataset.abanico : null;
   lista.replaceChildren(...qs.map((q) => {
-    const li = pon('li'), bt = pon('button', 'p27-segb', nomSerie(q.s)); bt.type = 'button'; bt.dataset.abanico = q.s.id; bt.dataset.serieB = q.s.id; bt.style.setProperty('--serie', q.color); bt.disabled = !q.anos; bt.setAttribute('aria-pressed', q === sel ? 'true' : 'false');
+    const li = pon('li'), bt = pon('button', 'p27-segb', nomSerie(q.s)); bt.type = 'button'; bt.dataset.abanico = q.s.id; bt.dataset.serieB = q.s.id; bt.style.setProperty('--serie', q.color); bt.disabled = !q.anos; dash.marca(bt, q === sel);
     bt.prepend(trazo(q, 22));
     const cuantos = q.casos ? T('abanico.periodos', {n: F.int(q.casos), sueltos: q.sueltos, desde: q.desde, hasta: q.hasta}) : T('abanico.ninguno');
     li.append(bt, pon('span', '', q.anos ? T('abanico.tipico', {v: F.eur(q.anos[n].p50)}) + ' · ' + cuantos : cuantos + (q.casos ? '. ' : ' ') + T('abanico.corto', {plazo: anosTxt(n), min: MIN_SIN_SOLAPAR}))); return li;
@@ -1447,7 +1448,7 @@ const F2 = (v) => F.d2(v);
 const corFecha = (t) => (t.length > 4 ? mesTxt(mesN(t)) : t);
 // Por debajo de esto no se distingue del azar: con pocos datos hace falta un número mayor.
 const corFlojo = (p) => Math.abs(p.r) < Math.max(0.2, 2 / Math.sqrt(p.n));
-dash.draw('cor-vista', (el) => { el.querySelectorAll('[data-vista]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.vista === state.cor.vista ? 'true' : 'false')); });
+dash.draw('cor-vista', (el) => { el.querySelectorAll('[data-vista]').forEach((b) => dash.marca(b, b.dataset.vista === state.cor.vista)); });
 dash.draw('cor-nota', (el) => { el.textContent = T('cor.nota.' + state.cor.vista); });
 dash.draw('cor-desde', (el) => { el.hidden = state.cor.vista !== 'anual'; });
 dash.draw('cor-tabla', (el) => {
@@ -1461,7 +1462,7 @@ dash.draw('cor-tabla', (el) => {
       bt.style.setProperty('--cor', 'var(--cor-' + (p.r < 0 ? 'neg' : 'pos') + ')'); bt.style.setProperty('--fuerza', Math.round(Math.abs(p.r) * 100) + '%');
       if (state.cor.vista === 'anual') bt.append(pon('small', '', p.desde)); // el primer año del par
       bt.setAttribute('aria-label', T('cor.casilla', {a: corTexto('nom', a), b: corTexto('nom', b), r: F2(p.r)}) + '. ' + T('cor.periodo', {desde: corFecha(p.desde), hasta: corFecha(p.movil_hasta)}));
-      bt.setAttribute('aria-pressed', a === state.cor.a && b === state.cor.b ? 'true' : 'false'); td.append(bt);
+      dash.marca(bt, a === state.cor.a && b === state.cor.b); td.append(bt);
     });
     cuerpo.append(tr);
   });
@@ -1528,7 +1529,7 @@ dash.draw('cor-fuentes', (el) => {
   conEnlaces(el, T('cor.fuentes', {fecha: F.date(c.fecha)}) + c.fuentes.map((f, i) => (i ? ', ' : ' ') + '{' + (i + 1) + '}').join('') + '.', c.fuentes.map((f) => enlaceA(f.url, f.fuente)));
 });
 const COR = ['cor-vista', 'cor-nota', 'cor-desde', 'cor-tabla', 'cor-detalle'];
-const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico', ...COR];
+const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico', ...COR];
 
 dash.draw('heat', (body) => {
   const g = dash.data('simulacion');
@@ -1666,7 +1667,7 @@ function pintaArchivo(el, filas) {
   botones.replaceChildren(...['', ...TEMAS_ARCHIVO].map((t) => {
     const n = t ? filas.filter((r) => r.temas.includes(t)).length : filas.length;
     const b = pon('button', 'p27-segb', T('archivo.boton', {tema: t ? T('archivo.tema.' + t) : T('archivo.todos'), n: F.int(n)})); b.type = 'button'; b.dataset.tema = t;
-    b.setAttribute('aria-pressed', t === a.tema ? 'true' : 'false');
+    dash.marca(b, t === a.tema);
     b.addEventListener('click', () => { a.tema = t; a.ver = PASO_ARCHIVO; pintaArchivo(el, filas); el.querySelector('[data-tema="' + t + '"]').focus(); });
     return b;
   }));
@@ -1707,8 +1708,8 @@ dash.draw('carteras', (el) => {
   el.replaceChildren();
   if (!rows.length) { el.textContent = T('guardar.vacio'); return; }
   rows.forEach((r) => {
-    const chip = document.createElement('span'); chip.className = 'p27-chipb'; if (state.cartera === r.id) chip.classList.add('p27-on');
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'p27-link'; b.textContent = (r.nombre || T('guardar.sin_nombre')) + ' · ' + anosTxt(+r.plazo || 5);
+    const chip = document.createElement('span'); chip.className = 'p27-chipb';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'p27-link'; b.textContent = (r.nombre || T('guardar.sin_nombre')) + ' · ' + anosTxt(+r.plazo || 5); dash.marca(b, state.cartera === r.id);
     b.addEventListener('click', async () => {
       // La cartera lleva copia de sus activos propios: si se borraron del catálogo, vuelven.
       for (const p of r.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p);
@@ -1752,6 +1753,7 @@ function comparadas() {
     return {...c, caminos: van.length ? ESCS.map((e) => ({id: e, valores: camino(tasas, e, reparto)})) : null};
   }).filter((c) => c.caminos);
 }
+const MUESTRA_VACIA = () => trazo({color: 'var(--color-borde-control)', dash: '2 4'}); // sin elegir: ocupa lo mismo que la muestra de color
 const muestraCartera = (i) => trazo({color: colorCartera(i), dash: TRAZOS_CARTERA[i]});
 dash.draw('comp-lista', (el) => {
   const todas = carterasGuardadas(), foco = el.contains(document.activeElement) ? document.activeElement.dataset.comp : null;
@@ -1759,8 +1761,8 @@ dash.draw('comp-lista', (el) => {
   const lleno = state.comp.puestos.filter(Boolean).length >= MAX_COMP;
   el.replaceChildren(...todas.map((c) => {
     const i = state.comp.puestos.indexOf(c.r.id), b = pon('button', 'p27-segb p27-comp-b'); b.type = 'button'; b.dataset.comp = c.r.id;
-    b.setAttribute('aria-pressed', i >= 0 ? 'true' : 'false'); b.disabled = i < 0 && lleno;
-    if (i >= 0) { b.append(muestraCartera(i)); b.dataset.serieB = c.r.id; b.style.setProperty('--serie', colorCartera(i)); } b.append(c.nombre);
+    dash.marca(b, i >= 0); b.disabled = i < 0 && lleno;
+    b.append(i >= 0 ? muestraCartera(i) : MUESTRA_VACIA()); if (i >= 0) { b.dataset.serieB = c.r.id; b.style.setProperty('--serie', colorCartera(i)); } b.append(c.nombre);
     return b;
   }));
   if (foco) { const b = Array.from(el.children).find((x) => x.dataset.comp === foco); if (b) b.focus({preventScroll: true}); }
@@ -1911,7 +1913,7 @@ dash.draw('juego-activos', (el) => {
 });
 dash.draw('juego-decide', (el) => {
   const j = state.juego; el.hidden = !j || !j.n || juegoAcabada(); if (!j) return;
-  el.querySelectorAll('[data-decide]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.decide === j.decision ? 'true' : 'false'); });
+  el.querySelectorAll('[data-decide]').forEach((b) => { dash.marca(b, b.dataset.decide === j.decision); });
   document.getElementById('juego-editor').hidden = j.decision !== 'cambiar';
   const lista = catalogo().filter((a) => j.inicial[a.id] > 0).map((a) => nomActivo(a) + ' ' + F.pct0(j.inicial[a.id])).join(', ');
   document.getElementById('juego-nota').textContent = T('juego.nota.' + j.decision, {lista: lista});
@@ -2032,8 +2034,8 @@ dash.draw('part-lista', (el) => {
       c.type = 'text'; c.maxLength = 40; c.value = escrito != null ? escrito : p.r.nombre || ''; c.placeholder = p.nombre; c.dataset.foco = 'nombre-' + id; c.setAttribute('aria-label', T('part.renombra.campo', {nombre: p.nombre}));
       f.append(c, ok, boton('p27-segb', 'cancela', id, T('part.renombra.no'))); li.append(f); return li;
     }
-    const b = boton('p27-segb p27-comp-b', 'elige', id); b.setAttribute('aria-pressed', i >= 0 ? 'true' : 'false'); b.disabled = i < 0 && lleno;
-    if (i >= 0) { b.append(muestraCartera(i)); b.dataset.serieB = id; b.style.setProperty('--serie', colorCartera(i)); } b.append(p.nombre);
+    const b = boton('p27-segb p27-comp-b', 'elige', id); dash.marca(b, i >= 0); b.disabled = i < 0 && lleno;
+    b.append(i >= 0 ? muestraCartera(i) : MUESTRA_VACIA()); if (i >= 0) { b.dataset.serieB = id; b.style.setProperty('--serie', colorCartera(i)); } b.append(p.nombre);
     const datos = pon('span', 'p27-k', partidaDatos(p.r)), hace = pon('span', 'p27-part-hace'), repite = boton('p27-segb', 'repite', id, T('part.repite'), T('part.repite.aria', {nombre: p.nombre}));
     if (partidaAntigua(p.r)) datos.append(' ', pon('span', 'p27-chip p27-antiguo', T('part.antes')));
     if (!partidaRepetible(p.r)) { repite.disabled = true; datos.append(' ', T('part.repite.falta')); }
@@ -2182,16 +2184,16 @@ function sincroniza() {
     const m = mesaDe(row); if (!m) return;
     const fijo = m.candados.has(row.dataset.b);
     row.querySelector('.p27-rng').value = m.pesos[row.dataset.b] || 0;
-    row.querySelector('[data-candado]').setAttribute('aria-pressed', fijo ? 'true' : 'false');
+    dash.marca(row.querySelector('[data-candado]'), fijo);
     row.querySelectorAll('.p27-rng, [data-paso]').forEach((c) => { c.disabled = fijo; });
   });
-  document.querySelectorAll('.p27-plz').forEach((b) => { b.setAttribute('aria-pressed', +b.dataset.plazo === state.plazo ? 'true' : 'false'); });
+  document.querySelectorAll('.p27-plz').forEach((b) => { dash.marca(b, +b.dataset.plazo === state.plazo); });
   document.querySelectorAll('.p27-plz-r').forEach((r) => { r.value = state.plazo; });
   document.querySelectorAll('.p27-esc').forEach((sel) => { sel.value = state.esc; });
-  document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
+  dash.draw('orden'); document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2248,10 +2250,31 @@ function plantilla(nombre) {
   }
   state.cartera = null; sincroniza(); redibuja();
 }
+// La plantilla aplicada se deduce del reparto, así que sigue siendo cierta al mover un deslizador, abrir una cartera guardada o volver a la página.
+const PLANTILLAS = ['defensivo', 'equilibrado', 'crecimiento', '@iguales'];
+function pesosPlantilla(nombre) {
+  const v = nombre === '@iguales' ? Object.fromEntries(Object.keys(state.pesos).map((b) => [b, 1])) : Object.fromEntries((dash.data('reparto').data || []).filter((r) => r.perfil === nombre).map((r) => [String(r.id).split('-')[1], +r.pct]).filter(([b, p]) => p > 0 && activo(b)));
+  const van = Object.keys(v); return van.length ? proporcion(van, v, 100) : null;
+}
+function plantillaPuesta() {
+  const suyo = Object.entries(state.pesos).filter(([, p]) => p > 0); if (!suyo.length) return null;
+  return PLANTILLAS.find((n) => { const p = pesosPlantilla(n); return p && Object.values(p).filter((x) => x > 0).length === suyo.length && suyo.every(([b, x]) => p[b] === x); }) || null;
+}
+dash.draw('plantillas', (el) => { const cual = plantillaPuesta(); el.querySelectorAll('[data-plantilla]').forEach((b) => dash.marca(b, b.dataset.plantilla === cual)); });
+dash.draw('plantilla-cual', (el) => {
+  const cual = plantillaPuesta(), hay = Object.values(state.pesos).some((p) => p > 0);
+  const texto = !hay ? '' : cual ? T('plantilla.aplicada', {nombre: T(cual === '@iguales' ? 'plantilla.iguales' : 'perfil.' + cual)}) : T('plantilla.propia');
+  if (el.textContent !== texto) el.textContent = texto; // se anuncia solo cuando cambia
+  el.classList.toggle('p27-propia', hay && !cual);
+});
+// Dónde se está: pestaña › vista interior.
+const rutaDe = (...vistas) => T('migas', {ruta: [T('pestana.' + state.tab), ...vistas].join(' › ')});
+dash.draw('migas', (el) => { el.textContent = T('migas', {ruta: T('pestana.cartera') + ' › ' + T(el.dataset.vista)}); });
+document.querySelectorAll('[data-vuelve]').forEach((b) => { b.addEventListener('click', () => lleva('cartera')); });
 function abre(tab) {
   state.tab = tab;
   document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
-  document.querySelectorAll('.p27-tab').forEach((b) => { b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
+  document.querySelectorAll('.p27-tab').forEach((b) => { dash.marca(b, b.dataset.tab === tab); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
   try { dash.setLink(tab); } catch (e) { /* sin enlace */ }
   redibuja();
 }
@@ -2341,7 +2364,7 @@ document.getElementById('cor-vista').addEventListener('click', (e) => {
 document.getElementById('t-cor').addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   state.cor.a = b.dataset.a; state.cor.b = b.dataset.b;
-  document.querySelectorAll('#t-cor [data-a]').forEach((x) => { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); // sin repintar la tabla, para no perder el foco
+  document.querySelectorAll('#t-cor [data-a]').forEach((x) => { dash.marca(x, x === b); }); // sin repintar la tabla, para no perder el foco
   dash.draw('cor-detalle'); recuerda();
 });
 const grafCambia = () => { GRAF.forEach((n) => dash.draw(n)); recuerda(); };
@@ -2354,9 +2377,10 @@ document.getElementById('graf-series').addEventListener('click', (e) => {
 });
 document.querySelectorAll('[data-draw="graf-anos"]').forEach((sel) => { sel.addEventListener('change', () => { state.graf[sel.dataset.que] = sel.dataset.que === 'hasta' && +sel.value === anoDe(finGraf()) ? null : +sel.value; grafCambia(); }); });
 document.getElementById('graf-ajustes').addEventListener('change', (e) => {
-  const {name, type, checked, value} = e.target; if (!name) return; // los desplegables de años van aparte
-  state.graf[name] = type === 'checkbox' ? checked : value; if (name === 'base') state.graf.propio = false; grafCambia();
+  const {name, checked} = e.target; if (!name) return; // los desplegables de años van aparte
+  state.graf[name] = checked; if (name === 'base') state.graf.propio = false; grafCambia();
 });
+document.getElementById('graf-lee').addEventListener('click', (e) => { const b = e.target.closest('[data-lee]'); if (!b) return; state.graf.lee = b.dataset.lee; grafCambia(); });
 document.querySelector('#graf-comun button').addEventListener('click', () => { const g = state.graf, junta = g.base && !g.propio; g.base = true; g.propio = junta; grafCambia(); });
 document.querySelector('#graf-sugiere button').addEventListener('click', () => { state.graf.log = true; grafCambia(); document.querySelector('#graf-ajustes [name="log"]').focus({preventScroll: true}); });
 // Ocultar, mostrar y aislar desde la leyenda.
@@ -2378,7 +2402,8 @@ Object.keys(MANDOS).forEach((n) => mandosDe(n).forEach((z) => {
   ['pointerover', 'focusin'].forEach((t) => z.addEventListener(t, (e) => senala(n, serieDe(e))));
   ['pointerleave', 'focusout'].forEach((t) => z.addEventListener(t, () => senala(n, null)));
 }));
-document.getElementById('orden').addEventListener('change', (e) => { state.orden = e.target.value; dash.draw('c-rango'); recuerda(); });
+dash.draw('orden', (el) => { el.querySelectorAll('[data-orden]').forEach((b) => dash.marca(b, b.dataset.orden === state.orden)); });
+document.getElementById('orden').addEventListener('click', (e) => { const b = e.target.closest('[data-orden]'); if (!b) return; state.orden = b.dataset.orden; dash.draw('orden'); dash.draw('c-rango'); recuerda(); });
 document.getElementById('marca-esc').addEventListener('change', (e) => { state.marca = e.target.value; dash.draw('c-rango'); recuerda(); });
 document.getElementById('filtros').addEventListener('click', (e) => { const b = e.target.closest('[data-filtro]'); if (b) { state.filtro = b.dataset.filtro; dash.draw('filtros'); dash.draw('c-rango'); recuerda(); } });
 document.getElementById('c-rango').addEventListener('click', (e) => {
@@ -2445,9 +2470,9 @@ const cadCuenta = (v) => (v.faltan === 3 ? T('cad.todo_falta') : T('cad.cuenta',
 const cadQue = (r) => (r === null ? 'nada' : r === 'depende' ? r : r ? 'si' : 'no');
 const cadMarca = (r) => { const s = pon('span', 'p27-cad-m p27-cad-m-' + cadQue(r), {nada: '?', depende: '±', si: '✓', no: '–'}[cadQue(r)]); s.setAttribute('aria-hidden', 'true'); return s; };
 dash.draw('cad-nombre', (el) => { const c = cadena(); el.textContent = T('cad.fecha', {nombre: c[dash.idioma].nombre, fecha: F.date(c.fecha)}); });
-dash.draw('cad-cual', (el) => { el.replaceChildren(...dash.data('cadenas').data.map((c) => { const b = pon('button', 'p27-segb', c[dash.idioma].nombre); b.type = 'button'; b.dataset.cadCual = c.id; b.setAttribute('aria-pressed', c.id === state.cad.cadena ? 'true' : 'false'); return b; })); });
+dash.draw('cad-cual', (el) => { el.replaceChildren(...dash.data('cadenas').data.map((c) => { const b = pon('button', 'p27-segb', c[dash.idioma].nombre); b.type = 'button'; b.dataset.cadCual = c.id; dash.marca(b, c.id === state.cad.cadena); return b; })); });
 dash.draw('cad-resumen', (el) => { const r = cadena().resumen; el.hidden = !r; el.textContent = r ? r[dash.idioma] : ''; });
-dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cadVista === state.cad.vista ? 'true' : 'false')); });
+dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => dash.marca(b, b.dataset.cadVista === state.cad.vista)); });
 dash.draw('cad-ayuda', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.replaceChildren(...(a ? [pon('b', 'p27-cad-ojo', a[dash.idioma]), ' '] : []), T('cad.ayuda.' + state.cad.vista)); });
 dash.draw('cad-leyenda', (el) => {
   const li = (muestra, texto) => { const x = pon('li'); x.append(muestra, texto); return x; }, vista = state.cad.vista, paises = [...new Set(cadena().nodos.map((n) => cadPais(n)?.pais).filter(Boolean))];
@@ -2482,8 +2507,8 @@ dash.draw('cad', (el) => {
   });
   // En columnas no se dibuja la línea que ya pasa por otro eslabón (actuador, motor, imán): se cruzaría por detrás de las cajas. El detalle sí lo dice.
   const cajas = c.nodos.map((n) => {
-    const p = pos.get(n.id), v = cadNivel(n), pais = cadPais(n), paisTxt = cadPaisTxt(n), b = pon('button', 'p27-cad-n' + (coste || !cadPregunta(n) ? '' : fabrica ? (pais ? ' p27-cad-p-' + pais.pais : ' p27-cad-p-nada') : ' p27-cad-n-' + cadClase(v) + (v.faltan || v.dep ? ' p27-cad-n-falta' : ''))), primero = n.padres[0], pesoTxt = !primero ? T('cad.producto') : primero.peso ? cadPeso(primero.peso) : T('cad.sinpeso.' + primero.motivo);
-    b.type = 'button'; b.dataset.cadNodo = n.id; b.setAttribute('aria-pressed', n.id === state.cad.nodo ? 'true' : 'false'); b.setAttribute('aria-controls', 'cad-det');
+    const p = pos.get(n.id), v = cadNivel(n), pais = cadPais(n), paisTxt = cadPaisTxt(n), b = pon('button', 'p27-cad-n' + (coste || !cadPregunta(n) ? ' p27-cad-n-libre' : fabrica ? (pais ? ' p27-cad-p-' + pais.pais : ' p27-cad-p-nada') : ' p27-cad-n-' + cadClase(v) + (v.faltan || v.dep ? ' p27-cad-n-falta' : ''))), primero = n.padres[0], pesoTxt = !primero ? T('cad.producto') : primero.peso ? cadPeso(primero.peso) : T('cad.sinpeso.' + primero.motivo);
+    b.type = 'button'; b.dataset.cadNodo = n.id; dash.marca(b, n.id === state.cad.nodo); b.setAttribute('aria-controls', 'cad-det');
     Object.assign(b.style, {left: p.x + 'px', top: p.y - p.h / 2 + 'px', width: p.w + 'px', height: p.h + 'px'});
     const d = pon('span', 'p27-cad-d'); b.append(pon('span', 'p27-cad-t', n[l].nombre), d);
     if (!coste && n.grupo) d.append(T('cad.grupo')); else if (coste || !n.capa) d.append(primero && primero.peso ? pon('b', '', pesoTxt) : pesoTxt); else if (fabrica) d.append(paisTxt); else d.append(...v.r.map(cadMarca), ' ' + (v.faltan === 3 ? T('cad.todo_falta') : T(ancho && p.w < 200 ? 'cad.nodo.0' : v.dep && !v.faltan ? 'cad.nodo.depende' : 'cad.nodo.' + v.faltan, {si: v.si})));
@@ -2621,23 +2646,24 @@ function miraLienzos() { _mide.disconnect(); if (_llena) _llena.caja.querySelect
 const TRAZO_LLENA = ['M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5', 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5'];
 dash.draw('pantalla', (el) => {
   const si = !!_llena && _llena.boton === el, texto = T(si ? 'pantalla.sale' : 'pantalla.entra'), s = d3.create('svg').attr('viewBox', '0 0 24 24').attr('aria-hidden', 'true'); s.append('path').attr('d', TRAZO_LLENA[si ? 1 : 0]);
-  el.setAttribute('aria-label', texto); el.title = texto; el.replaceChildren(s.node(), pon('span', '', texto));
+  el.setAttribute('aria-label', texto); el.title = texto; el.replaceChildren(s.node(), pon('span', 'p27-larga', texto), ...(si ? [pon('span', 'p27-corta', T('pantalla.sale.corto'))] : []));
 });
 function pantallaEntra(boton) {
   if (_atras) return;
   _sitio = {y: window.scrollY, boton: boton};
   const caja = boton.closest('.p27-pantalla'), inertes = [], gira = pon('p', 'p27-k p27-gira', T('pantalla.gira'));
+  const dentro = boton.closest('#juego, #comparar, #partidas'), donde = pon('p', 'p27-llena-cab', rutaDe(...(dentro ? [T({juego: 'juego.titulo', comparar: 'accion.carteras', partidas: 'accion.partidas'}[dentro.id])] : []), T('pantalla.entra')));
   for (let x = caja; x !== document.body; x = x.parentElement) { x.parentElement.querySelectorAll(':scope > *').forEach((y) => { if (y !== x && !y.inert) { y.inert = true; inertes.push(y); } }); if (x !== caja) x.classList.add('p27-sube'); }
-  _llena = {caja: caja, boton: boton, inertes: inertes, gira: gira, real: false};
-  document.documentElement.classList.add('p27-hay-llena'); caja.classList.add('p27-llena'); caja.prepend(gira); caja.scrollTop = 0;
+  _llena = {caja: caja, boton: boton, inertes: inertes, gira: gira, donde: donde, real: false};
+  document.documentElement.classList.add('p27-hay-llena'); caja.classList.add('p27-llena'); caja.prepend(donde, gira); caja.scrollTop = 0;
   history.scrollRestoration = 'manual'; history.pushState({llena: true}, ''); // para que el gesto de atrás salga de aquí y no de la página
   dash.draw('pantalla'); miraLienzos();
   if (caja.requestFullscreen) caja.requestFullscreen({navigationUI: 'hide'}).then(() => { if (_llena && _llena.caja === caja) _llena.real = true; else if (document.fullscreenElement) document.exitFullscreen(); }, () => { /* se queda ocupando la ventana */ });
 }
 function pantallaSale(vuelto) {
   if (!_llena) return;
-  const {caja, boton, inertes, gira} = _llena; _llena = null; _mide.disconnect();
-  inertes.forEach((x) => { x.inert = false; }); gira.remove(); caja.classList.remove('p27-llena'); document.documentElement.classList.remove('p27-hay-llena');
+  const {caja, boton, inertes, gira, donde} = _llena; _llena = null; _mide.disconnect();
+  inertes.forEach((x) => { x.inert = false; }); gira.remove(); donde.remove(); caja.classList.remove('p27-llena'); document.documentElement.classList.remove('p27-hay-llena');
   document.querySelectorAll('.p27-sube').forEach((x) => x.classList.remove('p27-sube'));
   if (document.fullscreenElement) document.exitFullscreen().catch(() => { /* ya había salido */ });
   if (!vuelto && history.state && history.state.llena) { _atras = true; history.back(); }

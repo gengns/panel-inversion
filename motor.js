@@ -30,7 +30,7 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) { el.placeholder = t(el.dataset.i18nPlaceholder); });
     document.querySelectorAll('[data-idioma]').forEach(function (b) {
       b.textContent = b.dataset.idioma.toUpperCase(); b.lang = b.dataset.idioma;
-      b.setAttribute('aria-pressed', b.dataset.idioma === dash.idioma ? 'true' : 'false');
+      dash.marca(b, b.dataset.idioma === dash.idioma);
     });
   }
   function enUrl(idioma) {
@@ -94,6 +94,8 @@
         } catch (e) { console.error('Error al dibujar ' + nombre, e); }
       });
     },
+    // Marca o desmarca una opción elegida. Es el único sitio donde se ponen aria-pressed y aria-selected; el aspecto está en estilo.css («Estado seleccionado»).
+    marca: function (b, si) { b.setAttribute(b.getAttribute('role') === 'tab' ? 'aria-selected' : 'aria-pressed', si ? 'true' : 'false'); },
     todo: function () { Object.keys(draws).forEach(function (n) { dash.draw(n); }); },
     setLink: function (id) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* sin historial */ } },
     onData: function (fn) { fn(); }
@@ -144,7 +146,7 @@
     });
   });
   // Botón de tema; el tema se aplica en index.html, antes de pintar.
-  function marcaTema() { document.querySelectorAll('[data-tema-b]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.temaB === window.tema.elegido() ? 'true' : 'false'); }); }
+  function marcaTema() { document.querySelectorAll('[data-tema-b]').forEach(function (b) { dash.marca(b, b.dataset.temaB === window.tema.elegido()); }); }
   document.querySelectorAll('[data-tema-b]').forEach(function (b) { b.addEventListener('click', function () { window.tema.pon(b.dataset.temaB); marcaTema(); }); });
   marcaTema();
   carga(idiomaInicial()).then(function (listo) { if (listo) pinta(); }).catch(fallo);

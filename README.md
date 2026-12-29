@@ -71,6 +71,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `.claude/skills/informe/personas.json` | Las personas que se siguen, con su fuente escrita y su posible interés. Con `canal: null` no se leen: entran solo si se pega su texto. Con `solo_titular` se usan solo título, fecha y enlace |
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
+| `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, fechas fuera de plazo, campos de más, un idioma a medias y frases de compra o venta |
 | `borrador/informe.json` | El borrador, con lo descartado y las páginas que traían instrucciones. No se sube |
 
