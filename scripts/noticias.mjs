@@ -92,6 +92,7 @@ async function guarda(archivo, texto) {
 // Devuelve cuántos canales han respondido.
 async function actualiza(idioma, carpeta, ahora) {
   const fuentes = JSON.parse(await readFile(carpeta + '/fuentes.json', 'utf8'));
+  const dedicadas = new Set(fuentes.filter((f) => f.dedicada).map((f) => f.fuente)); // solo hablan de IA: el filtro les pide más
   const di = (t) => console.log('[' + idioma + '] ' + t);
 
   const resultados = await Promise.allSettled(fuentes.map((f) => leeCanal(f, ahora)));
@@ -100,20 +101,20 @@ async function actualiza(idioma, carpeta, ahora) {
   resultados.forEach((r, i) => {
     const nombre = fuentes[i].fuente + ' (' + fuentes[i].canal + ')';
     if (r.status === 'fulfilled') { bien++; leidas.push(...r.value); }
-    lineas.push({fuente: '[' + idioma + '] ' + nombre, fallo: r.status === 'rejected', detalle: r.status === 'fulfilled' ? r.value.length + ' titulares de los últimos ' + DIAS_ARCHIVO + ' días; ' + r.value.filter((n) => afecta(n.titular, idioma)).length + ' encajan en algún bloque y ' + r.value.filter((n) => temas(n.titular).length).length + ' en algún tema' : motivo(r.reason)});
+    lineas.push({fuente: '[' + idioma + '] ' + nombre, fallo: r.status === 'rejected', detalle: r.status === 'fulfilled' ? r.value.length + ' titulares de los últimos ' + DIAS_ARCHIVO + ' días; ' + r.value.filter((n) => afecta(n.titular, idioma, dedicadas.has(n.fuente))).length + ' encajan en algún bloque y ' + r.value.filter((n) => temas(n.titular, dedicadas.has(n.fuente)).length).length + ' en algún tema' : motivo(r.reason)});
   });
   if (!bien) { di('No ha respondido ningún canal: se dejan los archivos como estaban.'); return 0; }
   const comun = {medios: new Set(fuentes.map((f) => f.fuente)), ahora};
 
   const porFuente = {}; // tope por medio: se quedan las más recientes
   const noticias = junta(await leeLista(carpeta + '/noticias.json'), leidas, {...comun, dias: DIAS,
-    clasifica: ({id, fecha, titular, fuente, url}) => { const bloques = afecta(titular, idioma); return bloques ? {id, fecha, titular, por_que: '', afecta: bloques, fuente, url} : null; }})
+    clasifica: ({id, fecha, titular, fuente, url}) => { const bloques = afecta(titular, idioma, dedicadas.has(fuente)); return bloques ? {id, fecha, titular, por_que: '', afecta: bloques, fuente, url} : null; }})
     .filter((n) => (porFuente[n.fuente] = (porFuente[n.fuente] || 0) + 1) <= MAX_POR_FUENTE);
   if (!noticias.length) di('No hay noticias recientes: se deja el archivo como estaba.');
   else di((await guarda(carpeta + '/noticias.json', JSON.stringify(noticias, null, 1)) ? 'Escritas ' : 'Sin cambios: ') + noticias.length + ' noticias.');
 
   const archivo = junta(await leeLista(carpeta + '/archivo.json'), leidas, {...comun, dias: DIAS_ARCHIVO,
-    clasifica: ({id, fecha, titular, fuente, url}) => { const t = temas(titular); return t.length ? {id, fecha, titular, temas: t, fuente, url} : null; }});
+    clasifica: ({id, fecha, titular, fuente, url}) => { const t = temas(titular, dedicadas.has(fuente)); return t.length ? {id, fecha, titular, temas: t, fuente, url} : null; }});
   // Una fila por línea: ocupa menos y en el historial solo cambian las que entran o salen.
   di((await guarda(carpeta + '/archivo.json', '[\n' + archivo.map((n) => JSON.stringify(n)).join(',\n') + '\n]\n') ? 'Escritos ' : 'Sin cambios: ') + archivo.length + ' titulares en el archivo de ' + DIAS_ARCHIVO + ' días.');
   return bien;

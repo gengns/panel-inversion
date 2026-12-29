@@ -22,11 +22,13 @@
  {
   "fuente": "TechCrunch",
   "canal": "https://techcrunch.com/category/artificial-intelligence/feed/",
-  "dominio": "techcrunch.com"
+  "dominio": "techcrunch.com",
+  "dedicada": true
  },
  {
   "fuente": "TechCrunch",
   "canal": "https://techcrunch.com/category/artificial-intelligence/feed/?paged=2",
-  "dominio": "techcrunch.com"
+  "dominio": "techcrunch.com",
+  "dedicada": true
  }
 ]

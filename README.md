@@ -234,6 +234,7 @@ Los titulares no se traducen: en español salen de prensa económica y en inglé
 
 - **Palabras ambiguas** («oro», «cobre», «luz», «chip»…): solo cuentan si otra palabra del titular lo confirma («precio», «onza», «Nvidia»…).
 - **Exclusiones** («regla de oro», «red de cobre», «blue chip»…): esas frases se quitan antes de buscar.
+- **Fuentes dedicadas a la IA** (`"dedicada": true` en `fuentes.json`, en todos los canales de ese medio; hoy, TechCrunch): hablar de IA no basta. El titular tiene que tocar además empresas cotizadas, chips y centros de datos, inversión, empleo, energía o regulación (`PANEL`, en `scripts/filtro.mjs`). En los medios generalistas, «IA» sola basta.
 - **Repetidos:** si dos medios publican el mismo titular, o casi, con menos de cuatro días de diferencia, sale una vez.
 
 El mismo script guarda en `data/archivo.json` y `data/en/archivo.json` los titulares de los últimos 30 días que tratan de algún tema del panel: IA y chips, bancos centrales y tipos, energía, metales y emergentes (`TEMAS`, en `scripts/filtro.mjs`). Sin tope por medio, y con los de más de 30 días borrados. La página lo descarga solo al abrir «Últimos 30 días, por temas», en «Qué está pasando».

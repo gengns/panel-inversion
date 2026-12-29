@@ -1,14 +1,5 @@
 [
  {
-  "id": "n018aafb49a",
-  "fecha": "2026-12-28",
-  "titular": "Can a word-guessing game keep AI under control?",
-  "por_que": "",
-  "afecta": "AI infrastructure",
-  "fuente": "TechCrunch",
-  "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
- },
- {
   "id": "n107c36ddee",
   "fecha": "2026-12-28",
   "titular": "AI’s gift to workers in 2027 could be more security holes to patch",
@@ -16,15 +7,6 @@
   "afecta": "AI infrastructure",
   "fuente": "TechCrunch",
   "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/"
- },
- {
-  "id": "n54e26f8384",
-  "fecha": "2026-12-28",
-  "titular": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-  "por_que": "",
-  "afecta": "AI infrastructure",
-  "fuente": "TechCrunch",
-  "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
  },
  {
   "id": "n30bce7bad3",
@@ -36,42 +18,6 @@
   "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
  },
  {
-  "id": "n0f9f14b037",
-  "fecha": "2026-12-26",
-  "titular": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-  "por_que": "",
-  "afecta": "AI infrastructure",
-  "fuente": "TechCrunch",
-  "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
- },
- {
-  "id": "n4323d7f063",
-  "fecha": "2026-12-26",
-  "titular": "Study finds AI chatbots abandon safe medical advice when users push back",
-  "por_que": "",
-  "afecta": "AI infrastructure",
-  "fuente": "TechCrunch",
-  "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
- },
- {
-  "id": "nfb66b7d2b1",
-  "fecha": "2026-12-26",
-  "titular": "2026 was the year AI pace-quitting became a thing",
-  "por_que": "",
-  "afecta": "AI infrastructure",
-  "fuente": "TechCrunch",
-  "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
- },
- {
-  "id": "n7e12c79186",
-  "fecha": "2026-12-24",
-  "titular": "In defense of OpenAI’s anti-capitalist poet AI agents",
-  "por_que": "",
-  "afecta": "AI infrastructure",
-  "fuente": "TechCrunch",
-  "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
- },
- {
   "id": "n0a11a822f0",
   "fecha": "2026-12-23",
   "titular": "Personal Income and Outlays, November 2026",
@@ -81,15 +27,6 @@
   "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
  },
  {
-  "id": "n0b064ee74d",
-  "fecha": "2026-12-23",
-  "titular": "Inside Anthropic, AI agents run the show and humans try to catch up",
-  "por_que": "",
-  "afecta": "AI infrastructure",
-  "fuente": "TechCrunch",
-  "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
- },
- {
   "id": "n1cc0345fc4",
   "fecha": "2026-12-23",
   "titular": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
@@ -97,5 +34,32 @@
   "afecta": "AI infrastructure",
   "fuente": "TechCrunch",
   "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+ },
+ {
+  "id": "n97f29dd569",
+  "fecha": "2026-12-23",
+  "titular": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+  "por_que": "",
+  "afecta": "AI infrastructure",
+  "fuente": "TechCrunch",
+  "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
+ },
+ {
+  "id": "ne9de73f7f7",
+  "fecha": "2026-12-23",
+  "titular": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+  "por_que": "",
+  "afecta": "AI infrastructure",
+  "fuente": "TechCrunch",
+  "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+ },
+ {
+  "id": "nfd11a2c641",
+  "fecha": "2026-12-22",
+  "titular": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+  "por_que": "",
+  "afecta": "AI infrastructure",
+  "fuente": "TechCrunch",
+  "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/"
  }
 ]

@@ -8,8 +8,8 @@ const {clasifica, repetidos} = JSON.parse(await readFile(new URL('filtro-ejemplo
 const fallos = [];
 const compara = (que, titular, sale, debe) => { if (sale.join() !== debe.join()) fallos.push(que + ' de «' + titular + '»: sale [' + sale.join(', ') + '] y debe ser [' + debe.join(', ') + ']'); };
 for (const e of clasifica) {
-  compara('Bloques', e.titular, bloques(e.titular, e.idioma), e.bloques);
-  compara('Temas', e.titular, temas(e.titular), e.temas);
+  compara('Bloques', e.titular, bloques(e.titular, e.idioma, e.dedicada), e.bloques);
+  compara('Temas', e.titular, temas(e.titular, e.dedicada), e.temas);
 }
 for (const {a, b, repetido} of repetidos) {
   const quedan = sinRepetidos([a, b].map((titular) => ({titular, fecha: '2026-12-28'}))).length;

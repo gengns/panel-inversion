@@ -20,8 +20,26 @@ const DEFICIT = ['publico', 'fiscal', 'presupuest*', 'gobierno', 'estado', 'pib'
 const DEPOSITO = ['banc*', 'remunera*', 'interes*', 'ahorro*', 'plazo', 'bce', 'rentab*', 'bank*', 'savings', 'rate*'];
 const BONO = ['deuda', 'tesoro', 'interes*', 'rentab*', 'eeuu', 'ee uu', 'aleman*', 'espanol*', 'mercado*', 'anos', 'inversor*', 'emision*', 'emite*', 'coloca*', 'bancos centrales', 'bce', 'fed', 'soberano*'];
 
+// En las fuentes dedicadas a la IA (`dedicada: true` en fuentes.json) hablar de IA no basta: el titular tiene que tocar
+// además algo de esta lista. En las generalistas, si un titular de economía habla de IA, ya interesa.
+const PANEL = [
+  // empresas cotizadas
+  'nvidia', 'microsoft', 'google', 'alphabet', 'amazon', 'aws', 'meta', 'apple', 'tesla', 'oracle', 'amd', 'intel', 'broadcom', 'qualcomm', 'samsung', 'sk hynix', 'ibm', 'salesforce', 'adobe', 'palantir', 'coreweave', 'cloudflare', 'palo alto networks', 'crowdstrike', 'servicenow', 'snowflake',
+  // chips y centros de datos
+  'chip*', 'semiconductor*', 'tsmc', 'asml', 'micron', 'gpu*', 'data center*', 'datacenter*', 'centro* de datos',
+  // inversión y financiación
+  'invest*', 'funding', 'raise', 'raises', 'raised', 'raising', 'valuation*', 'valued', 'million', 'billion', 'trillion', 'ipo', 'acquire*', 'acquisition*', 'merger*', 'stock*', 'shares', 'shareholder*', 'revenue*', 'profit*', 'earnings', 'debt', 'bubble', 'inversion*', 'inversor*', 'invierte*', 'financiacion', 'valoracion', 'millones', 'bolsa', 'acciones', 'accionista*', 'adquiere*', 'adquisicion*', 'ingresos', 'beneficios', 'deuda', 'burbuja',
+  // empleo
+  'job*', 'worker*', 'layoff*', 'hiring', 'employ*', 'unemployment', 'workforce', 'labor', 'empleo*', 'despid*', 'trabajador*', 'laboral*',
+  // energía
+  'energy', 'electric*', 'power grid*', 'power plant*', 'nuclear', 'gigawatt*', 'energia', 'energetic*', 'gigavatio*',
+  // regulación
+  'regulat*', 'law', 'laws', 'lawmaker*', 'legislation', 'bill', 'senate', 'congress', 'federal', 'white house', 'antitrust', 'export*', 'ban', 'bans', 'banned', 'lawsuit*', 'sue', 'sues', 'sued', 'regula*', 'ley', 'leyes', 'senado', 'congreso', 'gobierno*', 'antimonopolio', 'demanda', 'prohibe*', 'reglamento',
+];
+
 const G = {
-  chips: {si: ['chips', 'semiconductor*', 'nvidia', 'micron', 'tsmc', 'asml', 'openai', 'anthropic', 'centro* de datos', 'data center*', 'ia', 'ai', 'inteligencia artificial', 'artificial intelligence'], con: {chip: CHIP}},
+  ia: {si: ['ia', 'ai', 'inteligencia artificial', 'artificial intelligence', 'openai', 'anthropic'], dedicadas: PANEL},
+  chips: {si: ['chips', 'semiconductor*', 'nvidia', 'micron', 'tsmc', 'asml', 'centro* de datos', 'data center*'], con: {chip: CHIP}},
   redes: {si: ['red electrica', 'redes electricas', 'power grid*']},
   emergentes: {si: ['emergentes', 'emerging markets', 'china', 'chino*', 'chinese', 'india', 'brasil', 'brazil', 'mexico', 'argentina', 'taiwan', 'corea', 'hang seng']},
   raras: {si: ['tierras raras', 'rare earth*']},
@@ -38,7 +56,7 @@ const G = {
 
 // Bloques de la cartera: lo que sale en «Afecta a». Un titular lleva tres como mucho.
 const BLOQUES = [
-  [{es: 'Infraestructura de IA', en: 'AI infrastructure'}, [G.chips, G.redes]],
+  [{es: 'Infraestructura de IA', en: 'AI infrastructure'}, [G.ia, G.chips, G.redes]],
   [{es: 'Emergentes', en: 'Emerging markets'}, [G.emergentes, G.raras]],
   [{es: 'Oro', en: 'Gold'}, [G.oro]],
   [{es: 'Deuda pública', en: 'Government bonds'}, [G.deuda, G.precios]],
@@ -49,7 +67,7 @@ const BLOQUES = [
 
 // Temas del archivo de 30 días. Su texto está en i18n/, en `archivo.tema.*`.
 const TEMAS = [
-  ['ia', [G.chips, G.redes]],
+  ['ia', [G.ia, G.chips, G.redes]],
   ['tipos', [G.tipos, G.precios]],
   ['energia', [G.energia]],
   ['metales', [G.oro, G.metales, G.raras]],
@@ -62,7 +80,7 @@ const patron = (palabras, marcas = 'u') => new RegExp('(?<![\\p{L}\\p{N}])(?:' +
 
 const FUERA = patron(EXCLUSIONES, 'gu');
 const prepara = (grupos) => grupos.flatMap((g) => [
-  ((seguras) => (t) => seguras.test(t))(patron(g.si)),
+  ((seguras, panel) => (t, dedicada) => seguras.test(t) && (!dedicada || !panel || panel.test(t)))(patron(g.si), g.dedicadas && patron(g.dedicadas)),
   // La palabra ambigua no puede ser su propio contexto: se quita antes de buscarlo.
   ...Object.entries(g.con || {}).map(([p, contexto]) => {
     const suya = patron([p], 'gu'), otras = patron(contexto.filter((c) => c !== p));
@@ -73,16 +91,17 @@ const LISTOS = BLOQUES.map(([nombre, grupos]) => [nombre, prepara(grupos)]);
 const TEMAS_LISTOS = TEMAS.map(([id, grupos]) => [id, prepara(grupos)]);
 const limpio = (titular) => llano(titular).replace(FUERA, ' ');
 
-export function bloques(titular, idioma) {
+// `dedicada`: si el titular viene de una fuente dedicada a la IA.
+export function bloques(titular, idioma, dedicada = false) {
   const t = limpio(titular);
-  return LISTOS.filter(([, pruebas]) => pruebas.some((p) => p(t))).map(([n]) => n[idioma]).slice(0, 3);
+  return LISTOS.filter(([, pruebas]) => pruebas.some((p) => p(t, dedicada))).map(([n]) => n[idioma]).slice(0, 3);
 }
 // Vacío si no encaja en ninguno.
-export const afecta = (titular, idioma) => bloques(titular, idioma).join(', ').replace(/, ([^,]*)$/, idioma === 'en' ? ' and $1' : ' y $1');
+export const afecta = (titular, idioma, dedicada) => bloques(titular, idioma, dedicada).join(', ').replace(/, ([^,]*)$/, idioma === 'en' ? ' and $1' : ' y $1');
 
-export function temas(titular) {
+export function temas(titular, dedicada = false) {
   const t = limpio(titular);
-  return TEMAS_LISTOS.filter(([, pruebas]) => pruebas.some((p) => p(t))).map(([id]) => id);
+  return TEMAS_LISTOS.filter(([, pruebas]) => pruebas.some((p) => p(t, dedicada))).map(([id]) => id);
 }
 
 // Repetidos: el mismo titular, o casi (cuatro de cada cinco palabras), en fechas cercanas. Con cifras distintas no es el mismo.

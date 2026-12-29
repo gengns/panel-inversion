@@ -128,6 +128,11 @@ for (const n of lista('DATOS')) {
     }
   });
 }
+// «dedicada» es del medio, no del canal: todos los canales de un medio llevan la misma marca.
+for (const r of ['data/fuentes.json', 'data/en/fuentes.json']) {
+  const f = await json(r) || [];
+  for (const x of f) if (!x.fuente || !x.dominio || !/^https:\/\//.test(x.canal) || !['undefined', 'boolean'].includes(typeof x.dedicada) || f.some((y) => y.fuente === x.fuente && !y.dedicada !== !x.dedicada)) mal(r + ', ' + x.fuente + ': falta el dominio o el canal https, o «dedicada» no es true o false igual en todos sus canales');
+}
 const lectura = await json('data/lectura.json') || {};
 for (const i of ['es', 'en']) if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(lectura[i])) mal('data/lectura.json: falta la hora de la última lectura en ' + i);
 // Los que se cargan aparte: cada titular del archivo, con su fecha, su enlace y temas que tienen texto.
