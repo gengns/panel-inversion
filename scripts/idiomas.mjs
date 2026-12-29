@@ -185,6 +185,16 @@ for (const c of await json('data/cadenas.json') || []) {
     else if (n.precio) { const t = n.precio.tienda; conFuente(n.precio.contrato, 'precio de contrato'); textos(t.base, [''], aqui + ', precio'); t.filas.forEach((r) => { textos(r, [''], aqui + ', precio'); if (r.valores.length !== t.fechas.length || !r.valores.every(Number.isFinite)) mal(aqui + ', precio: faltan valores'); }); if (t.fuentes.length !== t.fechas.length || t.fuentes.some((f) => !Object.hasOwn(c.fuentes, f)) || t.fechas.some((f) => !/^\d{4}-\d{2}$/.test(f))) mal(aqui + ', precio: falta la fuente o el mes'); }
   }
 }
+// Tablas de una fuente: textos en los dos idiomas, estado conocido, filas completas, y cada una se usa en la página o en un eslabón (o lleva `sin_usar`).
+const tablas = await json('data/tablas.json') || [], enCadenas = (await json('data/cadenas.json') || []).flatMap((c) => c.nodos.flatMap((n) => n.tablas || []));
+for (const t of tablas) {
+  const donde = 'data/tablas.json, ' + t.id;
+  for (const x of [t.titulo, t.nombre, ...t.textos, ...t.notas, ...t.buscador, ...t.partes.flatMap((p) => [...p.columnas, ...p.filas])]) if (!x?.es?.trim() || !x?.en?.trim()) mal(donde + ': falta un texto en uno de los dos idiomas');
+  if (!('cad.estado.' + t.estado in es)) mal(donde + ': estado desconocido');
+  for (const p of t.partes) if (!p.filas.length || p.filas.some((f) => f.v.length !== p.columnas.length - 1 || !f.v.every(Number.isFinite)) || !new RegExp('(^|[\\s{,])' + p.fmt + ':').test(formatos)) mal(donde + ': faltan cifras en una fila o el formato no existe');
+  if ((enCadenas.includes(t.id) || html.includes('data-id="' + t.id + '"')) === !!t.sin_usar) mal(donde + ': no se usa en ningún sitio, o se usa y lleva `sin_usar`');
+}
+for (const id of [...enCadenas, ...[...html.matchAll(/data-draw="tabla-fuente" data-id="([^"]+)"/g)].map((m) => m[1])]) if (!tablas.some((t) => t.id === id)) mal('data/tablas.json: falta la tabla ' + id);
 // «Informe del día»: los mismos límites que al publicarlo (scripts/informe.mjs).
 const informes = await json('data/informes.json');
 if (informes) fallosPublicados(informes, {activos: ids, escenarios: inflacion.map((x) => x.id)}).forEach((f) => mal('data/informes.json, ' + f));

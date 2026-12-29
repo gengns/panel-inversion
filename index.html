@@ -245,7 +245,7 @@
         <p class="p27-k" data-i18n="hist.no_predice"></p>
       </details>
       <details class="p27-more" id="que-escenarios">
-        <summary data-i18n="resultado.escenarios"></summary><p class="p27-note" data-i18n="escnota.limites"></p><p class="p27-note" data-i18n="escnota.ajuste"><b data-i18n="escnota.ajuste.titulo"></b></p><p class="p27-note" data-i18n="escnota.ia_sigue"><b data-i18n="escnota.ia_sigue.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="ia_sigue"></span></p><p class="p27-note" data-i18n="escnota.aterrizaje"><b data-i18n="escnota.aterrizaje.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="aterrizaje"></span></p><p class="p27-note" data-i18n="escnota.manada"><b data-i18n="escnota.manada.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="manada"></span></p><p class="p27-note" data-i18n="escnota.estanflacion"><b data-i18n="escnota.estanflacion.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="estanflacion"></span></p><p class="p27-note" data-i18n="escnota.pinchazo"><b data-i18n="escnota.pinchazo.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="pinchazo"></span></p>
+        <summary data-i18n="resultado.escenarios"></summary><p class="p27-note" data-i18n="escnota.limites"></p><p class="p27-note" data-i18n="escnota.ajuste"><b data-i18n="escnota.ajuste.titulo"></b></p><p class="p27-note" data-i18n="escnota.ia_sigue"><b data-i18n="escnota.ia_sigue.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="ia_sigue"></span></p><p class="p27-note" data-i18n="escnota.aterrizaje"><b data-i18n="escnota.aterrizaje.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="aterrizaje"></span></p><p class="p27-note" data-i18n="escnota.manada"><b data-i18n="escnota.manada.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="manada"></span></p><p class="p27-note" data-i18n="escnota.estanflacion"><b data-i18n="escnota.estanflacion.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="estanflacion"></span></p><div class="p27-esc-ormuz"><p class="p27-note" data-i18n="escnota.ormuz"></p><div data-draw="tabla-fuente" data-id="ormuz" data-nivel="h4"></div></div><p class="p27-note" data-i18n="escnota.pinchazo"><b data-i18n="escnota.pinchazo.titulo"></b></p><p class="p27-k p27-esc-infl"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span data-draw="esc-inflacion" data-esc="pinchazo"></span></p>
       </details>
     </div>
   </div>
@@ -501,6 +501,7 @@
     <h3 id="h-episodios" data-i18n="graf.episodios"></h3>
     <div class="p27-tablewrap"><table class="p27-table p27-wide" id="t-episodios" data-draw="graf-episodios" aria-labelledby="h-episodios"></table></div>
   </div>
+  <div class="p27-card p27-tabla" id="tb-ormuz"><div data-draw="tabla-fuente" data-id="ormuz">—</div></div>
   <h2 id="h-cor" data-i18n="cor.titulo"></h2>
   <p class="p27-note" data-i18n="cor.intro"></p>
   <div class="p27-warn p27-conclusion"><strong data-i18n="cor.aviso"></strong></div>
@@ -591,6 +592,7 @@
     <div class="p27-card" id="k-atencion" data-embeddable><span class="p27-k" data-i18n="manada.atencion"></span><span class="p27-v" data-draw="num" data-fmt="spct0" data-source="manada" data-field="valor" data-where="id=atencion">—</span><span class="p27-k" data-i18n="manada.atencion.nota"></span></div>
   </div>
   <p class="p27-k" data-draw="refs" data-source="manada"></p>
+  <div data-draw="una-fuente" data-source="manada" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="manada-texto">
       <h3 id="h-manada-txt" data-i18n="manada.cambia"></h3>
@@ -647,6 +649,7 @@
   <div class="p27-hero" data-draw="hero-expertos">—</div>
   <div class="p27-rejilla">
   <details class="p27-acc p27-abre" id="cifrasia"><summary id="h-cifrasia" data-i18n="cifrasia.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="ano2026 cifrasia tablas:inversion" hidden></div>
   <div class="p27-two">
     <div class="p27-card">
       <h3 data-i18n="ano.titulo"></h3>
@@ -660,8 +663,10 @@
       <ul class="p27-cifras" data-draw="cifrasia" data-source="cifrasia"></ul>
     </div>
   </div>
+  <div class="p27-card p27-tabla" id="tb-inversion"><div data-draw="tabla-fuente" data-id="inversion">—</div></div>
 </div></details>
   <details class="p27-acc p27-abre" id="bancos"><summary id="h-bancos" data-i18n="bancos.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="bancos" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-bancos-card" data-embeddable>
       <h3 id="h-bancos-chart" data-i18n="bancos.grafico"></h3>
@@ -681,6 +686,7 @@
   </div>
 </div></details>
   <details class="p27-acc p27-abre" id="macro"><summary id="h-macro" data-i18n="macro.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="macro" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-pib-card" data-embeddable>
       <h3 id="h-pib" data-i18n="macro.pib"></h3>
@@ -698,6 +704,7 @@
   </div>
 </div></details>
   <details class="p27-acc p27-abre" id="expertos"><summary id="h-expertos" data-i18n="expertos.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="expertos objetivos" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-objetivos-card" data-embeddable>
       <h3 id="h-objetivos" data-i18n="expertos.objetivos"></h3>
@@ -717,6 +724,7 @@
   </div>
 </div></details>
   <details class="p27-acc p27-abre" id="empleo"><summary id="h-empleo" data-i18n="empleo.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="empleo tablas:plantillas" hidden></div>
   <div class="p27-grid">
     <div class="p27-card" id="k-ia2026" data-embeddable><span class="p27-k" data-i18n="empleo.ia"></span><span class="p27-v" data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=ia_2026">—</span><span class="p27-k" data-i18n="empleo.ia.nota"><span data-draw="num" data-fmt="spct0" data-source="subida_ia">—</span></span></div>
     <div class="p27-card" id="k-cuota" data-embeddable><span class="p27-k" data-i18n="empleo.cuota"></span><span class="p27-v" data-draw="num" data-fmt="pct" data-source="cuota_ia">—</span><span class="p27-k" data-i18n="empleo.cuota.nota"></span></div>
@@ -729,8 +737,10 @@
     <p class="p27-k" data-i18n="empleo.nota"><span data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=wef_nuevos">—</span><span data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=wef_perdidos">—</span></p>
     <p class="p27-k" data-draw="refs" data-source="empleo"></p>
   </div>
+  <div class="p27-card p27-tabla" id="tb-plantillas"><div data-draw="tabla-fuente" data-id="plantillas">—</div></div>
 </div></details>
   <details class="p27-acc p27-abre" id="sectores"><summary id="h-sectores" data-i18n="sectores.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="sectores" hidden></div>
   <div class="p27-card" id="c-caidas-card" data-embeddable>
     <h3 id="h-caidas" data-i18n="sectores.caidas"></h3>
     <div class="p27-chart" data-draw="c-caidas" data-source="sectores">—</div>
@@ -758,6 +768,7 @@
   </div>
 </div></details>
   <details class="p27-acc p27-abre" id="emergentes"><summary id="h-emergentes" data-i18n="emergentes.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="emergentes" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-per-card" data-embeddable>
       <h3 id="h-per" data-i18n="emergentes.per"></h3>
@@ -776,6 +787,7 @@
   </div>
 </div></details>
   <details class="p27-acc p27-abre" id="poblacion"><summary id="h-poblacion" data-i18n="poblacion.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="demografia" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-edad-card" data-embeddable>
       <h3 id="h-edad" data-i18n="poblacion.edad"></h3>
@@ -792,6 +804,7 @@
   </div>
 </div></details>
   <details class="p27-acc p27-abre" id="tendencias"><summary id="h-tendencias" data-i18n="tendencias.titulo"></summary><div class="p27-sec">
+  <div data-draw="una-fuente" data-source="tendencias" hidden></div>
   <div class="p27-card" id="t-tendencias-card">
     <div class="p27-tablewrap">
       <table class="p27-table p27-wide" id="t-tendencias" data-source="tendencias" data-row-key="id">

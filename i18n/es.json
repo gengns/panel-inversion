@@ -888,5 +888,13 @@
  "zoom.ultimos": "Últimos {n} años",
  "manada.cinco": "Valores que un chatbot recomendó casi todos los días durante 20 meses",
  "manada.cinco.nota": "Nvidia, Microsoft, Amazon, Alphabet y Apple",
- "refs.titulo": "Fuentes: "
+ "refs.titulo": "Fuentes: ",
+ "cad.estado.mck_proyeccion": "Proyección de McKinsey, leída en la fuente por el propietario",
+ "cad.estado.mck_estimacion": "Estimación de McKinsey, leída en la fuente por el propietario",
+ "cad.estado.mck_encuesta": "Encuesta de McKinsey, leída en la fuente por el propietario",
+ "tablas.buscador": "Leído en el buscador, pendiente de confirmar en el original",
+ "tablas.publicado": "{1}, publicado en {cuando}",
+ "tablas.publicado.dia": "{1}, publicado el {cuando}",
+ "una.fuente": "Una sola fuente para todas las cifras de este apartado: {casa}. No se han contrastado aquí con otra.",
+ "escnota.ormuz": "Para ponerlo en contexto: en 2026 ya hubo un golpe de este tipo, el cierre de Ormuz. Los supuestos de este escenario no se han cambiado por eso."
 }

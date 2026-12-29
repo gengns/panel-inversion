@@ -54,6 +54,7 @@ Lo más habitual es tocar solo `data/`:
 - `ano2026.json` y `cifrasia.json`: «La cadena de la IA en cifras», en «A fondo»; a mano, cada cifra con su fuente, su fecha, su enlace y el mismo `estado` que en `cadenas.json`. En `ano2026.json`, además, el periodo exacto (`desde`, `hasta`; un mes sin día es la media de ese mes) y la moneda
 - `referencias.json`: las fuentes de las demás cifras, con su enlace y su fecha; cada dato las cita en `ref`, y las de mercado llevan además su periodo (`desde`, `hasta`). `node scripts/cifras.mjs` falla si falta algo y avisa de las que tienen más de 30 días
 - `cadenas.json`: la pestaña «Cadenas»; ver «Cadenas de dependencia»
+- `tablas.json`: tablas de una sola fuente (`casa`), con los dos idiomas dentro: cuatro de McKinsey, el cierre de Ormuz y los minerales de África según el USGS (`sin_usar` hasta que esté la cadena del coche eléctrico). Las de McKinsey las leyó el propietario en su web, que no responde a la lectura automática; lo que solo se ha visto en el buscador va en `buscador` y sale marcado. Se citan cifras, no se reproducen los gráficos; sus condiciones de uso están sin revisar
 - `episodios.json`: las crisis marcadas en ese gráfico, con su mes y su fuente
 
 Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `escenarios.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json`, `correlaciones.json`, `iconos.json`, `informes.json` y `cadenas.json` valen para los dos idiomas.

@@ -278,6 +278,9 @@
       "en": "The model is an estimate: it does not describe any specific site and leaves out yearly expenses such as electricity.",
       "fuente": "epoch_cd"
      }
+    ],
+    "tablas": [
+     "presupuestos"
     ]
    },
    {
@@ -955,7 +958,10 @@
     "sustituto": null,
     "plazo": null,
     "notas": [],
-    "grupo": true
+    "grupo": true,
+    "tablas": [
+     "conversion"
+    ]
    },
    {
     "id": "transformadores",

@@ -145,6 +145,34 @@ function refs(ids) {
 }
 dash.draw('refs', (el) => { const d = listo(el, [el.dataset.source, 'referencias']); if (d) el.replaceChildren(refs([...new Set(d[0].flatMap((r) => r.ref || []))])); });
 
+// Cuando todas las cifras de un apartado son de la misma casa, la página lo dice. Se calcula con los nombres de las fuentes, hasta la primera coma: si entra otra, el aviso se quita solo.
+const casaDe = (nombre) => nombre.split(/[,:]/)[0].trim();
+function unaFuente(nombres) { const s = [...new Set(nombres.map(casaDe))]; return s.length === 1 ? pon('p', 'p27-k p27-una', T('una.fuente', {casa: s[0]})) : null; }
+// `data-source`: archivos de datos, o `tablas:id` para una sola tabla. Una cifra pendiente, sin enlace, cuenta como otra fuente.
+dash.draw('una-fuente', (el) => {
+  const ns = el.dataset.source.split(' '), d = listo(el, [...ns.map((n) => n.split(':')[0]), 'referencias']); if (!d) return;
+  const l = dash.idioma, R = d[ns.length], filas = ns.flatMap((n, i) => (n.includes(':') ? d[i].filter((x) => x.id === n.split(':')[1]) : d[i]));
+  const p = filas.some((r) => r.estado === 'pendiente') ? null : unaFuente(filas.flatMap((r) => (r.casa ? [r.casa] : r.url ? [r.fuente] : (r.ref || []).map((id) => R.find((x) => x.id === id)[l]))));
+  el.hidden = !p; el.replaceChildren(...(p ? [p] : []));
+});
+// Una tabla de data/tablas.json, con sus textos, sus notas, lo que solo se ha leído en el buscador, su fuente y el aviso de que es la única.
+function tablaDe(id, nivel) {
+  const l = dash.idioma, t = dash.data('tablas').data.find((x) => x.id === id), s = [pon(nivel, '', t.titulo[l]), ...t.textos.map((x) => pon('p', '', x[l]))];
+  t.partes.forEach((p) => {
+    const caja = pon('div', 'p27-tablewrap'), tb = pon('table', 'p27-cad-precio p27-tb'), cab = pon('tr'), cabeza = pon('thead'), cuerpo = pon('tbody'), th = (texto, ambito) => { const x = pon('th', '', texto); x.scope = ambito; return x; };
+    cab.append(...p.columnas.map((c) => th(c[l], 'col'))); cabeza.append(cab); tb.setAttribute('aria-label', t.titulo[l] + '. ' + p.columnas[0][l]);
+    p.filas.forEach((f) => { const tr = pon('tr', f.sub ? 'p27-tb-sub' : ''); tr.append(th(f[l], 'row'), ...f.v.map((v) => pon('td', '', F[p.fmt](v)))); cuerpo.append(tr); });
+    tb.append(cabeza, cuerpo); caja.append(tb); s.push(caja);
+  });
+  t.buscador.forEach((x) => { const p = pon('p', '', x[l] + ' '); p.append(pon('span', 'p27-chip p27-cad-ojo', T('tablas.buscador'))); s.push(p); });
+  s.push(...t.notas.map((x) => pon('p', 'p27-k', x[l])));
+  const f = pon('p', 'p27-k p27-cad-f'), dia = t.publicado.length > 7, cuando = new Date(t.publicado + (dia ? '' : '-15') + 'T12:00Z').toLocaleDateString(l === 'es' ? 'es-ES' : 'en-US', {...(dia && {day: 'numeric'}), month: 'long', year: 'numeric'});
+  conEnlaces(f, T(dia ? 'tablas.publicado.dia' : 'tablas.publicado', {cuando: cuando}), [enlaceA(t.url, t.nombre[l])]); f.append(' ', pon('span', 'p27-chip' + (t.estado === 'publica' ? '' : ' p27-cad-ojo'), T('cad.estado.' + t.estado)));
+  if (t.calculado) f.append(' ', pon('span', 'p27-chip', T('cad.calculado')));
+  return [...s, f, unaFuente([t.casa])];
+}
+dash.draw('tabla-fuente', (el) => { if (listo(el, ['tablas'])) el.replaceChildren(...tablaDe(el.dataset.id, el.dataset.nivel || 'h3')); });
+
 function listo(el, sources) {
   const gs = sources.map((s) => dash.data(s));
   el.classList.toggle('dash-skeleton', gs.some((g) => g.status === 'loading'));
@@ -2548,6 +2576,10 @@ dash.draw('cad-det', (el) => {
   if (n.capa ? !n.grupo : n.fabrica) { ficha('cad.ficha.fabrica', cadFabrica(n)); ficha('cad.ficha.comercio', cadComercio(n)); ficha('cad.ficha.precio', cadPrecio(n)); }
   if (fichas.children.length) s.push(fichas); s.push(...consumo);
   if (n.notas.length) { s.push(pon('h5', '', T('cad.det.notas'))); s.push(...cadDatos(n.notas)); }
+  (n.tablas || []).forEach((id) => { const d = pon('div', 'p27-cad-ficha p27-cad-tb'); d.append(...tablaDe(id, 'h5')); s.push(d); });
+  // Todas las fuentes que cita este eslabón, estén donde estén.
+  const citas = new Set(), busca = (x) => { if (x && typeof x === 'object') Object.entries(x).forEach(([k, v]) => { if (k === 'fuente' || k === 'fuentes') [].concat(v).forEach((f) => citas.add(f)); else busca(v); }); }; busca(n);
+  const una = unaFuente([...[...citas].map((f) => c.fuentes[f][l]), ...(n.tablas || []).map((id) => dash.data('tablas').data.find((x) => x.id === id).casa)]); if (una) s.push(una);
   enlaces('cad.det.depende', c.nodos.filter((x) => x.padres.some((p) => p.id === n.id)));
   if (n.capa) enlaces('cad.det.dependen', n.padres.map((p) => porId.get(p.id)));
   el.replaceChildren(...s);

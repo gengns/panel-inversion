@@ -28,6 +28,12 @@ for (const c of await json('cadenas')) for (const n of c.nodos) {
   if (n.precio?.tienda) edad('cadenas.json, ' + n.id + ', precio', n.precio.tienda.fechas.at(-1));
   for (const x of n.comercio || []) if (dias(x.revisado) > 180) viejas.push('cadenas.json, ' + n.id + ', comercio: revisado hace ' + dias(x.revisado) + ' días');
 }
+// Tablas de una fuente: publicación, enlace y estado; las calculadas aquí guardan los sumandos y el total, y el porcentaje tiene que salir de ellos.
+for (const t of await json('tablas')) {
+  const donde = 'tablas.json, ' + t.id;
+  if (!/^https:\/\//.test(t.url) || !(t.casa === 'McKinsey' ? /^\d{4}-\d{2}-\d{2}$/ : /^\d{4}-\d{2}(-\d{2})?$/).test(t.publicado) || !t.estado || !t.casa || !t.nombre?.es) fallos.push(donde + ': falta la fuente, el enlace https, la fecha de publicación (en McKinsey, con el día) o el estado');
+  if (t.calculado) for (const f of t.partes.flatMap((p) => p.filas)) if (!f.suma?.length || Math.round((100 * f.suma.reduce((a, b) => a + b, 0)) / f.total) !== f.v[0]) fallos.push(donde + ', ' + f.es + ': el porcentaje no sale de sus sumandos');
+}
 for (const r of await json('mercado')) edad('mercado.json, ' + r.id, r.fecha);
 
 if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));

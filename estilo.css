@@ -588,6 +588,17 @@ html:has(#juego:not([hidden])){scroll-padding-top:100px}
 .p27-cad-f a{color:inherit}
 .p27-cad-f .p27-chip{white-space:normal}
 .p27-cad-ojo{color:var(--color-warn)}
+.p27-tabla>div,.p27-cad-tb,.p27-esc-ormuz,.p27-esc-ormuz>div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-sm)}
+.p27-tabla .p27-chip,.p27-cad-tb .p27-chip,.p27-esc-ormuz .p27-chip{white-space:normal}
+.p27-tabla>div[hidden]{display:none}
+.p27-tabla p,.p27-cad-tb p,.p27-esc-ormuz p{margin:0;max-width:80ch}
+.p27-tb{max-width:640px}
+.p27-esc-ormuz h4{margin:0}
+.p27-tb thead th{white-space:normal;vertical-align:bottom}
+.p27-tb-sub th:first-child{padding-left:16px}
+.p27-tb-sub{color:var(--color-fg-muted)}
+.p27-una{color:var(--color-warn)}
+@media (max-width:480px){.p27-tb{font-size:var(--cds-font-size-caption)}.p27-tb th,.p27-tb td{padding:4px 2px}.p27-tb-sub th:first-child{padding-left:8px}}
 #cad-metodo p,#cad-metodo ol{margin:0;max-width:85ch}
 .p27-cad-fuentes{margin:8px 0 0;padding-left:18px}
 .p27 .p27-llena #cad{flex:none;min-height:0!important}

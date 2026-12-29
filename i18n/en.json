@@ -888,5 +888,13 @@
  "zoom.ultimos": "Last {n} years",
  "manada.cinco": "Stocks a chatbot recommended on most days for 20 months",
  "manada.cinco.nota": "Nvidia, Microsoft, Amazon, Alphabet and Apple",
- "refs.titulo": "Sources: "
+ "refs.titulo": "Sources: ",
+ "cad.estado.mck_proyeccion": "McKinsey projection, read at the source by the owner",
+ "cad.estado.mck_estimacion": "McKinsey estimate, read at the source by the owner",
+ "cad.estado.mck_encuesta": "McKinsey survey, read at the source by the owner",
+ "tablas.buscador": "Read in the search engine, still to be confirmed in the original",
+ "tablas.publicado": "{1}, published in {cuando}",
+ "tablas.publicado.dia": "{1}, published on {cuando}",
+ "una.fuente": "A single source for every figure in this section: {casa}. They have not been checked here against another one.",
+ "escnota.ormuz": "For context: 2026 already saw a shock of this kind, the Hormuz closure. The assumptions in this scenario have not been changed because of it."
 }

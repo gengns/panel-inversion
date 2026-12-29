@@ -1,0 +1,723 @@
+[
+ {
+  "id": "inversion",
+  "casa": "McKinsey",
+  "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-top-trends-in-tech",
+  "nombre": {
+   "es": "McKinsey Technology Trends Outlook 2026, con datos de PitchBook",
+   "en": "McKinsey Technology Trends Outlook 2026, with PitchBook data"
+  },
+  "publicado": "2026-09-15",
+  "estado": "mck_proyeccion",
+  "calculado": false,
+  "titulo": {
+   "es": "Cuánto crece la inversión en cada tecnología, de 2025 a 2026",
+   "en": "How fast investment in each technology is growing, 2025 to 2026"
+  },
+  "textos": [
+   {
+    "es": "Por cuánto se multiplica la inversión de 2025. En infraestructura de IA pasa de unos 145.000 a unos 770.000 millones de dólares. Lo de 2026 no es un dato cerrado: es una proyección.",
+    "en": "How many times larger 2026 investment is than in 2025. AI infrastructure goes from about $145 billion to about $770 billion. The 2026 figure is not final: it is a projection."
+   },
+   {
+    "es": "El 12,8 del software con agentes depende sobre todo de una sola compra: la de Cursor por SpaceX, de 60.000 millones de dólares, anunciada y sin cerrar.",
+    "en": "The 12.8 for agentic software depends mostly on a single deal: SpaceX buying Cursor for $60 billion, announced but not closed."
+   }
+  ],
+  "partes": [
+   {
+    "fmt": "veces",
+    "columnas": [
+     {
+      "es": "Tecnología",
+      "en": "Technology"
+     },
+     {
+      "es": "2026 frente a 2025",
+      "en": "2026 vs. 2025"
+     }
+    ],
+    "filas": [
+     {
+      "es": "Desarrollo de software con agentes",
+      "en": "Agentic software development",
+      "v": [
+       12.8
+      ]
+     },
+     {
+      "es": "Tecnologías espaciales",
+      "en": "Space technologies",
+      "v": [
+       12.1
+      ]
+     },
+     {
+      "es": "Infraestructura de IA y arquitecturas de modelos",
+      "en": "AI infrastructure and model architectures",
+      "v": [
+       5.3
+      ]
+     },
+     {
+      "es": "IA para descubrimiento científico",
+      "en": "AI for scientific discovery",
+      "v": [
+       3.2
+      ]
+     },
+     {
+      "es": "Robótica",
+      "en": "Robotics",
+      "v": [
+       2.1
+      ]
+     },
+     {
+      "es": "Realidad inmersiva",
+      "en": "Immersive reality",
+      "v": [
+       1.9
+      ]
+     },
+     {
+      "es": "Ciberseguridad",
+      "en": "Cybersecurity",
+      "v": [
+       1.6
+      ]
+     },
+     {
+      "es": "IA con agentes",
+      "en": "Agentic AI",
+      "v": [
+       1.4
+      ]
+     },
+     {
+      "es": "Ciencias de la vida",
+      "en": "Life sciences",
+      "v": [
+       1.3
+      ]
+     },
+     {
+      "es": "Energía y sostenibilidad",
+      "en": "Energy and sustainability",
+      "v": [
+       1.3
+      ]
+     },
+     {
+      "es": "Movilidad",
+      "en": "Mobility",
+      "v": [
+       1.2
+      ]
+     },
+     {
+      "es": "Tecnologías cuánticas",
+      "en": "Quantum technologies",
+      "v": [
+       1.2
+      ]
+     },
+     {
+      "es": "Semiconductores específicos",
+      "en": "Application-specific semiconductors",
+      "v": [
+       1.1
+      ]
+     },
+     {
+      "es": "Conectividad avanzada",
+      "en": "Advanced connectivity",
+      "v": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "notas": [
+   {
+    "es": "Cuenta el capital captado en mercados privados y públicos, las fusiones y compras, el capital privado y las salidas a bolsa. No cuenta lo que las empresas invierten o gastan por su cuenta. 2026 se calcula alargando el ritmo mensual del primer semestre, hasta el 30 de junio: unas pocas operaciones muy grandes o la época del año pueden desviarlo. Son estimaciones orientativas.",
+    "en": "It counts capital raised in private and public markets, mergers and acquisitions, private equity and IPOs. It leaves out what companies invest or spend themselves. 2026 extends the monthly pace of the first half, through June 30: a few very large deals or the time of year can skew it. These are rough estimates."
+   },
+   {
+    "es": "El texto del informe dice que cinco tendencias van camino de más que duplicar su inversión en 2026, pero no trae los multiplicadores ni los importes: esas cifras las ha leído el propietario en el gráfico del informe.",
+    "en": "The report’s text says five trends are on track to more than double their investment in 2026, but it does not give the multiples or the amounts: the owner read those figures in the report’s chart."
+   }
+  ],
+  "buscador": []
+ },
+ {
+  "id": "ormuz",
+  "casa": "McKinsey",
+  "url": "https://www.mckinsey.com/featured-insights/charts/energys-latest-chokepoint",
+  "nombre": {
+   "es": "McKinsey, con datos de la AIE y de prensa",
+   "en": "McKinsey, with IEA and press data"
+  },
+  "publicado": "2026-10-01",
+  "estado": "mck_estimacion",
+  "calculado": false,
+  "titulo": {
+   "es": "El cierre de Ormuz en 2026, en cifras",
+   "en": "The 2026 Hormuz closure in figures"
+  },
+  "textos": [
+   {
+    "es": "Es la mayor perturbación del suministro de energía de las que recoge McKinsey, con datos hasta agosto de 2026. Antes de la crisis, de lo que pasaba por el estrecho, el 91 % era petróleo y el 9 %, gas.",
+    "en": "It is the largest energy supply disruption among those McKinsey covers, with data through August 2026. Before the crisis, 91% of what passed through the strait was oil and 9% was gas."
+   },
+   {
+    "es": "En el peor momento, el 13,8 % del suministro mundial de petróleo y gas no se podía mover.",
+    "en": "At its worst, 13.8% of the world’s oil and gas supply could not be moved."
+   }
+  ],
+  "partes": [],
+  "notas": [
+   {
+    "es": "El 13,8 % es la parte máxima del suministro mundial que quedó bloqueada, antes de contar desvíos, producción de reserva, reservas liberadas o menos consumo. No es, por tanto, lo que llegó a faltar.",
+    "en": "The 13.8% is the largest share of world supply that was blocked, before counting rerouting, spare production, released stocks or lower demand. So it is not the amount that was actually missing."
+   }
+  ],
+  "buscador": []
+ },
+ {
+  "id": "conversion",
+  "casa": "McKinsey",
+  "url": "https://www.mckinsey.com/featured-insights/charts/data-centers-prep-for-power",
+  "nombre": {
+   "es": "McKinsey Platform for Industrial Electrification 2025",
+   "en": "McKinsey Platform for Industrial Electrification 2025"
+  },
+  "publicado": "2026-09-17",
+  "estado": "mck_proyeccion",
+  "calculado": false,
+  "titulo": {
+   "es": "Equipos de conversión eléctrica para centros de datos",
+   "en": "Power conversion equipment for data centers"
+  },
+  "textos": [
+   {
+    "es": "Son los equipos que adaptan la electricidad de la red a lo que necesitan los servidores. El mercado pasaría de 8.000 millones de dólares en 2024 a 29.000 en 2030: un 23 % más cada año. Es el escenario base de McKinsey, no un hecho.",
+    "en": "This is the equipment that turns grid electricity into what servers need. The market would go from $8 billion in 2024 to $29 billion in 2030: 23% more each year. It is McKinsey’s base scenario, not a fact."
+   }
+  ],
+  "partes": [
+   {
+    "fmt": "int",
+    "columnas": [
+     {
+      "es": "Año",
+      "en": "Year"
+     },
+     {
+      "es": "Miles de millones de dólares",
+      "en": "Billions of dollars"
+     }
+    ],
+    "filas": [
+     {
+      "es": "2024",
+      "en": "2024",
+      "v": [
+       8
+      ]
+     },
+     {
+      "es": "2025",
+      "en": "2025",
+      "v": [
+       13
+      ]
+     },
+     {
+      "es": "2026",
+      "en": "2026",
+      "v": [
+       17
+      ]
+     },
+     {
+      "es": "2027",
+      "en": "2027",
+      "v": [
+       21
+      ]
+     },
+     {
+      "es": "2028",
+      "en": "2028",
+      "v": [
+       25
+      ]
+     },
+     {
+      "es": "2029",
+      "en": "2029",
+      "v": [
+       27
+      ]
+     },
+     {
+      "es": "2030",
+      "en": "2030",
+      "v": [
+       29
+      ]
+     }
+    ]
+   },
+   {
+    "fmt": "spct0",
+    "columnas": [
+     {
+      "es": "Región",
+      "en": "Region"
+     },
+     {
+      "es": "Crecimiento anual, 2024–30",
+      "en": "Annual growth, 2024–30"
+     }
+    ],
+    "filas": [
+     {
+      "es": "Resto del mundo",
+      "en": "Rest of the world",
+      "v": [
+       34
+      ]
+     },
+     {
+      "es": "UE y Reino Unido",
+      "en": "EU and UK",
+      "v": [
+       25
+      ]
+     },
+     {
+      "es": "China",
+      "en": "China",
+      "v": [
+       22
+      ]
+     },
+     {
+      "es": "Norteamérica",
+      "en": "North America",
+      "v": [
+       19
+      ]
+     }
+    ]
+   }
+  ],
+  "notas": [],
+  "buscador": []
+ },
+ {
+  "id": "presupuestos",
+  "casa": "McKinsey",
+  "url": "https://www.mckinsey.com/featured-insights/charts/burning-through-the-ai-budget",
+  "nombre": {
+   "es": "Encuesta McKinsey Enterprise AI FinOps, mayo de 2026",
+   "en": "McKinsey Enterprise AI FinOps survey, May 2026"
+  },
+  "publicado": "2026-07-30",
+  "estado": "mck_encuesta",
+  "calculado": false,
+  "titulo": {
+   "es": "¿Se cumplen los presupuestos de IA? (75 respuestas)",
+   "en": "Are AI budgets being met? (75 responses)"
+  },
+  "textos": [
+   {
+    "es": "El 93 % de los encuestados gasta más de lo previsto, la mayoría hasta un 30 % más. Son muy pocas respuestas: sirve como indicio, no como medida de todas las empresas.",
+    "en": "93% of respondents spend more than planned, most of them up to 30% more. There are very few responses: take it as a hint, not a measure of all companies."
+   }
+  ],
+  "partes": [
+   {
+    "fmt": "pct0",
+    "columnas": [
+     {
+      "es": "Gasto frente al presupuesto",
+      "en": "Spending vs. budget"
+     },
+     {
+      "es": "% de encuestados",
+      "en": "% of respondents"
+     }
+    ],
+    "filas": [
+     {
+      "es": "Por debajo",
+      "en": "Under",
+      "v": [
+       5
+      ]
+     },
+     {
+      "es": "Lo supera en menos del 10 %",
+      "en": "Over by less than 10%",
+      "v": [
+       39
+      ]
+     },
+     {
+      "es": "Lo supera entre el 10 y el 30 %",
+      "en": "Over by 10% to 30%",
+      "v": [
+       46
+      ]
+     },
+     {
+      "es": "Lo supera entre el 31 y el 50 %",
+      "en": "Over by 31% to 50%",
+      "v": [
+       7
+      ]
+     },
+     {
+      "es": "Lo supera entre el 51 y el 70 %",
+      "en": "Over by 51% to 70%",
+      "v": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "notas": [
+   {
+    "es": "No suman 100 por el redondeo.",
+    "en": "They do not add up to 100 because of rounding."
+   }
+  ],
+  "buscador": [
+   {
+    "es": "Son 75 respuestas válidas. La página del gráfico no dice cuántas son.",
+    "en": "There are 75 valid responses. The chart’s page does not say how many there are."
+   }
+  ]
+ },
+ {
+  "id": "plantillas",
+  "casa": "McKinsey",
+  "url": "https://www.mckinsey.com/featured-insights/charts/ai-job-losses-fall-short-of-forecasts",
+  "nombre": {
+   "es": "Encuestas mundiales de McKinsey sobre el estado de la IA",
+   "en": "McKinsey Global Surveys on the state of AI"
+  },
+  "publicado": "2026-09-03",
+  "estado": "mck_encuesta",
+  "calculado": false,
+  "titulo": {
+   "es": "La IA y las plantillas: lo que se esperaba y lo que pasó",
+   "en": "AI and head count: what was expected and what happened"
+  },
+  "textos": [
+   {
+    "es": "En 2025, el 32 % de los encuestados esperaba que la IA redujera la plantilla de su organización en un año. En 2026, el 14 % dice que ha pasado y el 66 % no ve cambios. Aun así, el 39 % espera una reducción en el año siguiente.",
+    "en": "In 2025, 32% of respondents expected AI to shrink their organization’s workforce within a year. In 2026, 14% say it happened and 66% see no change. Even so, 39% expect a reduction in the following year."
+   },
+   {
+    "es": "Mide otra cosa que los despidos de arriba: aquellos son anuncios de empresas en EE. UU.; esto, respuestas a una encuesta mundial. No se pueden restar ni comparar una a una.",
+    "en": "It measures something different from the layoffs above: those are company announcements in the U.S.; these are answers to a global survey. They cannot be subtracted or compared one to one."
+   }
+  ],
+  "partes": [
+   {
+    "fmt": "pct0",
+    "columnas": [
+     {
+      "es": "Cambio",
+      "en": "Change"
+     },
+     {
+      "es": "Esperado en 2025",
+      "en": "Expected in 2025"
+     },
+     {
+      "es": "Declarado en 2026",
+      "en": "Reported in 2026"
+     },
+     {
+      "es": "Esperado en 2026",
+      "en": "Expected in 2026"
+     }
+    ],
+    "filas": [
+     {
+      "es": "Se reduce",
+      "en": "Shrinks",
+      "v": [
+       32,
+       14,
+       39
+      ]
+     },
+     {
+      "es": "más del 20 %",
+      "en": "by more than 20%",
+      "v": [
+       4,
+       2,
+       4
+      ],
+      "sub": true
+     },
+     {
+      "es": "del 11 al 20 %",
+      "en": "by 11% to 20%",
+      "v": [
+       8,
+       4,
+       10
+      ],
+      "sub": true
+     },
+     {
+      "es": "del 3 al 10 %",
+      "en": "by 3% to 10%",
+      "v": [
+       20,
+       8,
+       26
+      ],
+      "sub": true
+     },
+     {
+      "es": "Sin cambios",
+      "en": "No change",
+      "v": [
+       43,
+       66,
+       43
+      ]
+     },
+     {
+      "es": "Aumenta",
+      "en": "Grows",
+      "v": [
+       13,
+       8,
+       10
+      ]
+     },
+     {
+      "es": "No sabe",
+      "en": "Don’t know",
+      "v": [
+       12,
+       13,
+       8
+      ]
+     }
+    ]
+   }
+  ],
+  "notas": [
+   {
+    "es": "Son porcentajes de encuestados, no de empresas. Todos trabajan en organizaciones que usan IA con regularidad en al menos una función: 1.753 en 2025 y 1.521 en 2026. Algunas sumas no cuadran por el redondeo.",
+    "en": "These are percentages of respondents, not of companies. All work at organizations that regularly use AI in at least one function: 1,753 in 2025 and 1,521 in 2026. Some sums are off because of rounding."
+   },
+   {
+    "es": "La fuente cita las encuestas mundiales de McKinsey sobre el estado de la IA y remite a «The state of AI in 2026», del 25 de agosto de 2026.",
+    "en": "The source cites the McKinsey Global Surveys on the state of AI and points to “The state of AI in 2026,” from August 25, 2026."
+   }
+  ],
+  "buscador": []
+ },
+ {
+  "id": "africa",
+  "casa": "USGS",
+  "sin_usar": true,
+  "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf",
+  "nombre": {
+   "es": "USGS, Mineral Commodity Summaries 2026",
+   "en": "USGS, Mineral Commodity Summaries 2026"
+  },
+  "publicado": "2026-02",
+  "estado": "publica",
+  "calculado": true,
+  "titulo": {
+   "es": "Parte de la producción minera mundial que sale de África, 2024",
+   "en": "Share of world mine production from Africa, 2024"
+  },
+  "textos": [
+   {
+    "es": "Son mínimos: solo suman los países africanos que el USGS detalla. Otros pueden ir dentro de «otros países».",
+    "en": "These are minimums: they only add up the African countries the USGS lists. Others may be included under “other countries.”"
+   }
+  ],
+  "partes": [
+   {
+    "fmt": "pct0",
+    "columnas": [
+     {
+      "es": "Mineral",
+      "en": "Mineral"
+     },
+     {
+      "es": "Mínimo",
+      "en": "Minimum"
+     }
+    ],
+    "filas": [
+     {
+      "es": "Tantalio",
+      "en": "Tantalum",
+      "v": [
+       85
+      ],
+      "suma": [
+       2,
+       1270,
+       40,
+       55,
+       390,
+       374
+      ],
+      "total": 2500
+     },
+     {
+      "es": "Cobalto",
+      "en": "Cobalt",
+      "v": [
+       76
+      ],
+      "suma": [
+       226000,
+       3100
+      ],
+      "total": 302000
+     },
+     {
+      "es": "Manganeso",
+      "en": "Manganese",
+      "v": [
+       74
+      ],
+      "suma": [
+       340,
+       4640,
+       1280,
+       7490
+      ],
+      "total": 18700
+     },
+     {
+      "es": "Platino y paladio",
+      "en": "Platinum and palladium",
+      "v": [
+       61
+      ],
+      "suma": [
+       82600,
+       15200,
+       126000,
+       18400
+      ],
+      "total": 396000
+     },
+     {
+      "es": "Cromo",
+      "en": "Chromium",
+      "v": [
+       49
+      ],
+      "suma": [
+       22900,
+       1600
+      ],
+      "total": 49600
+     },
+     {
+      "es": "Cobre",
+      "en": "Copper",
+      "v": [
+       17
+      ],
+      "suma": [
+       2990,
+       823
+      ],
+      "total": 23000
+     },
+     {
+      "es": "Estaño",
+      "en": "Tin",
+      "v": [
+       11
+      ],
+      "suma": [
+       26000,
+       3100,
+       4100
+      ],
+      "total": 294000
+     },
+     {
+      "es": "Grafito",
+      "en": "Graphite",
+      "v": [
+       10
+      ],
+      "suma": [
+       85000,
+       39000,
+       27000
+      ],
+      "total": 1550000
+     },
+     {
+      "es": "Litio",
+      "en": "Lithium",
+      "v": [
+       9
+      ],
+      "suma": [
+       770,
+       20000
+      ],
+      "total": 222000
+     },
+     {
+      "es": "Tungsteno",
+      "en": "Tungsten",
+      "v": [
+       2
+      ],
+      "suma": [
+       1300
+      ],
+      "total": 82000
+     },
+     {
+      "es": "Tierras raras",
+      "en": "Rare earths",
+      "v": [
+       1
+      ],
+      "suma": [
+       1400,
+       1500
+      ],
+      "total": 380000
+     }
+    ]
+   }
+  ],
+  "notas": [
+   {
+    "es": "El níquel no se puede calcular, porque el USGS no detalla ningún país africano. El total del litio no incluye la producción de EE. UU. El USGS revisó muchos datos de 2024 en esta edición.",
+    "en": "Nickel cannot be calculated because the USGS lists no African country. The lithium total excludes U.S. production. The USGS revised many 2024 figures in this edition."
+   }
+  ],
+  "buscador": []
+ }
+]
