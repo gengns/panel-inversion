@@ -37,6 +37,7 @@ Lo más habitual es tocar solo `data/`:
 
 - `mercado.json`: precios y tipos, con su fuente y su fecha (también alimentan las alarmas); ver «Datos de mercado»
 - `analisis.json`: noticias elegidas y comentadas a mano, con fecha, fuente y enlace; el script no lo toca
+- `informes.json`: «Informe del día», los últimos 30 días, con sus textos en los dos idiomas; lo escribe `/informe`, ver «Informe del día»
 - `noticias.json`: titulares automáticos; lo escribe `scripts/noticias.mjs`, no lo edites a mano
 - `archivo.json`: titulares de los últimos 30 días, por temas; lo escribe el mismo script
 - `lectura.json`: hora de la última lectura de los canales en cada idioma; lo escribe el mismo script y sale en «Últimos titulares»
@@ -52,9 +53,33 @@ Lo más habitual es tocar solo `data/`:
 - `correlaciones.json`: la tabla de correlaciones, ya calculada; la escribe el mismo script
 - `episodios.json`: las crisis marcadas en ese gráfico, con su mes y su fuente
 
-Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `escenarios.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json`, `correlaciones.json` e `iconos.json` valen para los dos idiomas.
+Los cambios de texto o de datos se hacen a la vez en español y en inglés. `node scripts/idiomas.mjs` avisa si falta algo, y la página no se publica si falla. `supuestos.json`, `escenarios.json`, `objetivos.json`, `historico.json`, `series.json`, `jst.json`, `correlaciones.json`, `iconos.json` e `informes.json` valen para los dos idiomas.
 
 Si añades un archivo nuevo en `data/`, añade su nombre a la lista `DATOS` al principio de `motor.js`.
+
+## Informe del día
+
+En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 horas (72 si es lunes), lo verifica, escribe de 1 a 5 puntos y los enseña. Se publica solo con el «vale» de quien lo ejecuta, con su alias. La primera vez pregunta el alias y lo guarda en esa copia del repositorio (`git config panel.alias`); la web es pública, así que mejor que no sea un nombre real.
+
+| Archivo | Para qué |
+|---|---|
+| `.claude/skills/informe/SKILL.md` | El comando: qué busca, cómo verifica y sus reglas contra instrucciones ocultas en las páginas |
+| `.claude/skills/informe/personas.json` | Las personas que se siguen, con su fuente escrita y su posible interés. Con `canal: null` no se leen: entran solo si se pega su texto. Con `solo_titular` se usan solo título, fecha y enlace |
+| `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
+| `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, fechas fuera de plazo, campos de más, un idioma a medias y frases de compra o venta |
+| `borrador/informe.json` | El borrador, con lo descartado y las páginas que traían instrucciones. No se sube |
+
+Cada informe lleva `revisado`. Con `true`, la página dice «Análisis generado con IA y revisado por una persona antes de publicarse»; con `false`, «Generado automáticamente con IA, sin revisión humana. Puede contener errores». Lo decide quien ejecuta `scripts/informe.mjs`, nunca el borrador. Los informes sin revisar están preparados, pero nada los publica todavía: el diseño elegido, sin activar, está en `CLAUDE.md` y sus pasos en `PENDIENTES.md`. El script comprueba la forma, no que lo escrito sea verdad.
+
+### Condiciones de uso de las fuentes de las personas
+
+Leídas el 29 dic 2026. El panel es de uso particular y no comercial. El RSS de cada persona se consulta solo cuando alguien ejecuta `/informe`, no se guarda y se publica con su autor, su fecha y su enlace.
+
+| Fuente | Qué dicen las condiciones | Qué se hace |
+|---|---|---|
+| Substack (Dragón Oro Plata) | Los [términos](https://substack.com/tos) (6 oct 2026) prohíben rastrear o extraer cualquier parte de Substack, a mano o con programas, y copiar o publicar lo ajeno sin permiso de su autor. No mencionan el RSS, que la propia Substack ofrece en cada boletín, y su `robots.txt` no veta `/feed` | **Con esa duda, se queda** (decisión del propietario). Se usan solo el titular, la fecha y el enlace |
+| Acast (Juan Ramón Rallo) | Las [condiciones para creadores](https://www.acast.com/en/legal/terms-and-conditions-for-creators-standard) prohíben entrar en la plataforma con robots u otros medios automáticos, pero son un contrato con quien publica el pódcast. No se han encontrado condiciones para quien lee el RSS. El `robots.txt` de `shows.acast.com` lo permite todo | **Con esa duda.** Se usan el titular, la fecha, el enlace y la descripción del episodio, resumida con palabras propias |
+| Spotify for Creators (Patrick Boyle) | Las [condiciones](https://www.spotify.com/us/legal/spotify-for-creators-terms/) (8 dic 2025) dan permiso para un uso personal y no comercial, sin redistribuir, y las [normas de uso](https://www.spotify.com/us/legal/user-guidelines/) de Spotify prohíben recoger información con medios automáticos. En lo leído no se menciona a quien lee el RSS público de un pódcast | **Con esa duda.** Igual que con Acast |
 
 ## Añadir un activo al catálogo
 

@@ -537,12 +537,14 @@
   <section class="p27-rejilla" id="mercados" data-i18n-aria="hoy.aria" data-draw="mercados"></section>
   <p class="p27-k" data-i18n="mercado.nota"></p>
   <div class="p27-rejilla">
-    <div class="p27-card" id="noticias-card">
-      <h3 id="h-analisis" data-i18n="analisis.titulo"></h3>
-      <p class="p27-k" data-i18n="analisis.nota"></p>
-      <div class="p27-news" data-draw="noticias" data-hasta="4" data-source="analisis">—</div>
-      <details class="p27-more" id="mas-analisis"><summary data-i18n="analisis.mas"></summary>
-        <div class="p27-news" data-draw="noticias" data-desde="4" data-source="analisis">—</div></details>
+    <div class="p27-card p27-ancha" id="informe-card">
+      <h3 id="h-informe" data-i18n="informe.titulo"></h3>
+      <div data-draw="informe">—</div>
+      <details class="p27-more" id="informes-antes" hidden><summary data-i18n="informe.antes"></summary>
+        <div data-draw="informes-antes"></div></details>
+      <details class="p27-more" id="analisis"><summary data-i18n="analisis.titulo"></summary>
+        <p class="p27-k" data-i18n="analisis.nota"></p>
+        <div class="p27-news" data-draw="noticias" data-source="analisis">—</div></details>
     </div>
     <div class="p27-card" id="titulares-card">
       <h3 id="h-noticias" data-i18n="noticias.titulo"></h3>

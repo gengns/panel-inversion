@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {afecta, sinRepetidos, temas} from './filtro.mjs';
 import {diaEnMadrid, motivo, resumen} from './registro.mjs';
+import {campo, sinHtml} from './rss.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const IDIOMAS = [['es', DATOS], ['en', DATOS + '/en']];
@@ -17,23 +18,6 @@ const DIAS_ARCHIVO = 30;
 const MAX_POR_FUENTE = 10; // para que un medio muy activo no tape a los demás
 const ESPERA_MS = 20000;
 const lineas = []; // resumen final, una por canal
-
-const ENTIDADES = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', laquo: '«', raquo: '»', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', hellip: '…', ndash: '–', mdash: '—', euro: '€', iquest: '¿', iexcl: '¡', aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü', Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ'};
-const decodifica = (t) => t.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (todo, e) => {
-  if (e[0] !== '#') return ENTIDADES[e] ?? todo;
-  const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
-  return n > 31 && n <= 0x10ffff ? String.fromCodePoint(n) : ' ';
-});
-const campo = (xml, nombre) => {
-  const m = xml.match(new RegExp('<' + nombre + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + nombre + '>'));
-  if (!m) return '';
-  const cdata = m[1].match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/);
-  return (cdata ? cdata[1] : decodifica(m[1])).trim();
-};
-const sinHtml = (t) => decodifica(t
-  .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
-  .replace(/<a\b[^>]*>\s*Leer\s*<\/a>/gi, ' ')
-  .replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 function urlLimpia(texto, dominio) {
   let u;

@@ -2,6 +2,7 @@
 // Uso: node scripts/idiomas.mjs
 import {readFile, readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {fallosPublicados} from './informe.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const lee = (r) => readFile(raiz + r, 'utf8');
@@ -128,6 +129,9 @@ for (const n of lista('DATOS')) {
     }
   });
 }
+// «Informe del día»: los mismos límites que al publicarlo (scripts/informe.mjs).
+const informes = await json('data/informes.json');
+if (informes) fallosPublicados(informes, {activos: ids, escenarios: inflacion.map((x) => x.id)}).forEach((f) => mal('data/informes.json, ' + f));
 // «dedicada» es del medio, no del canal: todos los canales de un medio llevan la misma marca.
 for (const r of ['data/fuentes.json', 'data/en/fuentes.json']) {
   const f = await json(r) || [];

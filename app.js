@@ -1567,6 +1567,52 @@ dash.draw('noticias-fecha', (el) => {
   el.textContent = g.status === 'ok' && g.data.length ? F.date(d3.max(g.data, (r) => String(r.fecha))) : '—';
 });
 
+// --- Informe del día: lo escribe /informe (data/informes.json), con sus textos en los dos idiomas. La marca y el aviso de cada informe se ven siempre.
+const DIAS_INFORME = 30, INFORME_ANTIGUO = 3;
+const informes = () => dash.data('informes').data.filter((r) => (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 <= DIAS_INFORME);
+function pintaInforme(r) {
+  const l = dash.idioma, quien = pon('p', 'p27-k', T(r.revisado ? 'informe.por' : 'informe.tarea', {fecha: F.date(r.fecha), alias: r.alias}));
+  const chips = pon('span', 'p27-chips'); chips.append(pon('span', 'p27-chip ' + (r.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(r.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
+  if ((Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > INFORME_ANTIGUO) chips.append(pon('span', 'p27-chip p27-antiguo', T('informe.antiguo')));
+  const caja = pon('div', 'p27-inf');
+  caja.append(quien, chips, pon('p', 'p27-inf-aviso' + (r.revisado ? '' : ' p27-inf-ojo'), T(r.revisado ? 'informe.aviso.si' : 'informe.aviso.no')));
+  if (!r.puntos.length) caja.append(pon('p', '', T('informe.nada')));
+  // Cada párrafo empieza diciendo qué es: hecho, opinión de alguien o lectura propia.
+  const parrafo = (clase, marca, texto, enlaces) => {
+    const p = pon('p', clase); p.append(pon('strong', '', marca), ' ' + texto);
+    if (enlaces.length) { const f = pon('span', 'p27-k'); enlaces.forEach((e, i) => f.append(i ? ' · ' : ' ', e)); p.append(f); }
+    return p;
+  };
+  r.puntos.forEach((x) => {
+    const s = pon('section', 'p27-inf-punto');
+    s.append(pon('h4', '', x[l].titular));
+    if (x[l].hecho) s.append(parrafo('', T('informe.hecho', {fecha: F.date(x.fecha)}), x[l].hecho, x.fuentes.map((f) => enlaceA(f.url, f.primaria ? T('informe.primaria', {fuente: f[l]}) : f[l]))));
+    x.opiniones.forEach((o) => {
+      const p = parrafo('p27-inf-op', T('informe.opinion', {quien: o.quien, fecha: F.date(o.fecha)}), o[l].dice, [enlaceA(o.url, o[l].fuente)]);
+      p.append(pon('span', 'p27-k p27-inf-int', T('informe.interes', {v: o[l].interes}))); s.append(p);
+    });
+    s.append(parrafo('p27-inf-lec', T('informe.lectura'), x[l].lectura, []));
+    const toca = [...x.activos.map((id) => activo(id)?.nombre || id), ...x.escenarios.map((id) => T('informe.escenario', {nombre: nomEsc(id)}))];
+    s.append(pon('p', 'p27-k', T('informe.toca', {v: toca.join(' · ')})));
+    caja.append(s);
+  });
+  return caja;
+}
+dash.draw('informe', (el) => {
+  const [ultimo] = informes();
+  el.replaceChildren(ultimo ? pintaInforme(ultimo) : pon('p', 'p27-k', T('informe.vacio')));
+});
+dash.draw('informes-antes', (el) => {
+  const antes = informes().slice(1);
+  el.closest('details').hidden = !antes.length;
+  el.replaceChildren(...antes.map((r) => {
+    const d = pon('details', 'p27-more p27-inf-dia'), s = pon('summary', '', F.date(r.fecha));
+    s.append(' ', pon('span', 'p27-chip ' + (r.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(r.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
+    d.append(s, pintaInforme(r));
+    return d;
+  }));
+});
+
 // Hora de la última lectura de los canales de este idioma, en hora de España.
 dash.draw('lectura', (el) => {
   const g = dash.data('lectura'), d = new Date(g.status === 'ok' ? g.data[dash.idioma] : NaN);

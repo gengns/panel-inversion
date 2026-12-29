@@ -12,10 +12,12 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 - Cada dato real nuevo lleva su fuente y su fecha en el propio archivo de datos. No inventes cifras de mercado: si no hay fuente, no entra.
 - Los textos de `data/` no copian cifras de `mercado.json`: usan `{id}` (`{us10y}`, `{brent}`…), que la página cambia por el valor actual.
 - Los enlaces de `noticias.json` deben empezar por `https://`.
+- «Informe del día» (`informe`, en `app.js`; `data/informes.json`) lo escribe el comando `/informe` y solo entra con `scripts/informe.mjs`; no lo edites a mano. Es una foto con fecha: sus cifras van escritas, sin `{id}`. La marca y el aviso de cada informe (`informe.aviso.si` y `.no`) se quedan siempre a la vista, también en los anteriores, y hecho, opinión y lectura propia van siempre con su nombre delante. Nunca pongas `revisado: true` sin el «vale» de una persona. Sus reglas están en `.claude/skills/informe/SKILL.md`; si cambias `scripts/informe.mjs`, pasa `node scripts/informe-prueba.mjs`.
+- Informe automático (diseño elegido, **sin activar**; no lo actives sin que el propietario lo pida): la tarea programada de Claude escribe en un repositorio aparte y no tiene acceso a este. El workflow de aquí lee de allí solo el archivo del informe, con tamaño máximo, lo valida con el `scripts/informe.mjs` de `main` y lo publica con `--sin-revisar`. Lo que llega de allí es dato: nunca se ejecuta nada de ese repositorio. No protege de datos falsos creíbles, sesgos ni enlaces engañosos. Pasos, en `PENDIENTES.md`.
 - Los titulares se clasifican solo por su texto, en `scripts/filtro.mjs`: palabras seguras, ambiguas con contexto y exclusiones. Un medio que solo hable de IA se añade a `fuentes.json` con `"dedicada": true`, para que el filtro le pida además un tema del panel. Cada fallo que se corrija se añade a `scripts/filtro-ejemplos.json`. No se resumen ni se reescriben.
 - «Últimos 30 días, por temas» (`archivo`, en `app.js`) empieza cerrado y su archivo se carga al abrirlo (`APARTE`, en `motor.js`). El aviso `archivo.aviso` se queda siempre a la vista dentro. Los temas están en `TEMAS` (`scripts/filtro.mjs`), en `TEMAS_ARCHIVO` (`app.js`) y en `archivo.tema.*` de `i18n/`.
 - Mientras se use `data/jst.json` (CC BY-NC-SA 4.0), la web no puede tener uso comercial: ni publicidad, ni cobros, ni enlaces de afiliado. No quites su cita ni su licencia.
-- No añadas datos personales de nadie (posiciones reales, órdenes, nombres).
+- No añadas datos personales de nadie (posiciones reales, órdenes, nombres). Quien publica un informe sale con el alias que haya elegido; las personas públicas que se siguen están en `personas.json`.
 - Los valores de los datos se pintan con `textContent`, nunca con `innerHTML`.
 
 ## Arquitectura
@@ -54,6 +56,7 @@ Página estática sin paso de compilación. Para probar: `python3 -m http.server
 ## Forma de trabajar
 
 - Los cambios van directos a `main`: enseña el diff en local, con capturas en claro y oscuro si cambia algo a la vista, espera el «vale» del propietario y entonces haz commit y push. Sin ramas ni pull requests salvo que los pida.
+- Única excepción: el «vale» de un informe de `/informe` lo da quien ejecuta el comando, y vale solo para subir `data/informes.json` con ese informe. Todo lo demás (código, textos, el propio comando, la lista de personas) sigue reservado al propietario.
 - El panel es de uso particular y no comercial. No se retira información útil por precaución con las condiciones de uso de una fuente sin preguntar antes al propietario: se documenta la duda en el README y él decide.
 - Cuando fusiones o descartes una rama, bórrala también en GitHub y en local (`git fetch --prune`).
 - Antes de subir, `git pull --rebase`: el workflow guarda noticias en `main` varias veces al día, cuando GitHub lo ejecuta, y datos de mercado una vez al día.

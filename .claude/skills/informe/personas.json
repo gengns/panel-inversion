@@ -1,0 +1,63 @@
+[
+ {
+  "nombre": "Juan Ramón Rallo",
+  "perfil": "Economista y divulgador liberal.",
+  "canal": "https://feeds.acast.com/public/shows/62754272a1fc7500122b7822",
+  "dominio": "shows.acast.com",
+  "fuente": {
+   "es": "Podcast de Juan Ramón Rallo",
+   "en": "Juan Ramón Rallo's podcast"
+  },
+  "interes": {
+   "es": "Se financia en parte con las suscripciones, los donativos y la tienda de su canal.",
+   "en": "Partly funded by the channel's memberships, donations and store."
+  }
+ },
+ {
+  "nombre": "Patrick Boyle",
+  "perfil": "Divulgador financiero.",
+  "canal": "https://anchor.fm/s/fc0914e0/podcast/rss",
+  "dominio": "podcasters.spotify.com",
+  "fuente": {
+   "es": "Pódcast Patrick Boyle On Finance",
+   "en": "Patrick Boyle On Finance podcast"
+  },
+  "interes": {
+   "es": "Vende libros propios sobre finanzas y se financia en parte con los donativos de su canal.",
+   "en": "Sells own books on finance and is partly funded by donations to the channel."
+  }
+ },
+ {
+  "nombre": "Dragón Oro Plata",
+  "perfil": "Según su propio perfil: inversor particular y creador de contenido sobre oro, plata, energía y macroeconomía. Publica un radar semanal de oro y plata.",
+  "canal": "https://dragonoroplata.substack.com/feed",
+  "dominio": "dragonoroplata.substack.com",
+  "solo_titular": true,
+  "fuente": {
+   "es": "Boletín de Dragón Oro Plata en Substack",
+   "en": "Dragón Oro Plata's Substack newsletter"
+  },
+  "otros": [
+   "Pódcast en Spotify",
+   "YouTube",
+   "X (@DragonOroPlata)"
+  ],
+  "interes": {
+   "es": "Invierte en oro y plata físicos y tiene un Patreon de pago con consultas personales.",
+   "en": "Invests in physical gold and silver and runs a paid Patreon with one-on-one consultations."
+  }
+ },
+ {
+  "nombre": "Daniel Muvdi",
+  "perfil": "Según su perfil: Head of Markets de Quantfury y fundador de TrueAlphaPro y Bitfinanzas.",
+  "canal": null,
+  "otros": [
+   "YouTube",
+   "X (@DanielMuvdiYT)"
+  ],
+  "interes": {
+   "es": "Trabaja para la plataforma de inversión Quantfury y promociona una plataforma de análisis de pago con cursos. Opera a corto plazo; este panel mira de 1 a 10 años.",
+   "en": "Works for the investment platform Quantfury and promotes a paid analysis platform with courses. Trades short term; this dashboard looks 1 to 10 years ahead."
+  }
+ }
+]
