@@ -21,14 +21,18 @@ const DEPOSITO = ['banc*', 'remunera*', 'interes*', 'ahorro*', 'plazo', 'bce', '
 const BONO = ['deuda', 'tesoro', 'interes*', 'rentab*', 'eeuu', 'ee uu', 'aleman*', 'espanol*', 'mercado*', 'anos', 'inversor*', 'emision*', 'emite*', 'coloca*', 'bancos centrales', 'bce', 'fed', 'soberano*'];
 
 // En las fuentes dedicadas a la IA (`dedicada: true` en fuentes.json) hablar de IA no basta: el titular tiene que tocar
-// además algo de esta lista. En las generalistas, si un titular de economía habla de IA, ya interesa.
-const PANEL = [
-  // empresas cotizadas
-  'nvidia', 'microsoft', 'google', 'alphabet', 'amazon', 'aws', 'meta', 'apple', 'tesla', 'oracle', 'amd', 'intel', 'broadcom', 'qualcomm', 'samsung', 'sk hynix', 'ibm', 'salesforce', 'adobe', 'palantir', 'coreweave', 'cloudflare', 'palo alto networks', 'crowdstrike', 'servicenow', 'snowflake',
+// además algo de estas listas. En las generalistas, si un titular de economía habla de IA, ya interesa.
+// Amazon no está a propósito: suele salir como tienda. OpenAI y Anthropic tampoco: no cotizan.
+const COTIZADAS = [
+  'nvidia', 'microsoft', 'google', 'alphabet', 'aws', 'meta', 'apple', 'tesla', 'oracle', 'amd', 'intel', 'broadcom', 'qualcomm', 'samsung', 'sk hynix', 'ibm', 'salesforce', 'adobe', 'palantir', 'coreweave', 'cloudflare', 'palo alto networks', 'crowdstrike', 'servicenow', 'snowflake',
+];
+const ASUNTOS = [
   // chips y centros de datos
   'chip*', 'semiconductor*', 'tsmc', 'asml', 'micron', 'gpu*', 'data center*', 'datacenter*', 'centro* de datos',
   // inversión y financiación
   'invest*', 'funding', 'raise', 'raises', 'raised', 'raising', 'valuation*', 'valued', 'million', 'billion', 'trillion', 'ipo', 'acquire*', 'acquisition*', 'merger*', 'stock*', 'shares', 'shareholder*', 'revenue*', 'profit*', 'earnings', 'debt', 'bubble', 'inversion*', 'inversor*', 'invierte*', 'financiacion', 'valoracion', 'millones', 'bolsa', 'acciones', 'accionista*', 'adquiere*', 'adquisicion*', 'ingresos', 'beneficios', 'deuda', 'burbuja',
+  // resultados
+  'quarterly', 'sales', 'resultados', 'trimestre*', 'ventas',
   // empleo
   'job*', 'worker*', 'layoff*', 'hiring', 'employ*', 'unemployment', 'workforce', 'labor', 'empleo*', 'despid*', 'trabajador*', 'laboral*',
   // energía
@@ -36,12 +40,13 @@ const PANEL = [
   // regulación
   'regulat*', 'law', 'laws', 'lawmaker*', 'legislation', 'bill', 'senate', 'congress', 'federal', 'white house', 'antitrust', 'export*', 'ban', 'bans', 'banned', 'lawsuit*', 'sue', 'sues', 'sued', 'regula*', 'ley', 'leyes', 'senado', 'congreso', 'gobierno*', 'antimonopolio', 'demanda', 'prohibe*', 'reglamento',
 ];
+const PANEL = [...COTIZADAS, ...ASUNTOS];
 
 const G = {
   ia: {si: ['ia', 'ai', 'inteligencia artificial', 'artificial intelligence', 'openai', 'anthropic'], dedicadas: PANEL},
   chips: {si: ['chips', 'semiconductor*', 'nvidia', 'micron', 'tsmc', 'asml', 'centro* de datos', 'data center*'], con: {chip: CHIP}},
   redes: {si: ['red electrica', 'redes electricas', 'power grid*']},
-  emergentes: {si: ['emergentes', 'emerging markets', 'china', 'chino*', 'chinese', 'india', 'brasil', 'brazil', 'mexico', 'argentina', 'taiwan', 'corea', 'hang seng']},
+  emergentes: {si: ['emergentes', 'emerging markets', 'china', 'chino*', 'chinese', 'india', 'brasil', 'brazil', 'mexico', 'argentina', 'taiwan', 'corea', 'hang seng'], dedicadas: ASUNTOS},
   raras: {si: ['tierras raras', 'rare earth*']},
   oro: {si: ['metales preciosos', 'precious metals'], con: {oro: METAL, gold: METAL}},
   metales: {si: ['litio', 'lithium', 'uranio', 'uranium', 'metales industriales'], con: {plata: METAL, silver: METAL, cobre: METAL, copper: METAL}},

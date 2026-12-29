@@ -43,7 +43,11 @@
   {"idioma": "en", "dedicada": true, "titular": "Palo Alto Networks to acquire Terra Security to tackle AI security threats", "bloques": ["AI infrastructure"], "temas": ["ia"]},
   {"idioma": "en", "dedicada": true, "titular": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’", "bloques": ["AI infrastructure"], "temas": ["ia"]},
   {"idioma": "en", "dedicada": true, "titular": "Nvidia's Jensen Huang says the company will be a \"frontier AI model company\"", "bloques": ["AI infrastructure"], "temas": ["ia"]},
-  {"idioma": "es", "titular": "El año en el que la IA nos condenará a reinventarnos todos los días", "bloques": ["Infraestructura de IA"], "temas": ["ia"]}
+  {"idioma": "es", "titular": "El año en el que la IA nos condenará a reinventarnos todos los días", "bloques": ["Infraestructura de IA"], "temas": ["ia"]},
+  {"idioma": "en", "dedicada": true, "titular": "In India, astrology apps have overtaken dating apps, with a boost from AI", "bloques": [], "temas": []},
+  {"idioma": "en", "dedicada": true, "titular": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out", "bloques": [], "temas": []},
+  {"idioma": "en", "dedicada": true, "titular": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’", "bloques": ["AI infrastructure", "Emerging markets"], "temas": ["ia", "emergentes"]},
+  {"idioma": "en", "dedicada": true, "titular": "Amazon to invest $10 billion in AI data centers in India", "bloques": ["AI infrastructure", "Emerging markets"], "temas": ["ia", "emergentes"]}
  ],
  "repetidos": [
   {"a": "Singapur imputa a Megaspeed, en el centro del escándalo de Nvidia, por comercio ilegal de chips", "b": "Singapur imputa a Megaspeed, en el centro del escándalo de Nvidia, por comercio ilegal de chips", "repetido": true},
