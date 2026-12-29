@@ -38,7 +38,7 @@ const pick = (rows, expr) => {
   return rows.find((r) => String(r[col]) === val) || null;
 };
 const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
-const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false, cad: {vista: 'coste', nodo: 'centro'}};
+const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false, cad: {cadena: 'centro_datos', vista: 'coste', nodo: 'centro'}};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -2189,7 +2189,7 @@ function recupera() {
   }
   if (s.part && Array.isArray(s.part.puestos)) { const hay = partidasGuardadas(); state.part.puestos = s.part.puestos.slice(0, MAX_COMP).map((id, i, todos) => (hay.some((p) => p.r.id === id) && todos.indexOf(id) === i ? id : null)); }
   state.juego = juegoLee(s.juego);
-  if (s.cad && CAD_VISTAS.includes(s.cad.vista)) { state.cad.vista = s.cad.vista; if (cadena().nodos.some((n) => n.id === s.cad.nodo)) state.cad.nodo = s.cad.nodo; }
+  if (s.cad && CAD_VISTAS.includes(s.cad.vista)) { if (dash.data('cadenas').data.some((c) => c.id === s.cad.cadena)) cadCambia(s.cad.cadena); state.cad.vista = s.cad.vista; if (cadena().nodos.some((n) => n.id === s.cad.nodo)) state.cad.nodo = s.cad.nodo; }
   if (s.cor && ['mensual', 'anual'].includes(s.cor.vista)) {
     state.cor.vista = s.cor.vista;
     const p = corPar(s.cor.a, s.cor.b); if (p) { state.cor.a = p.a; state.cor.b = p.b; }
@@ -2383,43 +2383,58 @@ document.querySelectorAll('#al-add').forEach((btn) => {
   });
 });
 // --- Cadenas de dependencia (data/cadenas.json). Cada eslabón cuelga de uno o más de una capa anterior (`padres`), con su peso en el coste de ese y no en el del producto: no se multiplican.
-const CAD = ['cad-nombre', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-faltan', 'cad-fuentes'];
+const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-faltan', 'cad-fuentes'];
 const CAD_PREGUNTAS = ['primero', 'sustituto', 'plazo'], CAD_CUOTA = 60, CAD_ANOS = 3; // los límites del método, que se explican en la página
 const CAD_VISTAS = ['coste', 'estrechez', 'fabrica'], CAD_MESES = 6; // una medida comercial sin revisar en más de estos meses «puede estar anticuada»
-const cadena = () => dash.data('cadenas').data[0];
-// Las tres respuestas de un eslabón: true, false o null si no hay dato. El nivel es cuántas son true.
-const cadResponde = (n) => [n.primero && n.primero.valor > CAD_CUOTA, n.sustituto && !n.sustituto.hay, n.plazo && n.plazo.anos > CAD_ANOS];
-function cadNivel(n) { const r = cadResponde(n); return {r: r, si: r.filter((x) => x === true).length, faltan: r.filter((x) => x === null).length}; }
+const cadena = () => dash.data('cadenas').data.find((c) => c.id === state.cad.cadena);
+function cadCambia(id) { state.cad.cadena = id; state.cad.nodo = cadena().nodos[0].id; }
+// Las tres respuestas de un eslabón: true, false, null si no hay dato, o 'depende' si dos fuentes fiables (`primero.medidas`) la dejan a un lado y a otro del límite: se enseñan las dos y no suma.
+// «Más del 50 %» (`masde`) no aclara si pasa del 60 %: cuenta como sin dato.
+const cadSupera = (m) => (m.valor > CAD_CUOTA ? true : m.masde ? null : false);
+function cadPrimero(p) { if (!p) return null; if (!p.medidas) return cadSupera(p); const r = [...new Set(p.medidas.map(cadSupera))]; return r.includes(true) && r.includes(false) ? 'depende' : r.length > 1 ? null : r[0]; }
+const cadResponde = (n) => [cadPrimero(n.primero), n.sustituto && !n.sustituto.hay, n.plazo && n.plazo.anos > CAD_ANOS];
+function cadNivel(n) { const r = cadResponde(n), cuenta = (v) => r.filter((x) => x === v).length; return {r: r, si: cuenta(true), faltan: cuenta(null), dep: cuenta('depende')}; }
 const cadPregunta = (n) => n.capa > 0 && !n.grupo; // al producto final y a los conjuntos de piezas no se les pregunta: se pregunta por sus piezas
 const cadClase = (v) => (v.faltan === 3 ? 'nada' : v.si);
 const cadPct = (v) => pc(F.int(v)), cadPct1 = (v) => pc(Number.isInteger(v) ? F.int(v) : F.d1(v));
-// El país con más cuota de fabricación: {pais, valor, ano}; null si se ha buscado y no hay dato, y undefined si no se ha buscado.
-const cadPais = (n) => (n.fabrica ? n.fabrica.paises && {...n.fabrica.paises.reparto[0], ano: n.fabrica.paises.ano} : n.primero && n.primero.ambito === 'pais' ? n.primero : undefined);
+// El país con más cuota de fabricación: {pais, valor, ano}; null si se ha buscado y no hay dato, y undefined si no se ha buscado. Con dos medidas, `valor` y `hasta` son la menor y la mayor, y `ano` y `anoHasta`, el primer año y el último.
+function cadPais(n) {
+  const p = n.fabrica && n.fabrica.paises; if (Array.isArray(p)) { const ms = p.map((x) => ({...x.reparto[0], ano: x.ano, cuando: x.cuando})).sort((a, b) => a.valor - b.valor), z = ms[ms.length - 1]; return {...ms[0], hasta: z.valor, ano: ms.every((x) => x.ano) ? d3.min(ms, (x) => x.ano) : null, anoHasta: d3.max(ms, (x) => x.ano)}; }
+  return n.fabrica ? p && {...p.reparto[0], ano: p.ano, cuando: p.cuando} : n.primero && n.primero.ambito === 'pais' ? n.primero : undefined;
+}
+function cadPaisTxt(n, largo) { // solo con la nacionalidad de las empresas (`origen`) el eslabón sigue en gris: no dice dónde se fabrica
+  const p = cadPais(n), o = n.fabrica && n.fabrica.origen; if (o) return T('cad.nodo.origen', {pais: T('cad.pais.' + o.pais), v: cadPct(o.valor)}); if (!p) return T(p === null ? 'cad.todo_falta' : 'cad.sinbuscar');
+  return T('cad.nodo.pais', {pais: T('cad.pais.' + p.pais), v: p.hasta ? T('cad.peso.rango', {min: F.int(p.valor), max: cadPct(p.hasta)}) : cadPct(p.valor), ano: !p.ano ? (p.hasta ? T('cad.nodo.cifras') : largo ? p.cuando[dash.idioma] : T('cad.nodo.sinano')) : p.hasta ? p.ano + '–' + String(p.anoHasta).slice(2) : p.ano});
+}
 const cadGravado = (n) => (n.comercio || []).some((x) => x.efecto === 'vigente');
 const cadViejo = (f) => { const d = new Date(f); d.setUTCMonth(d.getUTCMonth() + CAD_MESES); return Date.now() > d; };
 const cadSello = () => { const s = pon('span', 'p27-cad-sello', '§'); s.setAttribute('aria-hidden', 'true'); return s; };
 const cadMedio = (p) => p.valor ?? (p.max == null ? p.min : (p.min + p.max) / 2); // para el grosor
 const cadRango = (p, largo) => (p.max == null ? T('cad.peso.masde', {v: cadPct(p.min)}) : T(largo ? 'cad.peso.entre' : 'cad.peso.rango', {min: largo ? cadPct(p.min) : F.int(p.min), max: cadPct(p.max)}));
 const cadPeso = (p) => (p.valor == null ? cadRango(p) : cadPct(p.valor));
-const cadCuenta = (v) => (v.faltan === 3 ? T('cad.todo_falta') : T('cad.cuenta', {si: v.si}) + (v.faltan ? ' · ' + (v.faltan === 1 ? T('cad.faltan.1') : T('cad.faltan.varios', {n: v.faltan})) : ''));
-const cadMarca = (r) => { const s = pon('span', 'p27-cad-m p27-cad-m-' + (r === null ? 'nada' : r ? 'si' : 'no'), r === null ? '?' : r ? '✓' : '–'); s.setAttribute('aria-hidden', 'true'); return s; };
+const cadFaltan = (v) => (v.dep ? ' · ' + T('cad.depende') : '') + (v.faltan ? ' · ' + (v.faltan === 1 ? T('cad.faltan.1') : T('cad.faltan.varios', {n: v.faltan})) : '');
+const cadCuenta = (v) => (v.faltan === 3 ? T('cad.todo_falta') : T('cad.cuenta', {si: v.si}) + cadFaltan(v));
+const cadQue = (r) => (r === null ? 'nada' : r === 'depende' ? r : r ? 'si' : 'no');
+const cadMarca = (r) => { const s = pon('span', 'p27-cad-m p27-cad-m-' + cadQue(r), {nada: '?', depende: '±', si: '✓', no: '–'}[cadQue(r)]); s.setAttribute('aria-hidden', 'true'); return s; };
 dash.draw('cad-nombre', (el) => { const c = cadena(); el.textContent = T('cad.fecha', {nombre: c[dash.idioma].nombre, fecha: F.date(c.fecha)}); });
+dash.draw('cad-cual', (el) => { el.replaceChildren(...dash.data('cadenas').data.map((c) => { const b = pon('button', 'p27-segb', c[dash.idioma].nombre); b.type = 'button'; b.dataset.cadCual = c.id; b.setAttribute('aria-pressed', c.id === state.cad.cadena ? 'true' : 'false'); return b; })); });
+dash.draw('cad-resumen', (el) => { const r = cadena().resumen; el.hidden = !r; el.textContent = r ? r[dash.idioma] : ''; });
 dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cadVista === state.cad.vista ? 'true' : 'false')); });
-dash.draw('cad-ayuda', (el) => { el.textContent = T('cad.ayuda.' + state.cad.vista); });
+dash.draw('cad-ayuda', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.replaceChildren(...(a ? [pon('b', 'p27-cad-ojo', a[dash.idioma]), ' '] : []), T('cad.ayuda.' + state.cad.vista)); });
 dash.draw('cad-leyenda', (el) => {
   const li = (muestra, texto) => { const x = pon('li'); x.append(muestra, texto); return x; }, vista = state.cad.vista, paises = [...new Set(cadena().nodos.map((n) => cadPais(n)?.pais).filter(Boolean))];
-  el.replaceChildren(...(vista === 'estrechez' ? [li(cadMarca(true), T('cad.ley.si')), li(cadMarca(false), T('cad.ley.no')), li(cadMarca(null), T('cad.ley.nada')), ...[0, 1, 2, 3, 'nada'].map((k) => li(pon('span', 'p27-cad-c p27-cad-n-' + k), T('cad.nivel.' + k)))] : []),
+  el.replaceChildren(...(vista === 'estrechez' ? [li(cadMarca(true), T('cad.ley.si')), li(cadMarca(false), T('cad.ley.no')), li(cadMarca(null), T('cad.ley.nada')), ...(cadena().nodos.some((n) => cadNivel(n).dep) ? [li(cadMarca('depende'), T('cad.ley.depende'))] : []), ...[0, 1, 2, 3, 'nada'].map((k) => li(pon('span', 'p27-cad-c p27-cad-n-' + k), T('cad.nivel.' + k)))] : []),
     ...(vista === 'fabrica' ? [...paises.map((p) => li(pon('span', 'p27-cad-c p27-cad-p-' + p), T('cad.pais.' + p))), li(pon('span', 'p27-cad-c p27-cad-p-nada'), T('cad.ley.gris'))] : []),
     li(cadSello(), T('cad.com.marca')), pon('li', 'p27-k', T('cad.com.marca.no')));
 });
 dash.draw('cad', (el) => {
   const w = el.clientWidth; if (!w) return;
-  const c = cadena(), l = dash.idioma, porId = new Map(c.nodos.map((n) => [n.id, n])), hijos = (id) => c.nodos.filter((n) => n.padres[0]?.id === id), coste = state.cad.vista === 'coste', fabrica = state.cad.vista === 'fabrica', ancho = w >= 860;
+  const c = cadena(), l = dash.idioma, porId = new Map(c.nodos.map((n) => [n.id, n])), hijos = (id) => c.nodos.filter((n) => n.padres[0]?.id === id), coste = state.cad.vista === 'coste', fabrica = state.cad.vista === 'fabrica', ancho = w >= Math.max(860, 172 * (1 + d3.max(c.nodos, (n) => n.capa)));
   const foco = el.contains(document.activeElement) ? document.activeElement.dataset.cadNodo : null, llena = !!el.closest('.p27-llena');
   const pos = new Map(), capas = 1 + d3.max(c.nodos, (n) => n.capa), svg = d3.create('svg').attr('class', 'p27-cad-l').attr('aria-hidden', 'true');
   let alto;
   if (ancho) { // en columnas: cada hoja ocupa una fila y cada eslabón queda centrado con los que cuelgan de él
-    const hojas = c.nodos.filter((n) => !hijos(n.id).length).length, fila = llena ? Math.max(66, Math.min(84, (window.innerHeight - 260) / hojas)) : 66, hueco = 58, wn = (w - hueco * (capas - 1)) / capas, hn = 56; let k = 0;
+    const hojas = c.nodos.filter((n) => !hijos(n.id).length).length, fila = llena ? Math.max(66, Math.min(84, (window.innerHeight - 260) / hojas)) : 66, hueco = capas > 5 ? 34 : 58, wn = (w - hueco * (capas - 1)) / capas, hn = 56; let k = 0;
     const coloca = (n) => { const hs = hijos(n.id).map(coloca), y = hs.length ? (hs[0] + hs[hs.length - 1]) / 2 : fila * (k++ + 0.5); pos.set(n.id, {x: n.capa * (wn + hueco), y: y, w: wn, h: hn}); return y; };
     coloca(c.nodos[0]); alto = hojas * fila;
   } else { // en el móvil, una lista de arriba abajo, con sangría
@@ -2429,7 +2444,7 @@ dash.draw('cad', (el) => {
   }
   const escala = ancho ? 0.36 : 0.2, grosor = (p) => (p.peso ? Math.max(2, cadMedio(p.peso) * escala) : 1.5);
   c.nodos.forEach((padre) => {
-    const a = pos.get(padre.id), suyos = c.nodos.flatMap((n) => n.padres.filter((p) => p.id === padre.id).map((p) => ({n: n, p: p, g: grosor(p)}))).filter((x) => ancho || x.n.padres[0] === x.p).sort((x, y) => pos.get(x.n.id).y - pos.get(y.n.id).y);
+    const a = pos.get(padre.id), suyos = c.nodos.flatMap((n) => n.padres.filter((p) => p.id === padre.id).map((p) => ({n: n, p: p, g: grosor(p)}))).filter((x) => (ancho ? !x.n.padres.some((q) => porId.get(q.id).padres.some((z) => z.id === padre.id)) : x.n.padres[0] === x.p)).sort((x, y) => pos.get(x.n.id).y - pos.get(y.n.id).y);
     let sale = a.y - d3.sum(suyos, (x) => x.g + 1) / 2;
     if (!ancho && suyos.length) svg.append('path').attr('class', 'p27-cad-tronco').attr('d', `M${a.x + 9},${a.y + a.h / 2}V${pos.get(suyos[suyos.length - 1].n.id).y}`);
     suyos.forEach((x) => {
@@ -2437,13 +2452,14 @@ dash.draw('cad', (el) => {
       svg.append('path').attr('class', 'p27-cad-e' + (x.p.peso ? '' : ' p27-cad-sin') + ([x.n.id, padre.id].includes(state.cad.nodo) ? ' p27-cad-suya' : '')).attr('d', ancho ? `M${x0},${y0}C${mx},${y0} ${mx},${b.y} ${b.x},${b.y}` : `M${a.x + 9},${b.y}H${b.x}`).style('stroke-width', x.g);
     });
   });
+  // En columnas no se dibuja la línea que ya pasa por otro eslabón (actuador, motor, imán): se cruzaría por detrás de las cajas. El detalle sí lo dice.
   const cajas = c.nodos.map((n) => {
-    const p = pos.get(n.id), v = cadNivel(n), pais = cadPais(n), paisTxt = pais ? T('cad.nodo.pais', {pais: T('cad.pais.' + pais.pais), v: cadPct(pais.valor), ano: pais.ano}) : T(pais === null ? 'cad.todo_falta' : 'cad.sinbuscar'), b = pon('button', 'p27-cad-n' + (coste || !cadPregunta(n) ? '' : fabrica ? (pais ? ' p27-cad-p-' + pais.pais : ' p27-cad-p-nada') : ' p27-cad-n-' + cadClase(v) + (v.faltan ? ' p27-cad-n-falta' : ''))), primero = n.padres[0], pesoTxt = !primero ? T('cad.producto') : primero.peso ? cadPeso(primero.peso) : T('cad.sinpeso.' + primero.motivo);
+    const p = pos.get(n.id), v = cadNivel(n), pais = cadPais(n), paisTxt = cadPaisTxt(n), b = pon('button', 'p27-cad-n' + (coste || !cadPregunta(n) ? '' : fabrica ? (pais ? ' p27-cad-p-' + pais.pais : ' p27-cad-p-nada') : ' p27-cad-n-' + cadClase(v) + (v.faltan || v.dep ? ' p27-cad-n-falta' : ''))), primero = n.padres[0], pesoTxt = !primero ? T('cad.producto') : primero.peso ? cadPeso(primero.peso) : T('cad.sinpeso.' + primero.motivo);
     b.type = 'button'; b.dataset.cadNodo = n.id; b.setAttribute('aria-pressed', n.id === state.cad.nodo ? 'true' : 'false'); b.setAttribute('aria-controls', 'cad-det');
     Object.assign(b.style, {left: p.x + 'px', top: p.y - p.h / 2 + 'px', width: p.w + 'px', height: p.h + 'px'});
     const d = pon('span', 'p27-cad-d'); b.append(pon('span', 'p27-cad-t', n[l].nombre), d);
-    if (!coste && n.grupo) d.append(T('cad.grupo')); else if (coste || !n.capa) d.append(primero && primero.peso ? pon('b', '', pesoTxt) : pesoTxt); else if (fabrica) d.append(paisTxt); else d.append(...v.r.map(cadMarca), ' ' + (v.faltan === 3 ? T('cad.todo_falta') : T('cad.nodo.' + v.faltan, {si: v.si})));
-    b.setAttribute('aria-label', n[l].nombre + '. ' + (!primero ? pesoTxt : coste ? T('cad.det.peso') + ': ' + (primero.peso ? T('cad.det.peso.de', {peso: pesoTxt, nombre: porId.get(primero.id)[l].nombre}) : pesoTxt) : n.grupo ? T('cad.grupo') : fabrica ? T('cad.vista.fabrica') + ': ' + paisTxt : T('cad.det.riesgo') + ': ' + cadCuenta(v)) + (cadGravado(n) ? '. ' + T('cad.com.marca') : ''));
+    if (!coste && n.grupo) d.append(T('cad.grupo')); else if (coste || !n.capa) d.append(primero && primero.peso ? pon('b', '', pesoTxt) : pesoTxt); else if (fabrica) d.append(paisTxt); else d.append(...v.r.map(cadMarca), ' ' + (v.faltan === 3 ? T('cad.todo_falta') : T(ancho && p.w < 200 ? 'cad.nodo.0' : v.dep && !v.faltan ? 'cad.nodo.depende' : 'cad.nodo.' + v.faltan, {si: v.si})));
+    b.setAttribute('aria-label', n[l].nombre + '. ' + (!primero ? pesoTxt : coste ? T('cad.det.peso') + ': ' + (primero.peso ? T('cad.det.peso.de', {peso: pesoTxt, nombre: porId.get(primero.id)[l].nombre}) : pesoTxt) : n.grupo ? T('cad.grupo') : fabrica ? T('cad.vista.fabrica') + ': ' + cadPaisTxt(n, true) : T('cad.det.riesgo') + ': ' + cadCuenta(v)) + (cadGravado(n) ? '. ' + T('cad.com.marca') : ''));
     if (cadGravado(n)) b.append(cadSello());
     return b;
   });
@@ -2469,17 +2485,21 @@ dash.draw('ano-fuentes', (el) => { const d = listo(el, ['ano2026']); if (d) el.r
 dash.draw('cifrasia', (el) => { const d = listo(el, ['cifrasia']); if (d) el.replaceChildren(...d[0].map((r) => conCifra(r, r.eslabon, r.dato))); });
 // Las fichas de un eslabón: quién lo fabrica, qué medidas comerciales le afectan y qué se sabe de su precio.
 const cadDatos = (xs) => xs.flatMap((x) => [pon('p', '', x[dash.idioma]), ...[].concat(x.fuente).map((f) => cadFuente(f, x.calculado))]);
+const cadCuotas = (p) => (p.medidas || [p]).map((m) => ({...m, [dash.idioma]: m[dash.idioma] + (m.ambito === 'origen' ? ' ' + T('cad.ambito.origen') : '')}));
 const cadSinBuscar = () => pon('p', 'p27-k', T('cad.sinbuscar.largo'));
 function cadReparto(r, nombre, cuando) {
   const ul = pon('ul', 'p27-cad-rep'), fila = (texto, valor, resto) => { const li = pon('li', resto ? 'p27-cad-resto' : ''), b = pon('span', 'p27-cad-barra'); b.style.setProperty('--v', valor + '%'); b.setAttribute('aria-hidden', 'true'); li.append(pon('span', '', texto), pon('b', '', cadPct1(valor)), b); ul.append(li); };
-  r.reparto.forEach((x) => fila(nombre(x), x.valor)); if (r.resto) fila(T('cad.fab.resto'), r.resto, true);
+  r.reparto.forEach((x) => fila(nombre(x), x.valor)); if (r.resto) fila(T(r.medida === 'orientativa' ? 'cad.fab.resto.fuente' : 'cad.fab.resto'), r.resto, true);
   return [pon('p', 'p27-k', T('cad.medida.' + r.medida, {cuando: cuando})), ul, ...cadDatos([r, ...(r.notas || [])])];
 }
 function cadFabrica(n) {
-  const f = n.fabrica, l = dash.idioma, suyo = (ambito) => (n.primero && n.primero.ambito === ambito ? cadDatos([n.primero]) : [cadSinBuscar()]), s = [pon('h6', '', T('cad.fab.empresas'))];
+  const f = n.fabrica, l = dash.idioma, suyo = (ambito) => (n.primero && cadCuotas(n.primero)[0].ambito === ambito ? cadDatos(cadCuotas(n.primero)) : [cadSinBuscar()]), s = [pon('h6', '', T('cad.fab.empresas'))];
   if (!f) return [...s, ...suyo('empresa'), pon('h6', '', T('cad.fab.paises')), ...suyo('pais')];
-  s.push(...cadReparto(f.empresas, (x) => x.nombre, f.empresas.periodo[l]), pon('h6', '', T('cad.fab.paises')));
-  if (f.paises) return [...s, ...cadReparto(f.paises, (x) => T('cad.pais.' + x.pais), f.paises.ano)];
+  if (f.empresas) s.push(...cadReparto(f.empresas, (x) => x.nombre, f.empresas.periodo[l])); else if (n.primero && cadCuotas(n.primero)[0].ambito === 'empresa') s.push(...suyo('empresa')); else if (!f.origen) s.push(f.empresas === null ? pon('p', '', T('cad.fab.sinempresas')) : cadSinBuscar());
+  if (f.origen) s.push(...cadDatos([{...f.origen, [l]: f.origen[l] + ' ' + T('cad.ambito.origen')}]));
+  s.push(pon('h6', '', T('cad.fab.paises')));
+  if (f.paises) return [...s, ...[].concat(f.paises).flatMap((p) => cadReparto(p, (x) => T('cad.pais.' + x.pais), p.ano || p.cuando[l]))];
+  if (!f.sitios) return [...s, pon('p', '', T('cad.fab.nada'))];
   const ul = pon('ul', 'p27-cad-sitios');
   f.sitios.forEach((x) => { const li = pon('li'), p = pon('p'); p.append(pon('b', '', T('cad.pais.' + x.pais)), ' '); if (x.previsto) p.append(pon('span', 'p27-chip', T('cad.fab.previsto')), ' '); p.append(x[l]); li.append(p, cadFuente(x.fuente)); ul.append(li); });
   return [...s, pon('p', '', T('cad.fab.sinpaises')), ul];
@@ -2496,7 +2516,7 @@ function cadComercio(n) {
   return [ul];
 }
 function cadPrecio(n) {
-  const p = n.precio, l = dash.idioma; if (!p) return [cadSinBuscar()]; if (p.sin) { const x = pon('p'); x.append(pon('b', '', T('cad.r.nada') + '.'), ' ', p.sin[l]); return [x]; }
+  const p = n.precio, l = dash.idioma; if (!p) return [cadSinBuscar()]; if (p.sin) { const x = pon('p'); x.append(pon('b', '', T('cad.r.nada') + '.'), ' ', p.sin[l]); return [x]; } if (p.sueltos) return cadDatos(p.sueltos);
   const t = p.tienda, mes = (f) => T('graf.mes', {m: L().meses[f.slice(5) - 1], a: f.slice(0, 4)}), tabla = pon('table', 'p27-cad-precio'), cab = pon('tr'), th = (texto, ambito) => { const x = pon('th', '', texto); x.scope = ambito; return x; };
   cab.append(th(T('cad.precio.producto'), 'col'), ...t.fechas.map((f) => th(mes(f), 'col'))); const cabeza = pon('thead'), cuerpo = pon('tbody'); cabeza.append(cab);
   t.filas.forEach((r) => { const tr = pon('tr'); tr.append(th(r[l], 'row'), ...r.valores.map((v) => pon('td', '', F.spct0(v)))); cuerpo.append(tr); }); tabla.append(cabeza, cuerpo);
@@ -2505,24 +2525,28 @@ function cadPrecio(n) {
 dash.draw('cad-det', (el) => {
   const c = cadena(), l = dash.idioma, porId = new Map(c.nodos.map((x) => [x.id, x])), n = porId.get(state.cad.nodo), v = cadNivel(n); let s = [pon('h4', '', n[l].nombre), pon('p', '', n[l].que)];
   const enlaces = (clave, ns) => { s.push(pon('h5', '', T(clave))); if (!ns.length) { s.push(pon('p', 'p27-k', T('cad.det.nada'))); return; } const d = pon('div', 'p27-seg'); ns.forEach((x) => { const b = pon('button', 'p27-segb', x[l].nombre); b.type = 'button'; b.dataset.cadIr = x.id; d.append(b); }); s.push(d); };
-  const todo = s, fichas = pon('div', 'p27-cad-fichas'), ficha = (clave, xs) => { const f = pon('section', 'p27-cad-ficha'); f.append(pon('h5', '', T(clave)), ...xs); fichas.append(f); };
+  const todo = s, consumo = [], fichas = pon('div', 'p27-cad-fichas'), ficha = (clave, xs) => { const f = pon('section', 'p27-cad-ficha'); f.append(pon('h5', '', T(clave)), ...xs); fichas.append(f); };
   if (n.capa) {
     s = []; s.push(pon('h6', '', T('cad.det.peso')));
     n.padres.forEach((p) => {
       const nombre = porId.get(p.id)[l].nombre;
       if (!p.peso) { const t = pon('p'); t.append(pon('b', '', T('cad.det.sobre', {nombre: nombre})), ' ', T('cad.sinpeso.largo.' + p.motivo)); s.push(t); return; }
-      const t = pon('p'); t.append(pon('b', '', T('cad.det.peso.de', {peso: cadPeso(p.peso), nombre: nombre})), p.peso.valor == null ? '. ' : ' (' + cadRango(p.peso, true) + '). ', p.peso[l]); s.push(t, cadFuente(p.peso.fuente, p.peso.calculado));
+      const t = pon('p'); t.append(pon('b', '', T('cad.det.peso.de', {peso: cadPeso(p.peso), nombre: nombre})), p.peso.valor == null || p.peso.min == null ? '. ' : ' (' + cadRango(p.peso, true) + '). ', p.peso[l]); s.push(t, cadFuente(p.peso.fuente, p.peso.calculado));
     });
     if (n.grupo) s.push(pon('h6', '', T('cad.det.riesgo')), pon('p', '', T('cad.grupo.largo')));
-    const tit = pon('h6', '', T('cad.det.riesgo') + ': '); tit.append(pon('span', 'p27-cad-niv p27-cad-n-' + cadClase(v), T('cad.nivel.' + cadClase(v)))); if (v.faltan && v.faltan < 3) tit.append(' · ' + (v.faltan === 1 ? T('cad.faltan.1') : T('cad.faltan.varios', {n: v.faltan})));
+    const tit = pon('h6', '', T('cad.det.riesgo') + ': '); tit.append(pon('span', 'p27-cad-niv p27-cad-n-' + cadClase(v), T('cad.nivel.' + cadClase(v)))); if (v.faltan < 3) tit.append(cadFaltan(v));
     const ol = pon('ol', 'p27-cad-q');
-    CAD_PREGUNTAS.forEach((q, i) => { const li = pon('li'), x = n[q], p = pon('p'), r = v.r[i]; p.append(cadMarca(r), ' ', T('cad.q.' + q), ' ', pon('b', '', T('cad.r.' + (r === null ? 'nada' : r ? 'si' : 'no')) + (x && c.fuentes[x.fuente].estado === 'empresa' ? T('cad.r.empresa') : '') + '.'), ' ', x ? x[l] : T('cad.r.nada.largo'), x && x.ambito ? ' ' + T('cad.ambito.' + x.ambito) : ''); li.append(p); if (x) li.append(cadFuente(x.fuente, x.calculado)); ol.append(li); });
+    CAD_PREGUNTAS.forEach((q, i) => {
+      const li = pon('li'), x = n[q], p = pon('p'), r = v.r[i], varias = x && x.medidas, propia = x && !varias && c.fuentes[x.fuente].estado === 'empresa';
+      p.append(cadMarca(r), ' ', T('cad.q.' + q), ' ', pon('b', '', T('cad.r.' + (varias && r === null ? 'duda' : cadQue(r))) + (propia ? T('cad.r.empresa') : '') + '.'), ' ', x ? x[l] : T('cad.r.nada.largo'), x && x.ambito ? ' ' + T('cad.ambito.' + x.ambito) : '');
+      li.append(p); if (varias) li.append(...cadDatos(cadCuotas(x))); else if (x) li.append(cadFuente(x.fuente, x.calculado)); ol.append(li);
+    });
     if (!n.grupo) s.push(tit, ol);
     ficha('cad.ficha.coste', s); s = todo;
-    if (!n.grupo) { ficha('cad.ficha.fabrica', cadFabrica(n)); ficha('cad.ficha.comercio', cadComercio(n)); ficha('cad.ficha.precio', cadPrecio(n)); }
-    s.push(fichas);
-    if (n.consumo) s.push(pon('h5', '', T('cad.ficha.consumo')), ...cadDatos(n.consumo));
+    if (n.consumo) consumo.push(pon('h5', '', T('cad.ficha.consumo')), ...cadDatos(n.consumo));
   } else s.push(pon('p', 'p27-k', T('cad.det.producto')));
+  if (n.capa ? !n.grupo : n.fabrica) { ficha('cad.ficha.fabrica', cadFabrica(n)); ficha('cad.ficha.comercio', cadComercio(n)); ficha('cad.ficha.precio', cadPrecio(n)); }
+  if (fichas.children.length) s.push(fichas); s.push(...consumo);
   if (n.notas.length) { s.push(pon('h5', '', T('cad.det.notas'))); s.push(...cadDatos(n.notas)); }
   enlaces('cad.det.depende', c.nodos.filter((x) => x.padres.some((p) => p.id === n.id)));
   if (n.capa) enlaces('cad.det.dependen', n.padres.map((p) => porId.get(p.id)));
@@ -2531,7 +2555,8 @@ dash.draw('cad-det', (el) => {
 dash.draw('cad-faltan', (el) => { const ns = cadena().nodos.filter(cadPregunta), ps = cadena().nodos.flatMap((n) => n.padres).filter((p) => p.peso || ['dato', 'precio'].includes(p.motivo)); el.textContent = T('cad.faltan', {n: d3.sum(ns, (n) => cadNivel(n).faltan), total: ns.length * 3, p: ps.filter((p) => !p.peso).length, ptotal: ps.length}); });
 dash.draw('cad-fuentes', (el) => { el.replaceChildren(...Object.keys(cadena().fuentes).map((id) => { const li = pon('li'); li.append(cadFuente(id)); return li; })); });
 function cadElige(id) { state.cad.nodo = id; dash.draw('cad'); dash.draw('cad-det'); recuerda(); }
-document.getElementById('cadena-ir').addEventListener('click', (e) => { e.preventDefault(); abre('cadenas'); document.getElementById('tab-cadenas').focus(); });
+document.getElementById('cadena-ir').addEventListener('click', (e) => { e.preventDefault(); if (state.cad.cadena !== 'centro_datos') cadCambia('centro_datos'); abre('cadenas'); document.getElementById('tab-cadenas').focus(); });
+document.getElementById('cad-cual').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-cual]'); if (!b || b.dataset.cadCual === state.cad.cadena) return; cadCambia(b.dataset.cadCual); CAD.forEach((n) => dash.draw(n)); document.querySelector('[data-cad-cual="' + state.cad.cadena + '"]').focus(); recuerda(); });
 document.getElementById('cad-vista').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-vista]'); if (!b) return; state.cad.vista = b.dataset.cadVista; CAD.forEach((n) => dash.draw(n)); recuerda(); });
 document.getElementById('cad').addEventListener('click', (e) => {
   const b = e.target.closest('[data-cad-nodo]'); if (!b) return; cadElige(b.dataset.cadNodo);

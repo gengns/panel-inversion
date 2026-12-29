@@ -140,7 +140,15 @@ for (const c of await json('data/cadenas.json') || []) {
   const donde = 'data/cadenas.json, ' + c.id, porId = new Map(c.nodos.map((n) => [n.id, n])), num = (v) => v === null || (Number.isFinite(v) && v >= 0);
   const textos = (x, campos, que) => ['es', 'en'].forEach((l) => campos.forEach((k) => { if (typeof (k ? x[l]?.[k] : x[l]) !== 'string' || !(k ? x[l][k] : x[l]).trim()) mal(que + ': falta el texto en ' + l); }));
   if (!ES_FECHA.test(c.fecha) || porId.size !== c.nodos.length) mal(donde + ': falta la fecha o hay un id repetido');
-  textos(c, ['nombre'], donde);
+  textos(c, ['nombre'], donde); if (c.aviso_coste) textos(c.aviso_coste, [''], donde + ', aviso');
+  if (c.nodos.some((n) => n.padres.some((p) => c.fuentes[p.peso?.fuente]?.estado === 'proyeccion')) && !c.aviso_coste) mal(donde + ': si los pesos son una proyección, `aviso_coste` tiene que decirlo');
+  // La frase de arriba nombra lo que más pesa en el producto y los eslabones con más respuestas «sí»: si los datos cambian, hay que reescribirla.
+  if (c.resumen) {
+    textos(c.resumen, [''], donde + ', resumen');
+    const peso = (n) => n.padres.find((p) => p.id === c.nodos[0].id)?.peso?.valor ?? 0, si = (n) => { const m = n.primero?.medidas || (n.primero ? [n.primero] : []); return (m.length && m.every((x) => x.valor > 60) ? 1 : 0) + (n.sustituto?.hay === false ? 1 : 0) + (n.plazo?.anos > 3 ? 1 : 0); };
+    const mayor = c.nodos.slice().sort((a, b) => peso(b) - peso(a)).slice(0, c.resumen.coste.length).map((n) => n.id), tope = Math.max(...c.nodos.map(si)), estrechos = c.nodos.filter((n) => si(n) === tope).map((n) => n.id);
+    if (mayor.slice().sort().join() !== c.resumen.coste.slice().sort().join() || estrechos.sort().join() !== c.resumen.estrechez.slice().sort().join()) mal(donde + ': el resumen no nombra los eslabones que salen de los datos (' + mayor + ' / ' + estrechos + ')');
+  }
   for (const [id, f] of Object.entries(c.fuentes)) { textos(f, [''], donde + ', fuente ' + id); if (!/^https:\/\//.test(f.url) || !ES_FECHA.test(f.fecha) || !('cad.estado.' + f.estado in es)) mal(donde + ', fuente ' + id + ': falta el enlace https, la fecha o el estado'); }
   for (const n of c.nodos) {
     const aqui = donde + ', ' + n.id, conFuente = (x, que) => { textos(x, [''], aqui + ', ' + que); if (!Object.hasOwn(c.fuentes, x.fuente)) mal(aqui + ', ' + que + ': falta la fuente'); };
@@ -150,24 +158,30 @@ for (const c of await json('data/cadenas.json') || []) {
       if (!(porId.get(p.id)?.capa < n.capa)) mal(aqui + ': cuelga de ' + p.id + ', que no existe o no está en una capa anterior');
       if (!p.peso) { if (!('cad.sinpeso.' + p.motivo in es)) mal(aqui + ': falta el motivo de que no haya peso'); continue; }
       const {valor, min, max} = p.peso; conFuente(p.peso, 'peso');
-      if (![valor, min, max].every((v) => num(v) && v <= 100) || (valor === null && min === null) || (valor !== null && (min > valor || max < valor)) || (max !== null && min > max)) mal(aqui + ': el peso o su rango no es válido');
+      if (![valor, min, max].every((v) => num(v) && v <= 100) || (valor === null && min === null) || (valor !== null && min !== null && (min > valor || max < valor)) || (max !== null && min > max)) mal(aqui + ': el peso o su rango no es válido');
     }
     if (n.grupo && (n.primero || n.sustituto || n.plazo)) mal(aqui + ': un conjunto de piezas no lleva respuestas');
-    if (n.primero) { conFuente(n.primero, 'primero'); if (!(n.primero.valor > 0 && n.primero.valor <= 100) || !num(n.primero.tres) || (n.primero.tres !== null && n.primero.tres < n.primero.valor) || !['pais', 'empresa'].includes(n.primero.ambito)) mal(aqui + ': la cuota no es válida'); }
+    // Con dos medidas distintas (`medidas`), `es` y `en` explican por qué no coinciden y cada una lleva su fuente.
+    if (n.primero?.medidas) { textos(n.primero, [''], aqui + ', primero'); if (n.primero.medidas.length < 2) mal(aqui + ': con `medidas` hacen falta dos cuotas'); }
+    for (const x of n.primero ? n.primero.medidas || [n.primero] : []) {
+      conFuente(x, 'primero'); if (!(x.valor > 0 && x.valor <= 100) || !num(x.tres ?? null) || (x.tres != null && x.tres < x.valor) || !('cad.ambito.' + x.ambito in es)) mal(aqui + ': la cuota no es válida');
+      if (x.ambito !== 'empresa' && (!('cad.pais.' + x.pais in es) || !(x.ano > 2000 || (x.ano === null && c.fuentes[x.fuente]?.estado === 'orientativa')))) mal(aqui + ': falta el país o el año de la cuota');
+    }
     if (n.sustituto) { conFuente(n.sustituto, 'sustituto'); if (typeof n.sustituto.hay !== 'boolean') mal(aqui + ': sustituto.hay debe ser true o false'); }
     if (n.plazo) { conFuente(n.plazo, 'plazo'); if (!(n.plazo.anos > 0)) mal(aqui + ': plazo.anos no es válido'); }
     n.notas.forEach((x) => conFuente(x, 'nota')); (n.consumo || []).forEach((x) => conFuente(x, 'consumo'));
-    if (n.primero?.ambito === 'pais' && (!('cad.pais.' + n.primero.pais in es) || !(n.primero.ano > 2000))) mal(aqui + ': falta el país o el año de la cuota');
     const reparto = (r, que) => { conFuente(r, que); (r.notas || []).forEach((x) => conFuente(x, que)); const suma = r.reparto.reduce((s, x) => s + x.valor, r.resto || 0); if (!('cad.medida.' + r.medida in es) || !(suma > 0 && suma <= 100.5) || r.reparto.some((x, i, a) => !(x.valor > 0) || (i && x.valor > a[i - 1].valor))) mal(aqui + ', ' + que + ': falta la medida, el reparto no va de mayor a menor o pasa de 100'); };
     if (n.fabrica) {
-      const {empresas, paises, sitios = []} = n.fabrica; reparto(empresas, 'empresas'); if (!empresas.periodo?.es || !empresas.periodo?.en) mal(aqui + ', empresas: falta el periodo');
-      if (paises) { reparto(paises, 'países'); if (!(paises.ano > 2000)) mal(aqui + ', países: falta el año'); } else if (!sitios.length) mal(aqui + ': sin reparto por países hay que decir qué fábricas se conocen');
-      for (const x of [...(paises?.reparto || []), ...sitios]) if (!('cad.pais.' + x.pais in es)) mal(aqui + ': falta el nombre del país ' + x.pais);
-      sitios.forEach((x) => conFuente(x, 'fábrica'));
+      const {empresas, origen, sitios} = n.fabrica, paises = [].concat(n.fabrica.paises || []); if (empresas) { reparto(empresas, 'empresas'); if (!empresas.periodo?.es || !empresas.periodo?.en) mal(aqui + ', empresas: falta el periodo'); }
+      if (origen) { conFuente(origen, 'origen'); if (!(origen.valor > 0 && origen.valor <= 100) || !(origen.ano > 2000) || !('cad.pais.' + origen.pais in es)) mal(aqui + ', origen: falta el país, la cuota o el año'); }
+      for (const p of paises) { reparto(p, 'países'); if (p.ano === null && p.cuando) textos(p.cuando, [''], aqui + ', países'); else if (!(p.ano > 2000)) mal(aqui + ', países: falta el año'); if (p.reparto[0].pais !== paises[0].reparto[0].pais) mal(aqui + ', países: el primero no es el mismo en las dos medidas'); }
+      for (const x of [...paises.flatMap((p) => p.reparto), ...(sitios || [])]) if (!('cad.pais.' + x.pais in es)) mal(aqui + ': falta el nombre del país ' + x.pais);
+      (sitios || []).forEach((x) => conFuente(x, 'fábrica'));
     }
     // Una medida en vigor se lee en un documento oficial o en el informe anual de la empresa; lo que solo cuenta la prensa queda «sin confirmar».
     for (const x of n.comercio || []) { x.fuente.forEach((f) => conFuente({...x, fuente: f}, 'comercio')); if (!x.fuente.length || !('cad.com.' + x.efecto in es) || !ES_FECHA.test(x.revisado)) mal(aqui + ', comercio: falta la fuente, el efecto o la fecha de revisión'); if (x.efecto !== 'confirmar' && !x.fuente.some((f) => ['publica', 'empresa'].includes(c.fuentes[f]?.estado))) mal(aqui + ', comercio: una medida que no es «confirmar» necesita una fuente oficial'); }
     if (n.precio?.sin) textos(n.precio.sin, [''], aqui + ', precio');
+    else if (n.precio?.sueltos) n.precio.sueltos.forEach((x) => conFuente(x, 'precio'));
     else if (n.precio) { const t = n.precio.tienda; conFuente(n.precio.contrato, 'precio de contrato'); textos(t.base, [''], aqui + ', precio'); t.filas.forEach((r) => { textos(r, [''], aqui + ', precio'); if (r.valores.length !== t.fechas.length || !r.valores.every(Number.isFinite)) mal(aqui + ', precio: faltan valores'); }); if (t.fuentes.length !== t.fechas.length || t.fuentes.some((f) => !Object.hasOwn(c.fuentes, f)) || t.fechas.some((f) => !/^\d{4}-\d{2}$/.test(f))) mal(aqui + ', precio: falta la fuente o el mes'); }
   }
 }

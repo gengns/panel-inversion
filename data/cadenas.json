@@ -1198,5 +1198,1289 @@
     ]
    }
   ]
+ },
+ {
+  "id": "robot",
+  "fecha": "2026-12-29",
+  "es": {
+   "nombre": "Robot humanoide"
+  },
+  "en": {
+   "nombre": "Humanoid robot"
+  },
+  "resumen": {
+   "es": "El mayor coste está en los actuadores: el 51 %, en una proyección a 2030. La mayor estrechez conocida está en otros eslabones: los imanes, el refino y la minería de tierras raras. De la estrechez de los actuadores no se han encontrado datos.",
+   "en": "The largest cost is in the actuators: 51%, in a projection for 2030. The tightest known links are elsewhere: magnets, and rare earth refining and mining. No data was found on how tight actuators are.",
+   "coste": [
+    "lineales",
+    "rotatorios"
+   ],
+   "estrechez": [
+    "imanes",
+    "refino",
+    "mineria"
+   ]
+  },
+  "aviso_coste": {
+   "es": "Los pesos de las piezas del robot son una estimación privada de Bank of America: una proyección a 2030, no datos de hoy.",
+   "en": "The shares for the robot's parts are a private estimate by Bank of America: a projection for 2030, not figures for today."
+  },
+  "fuentes": {
+   "bofa": {
+    "es": "Bank of America Institute, robots humanoides",
+    "en": "Bank of America Institute, humanoid robots",
+    "url": "https://institute.bankofamerica.com/content/dam/transformation/physical-ai-part-2.pdf",
+    "fecha": "2026-03-12",
+    "estado": "proyeccion"
+   },
+   "bofa_hoy": {
+    "es": "Bank of America Institute, robots humanoides",
+    "en": "Bank of America Institute, humanoid robots",
+    "url": "https://institute.bankofamerica.com/content/dam/transformation/physical-ai-part-2.pdf",
+    "fecha": "2026-03-12",
+    "estado": "privada"
+   },
+   "mck_mapa": {
+    "es": "McKinsey, gráfico «China's humanoid robot edge»",
+    "en": "McKinsey, chart \"China's humanoid robot edge\"",
+    "url": "https://www.mckinsey.com/featured-insights/charts/chinas-humanoid-robot-edge",
+    "fecha": "2026-06-10",
+    "estado": "orientativa"
+   },
+   "mck_art": {
+    "es": "McKinsey, artículo sobre la cadena de suministro",
+    "en": "McKinsey, article on the supply chain",
+    "url": "https://www.mckinsey.com/industries/industrials/our-insights/turning-humanoid-supply-chain-constraints-into-billion-dollar-wins",
+    "fecha": "2026-04-17",
+    "estado": "registro"
+   },
+   "interact": {
+    "es": "Interact Analysis, en Robotics Tomorrow",
+    "en": "Interact Analysis, in Robotics Tomorrow",
+    "url": "https://www.roboticstomorrow.com/story/2025/06/joint-actuators-the-fundamental-component-for-humanoid-robots-power-and-dexterity/24924",
+    "fecha": "2025-06-20",
+    "estado": "privada"
+   },
+   "sag_semafor": {
+    "es": "Smart Analytics Global, citada por Semafor",
+    "en": "Smart Analytics Global, cited by Semafor",
+    "url": "https://www.semafor.com/article/08/11/2026/agibot-passes-unitree-as-chinas-top-humanoid-exporter",
+    "fecha": "2026-08-11",
+    "estado": "privada_prensa"
+   },
+   "sag_forklog": {
+    "es": "Smart Analytics Global, citada por ForkLog",
+    "en": "Smart Analytics Global, cited by ForkLog",
+    "url": "https://forklog.com/en/agibot-surpasses-unitree-to-lead-global-humanoid-robot-market/",
+    "fecha": "2026-08-11",
+    "estado": "privada_prensa"
+   },
+   "sag_manos": {
+    "es": "Smart Analytics Global, citada por TechTarget",
+    "en": "Smart Analytics Global, cited by TechTarget",
+    "url": "https://www.techtarget.com/news/China-leads-dexterous-hand-supply-for-humanoids/833999/",
+    "fecha": "2026-09-24",
+    "estado": "privada_prensa"
+   },
+   "hds": {
+    "es": "Harmonic Drive Systems, presentación al Gobierno de Japón",
+    "en": "Harmonic Drive Systems, presentation to the Japanese government",
+    "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/kaigi/dai9/shiryou12.pdf",
+    "fecha": "2026-11-06",
+    "estado": "empresa"
+   },
+   "kr36": {
+    "es": "36Kr",
+    "en": "36Kr",
+    "url": "https://eu.36kr.com/en/p/3965936541654273",
+    "fecha": "2026-09-02",
+    "estado": "prensa"
+   },
+   "gasgoo": {
+    "es": "Gasgoo, sobre el folleto de salida a bolsa de Laifual",
+    "en": "Gasgoo, on the Laifual listing prospectus",
+    "url": "https://autonews.gasgoo.com/articles/news/laifual-drive-launches-ipo-plans-to-list-on-june-30-2069799357594185729",
+    "fecha": "2026-06-24",
+    "estado": "prensa"
+   },
+   "tf_thor": {
+    "es": "TrendForce, chips para robots humanoides",
+    "en": "TrendForce, chips for humanoid robots",
+    "url": "https://www.trendforce.com/presscenter/news/20250826-12685.html",
+    "fecha": "2025-08-26",
+    "estado": "privada"
+   },
+   "aie_min": {
+    "es": "Agencia Internacional de la Energía, minerales críticos 2026",
+    "en": "International Energy Agency, critical minerals 2026",
+    "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf",
+    "fecha": "2026-07-01",
+    "estado": "publica"
+   },
+   "aie_tr": {
+    "es": "Agencia Internacional de la Energía, tierras raras",
+    "en": "International Energy Agency, rare earths",
+    "url": "https://iea.blob.core.windows.net/assets/88d2b060-4c5b-46cc-8727-c60576cb937d/RareearthelementsPathwaystosecureanddiversifiedsupplychains.pdf",
+    "fecha": "2026-05-01",
+    "estado": "publica"
+   },
+   "usgs_tr": {
+    "es": "USGS, tierras raras",
+    "en": "USGS, rare earths",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "fcc": {
+    "es": "Comisión Federal de Comunicaciones de EE. UU., resumen de la medida",
+    "en": "US Federal Communications Commission, fact sheet",
+    "url": "https://docs.fcc.gov/public/attachments/DOC-423682A1.pdf",
+    "fecha": "2026-07-28",
+    "estado": "publica"
+   },
+   "fcc_da": {
+    "es": "Comisión Federal de Comunicaciones de EE. UU., texto de la medida (DA 26-786)",
+    "en": "US Federal Communications Commission, public notice (DA 26-786)",
+    "url": "https://docs.fcc.gov/public/attachments/DA-26-786A1.pdf",
+    "fecha": "2026-07-28",
+    "estado": "publica"
+   },
+   "far": {
+    "es": "Reglamento de compras públicas de EE. UU., § 25.101, texto vigente",
+    "en": "US federal procurement rules, § 25.101, current text",
+    "url": "https://www.ecfr.gov/current/title-48/section-25.101",
+    "fecha": "2026-12-29",
+    "estado": "publica",
+    "consulta": true
+   },
+   "eeuu_232": {
+    "es": "Casa Blanca, proclamación sobre robótica y maquinaria",
+    "en": "White House, proclamation on robotics and machinery",
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united-states/",
+    "fecha": "2026-10-28",
+    "estado": "publica"
+   },
+   "china_18": {
+    "es": "Ministerio de Comercio de China, anuncio n.º 18 de 2025",
+    "en": "China Ministry of Commerce, Announcement No. 18 of 2025",
+    "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html",
+    "fecha": "2025-04-04",
+    "estado": "publica"
+   },
+   "china_58": {
+    "es": "Anuncio n.º 58 de 2026, copiado por la Sociedad China de Tierras Raras",
+    "en": "Announcement No. 58 of 2026, copied by the Chinese Society of Rare Earths",
+    "url": "https://www.cs-re.org.cn/policy/a4681.html",
+    "fecha": "2026-11-11",
+    "estado": "copia"
+   },
+   "jetro": {
+    "es": "JETRO, organismo de comercio exterior de Japón",
+    "en": "JETRO, Japan's foreign trade agency",
+    "url": "https://www.jetro.go.jp/biznews/2026/11/dfd9100d347161f5.html",
+    "fecha": "2026-11-13",
+    "estado": "publica"
+   }
+  },
+  "nodos": [
+   {
+    "id": "robot",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Robot humanoide",
+     "que": "Una máquina con forma de persona, con brazos, piernas y manos, que se mueve con motores y se guía con cámaras y chips."
+    },
+    "en": {
+     "nombre": "Humanoid robot",
+     "que": "A machine shaped like a person, with arms, legs and hands, moved by motors and guided by cameras and chips."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "En esa proyección, el resto de las piezas suma el 12 % del coste. No se dibuja porque la fuente no dice qué incluye.",
+      "en": "In that projection, the remaining parts add up to 12% of the cost. They are not drawn because the source does not say what they include.",
+      "fuente": "bofa"
+     },
+     {
+      "es": "Las piezas de un robot montado en China costaban unos 35.000 dólares en 2025. Es un coste, no el precio de venta.",
+      "en": "The parts of a robot built in China cost about $35,000 in 2025. That is a cost, not the selling price.",
+      "fuente": "bofa_hoy"
+     },
+     {
+      "es": "Otra estimación, de Interact Analysis: los actuadores son más del 30 % del coste en un robot de gama alta y pueden pasar del 50 % en algunos básicos.",
+      "en": "Another estimate, by Interact Analysis: actuators are more than 30% of the cost of a high-end robot and can exceed 50% in some basic ones.",
+      "fuente": "interact"
+     },
+     {
+      "es": "También circula que los actuadores son entre el 40 % y el 60 % de la lista de materiales, cifra que se atribuye a McKinsey.",
+      "en": "Another figure in circulation puts actuators at 40% to 60% of the bill of materials and is attributed to McKinsey.",
+      "fuente": "mck_art"
+     }
+    ],
+    "fabrica": {
+     "empresas": {
+      "medida": "unidades",
+      "periodo": {
+       "es": "1.er semestre de 2026",
+       "en": "first half of 2026"
+      },
+      "reparto": [
+       {
+        "nombre": "AgiBot",
+        "valor": 44
+       },
+       {
+        "nombre": "Unitree",
+        "valor": 31
+       }
+      ],
+      "resto": 25,
+      "es": "Se entregaron unos 19.100 robots en el mundo en esos seis meses.",
+      "en": "About 19,100 robots were shipped worldwide in those six months.",
+      "fuente": "sag_forklog"
+     },
+     "origen": {
+      "es": "Las empresas chinas entregaron el 97 % de los robots humanoides del mundo en el 1.er semestre de 2026.",
+      "en": "Chinese companies shipped 97% of the world's humanoid robots in the first half of 2026.",
+      "fuente": "sag_semafor",
+      "pais": "cn",
+      "valor": 97,
+      "ano": 2026
+     },
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. no autoriza, en general, los modelos nuevos de robots humanoides y de cuatro patas fabricados en el extranjero, y sin esa autorización no se pueden importar ni vender. Rige desde el 28 de julio de 2026 y vale para cualquier país, no solo China. Los modelos ya autorizados se siguen vendiendo, y hay permisos especiales.",
+      "en": "The US generally does not authorize new models of humanoid and four-legged robots produced abroad, and without that authorization they cannot be imported or sold. In force since July 28, 2026, it covers every country, not only China. Models already authorized can still be sold, and special approvals exist.",
+      "fuente": [
+       "fcc",
+       "fcc_da"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "todavia",
+      "es": "EE. UU. investigó las importaciones de robots, maquinaria industrial y sus piezas. La proclamación del 28 de octubre de 2026 no pone un arancel nuevo: ordena negociar con otros países y dar cuenta en 180 días. Después podría haber otras medidas.",
+      "en": "The US investigated imports of robots, industrial machinery and their parts. The October 28, 2026 proclamation does not set a new tariff: it orders negotiations with other countries and an update within 180 days. Other measures could follow.",
+      "fuente": [
+       "eeuu_232"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "lineales",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "robot",
+      "peso": {
+       "valor": 27,
+       "min": null,
+       "max": null,
+       "fuente": "bofa",
+       "calculado": false,
+       "es": "Sobre el coste de las piezas del robot. Es una proyección a 2030, no un dato de hoy.",
+       "en": "Of the cost of the robot's parts. It is a projection for 2030, not a figure for today."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Actuadores lineales",
+     "que": "Mueven una parte del robot en línea recta, como un músculo que se estira y se encoge. Suelen llevar un motor y un husillo."
+    },
+    "en": {
+     "nombre": "Linear actuators",
+     "que": "They move a part of the robot in a straight line, like a muscle that stretches and shortens. They usually contain a motor and a screw."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Con los rotatorios suman el 51 % del coste.",
+      "en": "Together with the rotary ones they add up to 51% of the cost.",
+      "fuente": "bofa",
+      "calculado": true
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "todavia",
+      "es": "EE. UU. investigó las importaciones de robots, maquinaria industrial y sus piezas. La proclamación del 28 de octubre de 2026 no pone un arancel nuevo: ordena negociar con otros países y dar cuenta en 180 días. Después podría haber otras medidas.",
+      "en": "The US investigated imports of robots, industrial machinery and their parts. The October 28, 2026 proclamation does not set a new tariff: it orders negotiations with other countries and an update within 180 days. Other measures could follow.",
+      "fuente": [
+       "eeuu_232"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "husillos",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "lineales",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Husillos de rodillos",
+     "que": "Un tornillo de precisión que convierte el giro del motor en un empuje recto y aguanta mucha carga."
+    },
+    "en": {
+     "nombre": "Roller screws",
+     "que": "A precision screw that turns the motor's spin into a straight push and withstands heavy loads."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "rotatorios",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "robot",
+      "peso": {
+       "valor": 24,
+       "min": null,
+       "max": null,
+       "fuente": "bofa",
+       "calculado": false,
+       "es": "Sobre el coste de las piezas del robot. Es una proyección a 2030, no un dato de hoy.",
+       "en": "Of the cost of the robot's parts. It is a projection for 2030, not a figure for today."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Actuadores rotatorios",
+     "que": "Hacen girar las articulaciones, como el hombro o la cadera. Suelen llevar un motor y una reductora."
+    },
+    "en": {
+     "nombre": "Rotary actuators",
+     "que": "They turn the joints, such as the shoulder or hip. They usually contain a motor and a reducer."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Con los lineales suman el 51 % del coste.",
+      "en": "Together with the linear ones they add up to 51% of the cost.",
+      "fuente": "bofa",
+      "calculado": true
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "todavia",
+      "es": "EE. UU. investigó las importaciones de robots, maquinaria industrial y sus piezas. La proclamación del 28 de octubre de 2026 no pone un arancel nuevo: ordena negociar con otros países y dar cuenta en 180 días. Después podría haber otras medidas.",
+      "en": "The US investigated imports of robots, industrial machinery and their parts. The October 28, 2026 proclamation does not set a new tariff: it orders negotiations with other countries and an update within 180 days. Other measures could follow.",
+      "fuente": [
+       "eeuu_232"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "reductoras",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "rotatorios",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Reductoras armónicas",
+     "que": "Un engranaje pequeño y muy preciso que baja la velocidad del motor y le da más fuerza."
+    },
+    "en": {
+     "nombre": "Harmonic reducers",
+     "que": "A small, very precise gear that slows the motor down and gives it more force."
+    },
+    "primero": {
+     "es": "Las dos cifras no coinciden, y «más del 50 %» puede estar por debajo o por encima del límite.",
+     "en": "The two figures do not match, and \"more than 50%\" could be below or above the limit.",
+     "medidas": [
+      {
+       "es": "Harmonic Drive Systems, de Japón, dice que tiene más del 50 % del mercado mundial.",
+       "en": "Harmonic Drive Systems, of Japan, says it has more than 50% of the world market.",
+       "fuente": "hds",
+       "valor": 50,
+       "masde": true,
+       "ambito": "empresa"
+      },
+      {
+       "es": "La prensa le da cerca del 40 % en 2024.",
+       "en": "The press puts it at about 40% in 2024.",
+       "fuente": "kr36",
+       "valor": 40,
+       "ambito": "empresa"
+      }
+     ]
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "En China, y solo en las de robots, Leaderdrive entregó el 27,5 % de las unidades en 2025 y Laifual, el 21,4 %.",
+      "en": "In China, counting only those for robots, Leaderdrive shipped 27.5% of units in 2025 and Laifual 21.4%.",
+      "fuente": "gasgoo"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El precio medio de las de Laifual bajó de unos 795 yuanes en 2023 a unos 571 en 2025. Es el de una sola empresa.",
+       "en": "Laifual's average price fell from about 795 yuan in 2023 to about 571 in 2025. It is the price of a single company.",
+       "fuente": "gasgoo"
+      }
+     ]
+    }
+   },
+   {
+    "id": "motores",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "rotatorios",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "lineales",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "manos",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Motores",
+     "que": "Motores eléctricos pequeños y potentes que dan el movimiento a cada articulación."
+    },
+    "en": {
+     "nombre": "Motors",
+     "que": "Small, powerful electric motors that drive each joint."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "imanes",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "motores",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "rotatorios",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Imanes permanentes",
+     "que": "Imanes muy fuertes, hechos con tierras raras, que permiten motores pequeños con mucha fuerza."
+    },
+    "en": {
+     "nombre": "Permanent magnets",
+     "que": "Very strong magnets, made with rare earths, that allow small motors with a lot of force."
+    },
+    "primero": {
+     "es": "Las dos cifras pasan del límite, pero miden cosas distintas: la primera es la producción de imanes sinterizados en 2024; la segunda, la capacidad de fabricar los imanes de los motores de un actuador rotatorio.",
+     "en": "Both figures are over the limit, but they measure different things: the first is production of sintered magnets in 2024; the second is capacity to make the motor magnets of a rotary actuator.",
+     "medidas": [
+      {
+       "es": "China hizo el 94 % de los imanes sinterizados en 2024, los que más se usan en coches eléctricos y aerogeneradores. Hacia 2005 hacía cerca del 50 %.",
+       "en": "In 2024 China made 94% of sintered magnets, the kind most used in electric cars and wind turbines. Around 2005 it made about 50%.",
+       "fuente": "aie_tr",
+       "valor": 94,
+       "ambito": "pais",
+       "pais": "cn",
+       "ano": 2024
+      },
+      {
+       "es": "China tiene el 90 % de la capacidad de fabricar imanes permanentes para motores. Es un dato orientativo, publicado en junio de 2026; la fuente no indica el año de los datos.",
+       "en": "China has 90% of the capacity to make permanent magnets for motors. It is an indicative figure, published in June 2026; the source does not state the year of the data.",
+       "fuente": "mck_mapa",
+       "valor": 90,
+       "ambito": "pais",
+       "pais": "cn",
+       "ano": null
+      }
+     ]
+    },
+    "sustituto": {
+     "es": "Los imanes de ferrita no llevan tierras raras, pero rinden peor en motores compactos, como los de un robot.",
+     "en": "Ferrite magnets contain no rare earths, but they perform worse in compact motors such as those in a robot.",
+     "fuente": "aie_tr",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": [
+      {
+       "medida": "produccion",
+       "ano": 2024,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 94
+        },
+        {
+         "pais": "jp",
+         "valor": 5
+        }
+       ],
+       "resto": 1,
+       "es": "Imanes sinterizados de todos los usos, no solo para robots.",
+       "en": "Sintered magnets for all uses, not only robots.",
+       "fuente": "aie_tr"
+      },
+      {
+       "medida": "orientativa",
+       "ano": null,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 90
+        },
+        {
+         "pais": "jp",
+         "valor": 3
+        },
+        {
+         "pais": "us",
+         "valor": 3
+        }
+       ],
+       "resto": 4,
+       "es": "Es capacidad de fabricación, no producción, y toma como ejemplo un actuador rotatorio. La propia fuente dice que las cuotas son orientativas y que las ha contrastado con fuentes de terceros.",
+       "en": "This is manufacturing capacity, not production, and it takes a rotary actuator as the example. The source itself says the shares are indicative and triangulated with third-party sources.",
+       "fuente": "mck_mapa",
+       "cuando": {
+        "es": "publicado en junio de 2026; la fuente no indica el año de los datos",
+        "en": "published in June 2026; the source does not state the year of the data"
+       }
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "China exige licencia para exportar los imanes de samario y cobalto, y los de neodimio que llevan terbio o disprosio. Rige desde el 4 de abril de 2025. Los de neodimio sin esos dos metales no están en la lista.",
+      "en": "China requires a license to export samarium-cobalt magnets, and neodymium magnets that contain terbium or dysprosium. In force since April 4, 2025. Neodymium magnets without those two metals are not on the list.",
+      "fuente": [
+       "china_18"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "refino",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "imanes",
+      "peso": {
+       "valor": 40,
+       "min": null,
+       "max": null,
+       "fuente": "aie_min",
+       "calculado": false,
+       "es": "Las tierras raras son cerca del 40 % de lo que cuesta un imán permanente. Es un promedio de todos los usos.",
+       "en": "Rare earths are about 40% of the cost of a permanent magnet. It covers all uses."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Refino de tierras raras",
+     "que": "Separa y purifica los metales que salen de la mina hasta que sirven para hacer imanes."
+    },
+    "en": {
+     "nombre": "Rare earth refining",
+     "que": "Separates and purifies the metals that come out of the mine until they can be used to make magnets."
+    },
+    "primero": {
+     "es": "China refinó el 91 % de las tierras raras para imanes en 2024.",
+     "en": "China refined 91% of the rare earths used in magnets in 2024.",
+     "fuente": "aie_tr",
+     "valor": 91,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2024
+    },
+    "sustituto": {
+     "es": "Hay sustitutos para muchos usos, pero en general funcionan peor.",
+     "en": "Substitutes are available for many uses but are generally less effective.",
+     "fuente": "usgs_tr",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2024,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 91
+       }
+      ],
+      "resto": 9,
+      "es": "Solo las tierras raras que se usan en imanes.",
+      "en": "Only the rare earths used in magnets.",
+      "fuente": "aie_tr"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "China exige licencia para exportar siete tierras raras (samario, gadolinio, terbio, disprosio, lutecio, escandio e itrio), en metal, óxido o compuesto. Rige desde el 4 de abril de 2025. El neodimio y el praseodimio, los más usados en imanes, no están en esa lista.",
+      "en": "China requires a license to export seven rare earths (samarium, gadolinium, terbium, dysprosium, lutetium, scandium and yttrium) as metal, oxide or compound. In force since April 4, 2025. Neodymium and praseodymium, the ones most used in magnets, are not on that list.",
+      "fuente": [
+       "china_18"
+      ],
+      "revisado": "2026-12-29"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El óxido de neodimio y praseodimio costó 69 dólares el kilo de media en 2025, frente a 55 en 2024.",
+       "en": "Neodymium-praseodymium oxide averaged $69 per kilogram in 2025, compared with $55 in 2024.",
+       "fuente": "usgs_tr"
+      }
+     ]
+    }
+   },
+   {
+    "id": "mineria",
+    "capa": 5,
+    "padres": [
+     {
+      "id": "refino",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Minería de tierras raras",
+     "que": "Saca de la tierra el mineral del que salen estos metales."
+    },
+    "en": {
+     "nombre": "Rare earth mining",
+     "que": "Takes out of the ground the ore these metals come from."
+    },
+    "primero": {
+     "es": "Las dos cifras son de China y las dos fuentes son fiables, pero no cuentan lo mismo: una mide solo las tierras raras para imanes y se queda justo en el límite; la otra las mide todas y lo pasa.",
+     "en": "Both figures are for China and both sources are reliable, but they do not count the same thing: one covers only the rare earths for magnets and sits right at the limit; the other covers all of them and goes over it.",
+     "medidas": [
+      {
+       "es": "China extrajo el 60 % de las tierras raras para imanes en 2024, según la Agencia Internacional de la Energía.",
+       "en": "China mined 60% of the rare earths for magnets in 2024, according to the International Energy Agency.",
+       "fuente": "aie_tr",
+       "valor": 60,
+       "ambito": "pais",
+       "pais": "cn",
+       "ano": 2024
+      },
+      {
+       "es": "China extrajo el 69 % de todas las tierras raras en 2025: 270.000 de 390.000 toneladas, según el USGS.",
+       "en": "China mined 69% of all rare earths in 2025: 270,000 of 390,000 metric tons, according to the USGS.",
+       "fuente": "usgs_tr",
+       "valor": 69,
+       "ambito": "pais",
+       "pais": "cn",
+       "ano": 2025,
+       "calculado": true
+      }
+     ]
+    },
+    "sustituto": {
+     "es": "Hay sustitutos para muchos usos, pero en general funcionan peor.",
+     "en": "Substitutes are available for many uses but are generally less effective.",
+     "fuente": "usgs_tr",
+     "hay": false
+    },
+    "plazo": {
+     "es": "Los proyectos nuevos fuera de China y Myanmar tardan unos ocho años de media.",
+     "en": "New projects outside China and Myanmar take around eight years on average.",
+     "fuente": "aie_tr",
+     "anos": 8
+    },
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": [
+      {
+       "medida": "mina_imanes",
+       "ano": 2024,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 60
+        }
+       ],
+       "resto": 40,
+       "es": "Las tres primeras sumaban el 86 %.",
+       "en": "The top three added up to 86%.",
+       "fuente": "aie_tr"
+      },
+      {
+       "medida": "mina_todas",
+       "ano": 2025,
+       "reparto": [
+        {
+         "pais": "cn",
+         "valor": 69
+        },
+        {
+         "pais": "us",
+         "valor": 13
+        },
+        {
+         "pais": "au",
+         "valor": 7
+        },
+        {
+         "pais": "mm",
+         "valor": 6
+        }
+       ],
+       "resto": 5,
+       "es": "Estimación en toneladas de óxido.",
+       "en": "Estimate in metric tons of oxide.",
+       "fuente": "usgs_tr",
+       "calculado": true
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "rodamientos",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "rotatorios",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Rodamientos de precisión",
+     "que": "Anillos con bolas o rodillos que dejan girar la articulación con suavidad y sin holgura."
+    },
+    "en": {
+     "nombre": "Precision bearings",
+     "que": "Rings with balls or rollers that let the joint turn smoothly and without play."
+    },
+    "primero": {
+     "es": "China tiene el 40 % de la capacidad de fabricar rodamientos de precisión. Es un dato orientativo, publicado en junio de 2026; la fuente no indica el año de los datos.",
+     "en": "China has 40% of the capacity to make precision bearings. It is an indicative figure, published in June 2026; the source does not state the year of the data.",
+     "fuente": "mck_mapa",
+     "valor": 40,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": null
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "paises": {
+      "medida": "orientativa",
+      "ano": null,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 40
+       },
+       {
+        "pais": "jp",
+        "valor": 25
+       },
+       {
+        "pais": "de",
+        "valor": 20
+       }
+      ],
+      "resto": 15,
+      "es": "Es capacidad de fabricación, no producción, y toma como ejemplo un actuador rotatorio. La propia fuente dice que las cuotas son orientativas y que las ha contrastado con fuentes de terceros.",
+      "en": "This is manufacturing capacity, not production, and it takes a rotary actuator as the example. The source itself says the shares are indicative and triangulated with third-party sources.",
+      "fuente": "mck_mapa",
+      "cuando": {
+       "es": "publicado en junio de 2026; la fuente no indica el año de los datos",
+       "en": "published in June 2026; the source does not state the year of the data"
+      }
+     }
+    }
+   },
+   {
+    "id": "codificadores",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "rotatorios",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Codificadores y sensores de posición",
+     "que": "Miden en qué ángulo está cada articulación, para que el robot sepa cómo está colocado."
+    },
+    "en": {
+     "nombre": "Encoders and position sensors",
+     "que": "They measure the angle of each joint, so that the robot knows its own posture."
+    },
+    "primero": {
+     "es": "China tiene el 40 % de la capacidad de fabricar codificadores y sensores de posición. Es un dato orientativo, publicado en junio de 2026; la fuente no indica el año de los datos.",
+     "en": "China has 40% of the capacity to make encoders and position sensors. It is an indicative figure, published in June 2026; the source does not state the year of the data.",
+     "fuente": "mck_mapa",
+     "valor": 40,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": null
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "paises": {
+      "medida": "orientativa",
+      "ano": null,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 40
+       },
+       {
+        "pais": "jp",
+        "valor": 30
+       },
+       {
+        "pais": "de",
+        "valor": 15
+       }
+      ],
+      "resto": 15,
+      "es": "Es capacidad de fabricación, no producción, y toma como ejemplo un actuador rotatorio. La propia fuente dice que las cuotas son orientativas y que las ha contrastado con fuentes de terceros.",
+      "en": "This is manufacturing capacity, not production, and it takes a rotary actuator as the example. The source itself says the shares are indicative and triangulated with third-party sources.",
+      "fuente": "mck_mapa",
+      "cuando": {
+       "es": "publicado en junio de 2026; la fuente no indica el año de los datos",
+       "en": "published in June 2026; the source does not state the year of the data"
+      }
+     }
+    }
+   },
+   {
+    "id": "placas",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "rotatorios",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Placas y electrónica de potencia",
+     "que": "Placas controladoras y electrónica de potencia: regulan la corriente que recibe el motor y le dicen cuánto girar."
+    },
+    "en": {
+     "nombre": "Boards and power electronics",
+     "que": "Controller boards and power electronics: they regulate the current that reaches the motor and tell it how far to turn."
+    },
+    "primero": {
+     "es": "China tiene el 30 % de la capacidad de fabricar placas controladoras y electrónica de potencia. Es un dato orientativo, publicado en junio de 2026; la fuente no indica el año de los datos.",
+     "en": "China has 30% of the capacity to make controller boards and power electronics. It is an indicative figure, published in June 2026; the source does not state the year of the data.",
+     "fuente": "mck_mapa",
+     "valor": 30,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": null
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "paises": {
+      "medida": "orientativa",
+      "ano": null,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 30
+       },
+       {
+        "pais": "jp",
+        "valor": 20
+       },
+       {
+        "pais": "kr",
+        "valor": 15
+       }
+      ],
+      "resto": 35,
+      "es": "Es capacidad de fabricación, no producción, y toma como ejemplo un actuador rotatorio. La propia fuente dice que las cuotas son orientativas y que las ha contrastado con fuentes de terceros.",
+      "en": "This is manufacturing capacity, not production, and it takes a rotary actuator as the example. The source itself says the shares are indicative and triangulated with third-party sources.",
+      "fuente": "mck_mapa",
+      "cuando": {
+       "es": "publicado en junio de 2026; la fuente no indica el año de los datos",
+       "en": "published in June 2026; the source does not state the year of the data"
+      }
+     }
+    }
+   },
+   {
+    "id": "manos",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "robot",
+      "peso": {
+       "valor": 19,
+       "min": null,
+       "max": null,
+       "fuente": "bofa",
+       "calculado": false,
+       "es": "Sobre el coste de las piezas del robot. Es una proyección a 2030, no un dato de hoy.",
+       "en": "Of the cost of the robot's parts. It is a projection for 2030, not a figure for today."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Manos",
+     "que": "Manos con dedos que se mueven por separado para agarrar y manejar objetos."
+    },
+    "en": {
+     "nombre": "Hands",
+     "que": "Hands with fingers that move separately to grip and handle objects."
+    },
+    "primero": {
+     "es": "Las empresas chinas entregaron el 96 % de las manos en el 1.er semestre de 2026. Cuenta las que tienen seis movimientos independientes o más.",
+     "en": "Chinese companies shipped 96% of hands in the first half of 2026. It counts those with six or more independent movements.",
+     "fuente": "sag_manos",
+     "valor": 96,
+     "ambito": "origen",
+     "pais": "cn",
+     "ano": 2026
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "origen": {
+      "es": "Las empresas chinas entregaron el 96 % en el 1.er semestre de 2026, y las occidentales, el 4 %.",
+      "en": "Chinese companies shipped 96% in the first half of 2026, and Western companies 4%.",
+      "fuente": "sag_manos",
+      "pais": "cn",
+      "valor": 96,
+      "ano": 2026
+     },
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "indirecto",
+      "es": "La medida de EE. UU. del 28 de julio de 2026 se aplica a robots enteros: una mano suelta no entra en su definición. Pero cuenta para el robot que la lleva: para no considerarse extranjero, en general tiene que montarse en EE. UU. y más del 65 % del coste de sus piezas tiene que ser de allí.",
+      "en": "The US measure of July 28, 2026 applies to whole robots: a hand on its own does not fit its definition. But it counts toward the robot that carries it: to avoid being treated as foreign, the robot generally has to be manufactured in the US, with more than 65% of the cost of its parts coming from there.",
+      "fuente": [
+       "fcc_da",
+       "far"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "control",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "robot",
+      "peso": {
+       "valor": 10,
+       "min": null,
+       "max": null,
+       "fuente": "bofa",
+       "calculado": false,
+       "es": "Sobre el coste de las piezas del robot. Es una proyección a 2030, no un dato de hoy.",
+       "en": "Of the cost of the robot's parts. It is a projection for 2030, not a figure for today."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Control y chips",
+     "que": "El ordenador del robot: procesa lo que ve y decide cómo moverse."
+    },
+    "en": {
+     "nombre": "Control and chips",
+     "que": "The robot's computer: it processes what the robot sees and decides how to move."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Agility Robotics, Boston Dynamics y Amazon usan el Jetson Thor de Nvidia. No se ha encontrado qué cuota tiene.",
+      "en": "Agility Robotics, Boston Dynamics and Amazon use Nvidia's Jetson Thor. No figure was found for its market share.",
+      "fuente": "tf_thor"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "sensores",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "robot",
+      "peso": {
+       "valor": 4,
+       "min": null,
+       "max": null,
+       "fuente": "bofa",
+       "calculado": false,
+       "es": "Sobre el coste de las piezas del robot. Es una proyección a 2030, no un dato de hoy.",
+       "en": "Of the cost of the robot's parts. It is a projection for 2030, not a figure for today."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Visión y otros sensores",
+     "que": "Cámaras y sensores con los que el robot ve, mide distancias y nota la fuerza que hace."
+    },
+    "en": {
+     "nombre": "Vision and other sensors",
+     "que": "Cameras and sensors that let the robot see, measure distances and feel the force it applies."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   },
+   {
+    "id": "baterias",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "robot",
+      "peso": {
+       "valor": 4,
+       "min": null,
+       "max": null,
+       "fuente": "bofa",
+       "calculado": false,
+       "es": "Sobre el coste de las piezas del robot. Es una proyección a 2030, no un dato de hoy. La fuente lo llama «sistema de energía».",
+       "en": "Of the cost of the robot's parts. It is a projection for 2030, not a figure for today. The source calls it the \"energy system\"."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Baterías",
+     "que": "Dan electricidad al robot cuando no está enchufado."
+    },
+    "en": {
+     "nombre": "Batteries",
+     "que": "They power the robot when it is not plugged in."
+    },
+    "primero": {
+     "es": "China hizo el 80 % de las celdas de batería del mundo en 2025. No hay una cifra propia de las que llevan los robots.",
+     "en": "China made 80% of the world's battery cells in 2025. There is no separate figure for those used in robots.",
+     "fuente": "aie_min",
+     "valor": 80,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 80
+       }
+      ],
+      "resto": 20,
+      "es": "Celdas de batería de todo el mundo, no solo para robots.",
+      "en": "Battery cells worldwide, not only for robots.",
+      "fuente": "aie_min"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a baterías de litio. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
+      "en": "In October 2025, China announced further export controls, including on lithium batteries. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
+      "fuente": [
+       "china_58",
+       "jetro"
+      ],
+      "revisado": "2026-12-29"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado una serie pública de precios.",
+      "en": "No public price series was found."
+     }
+    }
+   }
+  ]
  }
 ]
