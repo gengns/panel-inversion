@@ -620,6 +620,12 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 .p27-cad-fuentes{margin:8px 0 0;padding-left:18px}
 .p27 .p27-llena #cad{flex:none;min-height:0!important}
 @media print{.p27-cad-n{break-inside:avoid}}
+/* «Deshacer»: abajo, por encima de todo, unos segundos tras borrar una cartera o una partida. */
+.p27-deshacer{position:fixed;left:50%;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1100;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);padding:10px 14px;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-borde-control);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.p27-deshacer[hidden]{display:none}
+.p27-deshacer span{min-width:0;overflow-wrap:anywhere}
+.p27-deshacer .p27-btn{flex:none}
+@media print{.p27-deshacer{display:none}}
 .p27-cifras{list-style:none;margin:var(--cds-gap-md) 0 0;padding:0;display:grid;gap:var(--cds-gap-md)}
 .p27-cifras p{margin:2px 0 0;font-size:var(--cds-font-size-caption)}
 .p27-de{margin:4px 0 0;font-weight:400;overflow-wrap:anywhere}

@@ -1708,12 +1708,12 @@ dash.draw('archivo', (el) => {
 
 const guardadas = (id) => { const g = dash.data(id); return g.status === 'ok' && Array.isArray(g.data) ? g.data : []; };
 dash.draw('carteras', (el) => {
-  const rows = guardadas('carteras');
+  const rows = guardadas('carteras').slice().sort((a, b) => (a.id < b.id ? -1 : 1)); // en el orden en que se guardaron: una recuperada con «Deshacer» vuelve a su sitio
   el.replaceChildren();
   if (!rows.length) { el.textContent = T('guardar.vacio'); return; }
   rows.forEach((r) => {
     const chip = document.createElement('span'); chip.className = 'p27-chipb';
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'p27-link'; b.textContent = (r.nombre || T('guardar.sin_nombre')) + ' · ' + anosTxt(+r.plazo || 5); dash.marca(b, state.cartera === r.id);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'p27-link'; b.dataset.cartera = r.id; b.textContent = (r.nombre || T('guardar.sin_nombre')) + ' · ' + anosTxt(+r.plazo || 5); dash.marca(b, state.cartera === r.id);
     b.addEventListener('click', async () => {
       // La cartera lleva copia de sus activos propios: si se borraron del catálogo, vuelven.
       for (const p of r.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p);
@@ -1724,7 +1724,7 @@ dash.draw('carteras', (el) => {
       sincroniza(); redibuja();
     });
     const x = document.createElement('button'); x.type = 'button'; x.className = 'p27-x'; x.textContent = '×'; x.setAttribute('aria-label', T('guardar.borrar', {nombre: r.nombre || ''}));
-    x.addEventListener('click', () => { if (state.cartera === r.id) state.cartera = null; borra('carteras', r.id); });
+    x.addEventListener('click', (e) => borraConVuelta('carteras', r, r.nombre || T('guardar.sin_nombre'), e.detail === 0));
     const jugar = pon('button', 'p27-segb p27-chip-jugar', T('guardar.jugar')); jugar.type = 'button'; jugar.setAttribute('aria-label', T('guardar.jugar.aria', {nombre: r.nombre || T('guardar.sin_nombre')}));
     jugar.disabled = !Object.values(pesosDe(r)).some((w) => +w > 0);
     jugar.addEventListener('click', () => juegoLanza({pesos: pesosDe(r), propios: r.propios, nombre: r.nombre}, +r.importe || state.importe, Math.min(MAX_ANOS, Math.max(1, +r.plazo || 5)), null));
@@ -2010,6 +2010,7 @@ async function partidaGuarda() {
   if (!juegoAcabada() || j.guardada || partidasGuardadas().length >= MAX_PARTIDAS) return;
   const usa = new Set([j.inicial, ...Object.values(j.cambios)].flatMap(Object.keys)), id = 'p' + Date.now();
   const fila = {nombre: '', cartera: j.cartera, fecha: hoyISO(), esc: j.esc, mano: j.mano, plazo: j.plazo, importe: j.importe, inicial: j.inicial, cambios: j.cambios, propios: guardadas('propios').filter((p) => usa.has(p.id)), ...partidaTotales(j)};
+  if (_borrada && _borrada.col === 'partidas') olvidaBorrada(); // la nueva puede ocupar el último hueco
   j.guardada = id; // antes de guardar, para que no se guarde dos veces
   if (!await guarda('partidas', id, fila)) j.guardada = null;
   redibuja();
@@ -2180,6 +2181,34 @@ async function borra(col, id) {
   try { const t = await tienda(); await t.db.doc('data/users/' + t.uid + '/panel/' + col + '/' + id).delete(); } catch (e) { ok = false; }
   aviso(ok); return ok;
 }
+// «Deshacer»: al borrar una cartera o una partida guardada, se borra ya y durante DESHACER_MS se puede recuperar. Solo la última.
+// El tiempo se para con el ratón encima o con el foco dentro. Con el teclado, el foco pasa al botón.
+const DESHACER_MS = 10000, DE_COL = {carteras: 'comp', partidas: 'part'};
+let _borrada = null, _reloj = 0;
+const cajaDeshacer = document.getElementById('deshacer'), botonDeshacer = document.getElementById('deshacer-si');
+dash.draw('deshacer', () => { cajaDeshacer.hidden = !_borrada; document.getElementById('deshacer-que').textContent = _borrada ? T('deshacer.' + _borrada.col, {nombre: _borrada.nombre}) : ''; });
+function olvidaBorrada() { clearTimeout(_reloj); _borrada = null; dash.draw('deshacer'); }
+function cuentaDeshacer() { clearTimeout(_reloj); if (_borrada && !cajaDeshacer.matches(':hover') && !cajaDeshacer.contains(document.activeElement)) _reloj = setTimeout(olvidaBorrada, DESHACER_MS); }
+async function borraConVuelta(col, fila, nombre, teclado) {
+  const {id, ...datos} = fila, puesto = state[DE_COL[col]].puestos.indexOf(id), abierta = col === 'carteras' && state.cartera === id ? JSON.stringify(state.pesos) : null;
+  if (abierta) state.cartera = null;
+  if (!await borra(col, id)) return false;
+  _borrada = {col: col, id: id, datos: datos, nombre: nombre, puesto: puesto, abierta: abierta}; dash.draw('deshacer'); recuerda();
+  if (teclado) botonDeshacer.focus({preventScroll: true});
+  cuentaDeshacer(); return true;
+}
+async function deshace(teclado) {
+  const b = _borrada; if (!b) return;
+  if (b.abierta && b.abierta === JSON.stringify(state.pesos) && !state.cartera) state.cartera = b.id;
+  if (!await guarda(b.col, b.id, b.datos)) return;
+  const p = state[DE_COL[b.col]].puestos; if (b.puesto >= 0 && !p[b.puesto]) p[b.puesto] = b.id; // vuelve a la comparación si su sitio sigue libre
+  olvidaBorrada(); dash.todo(); recuerda();
+  if (teclado) { if (b.col === 'partidas') partFoco('borra-' + b.id); else document.querySelector('[data-cartera="' + b.id + '"]')?.focus(); }
+}
+botonDeshacer.addEventListener('click', (e) => deshace(e.detail === 0));
+cajaDeshacer.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const col = _borrada && _borrada.col; olvidaBorrada(); document.getElementById(col === 'partidas' ? 'h-partidas' : 'k-carteras')?.focus({preventScroll: true}); } });
+['mouseenter', 'focusin'].forEach((n) => cajaDeshacer.addEventListener(n, () => clearTimeout(_reloj)));
+['mouseleave', 'focusout'].forEach((n) => cajaDeshacer.addEventListener(n, () => setTimeout(cuentaDeshacer)));
 
 document.querySelectorAll('.p27-sw').forEach((sw) => { sw.style.background = C(+sw.dataset.sw || 0); });
 
@@ -2301,7 +2330,7 @@ document.getElementById('restablece-si').addEventListener('click', () => { restC
 restConfirma.addEventListener('click', (e) => { if (e.target === restConfirma) restConfirma.close(); });
 function restablece() {
   try { localStorage.removeItem('panel-inversion:partidas'); } catch (e) { /* sin almacenamiento */ }
-  state.part = partInicial(); _renombra = null;
+  state.part = partInicial(); _renombra = null; olvidaBorrada();
   state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoInicio = false; ponImporte(); plantilla('equilibrado'); abre('cartera');
 }
 document.querySelectorAll('.p27-blks').forEach((lista) => {
@@ -2740,7 +2769,7 @@ partLista.addEventListener('click', async (e) => {
   } else if (b.dataset.que === 'repite') juegoLanza({pesos: r.inicial, propios: r.propios, nombre: r.cartera}, r.importe, r.plazo, null);
   else if (b.dataset.que === 'renombra') { _renombra = id; dash.draw('part-lista'); partFoco('nombre-' + id); }
   else if (b.dataset.que === 'cancela') partSinNombre(id);
-  else if (b.dataset.que === 'borra') { const vecina = ps[i + 1] || ps[i - 1]; await borra('partidas', id); recuerda(); partFoco(vecina ? 'borra-' + vecina.r.id : ''); }
+  else if (b.dataset.que === 'borra') { const vecina = ps[i + 1] || ps[i - 1], teclado = e.detail === 0; if (await borraConVuelta('partidas', r, ps[i].nombre, teclado) && !teclado) partFoco(vecina ? 'borra-' + vecina.r.id : ''); }
 });
 partLista.addEventListener('submit', async (e) => {
   e.preventDefault();
