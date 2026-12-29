@@ -193,6 +193,10 @@
 .p27-anillo path{stroke:var(--color-panel);stroke-width:1.5}
 .p27-anillo text{fill:var(--color-fg);text-anchor:middle;font-size:10px}
 .p27-anillo .p27-anillo-n{font-size:22px;font-variant-numeric:lining-nums;font-family:var(--font-anthropic-serif)}
+.p27-anillo-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:5px 18px;font-size:12px;line-height:1.3}
+.p27-anillo-l li{display:grid;grid-template-columns:12px 16px minmax(0,1fr) auto;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.p27-anillo-l i{width:12px;height:12px;border-radius:3px}
+.p27-anillo-l .p27-icono{width:16px;height:16px;margin:0}
 .p27-anillo-g{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-caption)}
 .p27-anillo-g div{display:flex;justify-content:space-between;gap:8px;max-width:220px;font-variant-numeric:tabular-nums}
 .p27-ficha{background:var(--color-panel);border:1px solid var(--color-border-line);border-left:4px solid var(--grupo);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg);font-size:var(--cds-font-size-caption)}
@@ -208,7 +212,7 @@
 .p27-ficha-a.p27-principal{padding:6px 8px;border:1px solid var(--color-warn);border-left-width:3px;border-radius:6px;font-weight:var(--cds-font-weight-medium)}
 .p27-ficha details>p{margin-top:var(--cds-gap-sm)}
 #dash-root .p27-perdida{background:repeating-linear-gradient(135deg,var(--color-bad) 0 3px,var(--color-panel) 3px 6px);box-shadow:inset 0 0 0 1px var(--color-bad)}
-.p27-gana{background:var(--grupo)}
+.p27-gana{background:var(--barra,var(--grupo))}
 .p27-marca-esc{position:absolute;top:50%;margin:-7px 0 0 -7px;transform:rotate(45deg);background:var(--color-fg);border:2px solid var(--color-panel);box-sizing:content-box;width:9px;height:9px}
 .p27-ficha{display:flex;flex-direction:column;justify-content:space-between;gap:var(--cds-gap-sm)}
 .p27-ficha>button{align-self:flex-start;padding:4px 0}
@@ -245,7 +249,7 @@
 .p27-graf-leyenda .p27-oculta svg{opacity:.4}
 .p27-graf-leyenda .p27-oculta .p27-ok,.p27-graf-leyenda .p27-oculta .p27-bad{color:inherit}
 .p27-graf-leyenda .p27-elegida .p27-graf-l{background:var(--color-bg)}
-.p27-resaltando .p27-elegida path:not(.p27-dato){stroke-width:4!important}
+.p27-resaltando .p27-elegida path:not(.p27-dato,.p27-icono path){stroke-width:4!important}
 .p27-resaltando .p27-elegida .p27-abanico-tipico{stroke-width:6!important;stroke-dasharray:0 9}
 .p27-resaltando .p27-abanico-b path:not(.p27-dato){stroke-width:1!important}
 /* Negrita simulada: la de verdad cambia el ancho, la leyenda salta de línea y el gráfico se mueve bajo el cursor. */
@@ -380,7 +384,7 @@
 }
 @media print{#resultado{position:static;max-height:none;overflow:visible}.p27-bar0,.p27-idioma,.p27-anade{display:none}}
 .p27 a{color:var(--color-fg)}
-.p27-icono{width:20px;height:20px;flex:none;vertical-align:-5px;margin-right:7px;fill:none;stroke:var(--grupo);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p27-icono{width:20px;height:20px;flex:none;vertical-align:-5px;margin-right:7px;fill:none;stroke:var(--activo,var(--grupo));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .p27-blk .p27-icono{stroke:var(--activo)}
 .p27-activo h4 .p27-icono{width:26px;height:26px;vertical-align:-7px}
 .p27-leg2 .p27-icono{width:16px;height:16px;vertical-align:-3px;margin-right:4px}

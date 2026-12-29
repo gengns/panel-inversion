@@ -270,16 +270,23 @@ const GRUPOS = ['seguro', 'bolsa', 'apuestas', 'propio'];
 // El catálogo sale de data/activos.json; los activos propios, del navegador de cada persona.
 const catalogo = () => dash.data('activos').data.concat(guardadas('propios').map((p) => ({id: p.id, grupo: 'propio', nombre: p.nombre, que_es: T('propio.que_es', {bien: F.pct(p.bien), normal: F.pct(p.normal), mal: F.pct(p.mal)})})));
 const activo = (id) => catalogo().find((a) => a.id === id);
-// Cada activo, un tono del color de su grupo y un trazo propio, según su puesto dentro del grupo en el catálogo.
+// Oro, plata y cobre llevan el color y el trazo de su serie del «Histórico». Los demás, un tono de su grupo y un trazo según su puesto en él, sin contar esos tres:
+// el de `--grupo-<grupo>-<n>` (base.css) si existe y, si no, una mezcla del color del grupo.
+const CON_SERIE = ['oro', 'plata', 'cobre'];
 const TONOS = [[100, 'panel'], [66, 'fg'], [70, 'panel'], [38, 'fg'], [84, 'fg']];
 const TRAZOS = [null, '7 4', '2 3', '12 3 2 3', '4 2'];
-const puesto = (a) => catalogo().filter((x) => x.grupo === a.grupo).findIndex((x) => x.id === a.id);
-const colorActivo = (a) => { const [p, con] = TONOS[puesto(a) % TONOS.length]; return 'color-mix(in srgb, var(--grupo-' + a.grupo + ') ' + p + '%, var(--color-' + con + '))'; };
+const puesto = (a) => Math.max(0, catalogo().filter((x) => x.grupo === a.grupo && !CON_SERIE.includes(x.id)).findIndex((x) => x.id === a.id));
+const trazoActivo = (a) => (CON_SERIE.includes(a.id) ? TRAZO_SERIE[a.id] : TRAZOS[puesto(a) % TRAZOS.length]);
+const colorActivo = (a) => {
+  if (CON_SERIE.includes(a.id)) return 'var(--serie-' + a.id + ')';
+  const n = puesto(a), [p, con] = TONOS[n % TONOS.length], g = '--grupo-' + a.grupo;
+  return 'var(' + g + '-' + (n + 1) + ', color-mix(in srgb, var(' + g + ') ' + p + '%, var(--color-' + con + ')))';
+};
 // Dibujo de línea del activo (data/iconos.json); si no tiene o no existe, el genérico.
 function icono(a) {
   const todos = dash.data('iconos').data, i = todos.find((x) => x.id === a.icono) || todos.find((x) => x.id === 'generico');
   const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
-  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'p27-icono'); s.setAttribute('aria-hidden', 'true'); s.dataset.g = a.grupo;
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'p27-icono'); s.setAttribute('aria-hidden', 'true'); s.dataset.g = a.grupo; s.style.setProperty('--activo', colorActivo(a));
   p.setAttribute('d', i.trazo); s.append(p);
   return s;
 }
@@ -719,6 +726,12 @@ dash.draw('anillo', (el) => {
   }
   svg.select('.p27-arcos').selectAll('path').select('title').text((d) => nomActivo(nombres.get(d.id)) + ': ' + F.pct0(despues[d.id]));
 });
+// Junto al anillo, cada sector con su color, su icono, su nombre y su peso: en los sectores estrechos no cabe el icono.
+dash.draw('anillo-activos', (el) => {
+  el.replaceChildren(...porGrupo(catalogo().filter((a) => a.id in state.pesos)).flatMap((x) => x.lista).map((a) => {
+    const li = pon('li'), m = pon('i'); m.style.background = colorActivo(a); li.append(m, icono(a), pon('span', '', nomActivo(a)), pon('b', '', F.pct0(state.pesos[a.id]))); return li;
+  }));
+});
 dash.draw('anillo-grupos', (el) => {
   el.replaceChildren(...porGrupo(catalogo().filter((a) => a.id in state.pesos)).map(({g, lista}) => {
     const d = pon('div'); d.dataset.g = g;
@@ -855,7 +868,7 @@ dash.draw('c-rango', (el) => {
   el.replaceChildren(...items.map((it) => {
     let f = fichas.get(it.a.id);
     if (!f) { f = pon('article', 'p27-ficha'); f.dataset.b = it.a.id; f.append(pon('details'), pon('button', 'p27-link')); f.lastChild.type = 'button'; }
-    f.dataset.g = it.a.grupo;
+    f.dataset.g = it.a.grupo; f.style.setProperty('--barra', CON_SERIE.includes(it.a.id) ? colorActivo(it.a) : 'var(--grupo)');
     const d = f.firstChild, btn = f.lastChild, dentro = it.a.id in state.pesos;
     btn.textContent = T(dentro ? 'ficha.quitar' : 'ficha.anadir'); btn.setAttribute('aria-label', T(dentro ? 'activo.aria.quitar' : 'activo.aria.anadir', {activo: it.a.nombre}));
     const s = pon('summary'), track = pon('div', 'p27-track p27-track1'), v = pon('div', 'p27-ficha-v');
@@ -1510,7 +1523,7 @@ dash.draw('c-bloques', (el) => {
   const d = listo(el, ['indices']); if (!d) return;
   const rows = Array.isArray(d[0]) ? d[0].filter((r) => r.escenario_id === state.esc && r.anos <= state.plazo) : [];
   if (!rows.length) { el.textContent = '—'; return; }
-  const series = catalogo().map((a) => ({id: a.id, name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: TRAZOS[puesto(a) % TRAZOS.length], values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: real(r.indice, r.anos, r.escenario_id)}))}));
+  const series = catalogo().map((a) => ({id: a.id, name: nomActivo(a), icono: icono(a), color: colorActivo(a), dash: trazoActivo(a), values: rows.filter((r) => r.bloque_id === a.id).sort((x, y) => x.anos - y.anos).map((r) => ({x: 2026 + r.anos, y: real(r.indice, r.anos, r.escenario_id)}))}));
   lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
 });
 
@@ -2065,7 +2078,7 @@ function sincroniza() {
   document.getElementById('orden').value = state.orden; document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.

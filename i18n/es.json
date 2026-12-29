@@ -509,7 +509,7 @@
  "leyenda.cartera.flechas": "{1} igual o por encima de lo invertido, {2} por debajo",
  "leyenda.cartera.perdida": "rayada: el escenario acaba en pérdidas",
  "leyenda.flechas": "{1} igual o por encima de los 100 €, {2} por debajo",
- "leyenda.grupo": "escenarios, con el color de su grupo",
+ "leyenda.grupo": "escenarios, con el color de su grupo; el oro, la plata y el cobre, con el suyo",
  "leyenda.historico": "lo que ya ha pasado",
  "leyenda.invertido": "lo que inviertes",
  "leyenda.partida": "los 100 € de partida",

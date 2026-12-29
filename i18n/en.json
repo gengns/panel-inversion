@@ -509,7 +509,7 @@
  "leyenda.cartera.flechas": "{1} at or above what you invest, {2} below",
  "leyenda.cartera.perdida": "striped: the scenario ends in a loss",
  "leyenda.flechas": "{1} at or above €100, {2} below",
- "leyenda.grupo": "scenarios, in the color of their group",
+ "leyenda.grupo": "scenarios, in the color of their group; gold, silver and copper, in their own",
  "leyenda.historico": "what has already happened",
  "leyenda.invertido": "what you invest",
  "leyenda.partida": "the starting €100",
