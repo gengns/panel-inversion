@@ -72,10 +72,12 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, fechas fuera de plazo, campos de más, un idioma a medias y frases de compra o venta |
+| `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `borrador/informe.json` | El borrador, con lo descartado y las páginas que traían instrucciones. No se sube |
 
 Cada informe lleva `revisado`. Con `true`, la página dice «Análisis generado con IA y revisado por una persona antes de publicarse»; con `false`, «Generado automáticamente con IA, sin revisión humana. Puede contener errores». Lo decide quien ejecuta `scripts/informe.mjs`, nunca el borrador. Uno sin revisar va sin alias (tarea programada) o con el alias «automático» (`--sin-revisar --alias=automático`, lanzado a mano), que nunca vale para uno revisado. Ninguna tarea programada los publica todavía: el diseño elegido, sin activar, está en `CLAUDE.md` y sus pasos en `PENDIENTES.md`. El script comprueba la forma, no que lo escrito sea verdad.
+
+Sin el lector de páginas previsto (`WebFetch`) no hay informe, y no se sustituye por otra vía: leer la web y poder publicar van separados para protegerse de instrucciones ocultas. El borrador declara con qué se leyó y el script rechaza otro lector, pero no puede comprobar que la declaración sea cierta. El informe del 30 dic 2026 se hizo con `curl`, antes de esta regla, y lleva una nota que lo dice.
 
 ### Personas y grupos
 

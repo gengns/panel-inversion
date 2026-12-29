@@ -3,6 +3,7 @@
 //   node scripts/informe.mjs publica --alias=ALIAS [borrador]  lo añade como revisado por una persona, tras su «vale»
 //   node scripts/informe.mjs publica --sin-revisar [borrador]  lo añade como automático, de una tarea programada; ningún workflow lo usa todavía
 //   node scripts/informe.mjs publica --sin-revisar --alias=automático [borrador]  igual, pero lanzado a mano y sin que nadie lo revise
+//   node scripts/informe.mjs sin-lector                         el lector de páginas no está: apunta «Hoy no se ha podido generar el informe», sin borrador
 // Si está revisado o no lo decide quien ejecuta este script, nunca el borrador: un borrador que lo diga se rechaza.
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -15,6 +16,11 @@ const MAX = {titular: 140, hecho: 700, lectura: 700, dice: 500, interes: 400, fu
 const ALIAS = /^[\p{L}\d][\p{L}\d ._-]{0,18}[\p{L}\d]$/u;
 // Alias de un informe sin revisar que no viene de una tarea programada. Uno revisado no puede llevarlo.
 const AUTOMATICO = 'automático';
+// Único lector de páginas admitido. El borrador declara con cuál se ha leído (`notas.lector`) y con otro se rechaza. El script no puede ver
+// si es verdad: impide publicar por descuido lo leído con curl, un navegador u otro agente, no a quien lo declare en falso.
+export const LECTOR = 'WebFetch';
+// Lo que puede llevar un informe en `incidencia`: que no se pudo generar, o que se leyó con otro lector. Esto último solo pasó una vez y no se admite en otra fecha.
+const SIN_GENERAR = 'sin_generar', OTRO_LECTOR = 'otro_lector', FECHA_OTRO_LECTOR = '2026-12-30';
 // Grupos de las personas que se siguen; «otro», quien no está en la lista. Su texto está en `informe.grupo.*` de i18n/.
 export const GRUPOS = ['industria', 'analista', 'esceptico', 'divulgador', 'otro'];
 const ES_FECHA = /^\d{4}-\d{2}-\d{2}$/;
@@ -135,7 +141,7 @@ export function fallosBorrador(b, codigos) {
   if (!esObjeto(b)) return ['el borrador debe ser un objeto'];
   const sobran = Object.keys(b).filter((k) => !['fecha', 'puntos', 'notas'].includes(k)).map((k) => 'sobra ' + k + (/revisad|alias/.test(k) ? ': eso lo pone quien publica, no el borrador' : ''));
   if (!esFecha(b.fecha)) return [...sobran, 'falta la fecha del informe'];
-  const n = b.notas, notas = esObjeto(n) && Object.keys(n).sort().join() === 'descartado,grupos,instrucciones' && [n.descartado, n.instrucciones, n.grupos].every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string'));
+  const n = b.notas, notas = esObjeto(n) && Object.keys(n).sort().join() === 'descartado,grupos,instrucciones,lector' && typeof n.lector === 'string' && [n.descartado, n.instrucciones, n.grupos].every((l) => Array.isArray(l) && l.every((x) => typeof x === 'string'));
   // El posible interés de las personas de la lista va tal como está escrito allí; detrás se puede añadir más.
   const callados = (Array.isArray(b.puntos) ? b.puntos : []).flatMap((p) => p?.opiniones || []).flatMap((o) => (codigos.personas || []).filter((x) => x.nombre === o?.quien).flatMap((x) => IDIOMAS.filter((l) => !String(o[l]?.interes).startsWith(x.interes[l])).map((l) => 'opinión de ' + x.nombre + ', ' + l + '.interes: debe empezar como en personas.json')));
   // Si se han encontrado opiniones de varios grupos, el informe no recoge solo las de uno. Las de fuera de la lista («otro») no cuentan.
@@ -145,7 +151,8 @@ export function fallosBorrador(b, codigos) {
     ...citados.filter((g) => !n.grupos.includes(g)).map((g) => 'notas.grupos: falta ' + g + ', que sale en el informe'),
     ...(citados.length === 1 && new Set(n.grupos).size > 1 ? ['opiniones: hay de varios grupos (' + n.grupos.join(', ') + ') y el informe recoge solo las de ' + citados[0]] : []),
   ];
-  return [...sobran, ...callados, ...grupos, ...(notas ? [] : ['notas: necesita descartado, instrucciones y grupos, tres listas de textos']), ...fallosPuntos(b.puntos, b.fecha, codigos)];
+  const lector = notas && n.lector !== LECTOR ? ['notas.lector: las páginas se leen solo con ' + LECTOR + '. Si no está disponible no hay informe: usa «informe.mjs sin-lector» o no publiques nada'] : [];
+  return [...sobran, ...callados, ...grupos, ...lector, ...(notas ? [] : ['notas: necesita descartado, instrucciones y grupos, tres listas de textos, y lector']), ...fallosPuntos(b.puntos, b.fecha, codigos)];
 }
 
 const esAlias = (a) => ALIAS.test(a) && llano(a) !== llano(AUTOMATICO);
@@ -153,10 +160,15 @@ const esAlias = (a) => ALIAS.test(a) && llano(a) !== llano(AUTOMATICO);
 export function fallosPublicados(lista, codigos) {
   if (!Array.isArray(lista)) return ['debe ser una lista'];
   return lista.flatMap((r, i) => {
-    if (!esObjeto(r) || Object.keys(r).sort().join() !== 'alias,fecha,puntos,revisado' || !esFecha(r.fecha)) return ['informe ' + (i + 1) + ': necesita fecha, revisado, alias y puntos, y nada más'];
+    if (!esObjeto(r) || Object.keys(r).filter((k) => k !== 'incidencia').sort().join() !== 'alias,fecha,puntos,revisado' || !esFecha(r.fecha)) return ['informe ' + (i + 1) + ': necesita fecha, revisado, alias y puntos, y como mucho incidencia'];
     const f = fallosPuntos(r.puntos, r.fecha, codigos, true);
     if (typeof r.revisado !== 'boolean') f.push('revisado debe ser true o false');
     if (r.revisado ? !esAlias(r.alias) : !['', AUTOMATICO].includes(r.alias)) f.push(r.revisado ? 'un informe revisado lleva el alias de quien lo revisó' : 'un informe sin revisar va sin alias o con «' + AUTOMATICO + '»');
+    if ('incidencia' in r) {
+      if (![SIN_GENERAR, OTRO_LECTOR].includes(r.incidencia)) f.push('no existe la incidencia ' + r.incidencia);
+      if (r.incidencia === SIN_GENERAR && (r.puntos.length || r.revisado)) f.push('un informe que no se pudo generar va sin puntos y sin revisar');
+      if (r.incidencia === OTRO_LECTOR && (r.fecha !== FECHA_OTRO_LECTOR || r.revisado)) f.push('las páginas se leen solo con ' + LECTOR);
+    } else if (r.fecha === FECHA_OTRO_LECTOR && !r.revisado) f.push('le falta la nota de que se generó sin el lector previsto');
     if (i && lista[i - 1].fecha <= r.fecha) f.push('debe haber uno por día, del más nuevo al más viejo');
     return f.map((t) => r.fecha + ', ' + t);
   });
@@ -170,12 +182,26 @@ export function anade(lista, borrador, {alias = '', revisado, hoy}, codigos) {
   if (!revisado && !['', AUTOMATICO].includes(alias)) throw new Error('un informe sin revisar no lleva el alias de nadie');
   if (borrador.fecha !== hoy && !(revisado && borrador.fecha === dia(hoy, -1))) throw new Error('el borrador es del ' + borrador.fecha + ' y hoy es ' + hoy);
   if (!revisado) {
-    if (lista.some((r) => r.fecha === borrador.fecha)) throw new Error('ya hay un informe de ese día: uno automático no sustituye a ninguno');
+    if (lista.some((r) => r.fecha === borrador.fecha && r.incidencia !== SIN_GENERAR)) throw new Error('ya hay un informe de ese día: uno automático no sustituye a ninguno');
     if (borrador.notas.instrucciones.length) throw new Error('alguna página traía instrucciones para la IA: tiene que revisarlo una persona');
   }
   const puntos = borrador.puntos.map((p) => ({...p, opiniones: p.opiniones.map((o) => ({...o, grupo: grupoDe(o.quien, codigos), nota: (codigos.personas || []).find((x) => x.nombre === o.quien)?.nota || null}))}));
   const nueva = [{fecha: borrador.fecha, revisado, alias, puntos}, ...lista.filter((r) => r.fecha !== borrador.fecha && r.fecha >= dia(hoy, -DIAS))];
   return nueva.sort((a, b) => b.fecha.localeCompare(a.fecha));
+}
+
+// Lista con la línea de que hoy no se ha podido generar. No sustituye a un informe.
+export function anadeSinGenerar(lista, hoy) {
+  if (lista.some((r) => r.fecha === hoy)) throw new Error('ya hay un informe de ese día');
+  return [{fecha: hoy, revisado: false, alias: AUTOMATICO, puntos: [], incidencia: SIN_GENERAR}, ...lista.filter((r) => r.fecha >= dia(hoy, -DIAS))].sort((a, b) => b.fecha.localeCompare(a.fecha));
+}
+
+async function guarda(nueva, codigos) {
+  const fallos = fallosPublicados(nueva, codigos);
+  if (fallos.length) throw new Error(fallos.join('\n'));
+  await writeFile(PUBLICADOS + '.tmp', JSON.stringify(nueva, null, 1) + '\n');
+  await rename(PUBLICADOS + '.tmp', PUBLICADOS);
+  console.log('data/informes.json: ' + nueva.length + ' informes; el último, del ' + nueva[0].fecha + '.');
 }
 
 async function leeBorrador(archivo) {
@@ -194,12 +220,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log('Borrador correcto: ' + b.fecha + ', ' + b.puntos.length + ' puntos, ' + b.notas.descartado.length + ' descartes y ' + b.notas.instrucciones.length + ' páginas con instrucciones.');
     } else if (orden === 'publica' && opciones.length && opciones.every((x) => x === '--sin-revisar' || x.startsWith('--alias=')) && new Set(opciones.map((x) => x.slice(0, 7))).size === opciones.length) {
       const revisado = !opciones.includes('--sin-revisar'), alias = (opciones.find((x) => x.startsWith('--alias=')) || '').slice(8).trim();
-      const nueva = anade(await lee(PUBLICADOS), await leeBorrador(archivo), {revisado, alias, hoy: diaEnMadrid(new Date())}, codigos);
-      const fallos = fallosPublicados(nueva, codigos);
-      if (fallos.length) throw new Error(fallos.join('\n'));
-      await writeFile(PUBLICADOS + '.tmp', JSON.stringify(nueva, null, 1) + '\n');
-      await rename(PUBLICADOS + '.tmp', PUBLICADOS);
-      console.log('data/informes.json: ' + nueva.length + ' informes; el último, del ' + nueva[0].fecha + '.');
-    } else throw new Error('Uso: informe.mjs comprueba [borrador] | publica --alias=ALIAS [borrador] | publica --sin-revisar [--alias=automático] [borrador]');
+      await guarda(anade(await lee(PUBLICADOS), await leeBorrador(archivo), {revisado, alias, hoy: diaEnMadrid(new Date())}, codigos), codigos);
+    } else if (orden === 'sin-lector' && !resto.length) {
+      await guarda(anadeSinGenerar(await lee(PUBLICADOS), diaEnMadrid(new Date())), codigos);
+    } else throw new Error('Uso: informe.mjs comprueba [borrador] | publica --alias=ALIAS [borrador] | publica --sin-revisar [--alias=automático] [borrador] | sin-lector');
   } catch (e) { console.error(e.message); process.exit(1); }
 }

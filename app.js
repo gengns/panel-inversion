@@ -1609,11 +1609,13 @@ dash.draw('noticias-fecha', (el) => {
 const DIAS_INFORME = 30, INFORME_ANTIGUO = 3;
 const informes = () => dash.data('informes').data.filter((r) => (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 <= DIAS_INFORME);
 function pintaInforme(r) {
+  if (r.incidencia === 'sin_generar') return pon('p', 'p27-inf-aviso p27-inf-ojo', T('informe.sin_generar', {fecha: F.date(r.fecha)}));
   const l = dash.idioma, quien = pon('p', 'p27-k', T(r.revisado ? 'informe.por' : r.alias ? 'informe.auto' : 'informe.tarea', {fecha: F.date(r.fecha), alias: r.alias}));
   const chips = pon('span', 'p27-chips'); chips.append(pon('span', 'p27-chip ' + (r.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(r.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
   if ((Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > INFORME_ANTIGUO) chips.append(pon('span', 'p27-chip p27-antiguo', T('informe.antiguo')));
   const caja = pon('div', 'p27-inf');
   caja.append(quien, chips, pon('p', 'p27-inf-aviso' + (r.revisado ? '' : ' p27-inf-ojo'), T(r.revisado ? 'informe.aviso.si' : 'informe.aviso.no')));
+  if (r.incidencia === 'otro_lector') caja.append(pon('p', 'p27-inf-aviso p27-inf-ojo', T('informe.otro_lector')));
   if (!r.puntos.length) caja.append(pon('p', '', T('informe.nada')));
   // Cada párrafo empieza diciendo qué es: hecho, opinión de alguien o lectura propia.
   const parrafo = (clase, marca, texto, enlaces) => {
@@ -1649,7 +1651,7 @@ dash.draw('informes-antes', (el) => {
   el.closest('details').hidden = !antes.length;
   el.replaceChildren(...antes.map((r) => {
     const d = pon('details', 'p27-more p27-inf-dia'), s = pon('summary', '', F.date(r.fecha));
-    s.append(' ', pon('span', 'p27-chip ' + (r.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(r.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
+    s.append(' ', pon('span', 'p27-chip ' + (r.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(r.incidencia === 'sin_generar' ? 'informe.sin_informe' : r.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
     d.append(s, pintaInforme(r));
     return d;
   }));

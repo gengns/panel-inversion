@@ -1,6 +1,6 @@
 // Prueba scripts/informe.mjs con un borrador bueno y con otros estropeados, uno por regla. Falla (salida 1) si alguno no da lo esperado.
 // Uso: node scripts/informe-prueba.mjs
-import {anade, codigosDelPanel, fallosBorrador, fallosPublicados} from './informe.mjs';
+import {anade, anadeSinGenerar, codigosDelPanel, fallosBorrador, fallosPublicados} from './informe.mjs';
 
 const codigos = await codigosDelPanel(), HOY = '2026-12-29'; // martes
 const bueno = () => ({
@@ -12,7 +12,7 @@ const bueno = () => ({
     fuentes: [{es: 'BCE', en: 'ECB', url: 'https://www.ecb.europa.eu/x', primaria: true}],
     opiniones: [{quien: codigos.personas[0].nombre, fecha: '2026-12-25', url: 'https://example.com/a', es: {dice: 'Cree que el euro es débil.', fuente: 'Pódcast', interes: codigos.personas[0].interes.es}, en: {dice: 'Thinks the euro is weak.', fuente: 'Podcast', interes: codigos.personas[0].interes.en}}],
   }],
-  notas: {descartado: [], instrucciones: [], grupos: [codigos.personas[0].grupo]},
+  notas: {descartado: [], instrucciones: [], grupos: [codigos.personas[0].grupo], lector: 'WebFetch'},
 });
 const p = (f) => (b) => f(b.puntos[0]);
 const MALOS = {
@@ -38,6 +38,8 @@ const MALOS = {
   'debe empezar como en personas.json': p((x) => { x.opiniones[0].es.interes = 'Ninguno.'; }),
   'lista de 0 a 5': (b) => { b.puntos = Array(6).fill(b.puntos[0]); },
   'notas': (b) => { delete b.notas; },
+  'notas.lector': (b) => { b.notas.lector = 'curl'; },
+  'y lector': (b) => { delete b.notas.lector; },
   'sobra grupo': p((x) => { x.opiniones[0].grupo = 'analista'; }),
   'solo las de': (b) => { b.notas.grupos.push('esceptico'); },
   'notas.grupos: falta': (b) => { b.notas.grupos = []; },
@@ -73,9 +75,18 @@ const lista = anade([{fecha: '2026-11-01', revisado: true, alias: 'Prueba', punt
 espera('se publica, sin las notas y sin los de más de 30 días', lista.length === 1 && lista[0].alias === 'Prueba' && !('notas' in lista[0]) && !fallosPublicados(lista, codigos).length);
 espera('uno sin revisar queda marcado', anade([], bueno(), sola, codigos)[0].revisado === false);
 espera('uno sin revisar no sustituye a otro', /no sustituye/.test(lanza(() => anade(lista, bueno(), sola, codigos))));
-espera('uno sin revisar con instrucciones ocultas se para', /instrucciones/.test(lanza(() => anade([], {...bueno(), notas: {descartado: [], instrucciones: ['x'], grupos: [codigos.personas[0].grupo]}}, sola, codigos))));
+espera('uno sin revisar con instrucciones ocultas se para', /instrucciones/.test(lanza(() => anade([], {...bueno(), notas: {descartado: [], instrucciones: ['x'], grupos: [codigos.personas[0].grupo], lector: 'WebFetch'}}, sola, codigos))));
 espera('sin alias no hay revisado', /alias/.test(lanza(() => anade([], bueno(), {...mano, alias: ''}, codigos))));
 espera('un borrador viejo no se publica', /hoy es/.test(lanza(() => anade([], bueno(), {...mano, hoy: '2027-01-02'}, codigos))));
 
+espera('con otro lector no se publica, ni revisado', [mano, sola].every((x) => { const b = bueno(); b.notas.lector = 'curl'; return /sin-lector/.test(lanza(() => anade([], b, x, codigos))); }));
+const vacio = anadeSinGenerar([], HOY);
+espera('sin lector se publica solo la línea', vacio.length === 1 && !vacio[0].puntos.length && vacio[0].incidencia === 'sin_generar' && !fallosPublicados(vacio, codigos).length);
+espera('la línea no sustituye a un informe', /ya hay/.test(lanza(() => anadeSinGenerar(lista, HOY))));
+espera('un informe sí sustituye a la línea', anade(vacio, bueno(), sola, codigos).length === 1 && !anade(vacio, bueno(), sola, codigos)[0].incidencia);
+espera('la nota de otro lector no vale en otra fecha', fallosPublicados([{...lista[0], revisado: false, alias: '', incidencia: 'otro_lector'}], codigos).some((f) => f.includes('solo con WebFetch')));
+espera('la línea no lleva puntos', fallosPublicados([{...anade([], bueno(), sola, codigos)[0], incidencia: 'sin_generar'}], codigos).some((f) => f.includes('sin puntos')));
+espera('al informe del 30 dic 2026 no se le quita la nota', fallosPublicados([{fecha: '2026-12-30', revisado: false, alias: 'automático', puntos: []}], codigos).some((f) => f.includes('le falta la nota')));
+
 if (fallos.length) { console.error(fallos.map((f) => 'FALLO  ' + f).join('\n')); process.exit(1); }
-console.log('Informe del día: ' + (Object.keys(MALOS).length + 17) + ' pruebas correctas.');
+console.log('Informe del día: ' + (Object.keys(MALOS).length + 24) + ' pruebas correctas.');
