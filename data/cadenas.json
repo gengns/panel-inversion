@@ -2,7 +2,7 @@
  {
   "id": "centro_datos",
   "icono": "servidor",
-  "fecha": "2026-12-29",
+  "fecha": "2026-12-30",
   "activos": [
    "ia",
    "cobre"
@@ -231,6 +231,126 @@
     "url": "https://www.thestar.com.my/business/business-news/2025/12/30/us-approves-samsung-sk-hynix-chipmaking-tool-shipments-to-china-for-2026-sources-say",
     "fecha": "2025-12-30",
     "estado": "prensa"
+   },
+   "eeuu_hts99": {
+    "es": "Arancel de aduanas de EE. UU., capítulo 99, texto vigente",
+    "en": "US tariff schedule, chapter 99, current text",
+    "url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2099",
+    "fecha": "2026-12-30",
+    "estado": "publica"
+   },
+   "eeuu_metales": {
+    "es": "Registro Federal de EE. UU., aranceles a los metales",
+    "en": "US Federal Register, metal tariffs",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06960.pdf",
+    "fecha": "2026-04-09",
+    "estado": "publica"
+   },
+   "eeuu_anexo1b": {
+    "es": "Casa Blanca, anexo I-B: productos con el arancel del 25 %",
+    "en": "White House, Annex I-B: products with the 25% tariff",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-B.pdf",
+    "fecha": "2026-06-01",
+    "estado": "publica"
+   },
+   "eeuu_hts": {
+    "es": "Arancel de aduanas de EE. UU., partidas 9903.82, texto vigente",
+    "en": "US tariff schedule, headings 9903.82, current text",
+    "url": "https://hts.usitc.gov/search?query=9903.82",
+    "fecha": "2026-12-30",
+    "estado": "publica",
+    "consulta": true
+   },
+   "eeuu_anexo1a": {
+    "es": "Casa Blanca, anexo I-A: productos con el arancel del 50 %",
+    "en": "White House, Annex I-A: products with the 50% tariff",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-A.pdf",
+    "fecha": "2026-06-01",
+    "estado": "publica"
+   },
+   "amkor": {
+    "es": "Amkor, nota de prensa en Nasdaq",
+    "en": "Amkor, press release on Nasdaq",
+    "url": "https://www.nasdaq.com/press-release/amkor-technology-breaks-ground-new-semiconductor-advanced-packaging-and-test-campus",
+    "fecha": "2025-10-06",
+    "estado": "empresa"
+   },
+   "tf_emib": {
+    "es": "TrendForce, encapsulado de chips de IA",
+    "en": "TrendForce, AI chip packaging",
+    "url": "https://www.trendforce.com/presscenter/news/20260918-13241.html",
+    "fecha": "2026-09-18",
+    "estado": "privada"
+   },
+   "zeiss": {
+    "es": "Zeiss",
+    "en": "Zeiss",
+    "url": "https://www.zeiss.com/semiconductor-manufacturing-technology/news-and-events/smt-press-releases/2026/smt-capacity-expansion.html",
+    "fecha": "2026-07-24",
+    "estado": "empresa"
+   },
+   "asml_t2": {
+    "es": "ASML, resultados del 2.º trimestre (SEC)",
+    "en": "ASML, second-quarter results (SEC)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000937966/000162828026048235/pressreleasefinancialresul.htm",
+    "fecha": "2026-07-15",
+    "estado": "empresa"
+   },
+   "paises_bajos": {
+    "es": "Gobierno de los Países Bajos",
+    "en": "Government of the Netherlands",
+    "url": "https://www.government.nl/latest/news/2024/09/06/the-netherlands-expands-export-control-measure-advanced-semiconductor-manufacturing-equipment",
+    "fecha": "2024-09-06",
+    "estado": "publica"
+   },
+   "delloro": {
+    "es": "Dell'Oro Group",
+    "en": "Dell'Oro Group",
+    "url": "https://www.delloro.com/newsroom/ethernet-extends-lead-in-ai-scale-out-networks-despite-strong-infiniband-rebound/",
+    "fecha": "2026-06-02",
+    "estado": "privada"
+   },
+   "vertiv": {
+    "es": "Vertiv",
+    "en": "Vertiv",
+    "url": "https://investors.vertiv.com/news/news-details/2026/Vertiv-to-Expand-Ohio-Manufacturing-to-Boost-U-S--Production-of-Critical-Thermal-Management-Technologies-for-AI-Data-Centers/default.aspx",
+    "fecha": "2026-03-30",
+    "estado": "empresa"
+   },
+   "dck": {
+    "es": "Data Center Knowledge, que cita a Uptime Institute",
+    "en": "Data Center Knowledge, citing Uptime Institute",
+    "url": "https://www.datacenterknowledge.com/ai-data-centers/ai-rack-density-s-real-limits-power-cooling-failure-risk",
+    "fecha": "2026-08-28",
+    "estado": "prensa"
+   },
+   "epoch_obra": {
+    "es": "Epoch AI, tiempos de construcción",
+    "en": "Epoch AI, build times",
+    "url": "https://epoch.ai/data-insights/ai-data-center-build-times",
+    "fecha": "2026-12-14",
+    "estado": "modelo"
+   },
+   "meta": {
+    "es": "Meta",
+    "en": "Meta",
+    "url": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+    "fecha": "2026-10-19",
+    "estado": "empresa"
+   },
+   "eeuu_ccl": {
+    "es": "EE. UU., lista de control de exportaciones, versión del 1 de diciembre de 2026",
+    "en": "US export control list, version of December 1, 2026",
+    "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774",
+    "fecha": "2026-12-01",
+    "estado": "publica"
+   },
+   "fr_h200": {
+    "es": "Registro Federal de EE. UU., licencias de chips a China",
+    "en": "US Federal Register, chip licenses for China",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
+    "fecha": "2026-01-15",
+    "estado": "publica"
    }
   },
   "nodos": [
@@ -325,7 +445,29 @@
     },
     "plazo": null,
     "notas": [],
-    "tema": "chips"
+    "tema": "chips",
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. exige licencia para enviar chips de IA avanzados a China y a otros muchos países. Para China, desde el 15 de enero de 2026 estudia caso por caso los que no pasan de cierta potencia, como el H200 de Nvidia; los más potentes se deniegan, salvo excepción.",
+      "en": "The US requires a license to ship advanced AI chips to China and many other countries. For China, since January 15, 2026 it reviews case by case those below a set performance, such as Nvidia's H200; for more powerful ones the default answer is no.",
+      "fuente": [
+       "ecfr_742",
+       "fr_h200"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel del 25 % a ciertos chips de IA, vengan de donde vengan, desde el 15 de enero de 2026. No se cobra a los que son para centros de datos de más de 100 MW en EE. UU., entre otras excepciones.",
+      "en": "The US charges a 25% tariff on certain AI chips, wherever they come from, since January 15, 2026. It is not charged on those for data centers above 100 MW in the US, among other exceptions.",
+      "fuente": [
+       "fr_arancel",
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "hbm",
@@ -526,8 +668,18 @@
      "que": "Joins the processor and the memory into a single part. TSMC's version is called CoWoS."
     },
     "primero": null,
-    "sustituto": null,
-    "plazo": null,
+    "sustituto": {
+     "es": "El EMIB de Intel compite con el CoWoS de TSMC: Google lo adoptaría en 2027 y Amazon lo prueba. TrendForce cree que el de TSMC seguirá siendo el principal hasta 2028.",
+     "en": "Intel's EMIB competes with TSMC's CoWoS: Google is expected to adopt it in 2027 and Amazon is testing it. TrendForce expects TSMC's to remain the main one through 2028.",
+     "fuente": "tf_emib",
+     "hay": true
+    },
+    "plazo": {
+     "es": "Una fábrica de Amkor en Arizona: primera piedra en octubre de 2025 y producción prevista a principios de 2028. Es un solo caso, y aún no ha terminado.",
+     "en": "One Amkor plant in Arizona: ground broken in October 2025 and production planned for early 2028. It is a single case, and it is not finished yet.",
+     "fuente": "amkor",
+     "anos": 2.3
+    },
     "notas": [
      {
       "es": "A mediados de 2026 faltaba cerca de un 20 % para cubrir la demanda de CoWoS, y se esperaba que la diferencia bajara al 10 % a final de año.",
@@ -535,7 +687,18 @@
       "fuente": "trendforce"
      }
     ],
-    "tema": "chips"
+    "tema": "chips",
+    "comercio": [
+     {
+      "efecto": "indirecto",
+      "es": "Si una fábrica o una empresa de encapsulado exporta un procesador avanzado, EE. UU. da por hecho que es un chip de IA sujeto a licencia, salvo que se demuestre lo contrario.",
+      "en": "If a chip plant or a packaging company exports an advanced processor, the US assumes it is an AI chip that needs a license, unless proven otherwise.",
+      "fuente": [
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "logico",
@@ -586,7 +749,27 @@
       "fuente": "sia"
      }
     ],
-    "tema": "chips"
+    "tema": "chips",
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 50 % a los procesadores de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 50% tariff on processors from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "indirecto",
+      "es": "Si una fábrica o una empresa de encapsulado exporta un procesador avanzado, EE. UU. da por hecho que es un chip de IA sujeto a licencia, salvo que se demuestre lo contrario.",
+      "en": "If a chip plant or a packaging company exports an advanced processor, the US assumes it is an AI chip that needs a license, unless proven otherwise.",
+      "fuente": [
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "euv",
@@ -636,9 +819,40 @@
       "es": "Su producción está limitada por la capacidad de un proveedor clave, Carl Zeiss SMT.",
       "en": "Its output is limited by the capacity of one key supplier, Carl Zeiss SMT.",
       "fuente": "asml_memoria"
+     },
+     {
+      "es": "Zeiss empezó a ampliar su planta de ópticas en mayo de 2022. En julio de 2026 estrenó las oficinas; los demás edificios irán después.",
+      "en": "Zeiss started expanding its optics site in May 2022. In July 2026 it opened the offices; the other buildings will follow.",
+      "fuente": "zeiss"
+     },
+     {
+      "es": "ASML, en cambio, prevé hacer un 30 % más de máquinas EUV en 2027 que en 2026, cuando puede hacer unas 65. Como las dos cosas no encajan en un solo plazo, la pregunta se queda sin contestar.",
+      "en": "ASML, however, plans to make 30% more EUV machines in 2027 than in 2026, when it can make about 65. Since the two do not fit a single timescale, the question is left unanswered.",
+      "fuente": "asml_t2"
      }
     ],
-    "tema": "chips"
+    "tema": "chips",
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. exige licencia para enviar máquinas EUV a China, Macao y otros países con embargo de armas estadounidense, si se les aplica su normativa.",
+      "en": "The US requires a license to ship EUV machines to China, Macau and other countries under a US arms embargo, when its rules apply to them.",
+      "fuente": [
+       "ecfr_742",
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "Los Países Bajos, donde está ASML, exigen permiso para exportar maquinaria avanzada de fabricar chips, desde el 1 de septiembre de 2023. En septiembre de 2024 lo ampliaron a más tipos.",
+      "en": "The Netherlands, where ASML is based, requires a permit to export advanced chipmaking equipment, since September 1, 2023. In September 2024 it was extended to more types.",
+      "fuente": [
+       "paises_bajos"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "dram",
@@ -877,9 +1091,25 @@
      "en": "Nvidia took 20.3% of revenue in data center Ethernet switches in Q3 2026. Other network technologies are not included.",
      "fuente": "idc"
     },
-    "sustituto": null,
+    "sustituto": {
+     "es": "Hay dos tecnologías en uso, Ethernet e InfiniBand. Ethernet sumó cerca de dos tercios de las ventas de conmutadores para IA en el 1.er trimestre de 2026.",
+     "en": "Two technologies are in use, Ethernet and InfiniBand. Ethernet made up about two-thirds of sales of switches for AI in Q1 2026.",
+     "fuente": "delloro",
+     "hay": true
+    },
     "plazo": null,
-    "notas": []
+    "notas": [],
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los conmutadores y enrutadores de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 25% tariff on switches and routers from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "edificio",
@@ -1002,8 +1232,41 @@
      "fuente": "gmi"
     },
     "sustituto": null,
-    "plazo": null,
-    "notas": []
+    "plazo": {
+     "es": "Vertiv anunció en marzo de 2026 que ampliaría un 45 % su fábrica de Ohio y que estaría lista en el 2.º trimestre de 2027. Es un solo caso, en una fábrica que ya existe, y aún no ha terminado.",
+     "en": "Vertiv announced in March 2026 that it would expand its Ohio plant by 45% and that it would be ready in Q2 2027. It is a single case, at an existing plant, and it is not finished yet.",
+     "fuente": "vertiv",
+     "anos": 1.2
+    },
+    "notas": [
+     {
+      "es": "El aire deja de ser práctico por encima de unos 50 kW por armario, según Uptime Institute: los de IA necesitan refrigeración líquida.",
+      "en": "Air stops being practical above about 50 kW per rack, according to Uptime Institute: AI racks need liquid cooling.",
+      "fuente": "dck"
+     }
+    ],
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los intercambiadores de calor, con excepciones por país de origen del metal, desde el 6 de abril de 2026.",
+      "en": "The US charges an additional 25% tariff on heat exchangers, with exceptions depending on where the metal comes from, since April 6, 2026.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1b",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los enfriadores de líquido de China. Desde julio de 2026 se suma otro general, también para otros países: 12,5 % si viene de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 25% tariff on liquid chillers from China. Since July 2026 a general tariff is added, also for other countries: 12.5% if it comes from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "estructura",
@@ -1031,9 +1294,33 @@
      "que": "Foundations, walls and roof."
     },
     "primero": null,
-    "sustituto": null,
-    "plazo": null,
-    "notas": []
+    "sustituto": {
+     "es": "Meta combina edificios normales con estructuras de montaje rápido en su centro de Ohio, de un gigavatio.",
+     "en": "Meta combines ordinary buildings with rapid deployment structures at its one-gigawatt site in Ohio.",
+     "fuente": "meta",
+     "hay": true
+    },
+    "plazo": {
+     "es": "La mitad de los grandes centros de IA tarda 31 meses o menos en llegar a 100 MW desde el inicio de las obras. Es el centro entero, no solo el edificio.",
+     "en": "Half of large AI data centers take 31 months or less to reach 100 MW from the start of works. This is the whole site, not only the building.",
+     "fuente": "epoch_obra",
+     "anos": 2.6
+    },
+    "notas": [],
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 50 % a las estructuras de acero, y del 25 % a los módulos prefabricados de acero, con excepciones por país de origen del metal, desde el 6 de abril de 2026.",
+      "en": "The US charges an additional 50% tariff on steel structures, and 25% on prefabricated steel modules, with exceptions depending on where the metal comes from, since April 6, 2026.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1a",
+       "eeuu_anexo1b",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "suelo",
@@ -1870,8 +2157,7 @@
      "es": "MinebeaMitsumi empezará en abril de 2027 un edificio nuevo para rodamientos pequeños en su planta de Camboya, y prevé abrirlo a finales de agosto de 2028. Es un solo caso, aún no empezado, en una planta que ya existe.",
      "en": "MinebeaMitsumi will start a new building for small bearings at its Cambodia plant in April 2027, and plans to open it in late August 2028. It is a single case, not yet started, at an existing plant.",
      "fuente": "minebea",
-     "anos": 1.4,
-     "calculado": true
+     "anos": 1.4
     },
     "notas": [],
     "fabrica": {
