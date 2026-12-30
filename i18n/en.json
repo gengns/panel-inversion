@@ -1029,5 +1029,15 @@
  "real.tit.deuda.baja": "Government bonds lose value.",
  "real.tit.deuda.plana": "Government bonds stay almost the same.",
  "real.tit.deuda.sube": "Government bonds gain value.",
- "real.vuelve": "Back to scenarios"
+ "real.vuelve": "Back to scenarios",
+ "tension.titulo": "Stress in euro area financial markets",
+ "tension.nombre": "Stress",
+ "tension.escala": "from 0 (no stress) to 1 (the highest) · {fecha}",
+ "tension.puesto": "Higher than on {pc} of days since {ano}.",
+ "tension.alto": "The highest value was {v}, on {fecha}.",
+ "tension.que": "It measures how much stress there is at the same time in euro area banks, short-term money, stocks, bonds and currencies. It does not predict falls or say when to buy or sell: a low value does not mean there is no risk.",
+ "tension.fuente": "ECB, Composite Indicator of Systemic Stress (CISS)",
+ "tension.pie": "Source: {1}, series {serie}, daily data from {desde} to {hasta}. The comparison with all other days is our own calculation, and the chart shows only the last figure of each week. It is read once a day; after more than 7 days without a new figure it is marked as old.",
+ "tension.semana": "Week of {fecha}",
+ "tension.aria": "Stress in euro area financial markets since {desde}, from 0 to 1. Latest figure: {v}, on {fecha}. The highest: {alto}, on {cuando}. Use the left and right arrows to read each date."
 }

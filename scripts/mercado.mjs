@@ -1,5 +1,6 @@
 // Actualiza los datos automáticos de data/mercado.json y data/en/mercado.json con fuentes oficiales.
 // Solo cambia valor, fecha y, en la Letra, url. Los datos con modo "manual" no se tocan.
+// También escribe data/tension.json, el indicador de tensión de los mercados del BCE (CISS).
 // Cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00 de España
 // (`diaDeMercado`, en registro.mjs). Las que fallan se reintentan en la ejecución siguiente,
 // hasta INTENTOS veces al día. La cuenta se guarda en scripts/mercado-estado.json.
@@ -11,6 +12,7 @@ import {diaDeMercado, diaEnMadrid, HORA_MERCADO, motivo, resumen} from './regist
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const ARCHIVOS = [DATOS + '/mercado.json', DATOS + '/en/mercado.json'];
+const TENSION = DATOS + '/tension.json';
 const ESTADO = process.argv[3] || fileURLToPath(new URL('mercado-estado.json', import.meta.url));
 const INTENTOS = 3; // al día
 const AVISO_BOE = 3; // días seguidos sin leer la Letra para preguntar si pasa a manual
@@ -105,6 +107,42 @@ async function boe() {
   return obs;
 }
 
+// Indicador de tensión del BCE (CISS), de 0 a 1. Se pide entera en cada lectura, porque el puesto del último dato depende de todos los demás.
+// Se guarda poco: el último dato y el más alto, qué parte de los días fue menor que el último y, para el dibujo, el último dato de cada semana.
+const CISS = 'CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX', CISS_DESDE = '1999-01-01', CISS_CAMBIO = 0.05;
+const milesimas = (v) => Math.round(v * 1000) / 1000;
+async function tension(guardado) {
+  const csv = await pide('https://data-api.ecb.europa.eu/service/data/' + CISS.replace('.', '/') + '?startPeriod=' + CISS_DESDE + '&detail=dataonly&format=csvdata');
+  const [cabecera, ...filas] = csv.trim().split(/\r?\n/).map((l) => l.split(','));
+  const f = cabecera.indexOf('TIME_PERIOD'), v = cabecera.indexOf('OBS_VALUE');
+  if (f < 0 || v < 0) throw new Error('formato desconocido');
+  // El BCE da muchos decimales y, en los valores mínimos, notación científica.
+  const obs = filas.map((x) => ({fecha: x[f], valor: /^\d+(\.\d+)?(E-?\d+)?$/i.test(x[v] || '') ? Number(x[v]) : NaN})).filter((o) => /^\d{4}-\d\d-\d\d$/.test(o.fecha || '') && o.fecha <= hoy && Number.isFinite(o.valor)).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const ultimo = obs.at(-1), laborables = ((Date.parse(hoy) - Date.parse(CISS_DESDE)) / 864e5) * (5 / 7);
+  if (!ultimo || obs.length < laborables * 0.97) throw noFiable('la serie llega incompleta: ' + obs.length + ' días');
+  const raro = obs.find((o) => o.valor < 0 || o.valor > 1);
+  if (raro) throw noFiable('valor imposible: ' + raro.valor + ' (' + raro.fecha + ')');
+  if (guardado && ultimo.fecha < guardado.fecha) return null;
+  // Semanas contadas desde el lunes 28 de diciembre de 1998; cada una lleva el último dato que tenga, o null.
+  const lunes = Date.parse('1998-12-28'), semanas = [];
+  for (const o of obs) semanas[Math.floor((Date.parse(o.fecha) - lunes) / 6048e5)] = milesimas(o.valor);
+  const valores = Array.from(semanas, (x) => x ?? null);
+  // Un cambio de método en el BCE movería el pasado entero: eso lo mira una persona antes de publicarlo.
+  const cambios = guardado ? guardado.semanas.slice(0, -1).map((x, i) => Math.abs(x - valores[i])).sort((a, b) => a - b) : [];
+  if (cambios.length && cambios[Math.floor(cambios.length * 0.9)] > CISS_CAMBIO) throw noFiable('el pasado de la serie ha cambiado: puede haber un método nuevo');
+  const alto = obs.reduce((a, b) => (b.valor > a.valor ? b : a));
+  return {id: 'ciss', valor: milesimas(ultimo.valor), fecha: ultimo.fecha, desde: obs[0].fecha, dias: obs.length, debajo: milesimas(obs.filter((o) => o.valor < ultimo.valor).length / obs.length), alto: {valor: milesimas(alto.valor), fecha: alto.fecha}, modo: 'auto', fuente: 'BCE', serie: CISS, url: 'https://data.ecb.europa.eu/data/datasets/CISS/' + CISS, lunes: '1998-12-28', semanas: valores};
+}
+async function leeTension() {
+  const viejo = await readFile(TENSION, 'utf8').catch(() => ''), guardado = viejo ? JSON.parse(viejo)[0] : null, antes = guardado ? guardado.valor + ' (' + guardado.fecha + ')' : 'nada';
+  try {
+    const nuevo = await tension(guardado), texto = nuevo && JSON.stringify([nuevo]) + '\n';
+    if (!nuevo || texto === viejo) return {detalle: 'tension sigue en ' + antes, fallo: false};
+    await writeFile(TENSION + '.tmp', texto); await rename(TENSION + '.tmp', TENSION);
+    return {detalle: 'tension pasa de ' + antes + ' a ' + nuevo.valor + ' (' + nuevo.fecha + ')', fallo: false};
+  } catch (e) { return {detalle: 'tension, ' + motivo(e) + '; se conserva ' + antes, fallo: true, motivo: motivo(e)}; }
+}
+
 const noFiable = (texto) => Object.assign(new Error(texto), {dato: true});
 // Devuelve la observación que hay que guardar, o null si no hay nada más reciente. Lanza un error si no es fiable.
 function elige(id, obs, guardado) {
@@ -134,6 +172,7 @@ const LECTORES = [
   ['Bundesbank', {bund10y: bundesbank}],
   ['EIA', {brent: eia}],
   ['BOE', {letra12: boe}],
+  ['BCE, tensión', null], // va en su propio archivo
 ];
 const pendientes = LECTORES.filter(([fuente]) => !estado.leidas.includes(fuente));
 if (!pendientes.length || estado.intentos >= INTENTOS) {
@@ -145,6 +184,7 @@ if (!pendientes.length || estado.intentos >= INTENTOS) {
 estado.intentos++;
 let bien = 0;
 const lineas = await Promise.all(pendientes.map(async ([fuente, datos]) => {
+  if (!datos) return {fuente, ...await leeTension()};
   let fallo = false, causa = '';
   const detalles = await Promise.all(Object.entries(datos).map(async ([id, lee]) => {
     const filas = tablas.map((t) => t.find((x) => x.id === id));
@@ -165,12 +205,13 @@ const lineas = await Promise.all(pendientes.map(async ([fuente, datos]) => {
   return {fuente, detalle: detalles.join(' · '), fallo, motivo: causa};
 }));
 const nuevos = tablas.map((t) => JSON.stringify(t, null, 1) + '\n');
-if (!bien) console.log('No ha servido ninguna fuente: se dejan los archivos como estaban.');
-else if (nuevos.every((t, i) => t === textos[i])) console.log('Sin cambios.');
+if (!pendientes.some(([, datos]) => datos)) { /* solo faltaba la tensión, que va aparte */ }
+else if (!bien) console.log('mercado.json: no ha servido ninguna fuente; se deja como estaba.');
+else if (nuevos.every((t, i) => t === textos[i])) console.log('mercado.json: sin cambios.');
 else {
   for (const [i, a] of ARCHIVOS.entries()) await writeFile(a + '.tmp', nuevos[i]);
   for (const a of ARCHIVOS) await rename(a + '.tmp', a);
-  console.log('Guardado.');
+  console.log('mercado.json: guardado.');
 }
 
 for (const l of lineas) {

@@ -1,12 +1,13 @@
 {
  "dia": "2026-12-30",
- "intentos": 1,
+ "intentos": 2,
  "leidas": [
   "BCE",
   "Tesoro de EE. UU.",
   "Bundesbank",
   "EIA",
-  "BOE"
+  "BOE",
+  "BCE, tensión"
  ],
  "fallos": {}
 }

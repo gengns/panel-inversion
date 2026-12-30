@@ -1588,6 +1588,59 @@ dash.draw('mercados', (el) => {
   }));
 });
 
+// Tensión en los mercados financieros (CISS, del BCE), de 0 a 1. Describe lo que ya ha pasado: sin niveles de alarma, sin colores de pérdida o ganancia y sin conectarlo con la cartera.
+const tension = () => dash.data('tension').data[0];
+dash.draw('tension-hoy', (el) => {
+  const r = tension(), chips = pon('span', 'p27-chips'), frase = pon('p', 'p27-note');
+  chips.append(pon('span', 'p27-chip', T('modo.' + r.modo)));
+  if ((Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > DIAS_ANTIGUO) chips.append(pon('span', 'p27-chip p27-antiguo', T('mercado.antiguo')));
+  const pc = 100 * r.debajo; // sin redondear a 0 ni a 100, que dirían «ninguno» o «todos»
+  frase.append(pon('b', '', T('tension.puesto', {pc: F.pct0(Math.max(1, Math.min(99, pc))), ano: r.desde.slice(0, 4)})), ' ' + T('tension.alto', {v: F.d3(r.alto.valor), fecha: F.date(r.alto.fecha)}));
+  el.replaceChildren(pon('span', 'p27-v', F.d3(r.valor)), pon('span', 'p27-k', T('tension.escala', {fecha: F.date(r.fecha)})), chips, frase);
+});
+dash.draw('tension-pie', (el) => { const r = tension(); el.replaceChildren(); conEnlaces(el, T('tension.pie', {serie: r.serie, desde: F.date(r.desde), hasta: F.date(r.fecha)}), [enlaceA(r.url, T('tension.fuente'))]); });
+let _tensionK = null; // la semana que se está leyendo
+dash.draw('tension', (el) => {
+  if (!el.clientWidth) return; // pestaña oculta
+  const r = tension(), foco = el.contains(document.activeElement), lunes = Date.parse(r.lunes), color = 'var(--color-fg)';
+  // El eje cuenta meses y, como en «Histórico», el número de un mes es su último día.
+  const mes = (ms) => { const d = new Date(ms); return d.getUTCFullYear() * 12 + d.getUTCMonth() - 1 + d.getUTCDate() / new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); };
+  const dia = (i) => Math.min(lunes + i * 6048e5 + 4 * 864e5, Date.parse(r.fecha)), ps = r.semanas.map((v, i) => ({m: mes(dia(i)), v: v, i: i}));
+  const w = el.clientWidth, h = altoDe(el, w < 600 ? 260 : 300), mr = 14, ini = mesN(r.desde) - 1, fin = mesN(r.fecha);
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0).attr('aria-label', T('tension.aria', {desde: r.desde.slice(0, 4), v: F.d3(r.valor), fecha: F.date(r.fecha), alto: F.d3(r.alto.valor), cuando: F.date(r.alto.fecha)}));
+  const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
+  const marcas = [0, 0.25, 0.5, 0.75, 1], ml = Math.ceil(d3.max(marcas, (t) => ancho(F.d2(t)))) + 10, x = d3.scaleLinear().domain([ini, fin]).range([ml, w - mr]);
+  const eps = dash.data('episodios').data.map((e) => ({e: e, x: x(mesN(e.mes) - 0.5), m: mesN(e.mes)})).filter((q) => q.m > ini && q.m <= fin), filas = [];
+  eps.forEach((q) => { const l = ancho(q.e.nombre); q.ini = Math.min(q.x + 3, w - mr - l); q.fila = filas.findIndex((f) => f + 8 < q.ini); if (q.fila < 0) q.fila = filas.push(0) - 1; filas[q.fila] = q.ini + l; });
+  const fechas = ejeFechas(ini, fin, x, ancho, w), mb = 12 + fechas.filas * 14, mt = 14 + filas.length * 15, y = d3.scaleLinear().domain([0, 1]).range([h - mb, mt]); med.remove();
+  marcas.forEach((t) => {
+    svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(F.d2(t));
+  });
+  fechas.rayas.forEach((f) => { svg.append('line').attr('x1', f.x).attr('x2', f.x).attr('y1', h - mb).attr('y2', h - mb + (f.larga ? 7 : 4)).style('stroke', 'var(--cds-chart-muted)'); });
+  fechas.rot.forEach((f) => { svg.append('text').attr('class', 'p27-tick').attr('x', f.x).attr('y', h - mb + 19 + f.fila * 14).attr('text-anchor', 'middle').text(f.t); });
+  eps.forEach((q) => {
+    const g = svg.append('g').attr('class', 'p27-episodio');
+    g.append('line').attr('x1', q.x).attr('x2', q.x).attr('y1', 8 + q.fila * 15).attr('y2', h - mb);
+    g.append('text').attr('x', q.ini).attr('y', 13 + q.fila * 15).text(q.e.nombre); g.append('title').text(q.e.que_paso);
+  });
+  svg.append('g').attr('class', 'p27-serie').attr('data-serie', 'ciss').append('path').attr('d', d3.line().defined((p) => p.v != null).x((p) => x(p.m)).y((p) => y(p.v))(ps)).style('fill', 'none').style('stroke', color).style('stroke-width', 1.5);
+  const regla = svg.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none'), tip = pon('div', 'p27-tip'); tip.hidden = true; el.append(tip);
+  let k = _tensionK == null ? ps.length - 1 : Math.min(ps.length - 1, _tensionK);
+  const muestra = (i) => {
+    k = _tensionK = Math.max(0, Math.min(ps.length - 1, i)); const p = ps[k], ep = eps.find((q) => q.m === Math.floor(p.m) + 1);
+    regla.attr('x1', x(p.m)).attr('x2', x(p.m)).style('display', null);
+    tip.replaceChildren(pon('div', 'p27-tip-h', T('tension.semana', {fecha: F.date(new Date(dia(k)).toISOString().slice(0, 10))})), ...filasTip('tension', [{id: 'ciss', s: {color: color}, t: T('tension.nombre') + ': ' + (p.v == null ? T('sin_dato') : F.d3(p.v))}]), ...(ep ? [pon('div', '', ep.e.nombre)] : []));
+    tip.hidden = false; ponTip('tension', tip, x(p.m), {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
+  };
+  const calla = () => { tip.hidden = true; regla.style('display', 'none'); }, lee = (px) => muestra(d3.leastIndex(ps, (p) => Math.abs(x(p.m) - px)));
+  ponVista('tension', {caja: el, svg: svg.node(), tip: tip, curvas: [{id: 'ciss', ps: ps.map((p) => (p.v == null ? null : [x(p.m), y(p.v)]))}], lee: lee, relee: () => muestra(k), calla: calla, orden: () => ['ciss']});
+  svg.on('pointerdown pointermove', (e) => lee(e.clientX - svg.node().getBoundingClientRect().left)).on('pointerleave', (e) => { if (e.pointerType !== 'touch') calla(); })
+    .on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s * (e.shiftKey ? 1 : 13)); }); // de trimestre en trimestre o, con Mayús, de semana en semana
+  if (foco) svg.node().focus({preventScroll: true});
+});
+
 dash.draw('noticias', (el) => {
   const d = listo(el, [el.dataset.source || 'noticias']); if (!d) return;
   el.replaceChildren();
@@ -2298,7 +2351,7 @@ function sincroniza() {
   dash.draw('orden'); document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.

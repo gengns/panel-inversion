@@ -166,8 +166,11 @@ Cada dato de `mercado.json` lleva `fuente`, `url`, `fecha` y `modo`. La página 
 | Letra a 12 meses | automático | BOE, tipo marginal; se publica unas dos semanas después de la subasta |
 | Brent | automático | EIA, precio al contado; se publica una vez por semana |
 | S&P 500, Nasdaq, oro y mediana de objetivos | manual | la que indique cada dato |
+| Tensión de los mercados (`tension.json`) | automático | BCE, CISS de la zona euro, diario |
 
 `node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada vez que lee las noticias, programado o a mano, pero cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00, hora de España, porque el BCE y el Bundesbank publican por la tarde. Si GitHub no lanza ninguna entre las 18:00 y medianoche, lee la primera del día siguiente, y a las 18:00 empieza otra vez la cuenta. Las que fallan se reintentan en la ejecución siguiente, hasta tres intentos al día. La cuenta está en `scripts/mercado-estado.json`: para forzar otra lectura, borra ahí el contenido de `dia`. El resumen de la ejecución dice si el mercado se leyó, se saltó o falló, y por qué. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución con la causa. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
+
+La tensión de los mercados es el [indicador compuesto de tensión sistémica del BCE](https://data.ecb.europa.eu/data/datasets/CISS/data-information) (CISS, serie `CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX`), que va de 0 a 1 y junta 15 medidas de intermediarios financieros, mercado monetario, bolsa, bonos y divisas. Es público y se lee por la misma vía que los tipos de cambio del BCE. Cada día se pide la serie entera desde 1999 y se guardan el último dato, el más alto, qué parte de los días fue menor (`debajo`) y el último dato de cada semana, con tres decimales. El puesto y la selección semanal son cálculos propios y la página lo dice. Si la serie llega incompleta, trae un valor fuera de 0 a 1 o el BCE cambia el pasado (un método nuevo), no se guarda nada y la lectura sale como fallida.
 
 Para cambiar un dato manual, edita `valor`, `fecha` y, si hace falta, `fuente` y `url` en los dos archivos.
 
@@ -177,6 +180,7 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 
 | Fuente | Condiciones | Estado |
 |---|---|---|
+| BCE, tensión de los mercados (CISS) | [Aviso legal](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): libre, citando la fuente; si se hacen cálculos, hay que decirlo | leído el 30 dic 2026 |
 | BCE y Bundesbank | [Reutilización de estadísticas del SEBC](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html): libre, citando la fuente y sin modificar los datos | leído el 27 dic 2026 |
 | BOE | [Aviso legal](https://www.boe.es/informacion/aviso_legal/index.php): permite reutilizar, también con fines comerciales | leído el 27 dic 2026 |
 | EIA | [Copyrights and reuse](https://www.eia.gov/about/copyrights_reuse.php): dominio público, citando la fuente y la fecha | leído el 27 dic 2026 |

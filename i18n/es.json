@@ -1029,5 +1029,15 @@
  "real.tit.deuda.baja": "La deuda pública pierde valor.",
  "real.tit.deuda.plana": "La deuda pública se queda casi igual.",
  "real.tit.deuda.sube": "La deuda pública gana valor.",
- "real.vuelve": "Volver al modo de escenarios"
+ "real.vuelve": "Volver al modo de escenarios",
+ "tension.titulo": "Tensión en los mercados financieros de la zona euro",
+ "tension.nombre": "Tensión",
+ "tension.escala": "de 0 (sin tensión) a 1 (la máxima) · {fecha}",
+ "tension.puesto": "Más alta que el {pc} de los días desde {ano}.",
+ "tension.alto": "El valor más alto fue {v}, el {fecha}.",
+ "tension.que": "Mide cuánta tensión hay a la vez en los bancos, el dinero a corto plazo, la bolsa, los bonos y las divisas de la zona euro. No predice caídas ni indica cuándo comprar o vender: un valor bajo no significa que no haya riesgo.",
+ "tension.fuente": "BCE, indicador compuesto de tensión sistémica (CISS)",
+ "tension.pie": "Fuente: {1}, serie {serie}, datos diarios del {desde} al {hasta}. La comparación con el resto de los días es un cálculo propio, y el gráfico enseña solo el último dato de cada semana. Se lee una vez al día; con más de 7 días sin dato nuevo se marca como antiguo.",
+ "tension.semana": "Semana del {fecha}",
+ "tension.aria": "Tensión en los mercados financieros de la zona euro desde {desde}, de 0 a 1. Último dato: {v}, el {fecha}. El más alto: {alto}, el {cuando}. Con las flechas izquierda y derecha se lee cada fecha."
 }

@@ -37,6 +37,7 @@ for (const t of await json('tablas')) {
   if (t.calculado) for (const f of t.partes.flatMap((p) => p.filas)) if (!f.suma?.length || Math.round((100 * f.suma.reduce((a, b) => a + b, 0)) / f.total) !== f.v[0]) fallos.push(donde + ', ' + f.es + ': el porcentaje no sale de sus sumandos');
 }
 for (const r of await json('mercado')) edad('mercado.json, ' + r.id, r.fecha);
+for (const r of await json('tension')) { if (!r.fuente || !/^https:\/\//.test(r.url) || !FECHA.test(r.desde || '') || !FECHA.test(r.alto?.fecha || '')) fallos.push('tension.json, ' + r.id + ': falta la fuente, el enlace https o el periodo'); edad('tension.json, ' + r.id, r.fecha); }
 
 if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));
 viejas.forEach((t) => console.log((process.env.GITHUB_ACTIONS ? '::warning::' : 'AVISO  ') + t));
