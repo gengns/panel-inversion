@@ -38,7 +38,7 @@ const pick = (rows, expr) => {
   return rows.find((r) => String(r[col]) === val) || null;
 };
 const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
-const state = {real: REAL_INICIAL, juegoModo: 'escenario', plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false, cad: {cadena: 'centro_datos', vista: 'coste', nodo: 'centro'}};
+const state = {real: REAL_INICIAL, juegoModo: 'escenario', plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', entrado: false, vista: 'lista', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false, cad: {cadena: 'centro_datos', vista: 'coste', nodo: 'centro'}};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -302,6 +302,7 @@ dash.draw('c-pob', (el) => {
 
 
 
+const VISTAS = ['cartas', 'lista'];
 const PESTANAS = ['cartera', 'plazo', 'historico', 'hoy', 'cadenas', 'fondo'];
 const GRUPOS = ['seguro', 'bolsa', 'apuestas', 'propio'];
 // El catálogo sale de data/activos.json; los activos propios, del navegador de cada persona.
@@ -2351,7 +2352,7 @@ function sincroniza() {
   dash.draw('orden'); document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  [...PORTADA, 'real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2359,15 +2360,17 @@ const CLAVE_SESION = 'panel-inversion:sesion';
 let _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, cad: state.cad, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, vista: state.vista, tab: state.entrado ? state.tab : undefined, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, cad: state.cad, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
-  let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
+  let s = null, hay = false; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); hay = Object.keys(localStorage).some((k) => k.startsWith('panel-inversion:')); } catch (e) { /* nada guardado */ }
+  // Quien entra sin nada guardado empieza con «Cartas»; quien ya usaba la página, con «Lista», como estaba. Después vale lo guardado.
+  state.vista = s && VISTAS.includes(s.vista) ? s.vista : hay ? 'lista' : 'cartas';
   if (!s || typeof s !== 'object') return;
   if (typeof s.real === 'boolean') state.real = s.real;
   if (Number.isInteger(s.plazo) && s.plazo >= 1 && s.plazo <= MAX_ANOS) state.plazo = s.plazo;
   if (Number.isFinite(s.importe) && s.importe > 0) state.importe = s.importe;
-  if (PESTANAS.includes(s.tab)) state.tab = s.tab;
+  if (PESTANAS.includes(s.tab)) { state.tab = s.tab; state.entrado = true; }
   if (Object.hasOwn(ORDENES, s.orden)) state.orden = s.orden;
   if (GRUPOS.includes(s.filtro)) state.filtro = s.filtro;
   if (ESCS.includes(s.marca)) state.marca = s.marca;
@@ -2429,8 +2432,42 @@ dash.draw('plantilla-cual', (el) => {
 const rutaDe = (...vistas) => T('migas', {ruta: [T('pestana.' + state.tab), ...vistas].join(' › ')});
 dash.draw('migas', (el) => { el.textContent = T('migas', {ruta: T('pestana.cartera') + ' › ' + T(el.dataset.vista)}); });
 document.querySelectorAll('[data-vuelve]').forEach((b) => { b.addEventListener('click', () => lleva('cartera')); });
+// Portada: se abre sin pestaña en el enlace. Entrar o volver deja una entrada en el historial, para que «atrás» funcione; pasar de una pestaña a otra, no.
+const enPortada = () => document.documentElement.classList.contains('p27-en-portada');
+const sinPestana = () => location.pathname + location.search;
+function ponPortada() {
+  document.documentElement.classList.add('p27-en-portada');
+  if (location.hash) try { history.replaceState(null, '', sinPestana()); } catch (e) { /* sin historial */ }
+  redibuja();
+}
+function vuelvePortada() {
+  if (enPortada()) return;
+  try { history.pushState(null, '', sinPestana()); } catch (e) { /* sin historial */ }
+  ponPortada(); window.scrollTo(0, 0); document.getElementById('h-portada').focus({preventScroll: true});
+}
+function entra(tab) {
+  try { history.pushState(null, '', '#' + tab); } catch (e) { /* sin historial */ }
+  abre(tab); window.scrollTo(0, 0); document.getElementById('tab-' + tab).focus({preventScroll: true});
+}
+// Un clic con Ctrl, Mayús o el botón central abre otra pestaña del navegador, como en cualquier enlace.
+const alPulsar = (id, fn) => document.getElementById(id).addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); fn(e); });
+alPulsar('a-portada', vuelvePortada);
+alPulsar('dejado', () => entra(state.tab));
+alPulsar('aviso-entero', () => { entra(state.tab); const a = document.getElementById('aviso'); a.scrollIntoView({block: 'center'}); a.focus({preventScroll: true}); });
+document.querySelectorAll('[data-entra]').forEach((a) => alPulsar(a.id, () => {
+  const jugar = a.dataset.entra === 'jugar'; entra(a.getAttribute('href').slice(1)); if (!jugar) return;
+  if (state.juego) { document.getElementById('h-juego').focus({preventScroll: true}); document.getElementById('juego').scrollIntoView({block: 'start'}); } // la partida a medias sigue donde estaba
+  else { document.getElementById('juego-abrir').click(); document.getElementById('h-' + (state.juegoInicio ? 'juego' : 'cartera')).scrollIntoView({block: 'start'}); } // sin ninguna cartera, el botón de «Mi cartera» dice qué falta
+}));
+dash.draw('dejado', (el) => { el.hidden = !state.entrado; el.href = '#' + state.tab; el.textContent = T('portada.dejado', {pestana: T('pestana.' + state.tab)}); });
+dash.draw('migas-portada', (el) => { el.textContent = T('migas', {ruta: T('portada')}); });
+// El año sale de las series que se pueden dibujar en «Histórico».
+dash.draw('portada-historia', (el) => { el.textContent = T('portada.historia.que', {ano: Math.max(GRAF_DESDE, d3.min(dibujables(), (s) => anoDe(s.pts.find((p) => p.v != null).m + 1)))}); });
+dash.draw('vista', (el) => { el.querySelectorAll('[data-vista-b]').forEach((b) => dash.marca(b, b.dataset.vistaB === state.vista)); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-vista-b]'); if (b) { state.vista = b.dataset.vistaB; redibuja(); } });
+const PORTADA = ['dejado', 'vista'];
 function abre(tab) {
-  state.tab = tab;
+  state.tab = tab; state.entrado = true; document.documentElement.classList.remove('p27-en-portada');
   document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
   document.querySelectorAll('.p27-tab').forEach((b) => { dash.marca(b, b.dataset.tab === tab); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
   try { dash.setLink(tab); } catch (e) { /* sin enlace */ }
@@ -3017,10 +3054,12 @@ window.addEventListener('afterprint', () => {
 });
 plantilla('equilibrado');
 recupera(); _lista = true; ponImporte(); sincroniza();
-const _hash = location.hash.slice(1); // el enlace manda sobre la pestaña recordada
-abre(PESTANAS.includes(_hash) ? _hash : state.tab);
+// El enlace manda sobre la pestaña recordada; sin pestaña en el enlace, la portada.
+const _hash = location.hash.slice(1);
+if (PESTANAS.includes(_hash)) abre(_hash); else ponPortada();
 partidaGuarda(); // una partida que acabó y se quedó sin guardar
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h)) abre(h); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h) && (enPortada() || h !== state.tab)) abre(h); });
+window.addEventListener('popstate', () => { if (location.hash.length < 2 && !enPortada()) ponPortada(); }); // «atrás» hasta la portada
 // Un gráfico de líneas plegado no conoce su ancho: se dibuja otra vez al abrirlo.
 document.addEventListener('toggle', (e) => {
   if (e.target.open && e.target.matches('.p27-more')) e.target.querySelectorAll('.p27-line').forEach((x) => dash.draw(x.dataset.draw));
