@@ -63,6 +63,15 @@
   "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-fia-19600-puntos-ultima-jornada-ano-crudo-87-dolares-barril-20261230180137.html"
  },
  {
+  "id": "n4aca3a4b40",
+  "fecha": "2026-12-30",
+  "titular": "La Fed prevé nuevas subidas de tipos en el futuro, según las actas de su última reunión",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2026/12/30/fed-preve-nuevas-subidas-tipos-futuro-actas-ultima-reunion.html"
+ },
+ {
   "id": "n6929eba6ca",
   "fecha": "2026-12-30",
   "titular": "El oro defrauda como refugio en un año convulso y se desploma más del 30% desde sus máximos",
@@ -106,6 +115,15 @@
   "afecta": "Infraestructura de IA",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/catalunya/2026/12/30/espana-oficializa-candidatura-acoger-gigafactoria-ia.html"
+ },
+ {
+  "id": "ne633a04f7f",
+  "fecha": "2026-12-30",
+  "titular": "Los miembros de la Fed no dudan de la necesidad de nuevas subidas de tipos ante una inflación persistente",
+  "por_que": "",
+  "afecta": "Deuda pública y Liquidez",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/macroeconomia-00338/noticia-miembros-fed-no-dudan-necesidad-nuevas-subidas-tipos-inflacion-persistente-20261230203412.html"
  },
  {
   "id": "nf2e575c20a",
@@ -250,15 +268,6 @@
   "afecta": "Bolsa europea",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-28/la-bolsa-y-el-ibex-35.html"
- },
- {
-  "id": "n65830483c7",
-  "fecha": "2026-12-28",
-  "titular": "El Ibex 35 cierra plano y salva los 19.500 puntos tras el ataque de EEUU a Cuba",
-  "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-cierra-plano-salva-19500-puntos-ataque-eeuu-cuba-20261228180839.html"
  },
  {
   "id": "n733de075cf",
@@ -412,15 +421,6 @@
   "afecta": "Infraestructura de IA",
   "fuente": "El País",
   "url": "https://elpais.com/economia/negocios/2026-12-26/asi-sera-la-economia-mundial-en-2027-el-ano-de-la-verdad-para-la-inteligencia-artificial.html"
- },
- {
-  "id": "nddbe305aa1",
-  "fecha": "2026-12-26",
-  "titular": "La banca renuncia al mandato de competitividad del BCE",
-  "por_que": "",
-  "afecta": "Liquidez",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/empresas/banca/2026/12/26/banca-renuncia-mandato-competitividad-bce.html"
  },
  {
   "id": "n22361c5693",
