@@ -1,8 +1,8 @@
 [
  {
   "fecha": "2026-12-30",
-  "revisado": false,
-  "alias": "automático",
+  "revisado": true,
+  "alias": "trex",
   "puntos": [
    {
     "fecha": "2026-12-29",
@@ -18,29 +18,125 @@
     ],
     "es": {
      "titular": "La deuda de EE. UU. a diez años paga más del 5 %",
-     "hecho": "El interés de la deuda pública de EE. UU. a diez años cerró el 29 de diciembre en el 5,07 %, según el Tesoro. El 15 de diciembre estaba en el 4,84 %. No estaba tan alto desde el 3 de diciembre, cuando marcó el 5,08 %. La deuda a treinta años paga el 5,46 %, el nivel más alto del mes.",
-     "lectura": "Si el interés se quedara cerca del 5 % durante años, encarecería las hipotecas, la deuda de las empresas y la de los propios Estados, y las acciones y el oro tendrían un competidor que paga más. Podría llevar la contraria una economía más débil o una inflación más baja, que harían bajar los tipos. Dos semanas de subidas en días con poca actividad dicen poco por sí solas."
+     "hecho": "El interés de la deuda pública de EE. UU. a diez años cerró el 29 de diciembre en el 5,07 %, según el Tesoro. El 15 de diciembre estaba en el 4,84 %. No estaba tan alto desde el 3 de diciembre, cuando marcó el 5,08 %. La deuda a treinta años cerró en el 5,46 %, el nivel más alto del mes.",
+     "lectura": "Si el interés siguiera así de alto durante años, encarecería las hipotecas y la deuda de las empresas y de los Estados, y las acciones y el oro tendrían un competidor que paga más. Podría llevar la contraria una economía más débil o una inflación más baja, que harían bajar los tipos. Dos semanas de subidas en días de poca actividad dicen poco por sí solas."
     },
     "en": {
-     "titular": "US ten-year debt now pays more than 5%",
-     "hecho": "The yield on ten-year US government debt closed at 5.07% on December 29, according to the Treasury. On December 15 it was 4.84%. It had not been this high since December 3, when it was 5.08%. Thirty-year debt pays 5.46%, the highest level this month.",
-     "lectura": "If the yield stayed close to 5% for years, it would make mortgages, company debt and government debt itself more expensive, and stocks and gold would face a competitor that pays more. A weaker economy or lower inflation could prove this wrong by bringing rates down. Two weeks of increases on days with little trading say little on their own."
+     "titular": "US ten-year debt pays more than 5%",
+     "hecho": "The yield on ten-year US government debt closed at 5.07% on December 29, according to the Treasury. On December 15 it was 4.84%. It had not been this high since December 3, when it was 5.08%. Thirty-year debt closed at 5.46%, the highest level this month.",
+     "lectura": "If the yield stayed this high for years, it would make mortgages and company and government debt more expensive, and stocks and gold would face a competitor that pays more. A weaker economy or lower inflation could prove this wrong by bringing rates down. Two weeks of increases on days with little trading say little on their own."
     },
     "fuentes": [
      {
-      "es": "Tesoro de EE. UU.",
-      "en": "US Treasury",
-      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
-      "primaria": true
-     },
-     {
-      "es": "Kiplinger",
-      "en": "Kiplinger",
-      "url": "https://www.kiplinger.com/investing/stocks/stocks-drop-as-treasury-yields-rise-stock-market-today",
-      "primaria": false
+      "es": "Tesoro de EE. UU. (archivo de datos)",
+      "en": "US Treasury (data file)",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+      "primaria": true,
+      "indirecta": false
      }
     ],
-    "opiniones": []
+    "cifras": [
+     {
+      "es": "más del 5 %",
+      "en": "more than 5%",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     },
+     {
+      "es": "5,07 %",
+      "en": "5.07%",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     },
+     {
+      "es": "4,84 %",
+      "en": "4.84%",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     },
+     {
+      "es": "5,08 %",
+      "en": "5.08%",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     },
+     {
+      "es": "5,46 %",
+      "en": "5.46%",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     }
+    ],
+    "opiniones": [],
+    "agencia": null
+   },
+   {
+    "fecha": "2026-12-29",
+    "activos": [
+     "bonos",
+     "global"
+    ],
+    "escenarios": [
+     "aterrizaje",
+     "pinchazo"
+    ],
+    "es": {
+     "titular": "El precio de la vivienda en EE. UU. bajó un 0,6 % en octubre",
+     "hecho": "La FHFA, la agencia pública que vigila la financiación de la vivienda en EE. UU., publicó el 29 de diciembre que los precios bajaron un 0,6 % en octubre respecto a septiembre. Siguen un 1,5 % por encima de los de un año antes. La mayor caída del mes, del 2,2 %, fue en la zona de Texas y sus vecinos.",
+     "lectura": "La vivienda es buena parte del ahorro de las familias. Si el dinero caro siguiera frenando los precios durante años, podrían gastar menos, y eso pesaría sobre la economía y ayudaría a bajar la inflación. Podría llevar la contraria que falten casas en venta, lo que sostendría los precios. Otros índices de precios de vivienda pueden no coincidir con este en el mismo mes. Un solo mes no marca una tendencia, y el dato se puede revisar."
+    },
+    "en": {
+     "titular": "US house prices fell 0.6% in October",
+     "hecho": "The FHFA, the public agency that oversees housing finance in the US, reported on December 29 that prices fell 0.6% in October from September. They are still 1.5% higher than a year earlier. The largest drop of the month, 2.2%, was in the area made up of Texas and its neighbors.",
+     "lectura": "Homes are a large part of what families own. If expensive money kept holding prices back for years, families could spend less, which would weigh on the economy and help bring inflation down. A shortage of homes for sale could point the other way and hold prices up. Other house price indexes may not agree with this one in the same month. A single month does not make a trend, and the figure can be revised."
+    },
+    "fuentes": [
+     {
+      "es": "FHFA",
+      "en": "FHFA",
+      "url": "https://www.fhfa.gov/news/news-release/fhfa-house-price-index-down-0.6-percent-in-october-up-1.5-percent-from-last-year",
+      "primaria": true,
+      "indirecta": false
+     }
+    ],
+    "cifras": [
+     {
+      "es": "0,6 %",
+      "en": "0.6%",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     },
+     {
+      "es": "1,5 %",
+      "en": "1.5%",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     },
+     {
+      "es": "2,2 %",
+      "en": "2.2%",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     }
+    ],
+    "opiniones": [],
+    "agencia": null
    },
    {
     "fecha": "2026-12-29",
@@ -54,42 +150,125 @@
      "estanflacion"
     ],
     "es": {
-     "titular": "Aviso de otro petrolero alcanzado en el estrecho de Ormuz",
-     "hecho": "El UKMTO, el centro británico que avisa a los barcos de la zona, comunicó el 29 de diciembre que un proyectil sin identificar había alcanzado la víspera a un petrolero que salía por el estrecho de Ormuz, cerca de Jasab (Omán). Hubo un incendio a bordo, ya apagado, y ningún herido. Aun así, el petróleo bajó algo el día 29.",
-     "lectura": "Antes de la guerra pasaba por Ormuz casi una quinta parte del crudo del mundo. Si los ataques siguieran durante años, la energía y los seguros de los barcos podrían quedarse caros y sostener la inflación, sobre todo en los países que importan petróleo. Un acuerdo entre EE. UU. e Irán llevaría la contraria, y que el precio no subiera sugiere que el mercado ya contaba con parte del riesgo."
+     "titular": "Muere un marinero en Ormuz y, aun así, el petróleo baja",
+     "hecho": "La India confirmó el 29 de diciembre la muerte de un marinero del Ocean Freedom, un carguero con 17 tripulantes indios alcanzado la víspera cerca del estrecho de Ormuz. No se sabe con certeza quién lo atacó. Aun así, el barril de Brent bajó un 0,87 % el día 29, hasta 89,37 dólares.",
+     "lectura": "Si los ataques siguieran durante años, la energía y los seguros de los barcos podrían quedarse caros y sostener la inflación, sobre todo en los países que importan petróleo. Un acuerdo entre EE. UU. e Irán llevaría la contraria. Que el precio bajara sugiere que el mercado ya contaba con parte del riesgo, aunque un solo día con poca actividad dice poco."
     },
     "en": {
-     "titular": "Another tanker reported hit in the Strait of Hormuz",
-     "hecho": "UKMTO, the British center that warns ships in the area, reported on December 29 that an unidentified projectile had hit a tanker the day before as it left through the Strait of Hormuz, near Khasab, Oman. There was a fire on board, now extinguished, and no one was hurt. Even so, oil fell slightly on the 29th.",
-     "lectura": "Before the war, almost one-fifth of the world's crude oil passed through Hormuz. If the attacks went on for years, energy and ship insurance could stay expensive and keep inflation up, especially in countries that import oil. A deal between the US and Iran would point the other way, and the fact that the price did not rise suggests the market had already counted on part of the risk."
+     "titular": "A sailor dies in Hormuz, and oil falls anyway",
+     "hecho": "India confirmed on December 29 the death of a sailor on the Ocean Freedom, a cargo ship with 17 Indian crew members that was hit the day before near the Strait of Hormuz. It is not known for certain who attacked it. Even so, a barrel of Brent crude fell 0.87% on the 29th, to $89.37.",
+     "lectura": "If the attacks went on for years, energy and ship insurance could stay expensive and keep inflation up, especially in countries that import oil. A deal between the US and Iran would point the other way. The fall in the price suggests the market had already counted on part of the risk, although a single day with little trading says little."
     },
     "fuentes": [
      {
-      "es": "Reuters, en Arab News",
-      "en": "Reuters, in Arab News",
-      "url": "https://www.arabnews.pk/middle-east/tanker-attacked-off-iraq-another-in-hormuz-ukmto-says-3011388",
-      "primaria": false
+      "es": "Gulf News",
+      "en": "Gulf News",
+      "url": "https://gulfnews.com/uae/indian-seafarers-death-in-hormuz-attack-consulate-in-dubai-offers-support-to-family-1.500799230",
+      "primaria": false,
+      "indirecta": false
      },
      {
-      "es": "Roya News",
-      "en": "Roya News",
-      "url": "https://en.royanews.tv/news/77742",
-      "primaria": false
+      "es": "Onmanorama",
+      "en": "Onmanorama",
+      "url": "https://www.onmanorama.com/news/india/2026/12/29/indian-seafarer-killed-drone-attack-strait-of-hormuz.html",
+      "primaria": false,
+      "indirecta": false
      },
      {
-      "es": "Reuters, en Baird Maritime (precio del petróleo)",
-      "en": "Reuters, in Baird Maritime (oil price)",
-      "url": "https://www.bairdmaritime.com/shipping/tankers/fresh-hormuz-tanker-attacks-fail-to-lift-oil-prices",
-      "primaria": false
+      "es": "CNBC (precio del petróleo)",
+      "en": "CNBC (oil price)",
+      "url": "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html",
+      "primaria": false,
+      "indirecta": false
      },
      {
-      "es": "Charles Schwab (precio del petróleo)",
-      "en": "Charles Schwab (oil price)",
-      "url": "https://www.schwab.com/learn/story/stock-market-update-open",
-      "primaria": false
+      "es": "Investrade (precio del petróleo)",
+      "en": "Investrade (oil price)",
+      "url": "https://investrade.com/market-review-december-29-2026/",
+      "primaria": false,
+      "indirecta": false
      }
     ],
-    "opiniones": []
+    "cifras": [
+     {
+      "es": "17 tripulantes",
+      "en": "17 Indian crew",
+      "fuentes": [
+       1,
+       2
+      ],
+      "agencia": null
+     },
+     {
+      "es": "0,87 %",
+      "en": "0.87%",
+      "fuentes": [
+       3,
+       4
+      ],
+      "agencia": null
+     },
+     {
+      "es": "89,37 dólares",
+      "en": "$89.37",
+      "fuentes": [
+       3,
+       4
+      ],
+      "agencia": null
+     }
+    ],
+    "opiniones": [],
+    "agencia": null
+   },
+   {
+    "fecha": "2026-12-29",
+    "activos": [
+     "ia"
+    ],
+    "escenarios": [
+     "ia_sigue",
+     "pinchazo"
+    ],
+    "es": {
+     "titular": "Alphabet comunica que le copiaron código de dos modelos de IA",
+     "hecho": "Alphabet, la dueña de Google, comunicó el 29 de diciembre al regulador de la bolsa de EE. UU. que un intruso entró los días 24 y 25 de diciembre en un entorno de pruebas en la nube y copió código de los modelos Gemini 4 Hydrogen y Gemini 4 Carbon. La empresa dice que no ve señales de acceso a datos de clientes ni de cambios en los modelos, y que sus servicios funcionan con normalidad.",
+     "lectura": "Si copiar un modelo fuera más fácil que crearlo, la ventaja de las empresas que más gastan en IA podría durar menos, y proteger esos sistemas costaría más. Podría llevar la contraria que el código por sí solo sirva de poco sin los chips, los datos y el personal. De momento solo se conoce la versión de la empresa, y la investigación sigue abierta. Este informe se genera con Claude, un modelo de Anthropic, y Google compite con Anthropic."
+    },
+    "en": {
+     "titular": "Alphabet reports that code from two of its AI models was copied",
+     "hecho": "Alphabet, which owns Google, told the US stock market regulator on December 29 that an intruder got into a cloud testing environment on December 24 and 25 and copied code from the Gemini 4 Hydrogen and Gemini 4 Carbon models. The company says it sees no signs of access to customer data or of changes to the models, and that its services are running normally.",
+     "lectura": "If copying a model were easier than creating one, the lead of the companies that spend the most on AI could last less time, and protecting those systems would cost more. The code alone could turn out to be of little use without the chips, data and staff, which would point the other way. So far only the company's account is known, and the investigation is still open. This report is generated with Claude, an Anthropic model, and Google competes with Anthropic."
+    },
+    "fuentes": [
+     {
+      "es": "Alphabet, comunicación a la SEC",
+      "en": "Alphabet, SEC filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm",
+      "primaria": true,
+      "indirecta": false
+     }
+    ],
+    "cifras": [
+     {
+      "es": "Gemini 4 Hydrogen",
+      "en": "Gemini 4 Hydrogen",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     },
+     {
+      "es": "Gemini 4 Carbon",
+      "en": "Gemini 4 Carbon",
+      "fuentes": [
+       1
+      ],
+      "agencia": null
+     }
+    ],
+    "opiniones": [],
+    "agencia": null
    },
    {
     "fecha": "2026-12-23",
@@ -105,26 +284,41 @@
     "es": {
      "titular": "Dos miradas al gasto en IA",
      "hecho": "",
-     "lectura": "Las dos opiniones miran cosas distintas: una, cuánta capacidad se instala; la otra, si alguien la paga con ingresos. Podrían ser ciertas a la vez. De 1 a 10 años, lo que contaría es si los ingresos crecen antes de que venza la deuda. Con el dinero más caro, ese plazo se acortaría; con chips más eficientes, se alargaría."
+     "lectura": "Las dos opiniones miran cosas distintas: una, cuánta capacidad se vende; la otra, si alguien la paga con ingresos. Podrían ser ciertas a la vez. De 1 a 10 años, lo que contaría es si los ingresos crecen antes de que venza la deuda. Con el dinero más caro, ese plazo se acortaría; con chips más eficientes, se alargaría."
     },
     "en": {
      "titular": "Two views on AI spending",
      "hecho": "",
-     "lectura": "The two opinions look at different things: one, how much capacity is being installed; the other, whether anyone is paying for it with revenue. Both could be true at once. Over 1 to 10 years, what would matter is whether revenue grows before the debt comes due. Costlier money would shorten that window; more efficient chips would lengthen it."
+     "lectura": "The two opinions look at different things: one, how much capacity is being sold; the other, whether anyone is paying for it with revenue. Both could be true at once. Over 1 to 10 years, what would matter is whether revenue grows before the debt comes due. Costlier money would shorten that window; more efficient chips would lengthen it."
     },
     "fuentes": [],
+    "cifras": [],
     "opiniones": [
      {
       "quien": "Epoch AI",
       "fecha": "2026-12-23",
       "url": "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout",
+      "cifras_propias": [
+       {
+        "es": "200.000 chips",
+        "en": "200,000 Rubin chips"
+       },
+       {
+        "es": "3,5 veces",
+        "en": "3.5 times"
+       },
+       {
+        "es": "cerca del doble",
+        "en": "double"
+       }
+      ],
       "es": {
-       "dice": "Calcula que Nvidia vendió unos 200.000 chips Rubin en su primer trimestre a la venta. Espera que la capacidad que vende Nvidia siga creciendo mucho en el próximo año: más del triple sobre el papel, o cerca del doble si el chip rinde menos de lo anunciado, como apuntan algunas pruebas.",
+       "dice": "Calcula que Nvidia vendió unos 200.000 chips Rubin en el trimestre que acabó en octubre. Estima que la capacidad de cálculo que vende Nvidia podría ser, en el trimestre que acaba en julio de 2027, unas 3,5 veces la de un año antes según las especificaciones del chip, o cerca del doble si rinde menos, como apuntan algunas pruebas.",
        "fuente": "Web de Epoch AI",
        "interes": "Vive sobre todo de donativos; el mayor donante es Coefficient Giving. Ha cobrado por trabajos para OpenAI, Google DeepMind, xAI y Anthropic, y recibió 200.000 dólares de Leopold Aschenbrenner para un proyecto."
       },
       "en": {
-       "dice": "Estimates that Nvidia sold about 200,000 Rubin chips in their first quarter on sale. Expects the computing capacity Nvidia sells to keep growing fast over the next year: more than triple on paper, or close to double if the chip performs below its specifications, as some tests suggest.",
+       "dice": "Estimates that Nvidia sold about 200,000 Rubin chips in the quarter that ended in October. Calculates that the computing capacity Nvidia sells could be, in the quarter ending in July 2027, about 3.5 times its level a year earlier going by the chip's specifications, or close to double if it performs below them, as some tests suggest.",
        "fuente": "Epoch AI's website",
        "interes": "Funded mostly by donations; its largest donor is Coefficient Giving. It has done work for OpenAI, Google DeepMind, xAI and Anthropic, and received $200,000 from Leopold Aschenbrenner for one project."
       },
@@ -135,22 +329,23 @@
       "quien": "Ed Zitron",
       "fecha": "2026-12-23",
       "url": "https://www.wheresyoured.at/the-2026-haters-guide-to-the-ai-bubble/",
+      "cifras_propias": [],
       "es": {
-       "dice": "Sostiene que hay una burbuja: las grandes tecnológicas no dicen con claridad cuánto ingresan gracias a la IA, y los centros de datos se levantan con cientos de miles de millones de dólares de deuda, cada vez más cara.",
-       "fuente": "Boletín Where's Your Ed At",
-       "interes": "Vende suscripciones a su boletín, muy crítico con la IA, y tiene un libro anunciado para 2027. Su empresa, EZPR, vende análisis a fondos de inversión."
+       "dice": "Sostiene que hay una burbuja: las grandes tecnológicas no dicen con claridad cuánto ingresan gracias a la IA, la demanda depende sobre todo de dos clientes, OpenAI y Anthropic, y los centros de datos se levantan con mucha deuda, cada vez más cara.",
+       "fuente": "Boletín Where's Your Ed At (leídos unos dos tercios del texto)",
+       "interes": "Vende suscripciones a su boletín, muy crítico con la IA, y tiene un libro anunciado para 2027. Su empresa, EZPR, vende análisis a fondos de inversión. Este informe se genera con Claude, un modelo de Anthropic, una de las empresas que critica."
       },
       "en": {
-       "dice": "Argues that there is a bubble: big tech companies do not say clearly how much revenue AI brings them, and data centers are being built with hundreds of billions of dollars of debt that is getting more expensive.",
-       "fuente": "Where's Your Ed At newsletter",
-       "interes": "Sells subscriptions to a newsletter that is highly critical of AI, and has a book announced for 2027. Zitron's company, EZPR, sells research to investment funds."
+       "dice": "Argues that there is a bubble: big tech companies do not say clearly how much revenue AI brings them, demand depends mostly on two customers, OpenAI and Anthropic, and data centers are being built with a lot of debt that is getting more expensive.",
+       "fuente": "Where's Your Ed At newsletter (about two-thirds of the text read)",
+       "interes": "Sells subscriptions to a newsletter that is highly critical of AI, and has a book announced for 2027. Zitron's company, EZPR, sells research to investment funds. This report is generated with Claude, a model made by Anthropic, one of the companies criticized."
       },
       "grupo": "esceptico",
       "nota": null
      }
-    ]
+    ],
+    "agencia": null
    }
-  ],
-  "incidencia": "otro_lector"
+  ]
  }
 ]
