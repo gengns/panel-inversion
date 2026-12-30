@@ -2510,7 +2510,21 @@ const cadCuenta = (v) => (v.faltan === 3 ? T('cad.todo_falta') : T('cad.cuenta',
 const cadQue = (r) => (r === null ? 'nada' : r === 'depende' ? r : r ? 'si' : 'no');
 const cadMarca = (r) => { const s = pon('span', 'p27-cad-m p27-cad-m-' + cadQue(r), {nada: '?', depende: '±', si: '✓', no: '–'}[cadQue(r)]); s.setAttribute('aria-hidden', 'true'); return s; };
 dash.draw('cad-nombre', (el) => { const c = cadena(); el.textContent = T('cad.fecha', {nombre: c[dash.idioma].nombre, fecha: F.date(c.fecha)}); });
-dash.draw('cad-cual', (el) => { el.replaceChildren(...dash.data('cadenas').data.map((c) => { const b = pon('button', 'p27-segb', c[dash.idioma].nombre); b.type = 'button'; b.dataset.cadCual = c.id; dash.marca(b, c.id === state.cad.cadena); return b; })); });
+// Una tarjeta por cadena, en el orden de data/cadenas.json: icono, eslabones y los que más respuestas «sí» tienen. Con empate salen todos hasta `CAD_EMPATE`, y después cuántos más hay.
+const CAD_EMPATE = 3;
+function cadEstrechos(c) { const ns = c.nodos.filter(cadPregunta).map((n) => ({n: n, v: cadNivel(n)})), tope = d3.max(ns, (x) => x.v.si); return {tope: tope, ns: tope ? ns.filter((x) => x.v.si === tope) : [], faltan: d3.sum(ns, (x) => x.v.faltan), total: ns.length * 3}; }
+dash.draw('cad-cual', (el) => {
+  const l = dash.idioma;
+  el.replaceChildren(...dash.data('cadenas').data.map((c) => {
+    const b = pon('button', 'p27-segb p27-cad-tarjeta'), e = cadEstrechos(c), tit = pon('span', 'p27-cad-tar-t'), nombres = e.ns.slice(0, CAD_EMPATE).map((x) => x.n[l].nombre).join(', '), mas = e.ns.length - CAD_EMPATE;
+    b.type = 'button'; b.dataset.cadCual = c.id; dash.marca(b, c.id === state.cad.cadena);
+    tit.append(icono(c), pon('b', '', c[l].nombre));
+    b.append(tit, pon('span', 'p27-cad-tar-n', T('cad.tar.eslabones', {n: c.nodos.filter((n) => n.capa).length})),
+      pon('span', 'p27-cad-tar-e', !e.tope ? T('cad.tar.nada') : T(e.ns.length > 1 ? 'cad.tar.estrechos' : 'cad.tar.estrecho', {nombres: nombres + (mas > 0 ? ' ' + T('cad.tar.mas', {n: mas}) : '')})),
+      pon('span', 'p27-cad-tar-n', (e.tope ? T('cad.tar.si.' + (e.tope > 1 ? 'varios' : '1'), {si: e.tope}) + ' ' : '') + T('cad.tar.faltan', {n: e.faltan, total: e.total})));
+    return b;
+  }));
+});
 dash.draw('cad-resumen', (el) => { const r = cadena().resumen; el.hidden = !r; el.textContent = r ? r[dash.idioma] : ''; });
 dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => dash.marca(b, b.dataset.cadVista === state.cad.vista)); });
 dash.draw('cad-ayuda', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.replaceChildren(...(a ? [pon('b', 'p27-cad-ojo', a[dash.idioma]), ' '] : []), T('cad.ayuda.' + state.cad.vista)); });
@@ -2652,8 +2666,10 @@ dash.draw('cad-det', (el) => {
 dash.draw('cad-faltan', (el) => { const ns = cadena().nodos.filter(cadPregunta), ps = cadena().nodos.flatMap((n) => n.padres).filter((p) => p.peso || ['dato', 'precio'].includes(p.motivo)); el.textContent = T('cad.faltan', {n: d3.sum(ns, (n) => cadNivel(n).faltan), total: ns.length * 3, p: ps.filter((p) => !p.peso).length, ptotal: ps.length}); });
 dash.draw('cad-fuentes', (el) => { el.replaceChildren(...Object.keys(cadena().fuentes).map((id) => { const li = pon('li'); li.append(cadFuente(id)); return li; })); });
 function cadElige(id) { state.cad.nodo = id; dash.draw('cad'); dash.draw('cad-det'); recuerda(); }
+// Al elegir una cadena, su dibujo se acerca si queda por debajo de lo que se ve.
+function cadAcerca() { const t = document.querySelector('#cad-pantalla .p27-graf-cab'); if (t.getBoundingClientRect().top > window.innerHeight * 0.6) t.scrollIntoView({block: 'start'}); }
 document.getElementById('cadena-ir').addEventListener('click', (e) => { e.preventDefault(); if (state.cad.cadena !== 'centro_datos') cadCambia('centro_datos'); abre('cadenas'); document.getElementById('tab-cadenas').focus(); });
-document.getElementById('cad-cual').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-cual]'); if (!b || b.dataset.cadCual === state.cad.cadena) return; cadCambia(b.dataset.cadCual); CAD.forEach((n) => dash.draw(n)); document.querySelector('[data-cad-cual="' + state.cad.cadena + '"]').focus(); recuerda(); });
+document.getElementById('cad-cual').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-cual]'); if (!b || b.dataset.cadCual === state.cad.cadena) return; cadCambia(b.dataset.cadCual); CAD.forEach((n) => dash.draw(n)); document.querySelector('[data-cad-cual="' + state.cad.cadena + '"]').focus({preventScroll: true}); recuerda(); cadAcerca(); });
 document.getElementById('cad-vista').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-vista]'); if (!b) return; state.cad.vista = b.dataset.cadVista; CAD.forEach((n) => dash.draw(n)); recuerda(); });
 document.getElementById('cad').addEventListener('click', (e) => {
   const b = e.target.closest('[data-cad-nodo]'); if (!b) return; cadElige(b.dataset.cadNodo);

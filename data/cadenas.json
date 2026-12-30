@@ -1,6 +1,7 @@
 [
  {
   "id": "centro_datos",
+  "icono": "servidor",
   "fecha": "2026-12-29",
   "es": {
    "nombre": "Centro de datos de IA"
@@ -1207,6 +1208,7 @@
  },
  {
   "id": "robot",
+  "icono": "robot",
   "fecha": "2026-12-29",
   "es": {
    "nombre": "Robot humanoide"
@@ -2491,6 +2493,7 @@
  },
  {
   "id": "coche",
+  "icono": "coche",
   "fecha": "2026-12-30",
   "es": {
    "nombre": "Coche eléctrico"

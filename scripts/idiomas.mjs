@@ -140,6 +140,7 @@ for (const c of await json('data/cadenas.json') || []) {
   const donde = 'data/cadenas.json, ' + c.id, porId = new Map(c.nodos.map((n) => [n.id, n])), num = (v) => v === null || (Number.isFinite(v) && v >= 0);
   const textos = (x, campos, que) => ['es', 'en'].forEach((l) => campos.forEach((k) => { if (typeof (k ? x[l]?.[k] : x[l]) !== 'string' || !(k ? x[l][k] : x[l]).trim()) mal(que + ': falta el texto en ' + l); }));
   if (!ES_FECHA.test(c.fecha) || porId.size !== c.nodos.length) mal(donde + ': falta la fecha o hay un id repetido');
+  if (!iconos.some((i) => i.id === c.icono)) mal(donde + ': el icono ' + c.icono + ' no está en data/iconos.json');
   textos(c, ['nombre'], donde); if (c.aviso_coste) textos(c.aviso_coste, [''], donde + ', aviso');
   if (c.nodos.some((n) => n.padres.some((p) => c.fuentes[p.peso?.fuente]?.estado === 'proyeccion')) && !c.aviso_coste) mal(donde + ': si los pesos son una proyección, `aviso_coste` tiene que decirlo');
   // La frase de arriba nombra lo que más pesa en el producto y los eslabones con más respuestas «sí»: si los datos cambian, hay que reescribirla.
