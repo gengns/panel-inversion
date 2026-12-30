@@ -1059,5 +1059,12 @@
  "portada.aviso.leer": "Read the full notice",
  "vista.aria": "How to view the assets",
  "vista.cartas": "Cards",
- "vista.lista": "List"
+ "vista.lista": "List",
+ "carta.base": "€100 over {plazo}, in {moneda}",
+ "carta.cadena": "See its chain: {cadena}",
+ "carta.cartera": "Your {importe} portfolio over {plazo}, between",
+ "carta.mejor": "Best scenario",
+ "carta.peor": "Worst scenario",
+ "carta.sin": "Not enough history.",
+ "carta.tipico": "Typical result since {desde}: {v}."
 }

@@ -1,8 +1,8 @@
 // Motor mínimo: carga los datos de la carpeta data/, guarda carteras y alarmas
 // en este navegador, aplica el idioma y redibuja la página. No hace falta tocarlo para cambiar datos o textos.
 (function () {
-  var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadenas", "calendario", "cifrasia", "correlaciones", "demografia", "emergentes", "empleo", "episodios", "escenarios", "expertos", "historico", "iconos", "informes", "jst", "lectura", "macro", "manada", "mercado", "noticias", "objetivos", "referencias", "reparto", "sectores", "senales", "series", "supuestos", "tablas", "tendencias", "tension"];
-  var COMPARTIDOS = ["cadenas", "correlaciones", "escenarios", "historico", "iconos", "informes", "jst", "lectura", "objetivos", "referencias", "series", "supuestos", "tablas", "tension"]; // valen para todos los idiomas: solo números, fechas, dibujos y nombres propios; cadenas, informes y tablas llevan dentro sus textos en los dos
+  var DATOS = ["activos", "analisis", "ano2026", "bancos", "cadenas", "calendario", "cifrasia", "correlaciones", "demografia", "emergentes", "empleo", "episodios", "escenarios", "expertos", "historico", "iconos", "ilustraciones", "informes", "jst", "lectura", "macro", "manada", "mercado", "noticias", "objetivos", "referencias", "reparto", "sectores", "senales", "series", "supuestos", "tablas", "tendencias", "tension"];
+  var COMPARTIDOS = ["cadenas", "correlaciones", "escenarios", "historico", "iconos", "ilustraciones", "informes", "jst", "lectura", "objetivos", "referencias", "series", "supuestos", "tablas", "tension"]; // valen para todos los idiomas: solo números, fechas, dibujos y nombres propios; cadenas, informes y tablas llevan dentro sus textos en los dos
   var APARTE = ["archivo"]; // no se cargan al abrir la página, sino cuando se piden con dash.trae
   var IDIOMAS = ["es", "en"]; // el primero lee data/; los demás, data/<idioma>/
   var datos = {}, textos = {}, piezas = new Map(), calcs = {}, draws = {}, cache = {}, hechos = new Map();

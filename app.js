@@ -632,6 +632,37 @@ function desdeMolde(molde, a) {
   e.querySelectorAll('[data-i18n-aria]').forEach((x) => { x.setAttribute('aria-label', T(x.dataset.i18nAria, {activo: a.nombre})); delete x.dataset.i18nAria; });
   return e;
 }
+// Ilustración de la carta (data/ilustraciones.json): la del activo o, si no tiene, la de su grupo.
+function ilustracion(a) {
+  const todas = dash.data('ilustraciones').data, i = todas.find((x) => x.id === a.id) || todas.find((x) => x.id === a.grupo);
+  const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+  s.setAttribute('viewBox', '0 0 120 72'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', i.trazo); s.append(p);
+  return s;
+}
+const conCartas = () => state.vista === 'cartas';
+// Carta de un activo: lo que no cambia con el plazo. Las cifras las pone `cifrasCarta`, para no rehacerla mientras se mueve un deslizador.
+function carta(a, conCadenas) {
+  const c = desdeMolde('molde-carta', a), de = (x) => c.querySelector('[data-c="' + x + '"]'), propio = a.grupo === 'propio';
+  c.dataset.g = a.grupo; c.style.setProperty('--activo', colorActivo(a));
+  de('grupo').textContent = T('grupo.' + a.grupo); de('dibujo').append(ilustracion(a)); de('nombre').textContent = a.nombre;
+  de('marca').classList.add('p27-sup'); de('marca').textContent = T(propio ? 'propio.marca' : 'marca.supuesto');
+  const suyas = conCadenas ? cadenas().filter((x) => x.activos.includes(a.id)) : []; de('cadenas').hidden = !suyas.length;
+  de('cadenas').append(...suyas.map((x) => { const b = cadBoton(x.id); b.className = 'p27-link'; b.textContent = T('carta.cadena', {cadena: b.textContent}); return b; }));
+  return c;
+}
+// Las mismas cifras que en «Lista»: salen de `rangos`.
+function cifrasCarta(c, r) {
+  const de = (x) => c.querySelector('[data-c="' + x + '"]');
+  de('peor').replaceChildren(frente(r.min, 100, F.eur(r.min))); de('mejor').replaceChildren(frente(r.max, 100, F.eur(r.max)));
+  de('historia').textContent = r.h ? T('carta.tipico', {desde: ano(r.h.s.desde), v: F.eur(r.h.p.tipico)}) : T(r.a.grupo === 'propio' ? 'hist.sin.propio' : 'carta.sin');
+}
+dash.draw('carta-base', (el) => {
+  const m = el.closest('dialog') ? mesaCatalogo() : state;
+  el.hidden = !conCartas() || (m === state ? !el.closest('dialog') && !Object.keys(state.pesos).length : !!state.juego.desde);
+  if (!el.hidden) el.textContent = T('carta.base', {plazo: anosTxt(m === state ? state.plazo : state.juego.plazo), moneda: moneda()});
+});
+// Esta línea se queda arriba en toda la pestaña; en el móvil no sale, porque ya lo dice la barra del plazo, que también es fija.
+dash.draw('carta-cartera', (el) => { el.parentElement.hidden = !conCartas() || !Object.keys(state.pesos).length || !!state.juego || !!state.juegoInicio; el.textContent = T('carta.cartera', {importe: F.eur(state.importe), plazo: anosTxt(state.plazo)}); });
 function ponNombre(el, a) {
   el.replaceChildren(icono(a), a.nombre);
   if (a.grupo === 'propio') { const m = document.createElement('span'); m.className = 'p27-chip p27-marca'; m.textContent = T('propio.marca'); el.append(' ', m); }
@@ -641,14 +672,24 @@ dash.draw('activos', (el) => {
   const m = mesaDe(el);
   if (!m) { el.replaceChildren(); delete el.dataset.firma; return; }
   const lista = catalogo().filter((a) => a.id in m.pesos);
-  const firma = JSON.stringify([dash.idioma, lista.map((a) => [a.id, a.nombre, a.grupo])]);
-  if (el.dataset.firma === firma) return; // las filas solo se rehacen si cambian los activos: así no se corta un arrastre
+  const cartas = m === state && conCartas(), cifras = () => { const rs = rangos(); el.querySelectorAll('.p27-carta').forEach((c) => cifrasCarta(c, rs.find((r) => r.a.id === c.dataset.b))); };
+  const firma = JSON.stringify([dash.idioma, cartas, lista.map((a) => [a.id, a.nombre, a.grupo])]);
+  if (el.dataset.firma === firma) { if (cartas) cifras(); return; } // las filas solo se rehacen si cambian los activos: así no se corta un arrastre
   el.dataset.firma = firma;
   if (m === state) {
     document.getElementById('cartera-vacia').hidden = lista.length > 0;
     document.getElementById('constructor').classList.toggle('p27-sin', !lista.length);
+    el.closest('.p27-cartera').classList.toggle('p27-con-cartas', cartas && lista.length > 0); el.classList.toggle('p27-cartas', cartas);
     document.getElementById('resultado').classList.toggle('p27-sin', !lista.length);
     document.querySelectorAll('#cartera-guardar, [data-plantilla="@iguales"]').forEach((b) => { b.disabled = !lista.length; });
+  }
+  if (cartas) {
+    // La fila de la lista (candado, −5, deslizador, +5, peso y quitar) va dentro de la carta: los mandos son los mismos.
+    el.replaceChildren(...porGrupo(lista).flatMap((x) => x.lista).map((a) => {
+      const c = carta(a, true), f = desdeMolde('molde-fila', a); f.querySelector('.p27-blk-n').remove(); f.querySelector('output').dataset.b = a.id;
+      c.querySelector('.p27-carta-b').replaceWith(f); return c;
+    }));
+    cifras(); sincroniza(); dash.draw('peso'); return;
   }
   const cerrados = new Set(Array.from(el.querySelectorAll('.p27-grupo:not([open])'), (d) => d.dataset.g));
   el.replaceChildren(...porGrupo(lista).map(({g, lista: suyos}) => {
@@ -673,7 +714,21 @@ dash.draw('catalogo', (el) => {
   const finales = dash.data('indices').data.filter((r) => r.anos === plazo);
   const enReal = m !== state && !!state.juego.desde; ['propio', 'catalogo-sup', 'catalogo-nota'].forEach((id) => { document.getElementById(id).hidden = enReal; }); document.getElementById('catalogo-real').hidden = !enReal; // ahí no hay supuestos
   const foco = el.contains(document.activeElement) ? document.activeElement.closest('[data-b]') : null;
-  el.replaceChildren(...porGrupo(catalogo()).map(({g, lista}) => {
+  el.classList.toggle('p27-cartas', conCartas());
+  if (conCartas()) {
+    const rs = rangos(plazo);
+    el.replaceChildren(...porGrupo(catalogo()).flatMap((x) => x.lista).map((a) => {
+      const c = carta(a, m === state), dentro = a.id in m.pesos, sirve = !enReal || jugable(a.id), anade = c.querySelector('[data-anade]');
+      if (enReal) { // con un periodo real no hay escenarios: dice con qué serie se juega
+        c.querySelector('.p27-carta-v').hidden = true; c.querySelector('[data-c="historia"]').textContent = T(sirve ? 'real.con' : 'real.no', {serie: sirve ? T('real.serie.' + a.id) : ''});
+        const k = c.querySelector('[data-c="marca"]'); k.className = 'p27-chip p27-pasado'; k.textContent = T('marca.real'); k.hidden = !sirve;
+      } else cifrasCarta(c, rs.find((r) => r.a.id === a.id));
+      anade.textContent = T(m === state ? 'ficha.anadir' : 'activo.anadir'); anade.hidden = dentro || !sirve; c.querySelector('[data-quitar]').hidden = !dentro;
+      c.querySelector('[data-borra]').hidden = a.grupo !== 'propio' || m !== state;
+      const que = c.querySelector('[data-c="que"]'); que.hidden = false; que.textContent = a.que_es; // solo aquí: en «Mi cartera» van los mandos
+      return c;
+    }));
+  } else el.replaceChildren(...porGrupo(catalogo()).map(({g, lista}) => {
     const s = document.createElement('section'); s.dataset.g = g;
     const h = document.createElement('h3'); h.className = 'p27-punto'; h.textContent = T('grupo.' + g);
     const rejilla = document.createElement('div'); rejilla.className = 'p27-catalogo';
@@ -691,7 +746,7 @@ dash.draw('catalogo', (el) => {
     s.append(h, rejilla);
     return s;
   }));
-  if (foco) { const c = el.querySelector('[data-b="' + foco.dataset.b + '"]'); (c ? c.querySelector('button:not([hidden])') : document.getElementById('catalogo-cerrar')).focus(); }
+  if (foco) { const c = el.querySelector('[data-b="' + foco.dataset.b + '"]'); (c ? c.querySelector(':is([data-anade], [data-quitar]):not([hidden])') : document.getElementById('catalogo-cerrar')).focus(); }
 });
 function camino(supuestos, esc, pesos) {
   const total = d3.sum(Object.values(pesos));
@@ -826,16 +881,16 @@ dash.draw('res-linea', (el) => {
 });
 
 // Peor y mejor resultado de 100 € en cada activo al plazo elegido.
-function rangos() {
-  const rows = dash.data('indices').data.filter((r) => r.anos === state.plazo).map((r) => ({...r, indice: real(r.indice, r.anos, r.escenario_id)}));
-  return catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {a: a, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs, h: historico(a.id)}; });
+function rangos(plazo = state.plazo) {
+  const rows = dash.data('indices').data.filter((r) => r.anos === plazo).map((r) => ({...r, indice: real(r.indice, r.anos, r.escenario_id)}));
+  return catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {a: a, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs, h: historico(a.id, plazo)}; });
 }
 // Lo que pasó de verdad con ese activo al plazo elegido (data/historico.json), o null si no hay serie de 20 años.
-function historico(id) {
-  const s = dash.data('historico').data.find((x) => x.id === id), p = s && s.plazos.find((x) => x.anos === state.plazo);
+function historico(id, plazo = state.plazo) {
+  const s = dash.data('historico').data.find((x) => x.id === id), p = s && s.plazos.find((x) => x.anos === plazo);
   // Sin descontar la inflación valen los campos `sin_`: el peor periodo puede ser otro.
   const ver = (x) => (state.real ? x : {...x, ...Object.fromEntries(Object.entries(x).filter(([k]) => k.startsWith('sin_')).map(([k, v]) => [k.slice(4), v]))});
-  return p ? {s: s, p: ver(p), largo: s.largo && {desde: s.largo.desde, ...ver(s.largo.plazos.find((x) => x.anos === state.plazo))}} : null;
+  return p ? {s: s, p: ver(p), largo: s.largo && {desde: s.largo.desde, ...ver(s.largo.plazos.find((x) => x.anos === plazo))}} : null;
 }
 const ano = (mes) => mes.slice(0, 4);
 const entre = (p) => T('hist.anos', {de: ano(p.peor_de), a: ano(p.peor_a)});
@@ -2352,7 +2407,7 @@ function sincroniza() {
   dash.draw('orden'); document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  [...PORTADA, 'real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  [...PORTADA, 'real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'carta-base', 'carta-cartera', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2464,7 +2519,15 @@ dash.draw('migas-portada', (el) => { el.textContent = T('migas', {ruta: T('porta
 // El año sale de las series que se pueden dibujar en «Histórico».
 dash.draw('portada-historia', (el) => { el.textContent = T('portada.historia.que', {ano: Math.max(GRAF_DESDE, d3.min(dibujables(), (s) => anoDe(s.pts.find((p) => p.v != null).m + 1)))}); });
 dash.draw('vista', (el) => { el.querySelectorAll('[data-vista-b]').forEach((b) => dash.marca(b, b.dataset.vistaB === state.vista)); });
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-vista-b]'); if (b) { state.vista = b.dataset.vistaB; redibuja(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-vista-b]'); if (b) cambiaVista(b); });
+// Al cambiar de vista, el catálogo sigue en el activo que se estaba mirando y la página no se mueve bajo el botón pulsado.
+function cambiaVista(b) {
+  const d = b.closest('dialog'), alto = d && d.querySelector('.p27-dialogo-h').getBoundingClientRect().bottom, antes = b.getBoundingClientRect().top;
+  const visto = d && d.scrollTop > 0 ? Array.from(d.querySelectorAll('[data-draw="catalogo"] [data-b]')).find((x) => x.getBoundingClientRect().bottom > alto + 40) : null;
+  state.vista = b.dataset.vistaB; redibuja();
+  if (visto) d.scrollTop += d.querySelector('[data-draw="catalogo"] [data-b="' + visto.dataset.b + '"]').getBoundingClientRect().top - alto - 12;
+  else if (!d) window.scrollBy({top: b.getBoundingClientRect().top - antes, behavior: 'instant'});
+}
 const PORTADA = ['dejado', 'vista'];
 function abre(tab) {
   state.tab = tab; state.entrado = true; document.documentElement.classList.remove('p27-en-portada');
@@ -2500,6 +2563,7 @@ document.querySelectorAll('.p27-blks').forEach((lista) => {
   lista.addEventListener('input', (e) => { if (e.target.matches('.p27-rng')) mueveActivo(de(e), +e.target.value, mesaDe(lista)); });
   lista.addEventListener('click', (e) => {
     const btn = e.target.closest('button'); if (!btn) return;
+    if ('cadA' in btn.dataset) { abre('cadenas'); cadLleva(e); return; }
     const b = btn.closest('[data-b]').dataset.b, m = mesaDe(lista);
     if (btn.dataset.paso) mueveActivo(b, m.pesos[b] + +btn.dataset.paso, m);
     else if ('candado' in btn.dataset) {
@@ -2512,12 +2576,13 @@ const dialogo = document.getElementById('catalogo');
 // El catálogo sirve a la cartera de la página o a la de la partida, según el botón que lo abre.
 let _catalogoJuego = false;
 function mesaCatalogo() { return (_catalogoJuego && state.juego && state.juego.mesa) || state; }
-function abreCatalogo(deJuego) { _catalogoJuego = deJuego; tope(false); dialogo.showModal(); dash.draw('catalogo'); dialogo.scrollTop = 0; }
+function abreCatalogo(deJuego) { _catalogoJuego = deJuego; tope(false); dialogo.showModal(); dash.draw('catalogo'); dash.draw('carta-base'); dialogo.scrollTop = 0; }
 document.getElementById('catalogo-abrir').addEventListener('click', () => abreCatalogo(false));
 document.getElementById('catalogo-cerrar').addEventListener('click', () => dialogo.close());
 dialogo.addEventListener('click', async (e) => {
   if (e.target === dialogo) { dialogo.close(); return; } // clic fuera del cuadro
   const btn = e.target.closest('[data-b] button'); if (!btn) return;
+  if ('cadA' in btn.dataset) { dialogo.close(); abre('cadenas'); cadLleva(e); return; }
   const b = btn.closest('[data-b]').dataset.b;
   if ('anade' in btn.dataset) anadeActivo(b, mesaCatalogo());
   else if (quitaActivo(b, mesaCatalogo()) && 'borra' in btn.dataset) await borra('propios', b);

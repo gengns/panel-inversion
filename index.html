@@ -34,7 +34,7 @@
     <a class="p27-link p27-dejado p27-solo-portada" href="#cartera" id="dejado" data-draw="dejado" hidden></a>
     <button type="button" class="p27-link" id="restablecer" data-i18n="restablecer" data-i18n-aria="restablecer.aria"></button>
     <label class="p27-casilla p27-real"><input type="checkbox" role="switch" id="real" data-draw="real"><span data-i18n="real"></span></label>
-    <div class="p27-seg p27-solo-portada" role="group" data-unica="si" data-i18n-aria="vista.aria" data-draw="vista" hidden>
+    <div class="p27-seg p27-solo-portada" role="group" data-unica="si" data-i18n-aria="vista.aria" data-draw="vista">
       <button type="button" class="p27-segb" data-vista-b="cartas" data-i18n="vista.cartas"></button>
       <button type="button" class="p27-segb" data-vista-b="lista" data-i18n="vista.lista"></button>
     </div>
@@ -251,9 +251,10 @@
       </div>
     </div>
   </div>
+  <p class="p27-cartas-res" id="cartas-res" hidden><span data-draw="carta-cartera"></span> <output data-draw="mini-rango"></output></p>
   <div class="p27-cartera">
     <div class="p27-card" id="constructor">
-      <h3 id="h-constructor" data-i18n="cartera.reparto"></h3>
+      <div class="p27-vista-f"><h3 id="h-constructor" data-i18n="cartera.reparto"></h3><div class="p27-seg p27-vista" role="group" data-unica="si" data-i18n-aria="vista.aria" data-draw="vista"><button type="button" class="p27-segb" data-vista-b="cartas" data-i18n="vista.cartas"></button><button type="button" class="p27-segb" data-vista-b="lista" data-i18n="vista.lista"></button></div></div>
       <div class="p27-seg" role="group" data-unica="puede" data-i18n-aria="plantilla.aria" data-draw="plantillas">
         <button type="button" class="p27-segb" data-plantilla="defensivo" data-i18n="perfil.defensivo"></button>
         <button type="button" class="p27-segb" data-plantilla="equilibrado" data-i18n="perfil.equilibrado"></button>
@@ -262,6 +263,7 @@
       </div>
       <p class="p27-k p27-plantilla" data-draw="plantilla-cual" role="status"></p>
       <p class="p27-k" data-i18n="reparto.nota"></p>
+      <p class="p27-carta-base" data-draw="carta-base" hidden></p>
       <div class="p27-blks" data-draw="activos">—</div>
       <div class="p27-vacia" id="cartera-vacia" hidden><strong data-i18n="cartera.vacia"></strong><span class="p27-k" data-i18n="cartera.vacia.nota"></span></div>
       <button type="button" class="p27-btn p27-anade" id="catalogo-abrir" data-i18n="catalogo.abrir"></button>
@@ -385,11 +387,13 @@
   <div class="p27-dialogo-c">
     <div class="p27-dialogo-h">
       <h2 id="h-catalogo"><span data-i18n="catalogo.titulo"></span> <span class="p27-chip p27-sup" id="catalogo-sup" data-i18n="marca.supuesto"></span></h2>
-      <button type="button" class="p27-btn" id="catalogo-cerrar" data-i18n="catalogo.cerrar"></button>
+      <div class="p27-seg p27-vista" role="group" data-unica="si" data-i18n-aria="vista.aria" data-draw="vista"><button type="button" class="p27-segb" data-vista-b="cartas" data-i18n="vista.cartas"></button><button type="button" class="p27-segb" data-vista-b="lista" data-i18n="vista.lista"></button></div>
+      <button type="button" class="p27-btn" id="catalogo-cerrar" autofocus data-i18n="catalogo.cerrar"></button>
       <p class="p27-tope" data-draw="tope" role="status"></p>
     </div>
     <p class="p27-k" id="catalogo-nota" data-draw="nota" data-nota="catalogo.nota"></p>
     <p class="p27-k" id="catalogo-real" data-i18n="real.catalogo" hidden></p>
+    <p class="p27-carta-base" data-draw="carta-base" hidden></p>
     <div data-draw="catalogo">—</div>
     <form class="p27-card" id="propio" data-g="propio" novalidate>
       <h3 id="h-propio" data-i18n="propio.titulo"></h3>
@@ -429,7 +433,7 @@
   </div>
 </dialog>
 
-<!-- Moldes que rellena app.js: una fila de la cartera y una tarjeta del catálogo. -->
+<!-- Moldes que rellena app.js: una fila de la cartera, una tarjeta del catálogo y una carta de activo. -->
 <template id="molde-fila">
   <div class="p27-blk">
     <span class="p27-blk-n"></span>
@@ -450,6 +454,22 @@
       <button type="button" class="p27-btn" data-anade data-i18n="activo.anadir" data-i18n-aria="activo.aria.anadir"></button>
       <span class="p27-chip" data-dentro data-i18n="activo.dentro"></span>
       <button type="button" class="p27-link" data-quitar data-i18n="activo.quitar" data-i18n-aria="activo.aria.quitar"></button>
+      <button type="button" class="p27-link" data-borra data-i18n="activo.borrar" data-i18n-aria="activo.aria.borrar"></button>
+    </div>
+  </article>
+</template>
+<template id="molde-carta">
+  <article class="p27-carta">
+    <div class="p27-carta-h"><span data-c="grupo"></span><span class="p27-chip" data-c="marca"></span></div>
+    <div class="p27-carta-i" data-c="dibujo"></div>
+    <h3 data-c="nombre"></h3>
+    <p class="p27-carta-q" data-c="que" hidden></p>
+    <dl class="p27-carta-v"><div><dt data-i18n="carta.peor"></dt><dd data-c="peor"></dd></div><div><dt data-i18n="carta.mejor"></dt><dd data-c="mejor"></dd></div></dl>
+    <p class="p27-carta-t" data-c="historia"></p>
+    <div class="p27-carta-c" data-c="cadenas"></div>
+    <div class="p27-carta-b">
+      <button type="button" class="p27-btn" data-anade data-i18n-aria="activo.aria.anadir"></button>
+      <button type="button" class="p27-segb" data-quitar data-i18n="activo.quitar" data-i18n-aria="activo.aria.quitar"></button>
       <button type="button" class="p27-link" data-borra data-i18n="activo.borrar" data-i18n-aria="activo.aria.borrar"></button>
     </div>
   </article>

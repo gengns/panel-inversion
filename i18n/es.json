@@ -1059,5 +1059,12 @@
  "portada.aviso.leer": "Leer el aviso completo",
  "vista.aria": "Cómo ver los activos",
  "vista.cartas": "Cartas",
- "vista.lista": "Lista"
+ "vista.lista": "Lista",
+ "carta.base": "100 € a {plazo}, en {moneda}",
+ "carta.cadena": "Ver su cadena: {cadena}",
+ "carta.cartera": "Tu cartera de {importe} a {plazo}, entre",
+ "carta.mejor": "Mejor escenario",
+ "carta.peor": "Peor escenario",
+ "carta.sin": "Sin histórico suficiente.",
+ "carta.tipico": "Lo típico desde {desde}: {v}."
 }

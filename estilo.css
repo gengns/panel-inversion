@@ -698,3 +698,42 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 @media (max-width:599px){.p27-acceso{display:grid;grid-template-columns:80px minmax(0,1fr);column-gap:14px;align-content:center}.p27-acceso svg{grid-row:1/3;width:80px;height:48px;margin:0;align-self:center;stroke-width:2.6}.p27-acceso-t{align-self:end}}
 @media (min-width:600px){.p27-accesos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.p27-accesos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Cartas de activo: en el catálogo y en «Mi cartera», con la vista «Cartas». Todas tienen el mismo rango: solo cambian su color y sus datos. */
+.p27-vista-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.p27-vista .p27-segb{min-height:44px;padding-inline:16px}
+.p27-carta-base{margin:0;font-weight:var(--cds-font-weight-medium)}
+.p27-cartas-res{display:none;margin:0;padding:10px 0;background:var(--color-bg);font-variant-numeric:tabular-nums}
+.p27-cartas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md)}
+.p27-carta{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--color-panel);border:2px solid var(--activo);border-radius:14px;font-size:var(--cds-font-size-caption)}
+.p27-carta :is(h3,p,dl,dd){margin:0}
+.p27-carta h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);line-height:1.3;overflow-wrap:anywhere}
+.p27-carta-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.p27-carta-i{display:grid;place-items:center;padding:10px;border-radius:8px;background:color-mix(in srgb,var(--grupo) 10%,var(--color-panel))}
+.p27-carta-i svg{width:120px;height:72px;fill:none;stroke:var(--activo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p27-carta-v{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p27-carta-v>div{min-width:0;padding:6px 8px;border:1px solid var(--color-border-line);border-radius:8px}
+.p27-carta-v dt{color:var(--color-fg-muted);font-size:12px}
+.p27-carta-v dd{font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.p27-carta-c{display:flex;flex-direction:column;align-items:flex-start;margin-block:-8px}
+.p27-carta-c .p27-link{min-height:44px;color:var(--color-fg);text-align:left}
+.p27-carta-b{margin-top:auto;display:flex;flex-wrap:wrap;gap:0 12px}
+.p27-carta-b :is(.p27-btn,.p27-segb){flex:1;min-height:44px;border-radius:var(--cds-radius)}
+.p27-carta-b .p27-link{min-width:44px;min-height:44px}
+.p27-carta .p27-blk{margin-top:auto;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"m r p" "c v q";gap:4px}
+.p27-carta .p27-blk .p27-rng{height:44px;margin:0}
+.p27-carta .p27-blk :is(.p27-mini,.p27-candado){width:44px;height:44px;font-size:18px}
+.p27-carta .p27-blk-v{min-width:0;text-align:center;font-weight:var(--cds-font-weight-medium)}
+.p27-carta .p27-blk [data-quitar]{min-width:44px;min-height:44px}
+.p27-carta [hidden]{display:none}
+@media (max-width:599px){.p27-carta-i{padding:6px}.p27-carta-i svg{width:100px;height:60px}}
+@media (min-width:600px){.p27-cartas{grid-template-columns:repeat(2,minmax(0,1fr))}.p27-carta h3{min-height:2.6em}}
+@media (min-width:1000px){.p27-cartas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* En el catálogo, todas las cartas miden lo mismo: la descripción guarda sus tres líneas. */
+.p27-carta-q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;line-height:1.4;min-height:4.2em;color:var(--color-fg-muted)}
+@media (max-width:359px){.p27-carta-q{font-size:12px}}
+#catalogo .p27-cartas{grid-auto-rows:1fr}
+/* Con cuatro cartas por fila, el resultado pasa debajo y su cifra acompaña en una línea fija arriba. */
+@media (min-width:900px){.p27-cartera.p27-con-cartas{grid-template-columns:minmax(0,1fr)}.p27-con-cartas #resultado{position:static;max-height:none}}
+@media (min-width:700px){.p27-cartas-res:not([hidden]){display:block;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--color-border-line)}html:has(#cartas-res:not([hidden])){scroll-padding-top:64px}}
+@media print{.p27-vista,.p27-carta-c{display:none}.p27-carta{break-inside:avoid}}

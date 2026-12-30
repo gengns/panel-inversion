@@ -59,6 +59,10 @@ const activos = await json('data/activos.json') || [], supuestos = await json('d
 const escenarios = [...new Set(supuestos.map((x) => x.escenario_id))], ids = activos.map((x) => x.id);
 const iconos = await json('data/iconos.json') || [];
 for (const x of iconos) if (!/^[MmLlHhVvCcSsAaZz\d .-]+$/.test(x.trazo)) mal('data/iconos.json, ' + x.id + ': el trazo solo admite un dibujo SVG de líneas (atributo d de <path>)');
+// Las cartas de activo llevan una ilustración de 120 × 72: la suya o la de su grupo.
+const ilustraciones = await json('data/ilustraciones.json') || [];
+for (const x of ilustraciones) if (!/^[MmLlHhVvCcSsAaZz\d .-]+$/.test(x.trazo)) mal('data/ilustraciones.json, ' + x.id + ': el trazo solo admite un dibujo SVG de líneas (atributo d de <path>)');
+for (const g of ['seguro', 'bolsa', 'apuestas', 'propio']) if (!ilustraciones.some((x) => x.id === g)) mal('data/ilustraciones.json: falta la ilustración del grupo ' + g);
 if (!iconos.some((x) => x.id === 'generico')) mal('data/iconos.json: falta el icono generico');
 for (const x of activos) {
   if (x.icono && !iconos.some((i) => i.id === x.icono)) mal('data/activos.json, ' + x.id + ': el icono ' + x.icono + ' no está en data/iconos.json');
