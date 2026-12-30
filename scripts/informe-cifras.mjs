@@ -47,3 +47,18 @@ export function dentro(texto, trozo, cifras) {
 // Webs que cuentan lo que publican otros, o que son blogs: nunca valen como fuente de una cifra, se declaren como se declaren. No es una lista completa.
 const INDIRECTAS = ['zerohedge.com', 'stocktitan.net', '247wallst.com', 'fool.com', 'seekingalpha.com', 'benzinga.com', 'msn.com', 'finance.yahoo.com', 'news.google.com', 'substack.com', 'medium.com'];
 export const siempreIndirecta = (host) => INDIRECTAS.some((x) => host === x || host.endsWith('.' + x));
+
+// Agencias con información propia: lo que solo publica una de ellas puede entrar con esa única fuente, marcado y dicho como «según la agencia».
+// Vale solo su propia web: una copia en otro medio es un medio que repite. Si la noticia de la agencia cuenta lo de otro, va con indirecta: true y no vale.
+const AGENCIAS = {'reuters.com': 'Reuters', 'apnews.com': 'AP', 'afp.com': 'AFP', 'efe.com': 'EFE', 'bloomberg.com': 'Bloomberg', 'europapress.es': 'Europa Press'};
+export const agenciaDe = (host) => Object.entries(AGENCIAS).find(([x]) => host === x || host.endsWith('.' + x))?.[1] || null;
+
+const SEGUN = {es: 'según (?:la agencia )?', en: 'according to (?:the )?(?:news agency )?'};
+export const atribuye = (texto, agencia, idioma) => new RegExp('(?<!\\p{L})' + SEGUN[idioma] + agencia + '(?!\\p{L})', 'iu').test(texto);
+// La frase donde está la posición `i`. Los puntos de las abreviaturas no la cortan.
+export function fraseDe(texto, i) {
+  const t = texto.replace(/EE\. UU\.|U\.S\.|U\.K\.|(?<!\p{L})(?:Inc|Corp|Co|Mr|Ms|Dr|Sr|Sra|No|núm|aprox)\./gu, (m) => m.replace(/[. ]/g, '_'));
+  let a = 0;
+  for (const m of t.matchAll(/[.!?]["»”)]?\s+/g)) { if (m.index + m[0].length > i) return texto.slice(a, m.index + 1); a = m.index + m[0].length; }
+  return texto.slice(a);
+}

@@ -1627,6 +1627,9 @@ function pintaInforme(r) {
     const s = pon('section', 'p27-inf-punto');
     s.append(pon('h4', '', x[l].titular));
     if (x[l].hecho) s.append(parrafo('', T('informe.hecho', {fecha: F.date(x.fecha)}), x[l].hecho, x.fuentes.map((f) => enlaceA(f.url, f.primaria ? T('informe.primaria', {fuente: f[l]}) : f.indirecta ? T('informe.indirecta', {fuente: f[l]}) : f[l]))));
+    // Lo que solo publica una agencia lleva su marca a la vista: el hecho entero o, si el hecho tiene otra fuente, las cifras que solo da ella.
+    const solas = x.agencia ? [[x.agencia]] : d3.groups((x.cifras || []).filter((c) => c.agencia), (c) => c.agencia);
+    solas.forEach(([agencia, cs]) => s.append(pon('p', 'p27-inf-aviso p27-inf-ojo', T(cs ? 'informe.una.cifras' : 'informe.una', {agencia: agencia, cifras: (cs || []).map((c) => T('informe.cita', {v: c[l]})).join(', ')}))));
     // De qué fuente sale cada cifra. El informe del 30 dic 2026 es anterior y no lo lleva.
     if (x.cifras?.length) s.append(pon('p', 'p27-k', T('informe.cifras', {v: x.cifras.map((c) => T('informe.cifra', {cifra: c[l], fuentes: c.fuentes.map((n) => x.fuentes[n - 1][l]).join(', ')})).join(' · ')})));
     x.opiniones.forEach((o) => {

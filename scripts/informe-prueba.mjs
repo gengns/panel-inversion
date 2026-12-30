@@ -1,7 +1,7 @@
 // Prueba scripts/informe.mjs con un borrador bueno y con otros estropeados, uno por regla. Falla (salida 1) si alguno no da lo esperado.
 // Uso: node scripts/informe-prueba.mjs
 import {anade, anadeSinGenerar, codigosDelPanel, fallosBorrador, fallosPublicados} from './informe.mjs';
-import {cifrasDe} from './informe-cifras.mjs';
+import {agenciaDe, cifrasDe} from './informe-cifras.mjs';
 
 const codigos = await codigosDelPanel(), HOY = '2026-12-29'; // martes
 const bueno = () => ({
@@ -107,6 +107,36 @@ rechaza('la misma cifra dos veces en un texto', cambia(vivienda, (x) => { x.es.h
 rechaza('una cifra que no está en el texto', cambia(vivienda, (x) => { x.cifras.push({es: '9 %', en: '9%', fuentes: [1]}); }), 'no está tal cual');
 rechaza('una fuente que no existe', cambia(vivienda, (x) => { x.cifras[0].fuentes = [2]; }), 'de 1 a 1');
 rechaza('sin la lista de cifras', cambia(vivienda, (x) => { delete x.cifras; }), 'falta cifras');
+// Una exclusiva de agencia, con una noticia inventada: entra con esa única fuente, dicha como «según Reuters» y con su marca.
+const reuters = () => ({es: 'Reuters', en: 'Reuters', url: 'https://www.reuters.com/x', primaria: false, indirecta: false});
+const exclusiva = () => cambia(vivienda, (x) => Object.assign(x, {
+  es: {titular: 'Una empresa prepara un recorte, según Reuters', hecho: 'La empresa prepara un recorte del 10 % en EE. UU. este año, según Reuters. No lo ha confirmado.', lectura: 'Podría frenar la inversión.'},
+  en: {titular: 'A company is preparing cuts, according to Reuters', hecho: 'The company is preparing a 10% cut in the U.S. this year, according to Reuters. It has not confirmed it.', lectura: 'It could slow investment.'},
+  fuentes: [reuters()], cifras: [{es: '10 %', en: '10%', fuentes: [1]}],
+}));
+const alPublicar = (b) => anade([], b, {revisado: false, hoy: HOY}, codigos);
+pasa('una exclusiva de agencia', exclusiva());
+const [conMarca] = alPublicar(exclusiva())[0].puntos;
+espera('la exclusiva lleva su marca, en el punto y en la cifra', conMarca.agencia === 'Reuters' && conMarca.cifras[0].agencia === 'Reuters');
+espera('sin la marca no se publica', ['punto', 'cifra'].every((q) => { const r = alPublicar(exclusiva()), x = r[0].puntos[0]; (q === 'punto' ? x : x.cifras[0]).agencia = null; return fallosPublicados(r, codigos).some((f) => f.includes('marca de una sola fuente')); }));
+rechaza('la marca no la pone el borrador', cambia(exclusiva, (x) => { x.agencia = 'Reuters'; }), 'sobra agencia');
+rechaza('titular sin «según Reuters»', cambia(exclusiva, (x) => { x.es.titular = 'Una empresa prepara un recorte'; }), 'es.titular: solo lo publica Reuters');
+rechaza('en inglés, sin «according to Reuters»', cambia(exclusiva, (x) => { x.en.hecho = 'The company is preparing a 10% cut.'; }), 'en.hecho: solo lo publica Reuters');
+rechaza('la cifra, en otra frase sin atribuir', cambia(exclusiva, (x) => { x.es.hecho = 'Habrá un recorte del 10 %. La empresa calla, según Reuters.'; }), 'es.hecho: solo la publica Reuters');
+rechaza('la cifra, en la lectura sin atribuir', cambia(exclusiva, (x) => { x.es.lectura = 'Un 10 % sería mucho.'; }), 'es.lectura: solo la publica Reuters');
+rechaza('una agencia no es fuente primaria', cambia(exclusiva, (x) => { x.fuentes[0].primaria = true; }), 'es una agencia');
+rechaza('una agencia que cuenta lo de otro', cambia(exclusiva, (x) => { x.fuentes[0].indirecta = true; }), 'solo sale de fuentes indirectas');
+rechaza('una web con nombre parecido', cambia(exclusiva, (x) => { x.fuentes[0].url = 'https://noreuters.com/x'; }), 'solo la da un medio');
+rechaza('una copia en otro medio, sin la agencia', cambia(exclusiva, (x) => { x.fuentes = [{...medio(3), es: 'Reuters, en Medio 3', en: 'Reuters, in Outlet 3'}]; }), 'solo la da un medio');
+rechaza('varios que repiten a la agencia, sin ella', cambia(exclusiva, (x) => { x.fuentes = [medio(3, true), medio(4, true)]; x.cifras[0].fuentes = [1, 2]; }), 'solo sale de fuentes indirectas');
+const marca = (b) => alPublicar(b)[0].puntos[0];
+espera('quien la repite no la confirma', marca(cambia(exclusiva, (x) => { x.fuentes.push(medio(3, true)); x.cifras[0].fuentes = [1, 2]; })).agencia === 'Reuters');
+espera('dos webs de la misma agencia son una', marca(cambia(exclusiva, (x) => { x.fuentes.push({...reuters(), url: 'https://es.reuters.com/x'}); x.cifras[0].fuentes = [1, 2]; })).agencia === 'Reuters');
+espera('confirmada por otra agencia, sin marca', marca(cambia(exclusiva, (x) => { x.fuentes.push({es: 'AP', en: 'AP', url: 'https://apnews.com/x', primaria: false, indirecta: false}); x.cifras[0].fuentes = [1, 2]; })).agencia === null);
+const mixta = cambia(caseShiller, (x) => { x.fuentes[1] = reuters(); x.es.hecho = x.es.hecho.replace('en el mes.', 'en el mes, según Reuters.'); x.en.hecho = x.en.hecho.replace('on the month.', 'on the month, according to Reuters.'); });
+pasa('un hecho con fuente primaria y una cifra solo de agencia', mixta);
+espera('entonces la marca va solo en esa cifra', marca(mixta).agencia === null && marca(mixta).cifras.map((x) => x.agencia).join() === ',,Reuters');
+espera('cada agencia de la lista vale', ['www.reuters.com', 'apnews.com', 'www.afp.com', 'efe.com', 'www.bloomberg.com', 'www.europapress.es'].every((h) => agenciaDe(h.replace('www.', ''))));
 const citada = (propias) => cambia(bueno, (x) => { x.opiniones[0].es.dice = 'Calcula que se vendieron 200.000 chips.'; x.opiniones[0].en.dice = 'Estimates that 200,000 chips were sold.'; x.opiniones[0].cifras_propias = propias; });
 pasa('una opinión con su propio cálculo', citada([{es: '200.000', en: '200,000'}]));
 rechaza('una opinión con una cifra sin declarar', citada([]), 'no está en cifras_propias');
@@ -117,7 +147,7 @@ cuenta('En diciembre 5,2 % y 2.000 millones, un 5,07 %, cientos de miles de mill
 cuenta('In May 5% of 2,000, hundreds of billions, one-fifth and 2000 chips', 'en', 5);
 cuenta('De 1 a 10 años', 'es', 0, {plazo: true});
 espera('publicado, conserva la fuente de cada cifra', anade([], vivienda(), {revisado: false, hoy: HOY}, codigos)[0].puntos[0].cifras[0].fuentes[0] === 1);
-espera('publicado con una cifra mal, falla', fallosPublicados([{fecha: HOY, revisado: false, alias: '', puntos: caseShiller().puntos}], codigos).some((f) => f.includes('solo sale de fuentes indirectas')));
+espera('publicado con una cifra mal, falla', fallosPublicados([{fecha: HOY, revisado: false, alias: '', puntos: caseShiller().puntos.map((x) => ({...x, agencia: null, cifras: x.cifras.map((c) => ({...c, agencia: null}))}))}], codigos).some((f) => f.includes('solo sale de fuentes indirectas')));
 
 const mano = {revisado: true, alias: 'Prueba', hoy: HOY}, sola = {revisado: false, hoy: HOY};
 const con = (nombre) => { const x = codigos.personas.find((y) => y.nombre === nombre); return {quien: nombre, fecha: '2026-12-25', url: 'https://example.com/b', cifras_propias: [], es: {dice: 'Ve límites.', fuente: 'Blog', interes: x.interes.es}, en: {dice: 'Sees limits.', fuente: 'Blog', interes: x.interes.en}}; };

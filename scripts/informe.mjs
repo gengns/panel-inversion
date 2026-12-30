@@ -8,7 +8,7 @@
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {diaEnMadrid} from './registro.mjs';
-import {cifrasDe, dentro, siempreIndirecta} from './informe-cifras.mjs';
+import {agenciaDe, atribuye, cifrasDe, dentro, fraseDe, siempreIndirecta} from './informe-cifras.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 const PUBLICADOS = raiz + 'data/informes.json', BORRADOR = raiz + 'borrador/informe.json';
@@ -57,6 +57,14 @@ function host(url) {
   return u.hostname.replace(/^www\./, '');
 }
 
+// Qué respalda unas fuentes: una primaria o dos medios distintos (`ok`), o solo una agencia con información propia (`agencia`). Las indirectas no cuentan nunca.
+function respaldo(fuentes) {
+  const buenas = fuentes.filter((f) => esObjeto(f) && !f.indirecta && host(f.url)), medios = [...new Set(buenas.map((f) => agenciaDe(host(f.url)) || host(f.url)))];
+  const ok = buenas.some((f) => f.primaria === true) || medios.length > 1;
+  return {ok, medios, agencia: !ok && medios.length === 1 && buenas.some((f) => agenciaDe(host(f.url))) ? medios[0] : null};
+}
+const suyasDe = (p, x) => x.fuentes.map((n) => p.fuentes[n - 1]);
+
 // Fallos de los puntos de un informe. `codigos` son los activos y escenarios que existen y las personas que se siguen.
 // Ya publicado, cada opinión lleva además su `grupo` y su `nota` fija (o null): los pone este script, nunca el borrador.
 // `antiguo` es solo el informe del 30 dic 2026, anterior a que cada cifra llevara su fuente.
@@ -104,7 +112,7 @@ function fallosPuntos(puntos, fecha, codigos, publicado, antiguo) {
   const margen = new Date(fecha + 'T00:00:00Z').getUTCDay() === 1 ? 3 : 1; // los lunes, 72 horas
   puntos.forEach((p, i) => {
     const d = 'punto ' + (i + 1);
-    if (!campos(p, ['fecha', 'activos', 'escenarios', 'fuentes', 'opiniones', ...(antiguo ? [] : ['cifras']), ...IDIOMAS], d)) return;
+    if (!campos(p, ['fecha', 'activos', 'escenarios', 'fuentes', 'opiniones', ...(antiguo ? [] : ['cifras', ...(publicado ? ['agencia'] : [])]), ...IDIOMAS], d)) return;
     if (!Array.isArray(p.fuentes) || !Array.isArray(p.opiniones) || p.fuentes.length > 6 || p.opiniones.length > 3) { mal(d, 'fuentes (hasta 6) y opiniones (hasta 3) deben ser listas'); return; }
     if (!IDIOMAS.every((l) => campos(p[l], ['titular', 'hecho', 'lectura'], d + ', ' + l))) return;
     // Sin hecho propio, el punto recoge solo lo que opina alguien: ni hecho ni fuentes, y al menos una opinión.
@@ -121,7 +129,6 @@ function fallosPuntos(puntos, fecha, codigos, publicado, antiguo) {
       p[k].filter((x) => !lista.includes(x)).forEach((x) => mal(d, k + ': no existe ' + x));
     }
     if (![p.activos, p.escenarios].flat().length) mal(d, 'no toca ningún activo ni escenario del panel');
-    const sitios = new Set();
     p.fuentes.forEach((f, j) => {
       const df = d + ', fuente ' + (j + 1);
       if (!campos(f, ['url', 'primaria', ...(antiguo ? [] : ['indirecta']), ...IDIOMAS], df)) return;
@@ -131,9 +138,13 @@ function fallosPuntos(puntos, fecha, codigos, publicado, antiguo) {
       if (!antiguo && typeof f.indirecta !== 'boolean') mal(df, 'indirecta debe ser true o false');
       if (!antiguo && f.primaria && f.indirecta) mal(df, 'no puede ser primaria e indirecta a la vez');
       if (!antiguo && !f.indirecta && siempreIndirecta(host(f.url))) mal(df, host(f.url) + ' cuenta lo que publican otros o es un blog: va con indirecta: true y no vale como fuente de una cifra');
-      if (!f.indirecta) sitios.add(host(f.url));
+      if (!antiguo && f.primaria && agenciaDe(host(f.url))) mal(df, agenciaDe(host(f.url)) + ' es una agencia, no la fuente primaria: va con primaria: false');
     });
-    if (soloOpinion ? p.fuentes.length : !p.fuentes.some((f) => f && f.primaria === true) && sitios.size < 2) mal(d, soloOpinion ? 'sin hecho no lleva fuentes: el enlace va en la opinión' : 'hace falta una fuente primaria o dos medios distintos, sin contar las indirectas');
+    const deHecho = respaldo(p.fuentes);
+    if (soloOpinion ? p.fuentes.length : !deHecho.ok && (antiguo || !deHecho.agencia)) mal(d, soloOpinion ? 'sin hecho no lleva fuentes: el enlace va en la opinión' : 'hace falta una fuente primaria, dos medios distintos o una agencia con información propia, sin contar las indirectas');
+    // Lo que solo publica una agencia entra diciéndolo: «según Reuters», y con su marca, que pone este script al publicar.
+    if (!antiguo && deHecho.agencia) for (const l of IDIOMAS) for (const k of ['titular', 'hecho']) if (!atribuye(p[l][k], deHecho.agencia, l)) mal(d, l + '.' + k + ': solo lo publica ' + deHecho.agencia + '; tiene que decir «' + (l === 'es' ? 'según ' : 'according to ') + deHecho.agencia + '»');
+    if (publicado && !antiguo && p.agencia !== deHecho.agencia) mal(d, 'la marca de una sola fuente (agencia) debe ser ' + deHecho.agencia);
     // Cada cifra, con sus fuentes: una primaria, o dos medios distintos que no sean indirectos. Que el punto tenga otra fuente buena no la salva.
     const textosDe = (campos) => campos.map((k) => trozo(k, p.es[k], p.en[k]));
     if (!antiguo) {
@@ -142,13 +153,16 @@ function fallosPuntos(puntos, fecha, codigos, publicado, antiguo) {
       else if (soloOpinion) {
         if (p.cifras.length) mal(d, 'sin hecho no lleva cifras: van en cifras_propias de la opinión');
         cuadran(p.opiniones.flatMap((o) => Array.isArray(o?.cifras_propias) ? o.cifras_propias.filter(esObjeto) : []).filter((x) => ['titular', 'lectura'].some((k) => IDIOMAS.some((l) => p[l][k].includes(x[l])))), textosDe(['titular', 'lectura']), d, 'no es de ninguna de sus opiniones: sin fuente no entra');
-      } else if (p.cifras.map((x, j) => campos(x, [...IDIOMAS, 'fuentes'], d + ', cifra ' + (j + 1))).every(Boolean)) {
-        cuadran(p.cifras, textosDe(['titular', 'hecho', 'lectura']), d, 'no dice de qué fuente sale: añádela a cifras');
+      } else if (p.cifras.map((x, j) => campos(x, [...IDIOMAS, 'fuentes', ...(publicado ? ['agencia'] : [])], d + ', cifra ' + (j + 1))).every(Boolean)) {
+        const trozos = textosDe(['titular', 'hecho', 'lectura']);
+        cuadran(p.cifras, trozos, d, 'no dice de qué fuente sale: añádela a cifras');
         p.cifras.forEach((x, j) => {
           const dc = d + ', cifra ' + (j + 1) + ' («' + x.es + '»)';
           if (!Array.isArray(x.fuentes) || !x.fuentes.length || new Set(x.fuentes).size !== x.fuentes.length || !x.fuentes.every((n) => Number.isInteger(n) && n >= 1 && n <= p.fuentes.length)) { mal(dc, 'fuentes debe decir el número de las fuentes del punto que la dan: de 1 a ' + p.fuentes.length); return; }
-          const suyas = x.fuentes.map((n) => p.fuentes[n - 1]).filter(esObjeto), medios = new Set(suyas.filter((f) => !f.indirecta).map((f) => host(f.url)));
-          if (!suyas.some((f) => f.primaria === true) && medios.size < 2) mal(dc, (medios.size ? 'solo la da un medio' : 'solo sale de fuentes indirectas') + ' (' + suyas.map((f) => f.es).join(', ') + '): busca la fuente primaria o quítala y ponla en notas.sin_verificar');
+          const suyas = suyasDe(p, x).filter(esObjeto), {ok, medios, agencia} = respaldo(suyas);
+          if (publicado && x.agencia !== agencia) mal(dc, 'la marca de una sola fuente (agencia) debe ser ' + agencia);
+          if (agencia) for (const l of IDIOMAS) for (const t of trozos) for (const [[a]] of dentro(t[l], x[l], t.cifras[l])) if (!atribuye(fraseDe(t[l], a), agencia, l)) mal(dc, l + '.' + t.campo + ': solo la publica ' + agencia + '; su frase tiene que decir «' + (l === 'es' ? 'según ' : 'according to ') + agencia + '»');
+          if (!ok && !agencia) mal(dc, (medios.length ? 'solo la da un medio' : 'solo sale de fuentes indirectas') + ' (' + suyas.map((f) => f.es).join(', ') + '): busca la fuente primaria o quítala y ponla en notas.sin_verificar');
         });
       }
     }
@@ -238,7 +252,7 @@ export function anade(lista, borrador, {alias = '', revisado, hoy}, codigos) {
     if (lista.some((r) => r.fecha === borrador.fecha && r.incidencia !== SIN_GENERAR)) throw new Error('ya hay un informe de ese día: uno automático no sustituye a ninguno');
     if (borrador.notas.instrucciones.length) throw new Error('alguna página traía instrucciones para la IA: tiene que revisarlo una persona');
   }
-  const puntos = borrador.puntos.map((p) => ({...p, opiniones: p.opiniones.map((o) => ({...o, grupo: grupoDe(o.quien, codigos), nota: (codigos.personas || []).find((x) => x.nombre === o.quien)?.nota || null}))}));
+  const puntos = borrador.puntos.map((p) => ({...p, agencia: respaldo(p.fuentes).agencia, cifras: p.cifras.map((x) => ({...x, agencia: respaldo(suyasDe(p, x)).agencia})), opiniones: p.opiniones.map((o) => ({...o, grupo: grupoDe(o.quien, codigos), nota: (codigos.personas || []).find((x) => x.nombre === o.quien)?.nota || null}))}));
   const nueva = [{fecha: borrador.fecha, revisado, alias, puntos}, ...lista.filter((r) => r.fecha !== borrador.fecha && r.fecha >= dia(hoy, -DIAS))];
   return nueva.sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
@@ -273,7 +287,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log('Borrador correcto: ' + b.fecha + ', ' + b.puntos.length + ' puntos, ' + b.notas.descartado.length + ' descartes y ' + b.notas.instrucciones.length + ' páginas con instrucciones.');
       // Para quien revisa: de dónde dice el borrador que sale cada cifra. Que sea verdad se mira abriendo el enlace.
       b.puntos.forEach((p, i) => {
-        p.cifras.forEach((x) => console.log('  Punto ' + (i + 1) + ', «' + x.es + '»: ' + x.fuentes.map((k) => p.fuentes[k - 1]).map((f) => f.es + (f.primaria ? ' (primaria)' : f.indirecta ? ' (indirecta)' : '') + ' ' + f.url).join(' · ')));
+        const sola = (a) => a ? ' — UNA SOLA FUENTE: ' + a + ', sin confirmar por otra' : '';
+        if (respaldo(p.fuentes).agencia) console.log('  Punto ' + (i + 1) + ', el hecho entero' + sola(respaldo(p.fuentes).agencia));
+        p.cifras.forEach((x) => console.log('  Punto ' + (i + 1) + ', «' + x.es + '»: ' + x.fuentes.map((k) => p.fuentes[k - 1]).map((f) => f.es + (f.primaria ? ' (primaria)' : f.indirecta ? ' (indirecta)' : '') + ' ' + f.url).join(' · ') + sola(respaldo(suyasDe(p, x)).agencia)));
         p.opiniones.forEach((o) => o.cifras_propias.forEach((x) => console.log('  Punto ' + (i + 1) + ', «' + x.es + '»: cálculo de ' + o.quien + ' ' + o.url)));
       });
       console.log('No he podido verificar: ' + (b.notas.sin_verificar.length || 'nada') + b.notas.sin_verificar.map((x) => '\n  ' + x.que + ' ' + x.url + ' — ' + x.motivo).join(''));
