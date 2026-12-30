@@ -136,7 +136,14 @@ for (const n of lista('DATOS')) {
 // «Cadenas»: cada cifra con su fuente, su fecha y su enlace; los dos idiomas, y cada eslabón colgado de otro de una capa anterior.
 // Cifras de «A fondo»: cada una con fuente, enlace, fecha y estado conocidos.
 for (const n of ['ano2026', 'cifrasia']) for (const x of await json('data/' + n + '.json') || []) if (!x.fuente || !/^https:\/\//.test(x.url) || !ES_FECHA.test(x.fecha) || !('cad.estado.' + x.estado in es)) mal('data/' + n + '.json, ' + x.id + ': falta la fuente, el enlace https, la fecha o el estado');
-for (const c of await json('data/cadenas.json') || []) {
+// Un eslabón con `de` está escrito en otra cadena: se comprueba ya completo, con las mismas funciones que usa la página.
+const cadCrudas = await json('data/cadenas.json') || [], trozo = (n) => (app.match(new RegExp('\\nfunction ' + n + '\\([\\s\\S]*?\\n}\\n')) || [''])[0], estiloCss = await lee('estilo.css');
+let cadListas = []; try { cadListas = new Function(trozo('cadCitas') + trozo('cadResuelve') + 'return cadResuelve;')()(cadCrudas); } catch (e) { mal('data/cadenas.json: ' + e.message); }
+for (const c of cadCrudas) for (const n of c.nodos) {
+  if (n.cadena && !cadCrudas.some((x) => x.id === n.cadena && x !== c)) mal('data/cadenas.json, ' + c.id + ', ' + n.id + ': no existe la cadena ' + n.cadena);
+  if (n.de) for (const [f, x] of Object.entries(cadCrudas.find((o) => o.id === n.de)?.fuentes || {})) if (c.fuentes[f] && JSON.stringify(c.fuentes[f]) !== JSON.stringify(x)) mal('data/cadenas.json, ' + c.id + ': la fuente ' + f + ' no es la misma que en ' + n.de);
+}
+for (const c of cadListas) {
   const donde = 'data/cadenas.json, ' + c.id, porId = new Map(c.nodos.map((n) => [n.id, n])), num = (v) => v === null || (Number.isFinite(v) && v >= 0);
   const textos = (x, campos, que) => ['es', 'en'].forEach((l) => campos.forEach((k) => { if (typeof (k ? x[l]?.[k] : x[l]) !== 'string' || !(k ? x[l][k] : x[l]).trim()) mal(que + ': falta el texto en ' + l); }));
   if (!ES_FECHA.test(c.fecha) || porId.size !== c.nodos.length) mal(donde + ': falta la fecha o hay un id repetido');
@@ -166,7 +173,7 @@ for (const c of await json('data/cadenas.json') || []) {
     if (n.primero?.medidas) { textos(n.primero, [''], aqui + ', primero'); if (n.primero.medidas.length < 2) mal(aqui + ': con `medidas` hacen falta dos cuotas'); }
     for (const x of n.primero ? n.primero.medidas || [n.primero] : []) {
       conFuente(x, 'primero'); if (!(x.valor > 0 && x.valor <= 100) || !num(x.tres ?? null) || (x.tres != null && x.tres < x.valor) || !('cad.ambito.' + x.ambito in es)) mal(aqui + ': la cuota no es válida');
-      if (x.ambito !== 'empresa' && (!('cad.pais.' + x.pais in es) || !(x.ano > 2000 || (x.ano === null && c.fuentes[x.fuente]?.estado === 'orientativa')))) mal(aqui + ': falta el país o el año de la cuota');
+      if (x.ambito !== 'empresa' && (!('cad.pais.' + x.pais in es) || !(x.ano > 2000 || (x.ano === null && (x.cuando || c.fuentes[x.fuente]?.estado === 'orientativa'))))) mal(aqui + ': falta el país o el año de la cuota');
     }
     if (n.sustituto) { conFuente(n.sustituto, 'sustituto'); if (typeof n.sustituto.hay !== 'boolean') mal(aqui + ': sustituto.hay debe ser true o false'); }
     if (n.plazo) { conFuente(n.plazo, 'plazo'); if (!(n.plazo.anos > 0)) mal(aqui + ': plazo.anos no es válido'); }
@@ -178,6 +185,7 @@ for (const c of await json('data/cadenas.json') || []) {
       for (const p of paises) { reparto(p, 'países'); if (p.ano === null && p.cuando) textos(p.cuando, [''], aqui + ', países'); else if (!(p.ano > 2000)) mal(aqui + ', países: falta el año'); if (p.reparto[0].pais !== paises[0].reparto[0].pais) mal(aqui + ', países: el primero no es el mismo en las dos medidas'); }
       for (const x of [...paises.flatMap((p) => p.reparto), ...(sitios || [])]) if (!('cad.pais.' + x.pais in es)) mal(aqui + ': falta el nombre del país ' + x.pais);
       (sitios || []).forEach((x) => conFuente(x, 'fábrica'));
+      if (paises.length && !new RegExp('\\.p27-cad-p-' + paises[0].reparto[0].pais + '\\{').test(estiloCss)) mal(aqui + ': falta el color --pais-' + paises[0].reparto[0].pais);
     }
     // Una medida en vigor se lee en un documento oficial o en el informe anual de la empresa; lo que solo cuenta la prensa queda «sin confirmar».
     for (const x of n.comercio || []) { x.fuente.forEach((f) => conFuente({...x, fuente: f}, 'comercio')); if (!x.fuente.length || !('cad.com.' + x.efecto in es) || !ES_FECHA.test(x.revisado)) mal(aqui + ', comercio: falta la fuente, el efecto o la fecha de revisión'); if (x.efecto !== 'confirmar' && !x.fuente.some((f) => ['publica', 'empresa'].includes(c.fuentes[f]?.estado))) mal(aqui + ', comercio: una medida que no es «confirmar» necesita una fuente oficial'); }

@@ -582,6 +582,11 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 .p27-llena .p27-cad-tarjeta.p27-segb{padding:3px 12px;border-radius:999px}
 .p27-llena .p27-cad-tarjeta>:not(.p27-cad-tar-t){display:none}
 .p27-cad-resumen{margin:0;max-width:95ch;font-weight:var(--cds-font-weight-medium)}
+/* Lo que une esta cadena con las demás. */
+.p27-cad-enlaces{display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-caption)}
+.p27-cad-enlaces[hidden]{display:none}
+.p27-cad-enlaces b{font-weight:var(--cds-font-weight-medium)}
+.p27-cad-enlaces ul{display:flex;flex-direction:column;gap:6px;margin:0 0 4px;padding:0;list-style:none}
 .p27-cad-c{width:18px;height:14px;box-sizing:border-box;border:1px solid var(--color-borde-control);border-radius:3px}
 .p27-cad-leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;padding:0;list-style:none;font-size:var(--cds-font-size-caption)}
 .p27-cad-leyenda[hidden]{display:none}

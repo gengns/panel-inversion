@@ -95,34 +95,6 @@
     "fecha": "2026-12-10",
     "estado": "privada"
    },
-   "aie_red": {
-    "es": "Agencia Internacional de la Energía, redes de transporte",
-    "en": "International Energy Agency, transmission grids",
-    "url": "https://www.iea.org/reports/building-the-future-transmission-grid",
-    "fecha": "2025-02-01",
-    "estado": "copia"
-   },
-   "aie_min": {
-    "es": "Agencia Internacional de la Energía, minerales críticos 2026",
-    "en": "International Energy Agency, critical minerals 2026",
-    "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf",
-    "fecha": "2026-07-01",
-    "estado": "publica"
-   },
-   "usgs_cu": {
-    "es": "USGS, cobre",
-    "en": "USGS, copper",
-    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
-    "fecha": "2026-02-01",
-    "estado": "publica"
-   },
-   "bnef": {
-    "es": "BloombergNEF, resumen público",
-    "en": "BloombergNEF, public summary",
-    "url": "https://about.bnef.com/insights/industry-and-buildings/global-gas-turbine-manufacturing-outlook-crunch-for-now/",
-    "fecha": "2026-09-10",
-    "estado": "privada"
-   },
    "gmi": {
     "es": "Global Market Insights",
     "en": "Global Market Insights",
@@ -966,6 +938,7 @@
    },
    {
     "id": "transformadores",
+    "de": "red",
     "capa": 3,
     "padres": [
      {
@@ -973,109 +946,17 @@
       "peso": null,
       "motivo": "dato"
      }
-    ],
-    "es": {
-     "nombre": "Transformadores",
-     "que": "Adaptan la tensión de la red a la que usa el centro."
-    },
-    "en": {
-     "nombre": "Transformers",
-     "que": "Convert grid voltage to the level the site uses."
-    },
-    "primero": null,
-    "sustituto": null,
-    "plazo": null,
-    "notas": [
-     {
-      "es": "Conseguir un transformador grande llevaba hasta cuatro años. Es el plazo de entrega, no lo que se tarda en ampliar una fábrica, y por eso no responde a la tercera pregunta.",
-      "en": "Getting a large transformer took up to four years. That is the delivery time, not the time to expand a factory, so it does not answer the third question.",
-      "fuente": "aie_red"
-     },
-     {
-      "es": "China vendió una cuarta parte de los transformadores exportados en 2023. Es la cuota de las exportaciones, no de la producción.",
-      "en": "China sold one quarter of the transformers exported in 2023. That is a share of exports, not of production.",
-      "fuente": "aie_red"
-     }
     ]
    },
    {
     "id": "acero",
-    "capa": 4,
-    "padres": [
-     {
-      "id": "transformadores",
-      "peso": {
-       "valor": null,
-       "min": 20,
-       "max": null,
-       "fuente": "aie_red",
-       "calculado": false,
-       "es": "Sobre el coste de un transformador. La fuente dice «más del 20 %».",
-       "en": "Of the cost of a transformer. The source says “more than 20%”."
-      }
-     }
-    ],
-    "es": {
-     "nombre": "Acero eléctrico",
-     "que": "El acero especial del núcleo de los transformadores."
-    },
-    "en": {
-     "nombre": "Electrical steel",
-     "que": "The special steel in the core of transformers."
-    },
-    "primero": null,
-    "sustituto": null,
-    "plazo": null,
-    "notas": [
-     {
-      "es": "Su precio se duplicó entre 2021 y 2023.",
-      "en": "Its price doubled between 2021 and 2023.",
-      "fuente": "aie_red"
-     }
-    ]
+    "de": "red",
+    "capa": 4
    },
    {
     "id": "cobre",
-    "capa": 4,
-    "padres": [
-     {
-      "id": "transformadores",
-      "peso": null,
-      "motivo": "dato"
-     }
-    ],
-    "es": {
-     "nombre": "Cobre",
-     "que": "El metal de los cables y de las bobinas de los transformadores."
-    },
-    "en": {
-     "nombre": "Copper",
-     "que": "The metal in cables and transformer windings."
-    },
-    "primero": {
-     "valor": 23,
-     "tres": 49,
-     "ambito": "pais",
-     "calculado": true,
-     "es": "Chile extrajo cerca del 23 % del cobre del mundo en 2025. Con Congo y Perú suman el 49 %.",
-     "en": "Chile mined about 23% of the world's copper in 2025. With Congo and Peru, they add up to 49%.",
-     "fuente": "usgs_cu",
-     "pais": "cl",
-     "ano": 2025
-    },
-    "sustituto": {
-     "hay": true,
-     "es": "El aluminio lo sustituye en cables y equipos eléctricos.",
-     "en": "Aluminum replaces it in cables and electrical equipment.",
-     "fuente": "usgs_cu"
-    },
-    "plazo": {
-     "anos": 17,
-     "es": "Una mina nueva tarda unos 17 años desde que se descubre hasta que produce.",
-     "en": "A new mine takes about 17 years from discovery to production.",
-     "fuente": "aie_min"
-    },
-    "notas": []
+    "de": "red",
+    "capa": 4
    },
    {
     "id": "refrigeracion",
@@ -1173,34 +1054,18 @@
     "sustituto": null,
     "plazo": null,
     "notas": [],
-    "grupo": true
+    "grupo": true,
+    "cadena": "red"
    },
    {
     "id": "turbinas",
+    "de": "red",
     "capa": 1,
     "padres": [
      {
       "id": "centro",
       "peso": null,
       "motivo": "fuera"
-     }
-    ],
-    "es": {
-     "nombre": "Turbinas de gas",
-     "que": "Generan electricidad para los centros que no pueden esperar a la red. No forman parte del coste de este modelo."
-    },
-    "en": {
-     "nombre": "Gas turbines",
-     "que": "Generate electricity for sites that cannot wait for the grid. They are not part of the cost in this model."
-    },
-    "primero": null,
-    "sustituto": null,
-    "plazo": null,
-    "notas": [
-     {
-      "es": "Los plazos de entrega de las turbinas avanzadas se han alargado. Las ampliaciones anunciadas subirían la producción más de un 50 % hasta 2030.",
-      "en": "Delivery times for advanced turbines have grown longer. Announced expansions would raise output by more than 50% by 2030.",
-      "fuente": "bnef"
      }
     ]
    }
@@ -1332,13 +1197,6 @@
     "fecha": "2026-05-01",
     "estado": "publica"
    },
-   "usgs_tr": {
-    "es": "USGS, tierras raras",
-    "en": "USGS, rare earths",
-    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf",
-    "fecha": "2026-02-01",
-    "estado": "publica"
-   },
    "fcc": {
     "es": "Comisión Federal de Comunicaciones de EE. UU., resumen de la medida",
     "en": "US Federal Communications Commission, fact sheet",
@@ -1366,13 +1224,6 @@
     "en": "White House, proclamation on robotics and machinery",
     "url": "https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united-states/",
     "fecha": "2026-10-28",
-    "estado": "publica"
-   },
-   "china_18": {
-    "es": "Ministerio de Comercio de China, anuncio n.º 18 de 2025",
-    "en": "China Ministry of Commerce, Announcement No. 18 of 2025",
-    "url": "https://english.mofcom.gov.cn/Policies/AnnouncementsOrders/art/2025/art_0dd87cbee7b045bf93fabe6ab2faceee.html",
-    "fecha": "2025-04-04",
     "estado": "publica"
    },
    "china_58": {
@@ -1744,6 +1595,7 @@
    },
    {
     "id": "imanes",
+    "de": "coche",
     "capa": 3,
     "padres": [
      {
@@ -1757,14 +1609,6 @@
       "motivo": "dato"
      }
     ],
-    "es": {
-     "nombre": "Imanes permanentes",
-     "que": "Imanes muy fuertes, hechos con tierras raras, que permiten motores pequeños con mucha fuerza."
-    },
-    "en": {
-     "nombre": "Permanent magnets",
-     "que": "Very strong magnets, made with rare earths, that allow small motors with a lot of force."
-    },
     "primero": {
      "es": "Las dos cifras pasan del límite, pero miden cosas distintas: la primera es la producción de imanes sinterizados en 2024; la segunda, la capacidad de fabricar los imanes de los motores de un actuador rotatorio.",
      "en": "Both figures are over the limit, but they measure different things: the first is production of sintered magnets in 2024; the second is capacity to make the motor magnets of a rotary actuator.",
@@ -1789,13 +1633,6 @@
       }
      ]
     },
-    "sustituto": {
-     "es": "Los imanes de ferrita no llevan tierras raras, pero rinden peor en motores compactos, como los de un robot.",
-     "en": "Ferrite magnets contain no rare earths, but they perform worse in compact motors such as those in a robot.",
-     "fuente": "aie_tr",
-     "hay": false
-    },
-    "plazo": null,
     "notas": [],
     "fabrica": {
      "empresas": null,
@@ -1845,245 +1682,17 @@
        }
       }
      ]
-    },
-    "comercio": [
-     {
-      "efecto": "vigente",
-      "es": "China exige licencia para exportar los imanes de samario y cobalto, y los de neodimio que llevan terbio o disprosio. Rige desde el 4 de abril de 2025. Los de neodimio sin esos dos metales no están en la lista.",
-      "en": "China requires a license to export samarium-cobalt magnets, and neodymium magnets that contain terbium or dysprosium. In force since April 4, 2025. Neodymium magnets without those two metals are not on the list.",
-      "fuente": [
-       "china_18"
-      ],
-      "revisado": "2026-12-29"
-     },
-     {
-      "efecto": "confirmar",
-      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
-      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
-      "fuente": [
-       "china_58",
-       "jetro"
-      ],
-      "revisado": "2026-12-29"
-     }
-    ],
-    "precio": {
-     "sin": {
-      "es": "No se ha encontrado una serie pública de precios.",
-      "en": "No public price series was found."
-     }
     }
    },
    {
     "id": "refino",
-    "capa": 4,
-    "padres": [
-     {
-      "id": "imanes",
-      "peso": {
-       "valor": 40,
-       "min": null,
-       "max": null,
-       "fuente": "aie_min",
-       "calculado": false,
-       "es": "Las tierras raras son cerca del 40 % de lo que cuesta un imán permanente. Es un promedio de todos los usos.",
-       "en": "Rare earths are about 40% of the cost of a permanent magnet. It covers all uses."
-      }
-     }
-    ],
-    "es": {
-     "nombre": "Refino de tierras raras",
-     "que": "Separa y purifica los metales que salen de la mina hasta que sirven para hacer imanes."
-    },
-    "en": {
-     "nombre": "Rare earth refining",
-     "que": "Separates and purifies the metals that come out of the mine until they can be used to make magnets."
-    },
-    "primero": {
-     "es": "China refinó el 91 % de las tierras raras para imanes en 2024.",
-     "en": "China refined 91% of the rare earths used in magnets in 2024.",
-     "fuente": "aie_tr",
-     "valor": 91,
-     "ambito": "pais",
-     "pais": "cn",
-     "ano": 2024
-    },
-    "sustituto": {
-     "es": "Hay sustitutos para muchos usos, pero en general funcionan peor.",
-     "en": "Substitutes are available for many uses but are generally less effective.",
-     "fuente": "usgs_tr",
-     "hay": false
-    },
-    "plazo": null,
-    "notas": [],
-    "fabrica": {
-     "empresas": null,
-     "paises": {
-      "medida": "produccion",
-      "ano": 2024,
-      "reparto": [
-       {
-        "pais": "cn",
-        "valor": 91
-       }
-      ],
-      "resto": 9,
-      "es": "Solo las tierras raras que se usan en imanes.",
-      "en": "Only the rare earths used in magnets.",
-      "fuente": "aie_tr"
-     }
-    },
-    "comercio": [
-     {
-      "efecto": "vigente",
-      "es": "China exige licencia para exportar siete tierras raras (samario, gadolinio, terbio, disprosio, lutecio, escandio e itrio), en metal, óxido o compuesto. Rige desde el 4 de abril de 2025. El neodimio y el praseodimio, los más usados en imanes, no están en esa lista.",
-      "en": "China requires a license to export seven rare earths (samarium, gadolinium, terbium, dysprosium, lutetium, scandium and yttrium) as metal, oxide or compound. In force since April 4, 2025. Neodymium and praseodymium, the ones most used in magnets, are not on that list.",
-      "fuente": [
-       "china_18"
-      ],
-      "revisado": "2026-12-29"
-     },
-     {
-      "efecto": "confirmar",
-      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
-      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
-      "fuente": [
-       "china_58",
-       "jetro"
-      ],
-      "revisado": "2026-12-29"
-     }
-    ],
-    "precio": {
-     "sueltos": [
-      {
-       "es": "El óxido de neodimio y praseodimio costó 69 dólares el kilo de media en 2025, frente a 55 en 2024.",
-       "en": "Neodymium-praseodymium oxide averaged $69 per kilogram in 2025, compared with $55 in 2024.",
-       "fuente": "usgs_tr"
-      }
-     ]
-    }
+    "de": "coche",
+    "capa": 4
    },
    {
     "id": "mineria",
-    "capa": 5,
-    "padres": [
-     {
-      "id": "refino",
-      "peso": null,
-      "motivo": "dato"
-     }
-    ],
-    "es": {
-     "nombre": "Minería de tierras raras",
-     "que": "Saca de la tierra el mineral del que salen estos metales."
-    },
-    "en": {
-     "nombre": "Rare earth mining",
-     "que": "Takes out of the ground the ore these metals come from."
-    },
-    "primero": {
-     "es": "Las dos cifras son de China y las dos fuentes son fiables, pero no cuentan lo mismo: una mide solo las tierras raras para imanes y se queda justo en el límite; la otra las mide todas y lo pasa.",
-     "en": "Both figures are for China and both sources are reliable, but they do not count the same thing: one covers only the rare earths for magnets and sits right at the limit; the other covers all of them and goes over it.",
-     "medidas": [
-      {
-       "es": "China extrajo el 60 % de las tierras raras para imanes en 2024, según la Agencia Internacional de la Energía.",
-       "en": "China mined 60% of the rare earths for magnets in 2024, according to the International Energy Agency.",
-       "fuente": "aie_tr",
-       "valor": 60,
-       "ambito": "pais",
-       "pais": "cn",
-       "ano": 2024
-      },
-      {
-       "es": "China extrajo el 69 % de todas las tierras raras en 2025: 270.000 de 390.000 toneladas, según el USGS.",
-       "en": "China mined 69% of all rare earths in 2025: 270,000 of 390,000 metric tons, according to the USGS.",
-       "fuente": "usgs_tr",
-       "valor": 69,
-       "ambito": "pais",
-       "pais": "cn",
-       "ano": 2025,
-       "calculado": true
-      }
-     ]
-    },
-    "sustituto": {
-     "es": "Hay sustitutos para muchos usos, pero en general funcionan peor.",
-     "en": "Substitutes are available for many uses but are generally less effective.",
-     "fuente": "usgs_tr",
-     "hay": false
-    },
-    "plazo": {
-     "es": "Los proyectos nuevos fuera de China y Myanmar tardan unos ocho años de media.",
-     "en": "New projects outside China and Myanmar take around eight years on average.",
-     "fuente": "aie_tr",
-     "anos": 8
-    },
-    "notas": [],
-    "fabrica": {
-     "empresas": null,
-     "paises": [
-      {
-       "medida": "mina_imanes",
-       "ano": 2024,
-       "reparto": [
-        {
-         "pais": "cn",
-         "valor": 60
-        }
-       ],
-       "resto": 40,
-       "es": "Las tres primeras sumaban el 86 %.",
-       "en": "The top three added up to 86%.",
-       "fuente": "aie_tr"
-      },
-      {
-       "medida": "mina_todas",
-       "ano": 2025,
-       "reparto": [
-        {
-         "pais": "cn",
-         "valor": 69
-        },
-        {
-         "pais": "us",
-         "valor": 13
-        },
-        {
-         "pais": "au",
-         "valor": 7
-        },
-        {
-         "pais": "mm",
-         "valor": 6
-        }
-       ],
-       "resto": 5,
-       "es": "Estimación en toneladas de óxido.",
-       "en": "Estimate in metric tons of oxide.",
-       "fuente": "usgs_tr",
-       "calculado": true
-      }
-     ]
-    },
-    "comercio": [
-     {
-      "efecto": "confirmar",
-      "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a otras tierras raras y a equipos y tecnología para trabajarlas. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
-      "en": "In October 2025, China announced further export controls, including on other rare earths and on equipment and technology to process them. They are suspended until January 10, 2027, and what happens next is not known. Only copies of the announcement were read: the ministry's website refuses automated reading.",
-      "fuente": [
-       "china_58",
-       "jetro"
-      ],
-      "revisado": "2026-12-29"
-     }
-    ],
-    "precio": {
-     "sin": {
-      "es": "No se ha encontrado una serie pública de precios.",
-      "en": "No public price series was found."
-     }
-    }
+    "de": "coche",
+    "capa": 5
    },
    {
     "id": "rodamientos",
@@ -3993,8 +3602,8 @@
      "ano": 2024
     },
     "sustituto": {
-     "es": "Los imanes de ferrita no llevan tierras raras, pero rinden peor en motores compactos, como los de un coche.",
-     "en": "Ferrite magnets contain no rare earths, but they perform worse in compact motors such as those in a car.",
+     "es": "Los imanes de ferrita no llevan tierras raras, pero rinden peor en motores compactos, como los de un coche o un robot.",
+     "en": "Ferrite magnets contain no rare earths, but they perform worse in compact motors such as those in a car or a robot.",
      "fuente": "aie_tr",
      "hay": false
     },
@@ -4345,6 +3954,739 @@
     "plazo": null,
     "notas": [],
     "grupo": true
+   }
+  ]
+ },
+ {
+  "id": "red",
+  "icono": "torre",
+  "fecha": "2026-12-30",
+  "es": {
+   "nombre": "Red eléctrica"
+  },
+  "en": {
+   "nombre": "Power grid"
+  },
+  "resumen": {
+   "es": "No se ha encontrado un reparto público del coste de la red. Tres eslabones cumplen una de las tres preguntas: el acero eléctrico, que no tiene un sustituto comparable; el aluminio, porque China funde el 61 %; y el cobre, porque una mina nueva tarda unos 17 años.",
+   "en": "No public breakdown of the cost of the grid was found. Three links meet one of the three questions: electrical steel, which has no comparable substitute; aluminum, because China smelts 61%; and copper, because a new mine takes about 17 years.",
+   "coste": [],
+   "estrechez": [
+    "acero",
+    "aluminio",
+    "cobre"
+   ]
+  },
+  "fuentes": {
+   "aie_red": {
+    "es": "Agencia Internacional de la Energía, redes de transporte",
+    "en": "International Energy Agency, transmission grids",
+    "url": "https://www.iea.org/reports/building-the-future-transmission-grid",
+    "fecha": "2025-02-01",
+    "estado": "copia"
+   },
+   "aie_min": {
+    "es": "Agencia Internacional de la Energía, minerales críticos 2026",
+    "en": "International Energy Agency, critical minerals 2026",
+    "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf",
+    "fecha": "2026-07-01",
+    "estado": "publica"
+   },
+   "usgs_cu": {
+    "es": "USGS, cobre",
+    "en": "USGS, copper",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "bnef": {
+    "es": "BloombergNEF, resumen público",
+    "en": "BloombergNEF, public summary",
+    "url": "https://about.bnef.com/insights/industry-and-buildings/global-gas-turbine-manufacturing-outlook-crunch-for-now/",
+    "fecha": "2026-09-10",
+    "estado": "privada"
+   },
+   "aie_etp": {
+    "es": "Agencia Internacional de la Energía, tecnologías energéticas 2026",
+    "en": "International Energy Agency, energy technologies 2026",
+    "url": "https://www.rinnovabili.it/wp-content/uploads/2026/03/EnergyTechnologyPerspectives2026.pdf",
+    "fecha": "2026-03-26",
+    "estado": "copia"
+   },
+   "usgs_al": {
+    "es": "USGS, aluminio",
+    "en": "USGS, aluminum",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "doe_lpt": {
+    "es": "Departamento de Energía de EE. UU., cadena de suministro de la red",
+    "en": "US Department of Energy, grid supply chain",
+    "url": "https://www.energy.gov/sites/default/files/2022-02/Electric%20Grid%20Supply%20Chain%20Report%20-%20Final.pdf",
+    "fecha": "2022-02-24",
+    "estado": "publica"
+   },
+   "eeuu_metales": {
+    "es": "Registro Federal de EE. UU., aranceles a los metales",
+    "en": "US Federal Register, metal tariffs",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06960.pdf",
+    "fecha": "2026-04-09",
+    "estado": "publica"
+   },
+   "eeuu_anexo3": {
+    "es": "Casa Blanca, anexo III: productos con el arancel rebajado",
+    "en": "White House, Annex III: products with the reduced tariff",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-III.pdf",
+    "fecha": "2026-06-01",
+    "estado": "publica"
+   },
+   "eeuu_anexo1a": {
+    "es": "Casa Blanca, anexo I-A: productos con el arancel del 50 %",
+    "en": "White House, Annex I-A: products with the 50% tariff",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-A.pdf",
+    "fecha": "2026-06-01",
+    "estado": "publica"
+   },
+   "eeuu_hts": {
+    "es": "Arancel de aduanas de EE. UU., partidas 9903.82, texto vigente",
+    "en": "US tariff schedule, headings 9903.82, current text",
+    "url": "https://hts.usitc.gov/search?query=9903.82",
+    "fecha": "2026-12-30",
+    "estado": "publica",
+    "consulta": true
+   },
+   "ue_salva": {
+    "es": "Unión Europea, reglamento 2026/2133",
+    "en": "European Union, regulation 2026/2133",
+    "url": "https://publications.europa.eu/resource/celex/32026R2133",
+    "fecha": "2026-09-18",
+    "estado": "publica"
+   },
+   "ue_goes": {
+    "es": "Unión Europea, reglamento 2022/58",
+    "en": "European Union, regulation 2022/58",
+    "url": "https://publications.europa.eu/resource/celex/32022R0058",
+    "fecha": "2022-01-14",
+    "estado": "publica"
+   },
+   "ue_gases": {
+    "es": "Unión Europea, reglamento 2024/573, artículo 13",
+    "en": "European Union, regulation 2024/573, Article 13",
+    "url": "https://publications.europa.eu/resource/celex/32024R0573",
+    "fecha": "2024-02-07",
+    "estado": "publica"
+   }
+  },
+  "nodos": [
+   {
+    "id": "red",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Red eléctrica",
+     "que": "Lleva la electricidad desde las centrales hasta quien la usa."
+    },
+    "en": {
+     "nombre": "Power grid",
+     "que": "Carries electricity from power plants to those who use it."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": []
+   },
+   {
+    "id": "centrales",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "red",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Generación",
+     "que": "Las centrales que producen la electricidad: gas, nuclear, agua, viento, sol y otras."
+    },
+    "en": {
+     "nombre": "Generation",
+     "que": "The plants that produce electricity: gas, nuclear, hydro, wind, solar and others."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "turbinas",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "centrales",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Turbinas de gas",
+     "que": "Generan electricidad quemando gas. Algunos centros de datos las instalan para no esperar a la red."
+    },
+    "en": {
+     "nombre": "Gas turbines",
+     "que": "Generate electricity by burning gas. Some data centers install them rather than wait for the grid."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Los plazos de entrega de las turbinas avanzadas se han alargado. Las ampliaciones anunciadas subirían la producción más de un 50 % hasta 2030.",
+      "en": "Delivery times for advanced turbines have grown longer. Announced expansions would raise output by more than 50% by 2030.",
+      "fuente": "bnef"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "subestaciones",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "red",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Subestaciones",
+     "que": "Unen las líneas, cambian la tensión y cortan la corriente si algo falla."
+    },
+    "en": {
+     "nombre": "Substations",
+     "que": "Connect lines, change the voltage and cut the current if something fails."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "transformadores",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "subestaciones",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Transformadores",
+     "que": "Suben la tensión para llevar la electricidad lejos y la bajan para usarla."
+    },
+    "en": {
+     "nombre": "Transformers",
+     "que": "Step voltage up to carry electricity far, and down to use it."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Conseguir un transformador grande llevaba hasta cuatro años. Es el plazo de entrega, no lo que se tarda en ampliar una fábrica, y por eso no responde a la tercera pregunta.",
+      "en": "Getting a large transformer took up to four years. That is the delivery time, not the time to expand a factory, so it does not answer the third question.",
+      "fuente": "aie_red"
+     },
+     {
+      "es": "China vendió una cuarta parte de los transformadores exportados en 2023. Es la cuota de las exportaciones, no de la producción.",
+      "en": "China sold one quarter of the transformers exported in 2023. That is a share of exports, not of production.",
+      "fuente": "aie_red"
+     },
+     {
+      "es": "En EE. UU., la entrega de algunos tipos llega a unas 150 semanas, el triple que en 2021. También es un plazo de entrega.",
+      "en": "In the US, delivery of some types takes about 150 weeks, three times as long as in 2021. This is also a delivery time.",
+      "fuente": "aie_etp"
+     },
+     {
+      "es": "Los más grandes se hacen a medida y pueden pesar 400 toneladas, así que la capacidad que sobra en un país no cubre fácilmente la que falta en otro.",
+      "en": "The largest are custom-built and can weigh 400 metric tons, so spare capacity in one country cannot easily cover a shortage in another.",
+      "fuente": "aie_etp"
+     },
+     {
+      "es": "EE. UU. importó el 82 % de los transformadores grandes que usó en 2019.",
+      "en": "The US imported 82% of the large transformers it used in 2019.",
+      "fuente": "doe_lpt"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Siemens Energy prevé empezar a fabricar en Carolina del Norte en 2027, su primera fábrica de transformadores grandes en el país.",
+       "en": "Siemens Energy plans to start production in North Carolina in 2027, its first large transformer factory in the country.",
+       "fuente": "aie_etp",
+       "pais": "us",
+       "previsto": true
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra a los transformadores de más de 10.000 kVA un arancel total del 15 % hasta el 31 de diciembre de 2027. Es una rebaja temporal: después pasa al 25 % adicional. Es menor si el metal es de EE. UU. y mayor para algunos países.",
+      "en": "The US charges a total tariff of 15% on transformers above 10,000 kVA until December 31, 2027. It is a temporary reduction: after that it becomes an additional 25%. It is lower if the metal is from the US and higher for some countries.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo3",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "La Unión Europea cobra 1.140 euros por tonelada del núcleo de acero que lleva dentro un transformador importado. Es una medida provisional, desde el 25 de septiembre de 2026 hasta el 26 de febrero de 2027.",
+      "en": "The European Union charges €1,140 per metric ton of the steel core inside an imported transformer. It is a provisional measure, from September 25, 2026 to February 26, 2027.",
+      "fuente": [
+       "ue_salva"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "En EE. UU., los precios han subido casi un 70 % desde 2020.",
+       "en": "In the US, prices have risen nearly 70% since 2020.",
+       "fuente": "aie_etp"
+      }
+     ]
+    }
+   },
+   {
+    "id": "acero",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "transformadores",
+      "peso": {
+       "valor": null,
+       "min": 20,
+       "max": null,
+       "fuente": "aie_red",
+       "calculado": false,
+       "es": "Sobre el coste de un transformador. La fuente dice «más del 20 %».",
+       "en": "Of the cost of a transformer. The source says “more than 20%”."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Acero eléctrico",
+     "que": "El acero especial, de grano orientado, del núcleo de los transformadores."
+    },
+    "en": {
+     "nombre": "Electrical steel",
+     "que": "The special grain-oriented steel in the core of transformers."
+    },
+    "primero": {
+     "es": "China hace cerca de un tercio del acero de grano orientado del mundo. La fuente, de febrero de 2025, no indica el año.",
+     "en": "China makes about a third of the world's grain-oriented steel. The source, from February 2025, does not give the year.",
+     "fuente": "aie_red",
+     "valor": 33,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": null,
+     "cuando": {
+      "es": "dato publicado en febrero de 2025",
+      "en": "figure published in February 2025"
+     }
+    },
+    "sustituto": {
+     "es": "Hay núcleos de metal amorfo, que pierden menos energía en reposo, pero son más grandes y pesados y obligan a cambiar la fabricación.",
+     "en": "There are amorphous metal cores, which lose less energy at idle, but they are larger and heavier and require changes in manufacturing.",
+     "fuente": "aie_etp",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "EE. UU. tenía en 2022 un solo fabricante, y no podía cubrir toda la demanda del país.",
+      "en": "In 2022 the US had a single maker, which could not meet all of the country's demand.",
+      "fuente": "doe_lpt"
+     },
+     {
+      "es": "Parte de los fabricantes ha pasado a hacer el acero de los motores de coche eléctrico, y eso resta producción a este.",
+      "en": "Some makers have shifted to the steel used in electric car motors, which takes output away from this one.",
+      "fuente": "aie_red"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": null,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 33
+       }
+      ],
+      "resto": 67,
+      "es": "La fuente dice «alrededor de un tercio».",
+      "en": "The source says \"around a third\".",
+      "fuente": "aie_red",
+      "cuando": {
+       "es": "dato publicado en febrero de 2025",
+       "en": "figure published in February 2025"
+      }
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "La Unión Europea limita las importaciones con cupos por país y un precio mínimo: por debajo, cobra la diferencia. Es provisional, desde el 25 de septiembre de 2026 hasta el 26 de febrero de 2027.",
+      "en": "The European Union limits imports with quotas by country and a minimum price: below it, it charges the difference. It is provisional, from September 25, 2026 to February 26, 2027.",
+      "fuente": [
+       "ue_salva"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "La Unión Europea tiene además derechos antidumping para el de China, Japón, Corea del Sur, Rusia y EE. UU. desde enero de 2022. No se ha comprobado qué pasará al cumplir cinco años, en enero de 2027.",
+      "en": "The European Union also has anti-dumping duties on steel from China, Japan, South Korea, Russia and the US since January 2022. What will happen when they turn five, in January 2027, has not been checked.",
+      "fuente": [
+       "ue_goes"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 50 % sobre todo su valor, con excepciones por país de origen del metal, desde el 6 de abril de 2026.",
+      "en": "The US charges an additional 50% tariff on its full value, with exceptions depending on where the metal comes from, since April 6, 2026.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1a",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "Su precio se duplicó entre 2021 y 2023.",
+       "en": "Its price doubled between 2021 and 2023.",
+       "fuente": "aie_red"
+      }
+     ]
+    }
+   },
+   {
+    "id": "cobre",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "transformadores",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "lineas",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Cobre",
+     "que": "El metal de los cables y de las bobinas de los transformadores."
+    },
+    "en": {
+     "nombre": "Copper",
+     "que": "The metal in cables and transformer windings."
+    },
+    "primero": {
+     "valor": 23,
+     "tres": 49,
+     "ambito": "pais",
+     "calculado": true,
+     "es": "Chile extrajo cerca del 23 % del cobre del mundo en 2025. Con Congo y Perú suman el 49 %.",
+     "en": "Chile mined about 23% of the world's copper in 2025. With Congo and Peru, they add up to 49%.",
+     "fuente": "usgs_cu",
+     "pais": "cl",
+     "ano": 2025
+    },
+    "sustituto": {
+     "hay": true,
+     "es": "El aluminio lo sustituye en cables y equipos eléctricos.",
+     "en": "Aluminum replaces it in cables and electrical equipment.",
+     "fuente": "usgs_cu"
+    },
+    "plazo": {
+     "anos": 17,
+     "es": "Una mina nueva tarda unos 17 años desde que se descubre hasta que produce.",
+     "en": "A new mine takes about 17 years from discovery to production.",
+     "fuente": "aie_min"
+    },
+    "notas": [
+     {
+      "es": "El refino está en otro sitio: China refinó cerca del 48 % del cobre en 2025.",
+      "en": "Refining happens elsewhere: China refined about 48% of copper in 2025.",
+      "fuente": "usgs_cu",
+      "calculado": true
+     },
+     {
+      "es": "Con los proyectos conocidos, las minas cubrirían en 2035 un 25 % menos de lo que haría falta con las políticas de hoy. Es un cálculo sobre el futuro, no un dato.",
+      "en": "With known projects, mines would fall about 25% short of what would be needed in 2035 under today's policies. It is a calculation about the future, not a fact.",
+      "fuente": "aie_min"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cl",
+        "valor": 23
+       },
+       {
+        "pais": "cd",
+        "valor": 14
+       },
+       {
+        "pais": "pe",
+        "valor": 12
+       }
+      ],
+      "resto": 51,
+      "es": "Cobre extraído de las minas. Porcentajes calculados con las toneladas que publica la fuente.",
+      "en": "Copper mined. Percentages worked out from the tonnage the source publishes.",
+      "fuente": "usgs_cu",
+      "calculado": true
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 50 % al alambre y a otros productos de cobre, desde el 6 de abril de 2026. El cobre refinado sin trabajar no está en la lista.",
+      "en": "The US charges an additional 50% tariff on wire and other copper products, since April 6, 2026. Unwrought refined copper is not on the list.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1a",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "En la Bolsa de Metales de Londres costó de media 440 centavos de dólar la libra en 2025, frente a 414,7 en 2024. La cifra de 2025 es estimada.",
+       "en": "On the London Metal Exchange it averaged 440 US cents per pound in 2025, compared with 414.7 in 2024. The 2025 figure is an estimate.",
+       "fuente": "usgs_cu"
+      }
+     ]
+    }
+   },
+   {
+    "id": "aparamenta",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "subestaciones",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Aparamenta",
+     "que": "Los interruptores y equipos que conectan, protegen y cortan cada tramo de la red."
+    },
+    "en": {
+     "nombre": "Switchgear",
+     "que": "The breakers and equipment that connect, protect and cut off each section of the grid."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "La Unión Europea prohíbe instalar equipos nuevos con gases fluorados, como el SF₆: desde el 1 de enero de 2026, los de hasta 24 kV; desde 2028, los de 52 a 145 kV, y desde 2032, los de más tensión. Hay excepciones si no se ofrecen alternativas.",
+      "en": "The European Union bans installing new equipment that uses fluorinated gases such as SF₆: since January 1, 2026, up to 24 kV; from 2028, from 52 to 145 kV; and from 2032, above that. There are exceptions if no alternatives are offered.",
+      "fuente": "ue_gases"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "lineas",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "red",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Líneas y cables",
+     "que": "Transportan la electricidad por el aire, bajo tierra o bajo el mar."
+    },
+    "en": {
+     "nombre": "Lines and cables",
+     "que": "Carry electricity overhead, underground or under the sea."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Conseguir cables lleva de dos a tres años. Es el plazo de entrega, no lo que se tarda en ampliar una fábrica.",
+      "en": "Getting cables takes two to three years. That is the delivery time, not the time to expand a factory.",
+      "fuente": "aie_red"
+     },
+     {
+      "es": "Los diez mayores fabricantes de cable sumaban cerca de la mitad del mercado mundial en 2023. La fuente no dice qué parte tiene el primero en el total.",
+      "en": "The ten largest cable makers had about half of the world market in 2023. The source does not say what share of the total the first one has.",
+      "fuente": "aie_red"
+     },
+     {
+      "es": "En la corriente continua de alta tensión, tres fabricantes europeos suman cerca de dos tercios del mercado, y tienen reservada su capacidad hasta 2030.",
+      "en": "In high-voltage direct current, three European makers have about two-thirds of the market, and their capacity is booked until 2030.",
+      "fuente": "aie_red"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El precio de los cables casi se duplicó en los cinco años anteriores a febrero de 2025.",
+       "en": "The price of cables nearly doubled in the five years before February 2025.",
+       "fuente": "aie_red"
+      }
+     ]
+    }
+   },
+   {
+    "id": "aluminio",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "lineas",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Aluminio",
+     "que": "El metal habitual de las líneas aéreas, porque pesa menos que el cobre."
+    },
+    "en": {
+     "nombre": "Aluminum",
+     "que": "The usual metal for overhead lines, because it weighs less than copper."
+    },
+    "primero": {
+     "es": "China fundió cerca del 61 % del aluminio nuevo del mundo en 2025: 45 de 74 millones de toneladas.",
+     "en": "China smelted about 61% of the world's new aluminum in 2025: 45 of 74 million metric tons.",
+     "fuente": "usgs_al",
+     "valor": 61,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025,
+     "calculado": true
+    },
+    "sustituto": {
+     "es": "El cobre lo puede sustituir en usos eléctricos.",
+     "en": "Copper can replace it in electrical uses.",
+     "fuente": "usgs_al",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "En una línea aérea de alta tensión, el aluminio es cerca del 18 % de la composición; casi todo lo demás es el acero de las torres. No es su parte del coste.",
+      "en": "In a high-voltage overhead line, aluminum is about 18% of the composition; almost all the rest is the steel in the towers. That is not its share of the cost.",
+      "fuente": "aie_red"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 61
+       },
+       {
+        "pais": "in",
+        "valor": 6
+       },
+       {
+        "pais": "ru",
+        "valor": 5
+       }
+      ],
+      "resto": 28,
+      "es": "Aluminio primario, sin contar el reciclado. Porcentajes calculados con las toneladas que publica la fuente.",
+      "en": "Primary aluminum, not counting recycled. Percentages worked out from the tonnage the source publishes.",
+      "fuente": "usgs_al",
+      "calculado": true
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 50 % al aluminio y a sus cables, con excepciones por país de origen del metal, desde el 6 de abril de 2026. El de Rusia paga el 200 %.",
+      "en": "The US charges an additional 50% tariff on aluminum and aluminum cable, with exceptions depending on where the metal comes from, since April 6, 2026. Russian aluminum pays 200%.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1a",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "En EE. UU. costó de media 180 centavos de dólar la libra en 2025, frente a 129,5 en 2024. La cifra de 2025 es estimada.",
+       "en": "In the US it averaged 180 US cents per pound in 2025, compared with 129.5 in 2024. The 2025 figure is an estimate.",
+       "fuente": "usgs_al"
+      }
+     ]
+    }
    }
   ]
  }

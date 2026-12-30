@@ -2259,7 +2259,7 @@ function recupera() {
   }
   if (s.part && Array.isArray(s.part.puestos)) { const hay = partidasGuardadas(); state.part.puestos = s.part.puestos.slice(0, MAX_COMP).map((id, i, todos) => (hay.some((p) => p.r.id === id) && todos.indexOf(id) === i ? id : null)); }
   state.juego = juegoLee(s.juego);
-  if (s.cad && CAD_VISTAS.includes(s.cad.vista)) { if (dash.data('cadenas').data.some((c) => c.id === s.cad.cadena)) cadCambia(s.cad.cadena); state.cad.vista = s.cad.vista; if (cadena().nodos.some((n) => n.id === s.cad.nodo)) state.cad.nodo = s.cad.nodo; }
+  if (s.cad && CAD_VISTAS.includes(s.cad.vista)) { if (cadenas().some((c) => c.id === s.cad.cadena)) cadCambia(s.cad.cadena); state.cad.vista = s.cad.vista; if (cadena().nodos.some((n) => n.id === s.cad.nodo)) state.cad.nodo = s.cad.nodo; }
   if (s.cor && ['mensual', 'anual'].includes(s.cor.vista)) {
     state.cor.vista = s.cor.vista;
     const p = corPar(s.cor.a, s.cor.b); if (p) { state.cor.a = p.a; state.cor.b = p.b; }
@@ -2476,10 +2476,33 @@ document.querySelectorAll('#al-add').forEach((btn) => {
   });
 });
 // --- Cadenas de dependencia (data/cadenas.json). Cada eslabón cuelga de uno o más de una capa anterior (`padres`), con su peso en el coste de ese y no en el del producto: no se multiplican.
-const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-faltan', 'cad-fuentes'];
+const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-faltan', 'cad-fuentes'];
 const CAD_PREGUNTAS = ['primero', 'sustituto', 'plazo'], CAD_CUOTA = 60, CAD_ANOS = 3; // los límites del método, que se explican en la página
 const CAD_VISTAS = ['coste', 'estrechez', 'fabrica'], CAD_MESES = 6; // una medida comercial sin revisar en más de estos meses «puede estar anticuada»
-const cadena = () => dash.data('cadenas').data.find((c) => c.id === state.cad.cadena);
+// Las fuentes que cita algo, estén donde estén.
+function cadCitas(x, citas = new Set()) {
+  if (x && typeof x === 'object') Object.entries(x).forEach(([k, v]) => { if (k === 'fuente' || k === 'fuentes') [].concat(v).forEach((f) => citas.add(f)); else cadCitas(v, citas); });
+  return citas;
+}
+// Un eslabón compartido está escrito una sola vez, en su cadena; las demás lo citan con `de` y solo cambian lo que pongan. Sin `padres` propios, hereda los que estén en esta cadena, y trae consigo sus fuentes.
+// scripts/idiomas.mjs lee de aquí estas dos funciones para comprobar los datos igual que los ve la página.
+function cadResuelve(todas) {
+  const suyo = (de, id) => { const c = todas.find((x) => x.id === de); return {c: c, n: c && c.nodos.find((n) => n.id === id && !n.de)}; };
+  return todas.map((c) => {
+    const ids = new Set(c.nodos.map((n) => n.id)), fuentes = {...c.fuentes};
+    const nodos = c.nodos.map((n) => {
+      if (!n.de) return n;
+      const o = suyo(n.de, n.id); if (!o.n) throw new Error(c.id + '/' + n.id + ' -> ' + n.de);
+      const r = {...o.n, ...n}; if (!n.padres) r.padres = o.n.padres.filter((p) => ids.has(p.id));
+      cadCitas(r).forEach((f) => { if (!(f in fuentes) && o.c.fuentes[f]) fuentes[f] = o.c.fuentes[f]; });
+      return r;
+    });
+    return {...c, fuentes: fuentes, nodos: nodos};
+  });
+}
+dash.calc('cad_todas', {inputs: ['cadenas'], fn: cadResuelve});
+const cadenas = () => dash.data('cad_todas').data;
+const cadena = () => cadenas().find((c) => c.id === state.cad.cadena);
 function cadCambia(id) { state.cad.cadena = id; state.cad.nodo = cadena().nodos[0].id; }
 // Las tres respuestas de un eslabón: true, false, null si no hay dato, o 'depende' si dos fuentes fiables (`primero.medidas`) la dejan a un lado y a otro del límite: se enseñan las dos y no suma.
 // «Más del 50 %» (`masde`) no aclara si pasa del 60 %: cuenta como sin dato.
@@ -2515,7 +2538,7 @@ const CAD_EMPATE = 3;
 function cadEstrechos(c) { const ns = c.nodos.filter(cadPregunta).map((n) => ({n: n, v: cadNivel(n)})), tope = d3.max(ns, (x) => x.v.si); return {tope: tope, ns: tope ? ns.filter((x) => x.v.si === tope) : [], faltan: d3.sum(ns, (x) => x.v.faltan), total: ns.length * 3}; }
 dash.draw('cad-cual', (el) => {
   const l = dash.idioma;
-  el.replaceChildren(...dash.data('cadenas').data.map((c) => {
+  el.replaceChildren(...cadenas().map((c) => {
     const b = pon('button', 'p27-segb p27-cad-tarjeta'), e = cadEstrechos(c), tit = pon('span', 'p27-cad-tar-t'), nombres = e.ns.slice(0, CAD_EMPATE).map((x) => x.n[l].nombre).join(', '), mas = e.ns.length - CAD_EMPATE;
     b.type = 'button'; b.dataset.cadCual = c.id; dash.marca(b, c.id === state.cad.cadena);
     tit.append(icono(c), pon('b', '', c[l].nombre));
@@ -2526,6 +2549,18 @@ dash.draw('cad-cual', (el) => {
   }));
 });
 dash.draw('cad-resumen', (el) => { const r = cadena().resumen; el.hidden = !r; el.textContent = r ? r[dash.idioma] : ''; });
+// Qué tiene que ver esta cadena con las demás, según los datos: eslabones que son el mismo (`de`) y eslabones que son una cadena entera (`cadena`).
+const cadOrigen = (c, n) => (n.de || c.id) + '/' + n.id;
+const cadComparten = (c, n) => cadenas().filter((o) => o.id !== c.id && o.nodos.some((x) => cadOrigen(o, x) === cadOrigen(c, n)));
+function cadBoton(id, nodo) { const b = pon('button', 'p27-segb', cadenas().find((c) => c.id === id)[dash.idioma].nombre); b.type = 'button'; b.dataset.cadA = id + '/' + (nodo || ''); return b; }
+dash.draw('cad-enlaces', (el) => {
+  const c = cadena(), l = dash.idioma, filas = [], fila = (clave, xs) => { if (!xs.length) return; const ul = pon('ul'); ul.append(...xs.map(([id, ns]) => { const li = pon('li'); li.append(cadBoton(id), ' ', ns.map((n) => n[l].nombre).join(', ')); return li; })); filas.push(pon('b', '', T(clave)), ul); };
+  const con = (ns) => ns.filter((x) => x[1].length), otras = cadenas().filter((o) => o.id !== c.id);
+  fila('cad.enl.dependen', con(otras.map((o) => [o.id, o.nodos.filter((n) => n.cadena === c.id)])));
+  fila('cad.enl.usa', con(otras.map((o) => [o.id, c.nodos.filter((n) => n.cadena === o.id)])));
+  fila('cad.enl.comparte', con(otras.map((o) => [o.id, c.nodos.filter((n) => cadComparten(c, n).includes(o))])));
+  el.hidden = !filas.length; el.replaceChildren(...filas);
+});
 dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => dash.marca(b, b.dataset.cadVista === state.cad.vista)); });
 dash.draw('cad-ayuda', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.replaceChildren(...(a ? [pon('b', 'p27-cad-ojo', a[dash.idioma]), ' '] : []), T('cad.ayuda.' + state.cad.vista)); });
 dash.draw('cad-leyenda', (el) => {
@@ -2612,7 +2647,7 @@ function cadFabrica(n) {
   return [...s, pon('p', '', T('cad.fab.sinpaises')), ul];
 }
 function cadComercio(n) {
-  if (!n.comercio) return [cadSinBuscar()];
+  if (!n.comercio) return [cadSinBuscar()]; if (!n.comercio.length) return [pon('p', '', T('cad.com.nada'))];
   const ul = pon('ul', 'p27-cad-sitios');
   n.comercio.forEach((x) => {
     const li = pon('li', 'p27-cad-com-' + x.efecto), p = pon('p'), k = pon('p', 'p27-k', T('cad.com.revisado', {fecha: F.date(x.revisado)}));
@@ -2657,10 +2692,11 @@ dash.draw('cad-det', (el) => {
   if (n.notas.length) { s.push(pon('h5', '', T('cad.det.notas'))); s.push(...cadDatos(n.notas)); }
   (n.tablas || []).forEach((id) => { const d = pon('div', 'p27-cad-ficha p27-cad-tb'); d.append(...tablaDe(id, 'h5')); s.push(d); });
   // Todas las fuentes que cita este eslabón, estén donde estén.
-  const citas = new Set(), busca = (x) => { if (x && typeof x === 'object') Object.entries(x).forEach(([k, v]) => { if (k === 'fuente' || k === 'fuentes') [].concat(v).forEach((f) => citas.add(f)); else busca(v); }); }; busca(n);
-  const una = unaFuente([...[...citas].map((f) => c.fuentes[f][l]), ...(n.tablas || []).map((id) => dash.data('tablas').data.find((x) => x.id === id).casa)]); if (una) s.push(una);
+  const una = unaFuente([...[...cadCitas(n)].map((f) => c.fuentes[f][l]), ...(n.tablas || []).map((id) => dash.data('tablas').data.find((x) => x.id === id).casa)]); if (una) s.push(una);
   enlaces('cad.det.depende', c.nodos.filter((x) => x.padres.some((p) => p.id === n.id)));
   if (n.capa) enlaces('cad.det.dependen', n.padres.map((p) => porId.get(p.id)));
+  const otras = (clave, xs) => { if (!xs.length) return; const d = pon('div', 'p27-seg'); d.append(...xs.map(([id, nodo]) => cadBoton(id, nodo))); s.push(pon('h5', '', T(clave)), d); };
+  otras('cad.det.tambien', cadComparten(c, n).map((o) => [o.id, n.id])); otras('cad.det.entera', n.cadena ? [[n.cadena]] : []);
   el.replaceChildren(...s);
 });
 dash.draw('cad-faltan', (el) => { const ns = cadena().nodos.filter(cadPregunta), ps = cadena().nodos.flatMap((n) => n.padres).filter((p) => p.peso || ['dato', 'precio'].includes(p.motivo)); el.textContent = T('cad.faltan', {n: d3.sum(ns, (n) => cadNivel(n).faltan), total: ns.length * 3, p: ps.filter((p) => !p.peso).length, ptotal: ps.length}); });
@@ -2670,6 +2706,7 @@ function cadElige(id) { state.cad.nodo = id; dash.draw('cad'); dash.draw('cad-de
 function cadAcerca() { const t = document.querySelector('#cad-pantalla .p27-graf-cab'); if (t.getBoundingClientRect().top > window.innerHeight * 0.6) t.scrollIntoView({block: 'start'}); }
 document.getElementById('cadena-ir').addEventListener('click', (e) => { e.preventDefault(); if (state.cad.cadena !== 'centro_datos') cadCambia('centro_datos'); abre('cadenas'); document.getElementById('tab-cadenas').focus(); });
 document.getElementById('cad-cual').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-cual]'); if (!b || b.dataset.cadCual === state.cad.cadena) return; cadCambia(b.dataset.cadCual); CAD.forEach((n) => dash.draw(n)); document.querySelector('[data-cad-cual="' + state.cad.cadena + '"]').focus({preventScroll: true}); recuerda(); cadAcerca(); });
+document.getElementById('cad-pantalla').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-a]'); if (!b) return; const [id, nodo] = b.dataset.cadA.split('/'); cadCambia(id); if (nodo) state.cad.nodo = nodo; CAD.forEach((n) => dash.draw(n)); recuerda(); document.querySelector('[data-cad-cual="' + id + '"]').focus({preventScroll: true}); document.querySelector('#cad-pantalla .p27-graf-cab').scrollIntoView({block: 'start'}); });
 document.getElementById('cad-vista').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-vista]'); if (!b) return; state.cad.vista = b.dataset.cadVista; CAD.forEach((n) => dash.draw(n)); recuerda(); });
 document.getElementById('cad').addEventListener('click', (e) => {
   const b = e.target.closest('[data-cad-nodo]'); if (!b) return; cadElige(b.dataset.cadNodo);
