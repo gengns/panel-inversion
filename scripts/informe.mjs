@@ -1,7 +1,7 @@
 // Valida y publica «Informe del día» (data/informes.json). No escribe nada por su cuenta: parte de un borrador.
 //   node scripts/informe.mjs comprueba [borrador]              dice qué falla en el borrador (por defecto, borrador/informe.json)
 //   node scripts/informe.mjs publica --alias=ALIAS [borrador]  lo añade como revisado por una persona, tras su «vale»
-//   node scripts/informe.mjs publica --sin-revisar [borrador]  lo añade como automático, de una tarea programada; ningún workflow lo usa todavía
+//   node scripts/informe.mjs publica --sin-revisar [borrador]  lo añade como automático, de una tarea programada; lo usa el trabajo `informe` del workflow, que está apagado
 //   node scripts/informe.mjs publica --sin-revisar --alias=automático [borrador]  igual, pero lanzado a mano y sin que nadie lo revise
 //   node scripts/informe.mjs sin-lector                         el lector de páginas no está: apunta «Hoy no se ha podido generar el informe», sin borrador
 // Si está revisado o no lo decide quien ejecuta este script, nunca el borrador: un borrador que lo diga se rechaza.

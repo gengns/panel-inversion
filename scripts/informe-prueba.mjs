@@ -1,5 +1,6 @@
 // Prueba scripts/informe.mjs con un borrador bueno y con otros estropeados, uno por regla. Falla (salida 1) si alguno no da lo esperado.
 // Uso: node scripts/informe-prueba.mjs
+import {conTope, mira} from './informe-trae.mjs';
 import {anade, anadeSinGenerar, codigosDelPanel, fallosBorrador, fallosPublicados} from './informe.mjs';
 import {agenciaDe, cifrasDe} from './informe-cifras.mjs';
 
@@ -177,6 +178,17 @@ espera('un informe sí sustituye a la línea', anade(vacio, bueno(), sola, codig
 espera('la nota de otro lector no vale en otra fecha', fallosPublicados([{...lista[0], revisado: false, alias: '', incidencia: 'otro_lector'}], codigos).some((f) => f.includes('solo con WebFetch')));
 espera('la línea no lleva puntos', fallosPublicados([{...anade([], bueno(), sola, codigos)[0], incidencia: 'sin_generar'}], codigos).some((f) => f.includes('sin puntos')));
 espera('al informe del 30 dic 2026 no se le quita la nota', fallosPublicados([{fecha: '2026-12-30', revisado: false, alias: 'automático', puntos: []}], codigos).some((f) => f.includes('le falta la nota')));
+
+// Lo que llega del repositorio aparte (informe-trae.mjs).
+const llega = (x) => { try { return mira(typeof x === 'string' ? x : JSON.stringify(x), HOY); } catch (e) { return e.message; } };
+espera('informe de hoy', llega(bueno()) === 'informe');
+espera('informe de ayer: nada', llega({...bueno(), fecha: '2000-01-01'}) === 'nada');
+espera('informe de mañana: falla', /futura/.test(llega({...bueno(), fecha: '2999-01-01'})));
+espera('aviso de que no hubo lector', llega({fecha: HOY, incidencia: 'sin_generar'}) === 'sin_generar');
+espera('otra incidencia, o con algo más: falla', [{fecha: HOY, incidencia: 'otro_lector'}, {fecha: HOY, incidencia: 'sin_generar', puntos: []}].every((x) => /incidencia/.test(llega(x))));
+espera('lo que no es un informe: falla', ['<html>', '[]', 'null', '"x"', '{}', '{"fecha":1}'].every((x) => /JSON|fecha/.test(llega(x))));
+espera('demasiado grande: falla', /pesa/.test(llega(' '.repeat(60001))));
+espera('demasiado grande sin decirlo: se corta', await conTope(new Response('x'.repeat(60001))).then(() => false, (e) => /pesa/.test(e.message)) && await conTope(new Response('año')) === 'año');
 
 if (fallos.length) { console.error(fallos.map((f) => 'FALLO  ' + f).join('\n')); process.exit(1); }
 console.log('Informe del día: ' + hechas + ' pruebas correctas.');

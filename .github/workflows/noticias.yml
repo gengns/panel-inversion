@@ -63,12 +63,60 @@ jobs:
           cat "$RESUMEN"
           { echo '```'; cat "$RESUMEN"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-  # Publica la última versión de main: tras un push, si hay noticias o datos nuevos o al lanzarlo a mano.
-  publicar:
+  # Informe automático: APAGADO mientras no exista la variable del repositorio INFORME_AUTOMATICO con el valor «si» (informe-automatico/LEEME.md).
+  # Trae un solo archivo del repositorio aparte, lo valida con los scripts de main y lo guarda como «Sin revisar». De allí no se ejecuta nada.
+  informe:
     needs: actualizar
     if: >-
+      !cancelled() && vars.INFORME_AUTOMATICO == 'si' &&
+      github.ref == 'refs/heads/main' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # para guardar data/informes.json
+    concurrency:
+      group: informe
+    outputs:
+      cambio: ${{ steps.guardar.outputs.cambio }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Traer el archivo del repositorio aparte
+        id: traer
+        env:
+          LECTURA: ${{ secrets.INFORME_LECTURA }} # solo lee ese repositorio
+        run: node scripts/informe-trae.mjs "$RUNNER_TEMP/informe.json"
+      - name: Validar y añadir como «Sin revisar»
+        if: steps.traer.outputs.hay == 'informe'
+        run: node scripts/informe.mjs publica --sin-revisar "$RUNNER_TEMP/informe.json"
+      - name: Decir que hoy no se ha podido generar
+        if: steps.traer.outputs.hay == 'sin_generar'
+        run: node scripts/informe.mjs sin-lector
+      - name: Guardar
+        id: guardar
+        if: steps.traer.outputs.hay != 'nada'
+        env:
+          PERMISO: ${{ github.token }}
+        run: |
+          node scripts/idiomas.mjs
+          git add data/informes.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Informe automático del $(TZ=Europe/Madrid date +%F), sin revisar"
+          git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PERMISO" | base64 -w0)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "cambio=si" >> "$GITHUB_OUTPUT"
+
+  # Publica la última versión de main: tras un push, si hay noticias o datos nuevos o al lanzarlo a mano.
+  publicar:
+    needs: [actualizar, informe]
+    if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
-      (github.event_name != 'schedule' || needs.actualizar.outputs.cambio == 'si')
+      (github.event_name != 'schedule' || needs.actualizar.outputs.cambio == 'si' || needs.informe.outputs.cambio == 'si')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

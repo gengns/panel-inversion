@@ -1,0 +1,16 @@
+{
+ "permissions": {
+  "deny": [
+   "Agent",
+   "NotebookEdit",
+   "Bash(curl *)",
+   "Bash(wget *)",
+   "Bash(node scripts/informe.mjs publica *)",
+   "WebFetch(domain:x.com)",
+   "WebFetch(domain:twitter.com)",
+   "WebFetch(domain:nitter.net)",
+   "WebFetch(domain:xcancel.com)",
+   "WebFetch(domain:dragonoroplata.substack.com)"
+  ]
+ }
+}
