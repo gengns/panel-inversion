@@ -1,5 +1,95 @@
 [
  {
+  "id": "n030731e3af",
+  "fecha": "2026-12-30",
+  "titular": "El euríbor está a más del 3% y tiende al alza: ¿sale a cuenta cambiar una hipoteca variable a fija?",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/ahorro-y-consumo/2026/12/30/6b2cf677e4d4d8a06d8b458d.html"
+ },
+ {
+  "id": "n286d120acd",
+  "fecha": "2026-12-30",
+  "titular": "Las Bolsas desafían las dudas sobre la IA antes de despedir el año",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-30/la-bolsa-y-el-ibex-35.html"
+ },
+ {
+  "id": "n322905b5d3",
+  "fecha": "2026-12-30",
+  "titular": "El IPC se modera cinco décimas en diciembre y cierra el año en el 3,5% por la bajada de los carburantes",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/macroeconomia-00338/noticia-ipc-modera-cinco-decimas-diciembre-cierra-ano-35-bajada-carburantes-20261230090126.html"
+ },
+ {
+  "id": "n37429b745c",
+  "fecha": "2026-12-30",
+  "titular": "El responsable de IA de Meta califica a los humanos como \"retrasados\"",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/30/6b34c1b3fc6c83b4148b459b.html"
+ },
+ {
+  "id": "n3b9378a055",
+  "fecha": "2026-12-30",
+  "titular": "IBM: \"La IA descubrirá nuevas vulnerabilidades en criptografía\"",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/tecnologia/2026/12/30/ibm-ia-descubrira-nuevas-vulnerabilidades-criptografia.html"
+ },
+ {
+  "id": "n6929eba6ca",
+  "fecha": "2026-12-30",
+  "titular": "El oro defrauda como refugio en un año convulso y se desploma más del 30% desde sus máximos",
+  "por_que": "",
+  "afecta": "Oro",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-30/el-oro-defrauda-como-refugio-en-un-ano-convulso-y-se-desploma-mas-del-30-desde-sus-maximos.html"
+ },
+ {
+  "id": "n7f9980579b",
+  "fecha": "2026-12-30",
+  "titular": "El Ibex 35 abre con un alza del 0,2% y roza los 19.600 puntos, con el crudo cayendo por debajo de 90 dólares",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-abre-alza-02-roza-19600-puntos-crudo-cayendo-debajo-90-dolares-20261230091554.html"
+ },
+ {
+  "id": "nb767a510bb",
+  "fecha": "2026-12-30",
+  "titular": "Chips: más ingresos, menos confianza",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-30/chips-mas-ingresos-menos-confianza.html"
+ },
+ {
+  "id": "nf2e575c20a",
+  "fecha": "2026-12-30",
+  "titular": "Ciberataques, burbuja de la IA o crisis climáticas: por dónde pueden venir los sobresaltos para el inversor en 2027",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-30/ciberataques-burbuja-de-la-ia-o-crisis-climaticas-por-donde-pueden-venir-los-sobresaltos-para-el-inversor-en-2027.html"
+ },
+ {
+  "id": "nf89f5acd9f",
+  "fecha": "2026-12-30",
+  "titular": "Tierras raras, la 'cara B' de la geopolítica en Wall Street",
+  "por_que": "",
+  "afecta": "Emergentes y Bolsa mundial",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2026/12/30/tierras-raras-cara-b-geopolitica-wall-street.html"
+ },
+ {
   "id": "n2ac9eccb89",
   "fecha": "2026-12-29",
   "titular": "Lula nombra a Rossano Maranhão como nuevo consejero delegado de Banco do Brasil",
@@ -162,15 +252,6 @@
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-28/el-yen-cae-a-minimos-de-julio-tras-el-ataque-de-ee-uu-a-cuba-y-crecen-los-rumores-de-intervencion-del-banco-de-japon.html"
  },
  {
-  "id": "n9351592db5",
-  "fecha": "2026-12-28",
-  "titular": "Taiwán responde a Trump que \"no es parte de China\" y defiende su alianza con EEUU en semiconductores",
-  "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/internacional/noticia-taiwan-responde-trump-no-parte-china-defiende-alianza-eeuu-semiconductores-20261228064731.html"
- },
- {
   "id": "n9d567ffaa6",
   "fecha": "2026-12-28",
   "titular": "Los valores del Ibex que afrontan 2027 más presionados por los bajistas",
@@ -178,15 +259,6 @@
   "afecta": "Bolsa europea",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/mercados/2026/12/28/valores-ibex-afrontan-2027-presionados-bajistas.html"
- },
- {
-  "id": "nace8499658",
-  "fecha": "2026-12-28",
-  "titular": "Santander Asset Management estrena plataforma de ETF con tres fondos ligados a deuda euro y al S&P 500",
-  "por_que": "",
-  "afecta": "Bolsa mundial",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-santander-asset-management-estrena-plataforma-etf-tres-fondos-ligados-deuda-euro-sp-500-20261228125353.html"
  },
  {
   "id": "nf0f7ecbe03",
@@ -306,15 +378,6 @@
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-26/mecenas-de-la-ia-asesor-de-trump-y-promotor-de-chatbots-pornograficos-quien-es-marc-andreessen.html"
  },
  {
-  "id": "n754c000793",
-  "fecha": "2026-12-26",
-  "titular": "La falta de electricidad amenaza con desenchufar la fiebre de la IA",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/opinion/2026-12-26/la-falta-de-electricidad-amenaza-con-desenchufar-la-fiebre-de-la-ia.html"
- },
- {
   "id": "nc0fe6f4692",
   "fecha": "2026-12-26",
   "titular": "Así será la economía mundial en 2027, el año de la verdad para la inteligencia artificial",
@@ -351,42 +414,6 @@
   "url": "https://www.elmundo.es/economia/2026/12/25/6b2babe621efa0856b8b458a.html"
  },
  {
-  "id": "n1918170d8a",
-  "fecha": "2026-12-24",
-  "titular": "Sumar exige a la Audiencia que le entregue la información sobre los beneficios de la banca por la facilidad de depósito",
-  "por_que": "",
-  "afecta": "Liquidez",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/companias/2026-12-24/sumar-exige-a-la-audiencia-que-le-entregue-la-informacion-sobre-los-beneficios-de-la-banca-por-la-facilidad-de-deposito.html"
- },
- {
-  "id": "n2af49aa274",
-  "fecha": "2026-12-24",
-  "titular": "Singapur dice que Megaspeed será imputada tras las denuncias de desvío de chips de Nvidia",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/empresas/2026/12/24/6b2d29fdfc6c8393658b456d.html"
- },
- {
-  "id": "n51b93e29ff",
-  "fecha": "2026-12-24",
-  "titular": "Balance monetario 2026: entre la euforia tecnológica y la cautela de los bancos centrales",
-  "por_que": "",
-  "afecta": "Liquidez",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/opinion/2026-12-24/balance-monetario-2026-entre-la-euforia-tecnologica-y-la-cautela-de-los-bancos-centrales.html"
- },
- {
-  "id": "n658041991d",
-  "fecha": "2026-12-24",
-  "titular": "Sam Altman, CEO de OpenAI, pide a Washington crear una agencia que vele por la seguridad de la IA",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/2026/12/24/6b2d2fe5fc6c834a598b4593.html"
- },
- {
   "id": "na42dd3c033",
   "fecha": "2026-12-24",
   "titular": "La ciberamenaza de la IA ya está aquí",
@@ -394,32 +421,5 @@
   "afecta": "Infraestructura de IA",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/economia/financial-times/2026/12/24/ciberamenaza-ia-aqui.html"
- },
- {
-  "id": "ne6deca3d59",
-  "fecha": "2026-12-24",
-  "titular": "Cuáles son los valores 'más españoles' de la Bolsa que baten a las multinacionales del Ibex",
-  "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/mercados/2026/12/24/son-valores-espanoles-bolsa-baten-multinacionales-ibex.html"
- },
- {
-  "id": "nec3a6cfab5",
-  "fecha": "2026-12-24",
-  "titular": "El PP afronta la liquidación de Sareb, su propia creación, asumiendo 27.800 millones de deuda pública",
-  "por_que": "",
-  "afecta": "Deuda pública",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/companias/2026-12-24/el-pp-afronta-la-liquidacion-de-la-sareb-su-propia-creacion-asumiendo-27800-millones-de-deuda-publica.html"
- },
- {
-  "id": "n026720aba2",
-  "fecha": "2026-12-23",
-  "titular": "¿Se puede gravar el pensamiento de una inteligencia artificial?",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/fiscal/2026/12/23/gravar-pensamiento-inteligencia-artificial.html"
  }
 ]
