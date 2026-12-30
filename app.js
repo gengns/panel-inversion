@@ -1626,7 +1626,9 @@ function pintaInforme(r) {
   r.puntos.forEach((x) => {
     const s = pon('section', 'p27-inf-punto');
     s.append(pon('h4', '', x[l].titular));
-    if (x[l].hecho) s.append(parrafo('', T('informe.hecho', {fecha: F.date(x.fecha)}), x[l].hecho, x.fuentes.map((f) => enlaceA(f.url, f.primaria ? T('informe.primaria', {fuente: f[l]}) : f[l]))));
+    if (x[l].hecho) s.append(parrafo('', T('informe.hecho', {fecha: F.date(x.fecha)}), x[l].hecho, x.fuentes.map((f) => enlaceA(f.url, f.primaria ? T('informe.primaria', {fuente: f[l]}) : f.indirecta ? T('informe.indirecta', {fuente: f[l]}) : f[l]))));
+    // De qué fuente sale cada cifra. El informe del 30 dic 2026 es anterior y no lo lleva.
+    if (x.cifras?.length) s.append(pon('p', 'p27-k', T('informe.cifras', {v: x.cifras.map((c) => T('informe.cifra', {cifra: c[l], fuentes: c.fuentes.map((n) => x.fuentes[n - 1][l]).join(', ')})).join(' · ')})));
     x.opiniones.forEach((o) => {
       const p = parrafo('p27-inf-op', T('informe.opinion', {quien: o.quien, fecha: F.date(o.fecha)}), o[l].dice, [enlaceA(o.url, o[l].fuente)]);
       p.firstChild.after(' ', pon('span', 'p27-chip p27-inf-grupo', T('informe.grupo.' + o.grupo)));

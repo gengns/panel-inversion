@@ -72,10 +72,13 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
-| `borrador/informe.json` | El borrador, con lo descartado y las páginas que traían instrucciones. No se sube |
+| `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
+| `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene la lista de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
+| `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
 
 Cada informe lleva `revisado`. Con `true`, la página dice «Análisis generado con IA y revisado por una persona antes de publicarse»; con `false`, «Generado automáticamente con IA, sin revisión humana. Puede contener errores». Lo decide quien ejecuta `scripts/informe.mjs`, nunca el borrador. Uno sin revisar va sin alias (tarea programada) o con el alias «automático» (`--sin-revisar --alias=automático`, lanzado a mano), que nunca vale para uno revisado. Ninguna tarea programada los publica todavía: el diseño elegido, sin activar, está en `CLAUDE.md` y sus pasos en `PENDIENTES.md`. El script comprueba la forma, no que lo escrito sea verdad.
+
+Cada cifra lleva su propia fuente, que sale en la página bajo el hecho: la primaria o dos medios distintos. Un agregador, un blog de opinión o un medio sin acceso al dato original no basta; si no aparece otra fuente, la cifra no se publica y se enseña en «No he podido verificar» a quien da el «vale». El caso que llevó a esta regla, el índice Case-Shiller leído solo en ZeroHedge, es una de las pruebas de `scripts/informe-prueba.mjs`.
 
 Sin el lector de páginas previsto (`WebFetch`) no hay informe, y no se sustituye por otra vía: leer la web y poder publicar van separados para protegerse de instrucciones ocultas. El borrador declara con qué se leyó y el script rechaza otro lector, pero no puede comprobar que la declaración sea cierta. El informe del 30 dic 2026 se hizo con `curl`, antes de esta regla, y lleva una nota que lo dice.
 

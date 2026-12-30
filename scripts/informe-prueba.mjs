@@ -1,6 +1,7 @@
 // Prueba scripts/informe.mjs con un borrador bueno y con otros estropeados, uno por regla. Falla (salida 1) si alguno no da lo esperado.
 // Uso: node scripts/informe-prueba.mjs
 import {anade, anadeSinGenerar, codigosDelPanel, fallosBorrador, fallosPublicados} from './informe.mjs';
+import {cifrasDe} from './informe-cifras.mjs';
 
 const codigos = await codigosDelPanel(), HOY = '2026-12-29'; // martes
 const bueno = () => ({
@@ -9,10 +10,11 @@ const bueno = () => ({
     fecha: '2026-12-28', activos: ['oro'], escenarios: ['estanflacion'],
     es: {titular: 'El BCE debe reducir su balance más despacio', hecho: 'El banco central vende menos deuda.', lectura: 'Podría sostener la inflación.'},
     en: {titular: 'The ECB should reduce its balance sheet more slowly', hecho: 'The central bank sells less debt.', lectura: 'It could keep inflation up.'},
-    fuentes: [{es: 'BCE', en: 'ECB', url: 'https://www.ecb.europa.eu/x', primaria: true}],
-    opiniones: [{quien: codigos.personas[0].nombre, fecha: '2026-12-25', url: 'https://example.com/a', es: {dice: 'Cree que el euro es débil.', fuente: 'Pódcast', interes: codigos.personas[0].interes.es}, en: {dice: 'Thinks the euro is weak.', fuente: 'Podcast', interes: codigos.personas[0].interes.en}}],
+    fuentes: [{es: 'BCE', en: 'ECB', url: 'https://www.ecb.europa.eu/x', primaria: true, indirecta: false}],
+    cifras: [],
+    opiniones: [{quien: codigos.personas[0].nombre, fecha: '2026-12-25', url: 'https://example.com/a', cifras_propias: [], es: {dice: 'Cree que el euro es débil.', fuente: 'Pódcast', interes: codigos.personas[0].interes.es}, en: {dice: 'Thinks the euro is weak.', fuente: 'Podcast', interes: codigos.personas[0].interes.en}}],
   }],
-  notas: {descartado: [], instrucciones: [], grupos: [codigos.personas[0].grupo], lector: 'WebFetch'},
+  notas: {descartado: [], instrucciones: [], grupos: [codigos.personas[0].grupo], sin_verificar: [], lector: 'WebFetch'},
 });
 const p = (f) => (b) => f(b.puntos[0]);
 const MALOS = {
@@ -33,7 +35,7 @@ const MALOS = {
   'no es un https': p((x) => { x.fuentes[0].url = 'javascript:alert(1)'; }),
   'no es un https ': p((x) => { x.fuentes[0].url = 'https://127.0.0.1/x'; }),
   'no es un https  ': p((x) => { x.opiniones[0].url = 'https://a:b@example.com/'; }),
-  'dos medios distintos': p((x) => { x.fuentes = [1, 2].map((n) => ({es: 'M', en: 'M', url: 'https://www.example.com/' + n, primaria: false})); }),
+  'dos medios distintos': p((x) => { x.fuentes = [1, 2].map((n) => ({es: 'M', en: 'M', url: 'https://www.example.com/' + n, primaria: false, indirecta: false})); }),
   'últimos 7 días': p((x) => { x.opiniones[0].fecha = '2026-12-20'; }),
   'debe empezar como en personas.json': p((x) => { x.opiniones[0].es.interes = 'Ninguno.'; }),
   'lista de 0 a 5': (b) => { b.puntos = Array(6).fill(b.puntos[0]); },
@@ -48,7 +50,8 @@ const MALOS = {
   'lleve su nota fija': p((x) => { x.es.lectura = 'Aschenbrenner cree que habrá más chips.'; }),
 };
 const fallos = [];
-const espera = (nombre, ok) => { if (!ok) fallos.push(nombre); };
+let hechas = 0;
+const espera = (nombre, ok) => { hechas++; if (!ok) fallos.push(nombre); };
 const lanza = (f) => { try { f(); return ''; } catch (e) { return e.message; } };
 
 espera('el borrador bueno pasa: ' + fallosBorrador(bueno(), codigos), !fallosBorrador(bueno(), codigos).length);
@@ -59,8 +62,65 @@ const opinion = bueno(); Object.assign(opinion.puntos[0], {fuentes: [], fecha: '
 espera('un punto solo con una opinión', !fallosBorrador(opinion, codigos).length);
 espera('un informe sin nada relevante', !fallosBorrador({...bueno(), puntos: []}, codigos).length);
 
+// Cada cifra, con su fuente. Caso real, de la prueba de /informe del 30 dic 2026: la FHFA daba sus cifras y la del Case-Shiller salía solo de ZeroHedge.
+const vivienda = () => {
+  const b = bueno(), x = b.puntos[0];
+  Object.assign(x, {
+    activos: ['bonos', 'global'], escenarios: ['aterrizaje'], opiniones: [],
+    es: {titular: 'El precio de la vivienda en EE. UU. bajó un 0,6 % en octubre', hecho: 'La FHFA publicó el 28 de diciembre que los precios bajaron un 0,6 % en octubre. En doce meses suben un 1,5 %.', lectura: 'De 1 a 10 años, podría frenar el gasto de las familias.'},
+    en: {titular: 'US home prices fell 0.6% in October', hecho: 'The FHFA reported on December 28 that prices fell 0.6% in October. Over twelve months they are up 1.5%.', lectura: 'Over 10 years, it could slow household spending.'},
+    fuentes: [{es: 'FHFA', en: 'FHFA', url: 'https://www.fhfa.gov/reports/house-price-index/2026/12', primaria: true, indirecta: false}],
+    cifras: [{es: '0,6 %', en: '0.6%', fuentes: [1]}, {es: '1,5 %', en: '1.5%', fuentes: [1]}],
+  });
+  b.notas.grupos = [];
+  return b;
+};
+const caseShiller = () => {
+  const b = vivienda(), x = b.puntos[0];
+  x.es.hecho += ' El índice Case-Shiller subió cerca de un 0,2 % en el mes.';
+  x.en.hecho += ' The Case-Shiller index rose about 0.2% on the month.';
+  x.fuentes.push({es: 'ZeroHedge', en: 'ZeroHedge', url: 'https://www.zerohedge.com/personal-finance/home-prices', primaria: false, indirecta: true});
+  x.cifras.push({es: '0,2 %', en: '0.2%', fuentes: [2]});
+  return b;
+};
+const rechaza = (nombre, b, t) => { const f = fallosBorrador(b, codigos); espera(nombre + ': ' + f, f.some((y) => y.includes(t))); };
+const pasa = (nombre, b) => { const f = fallosBorrador(b, codigos); espera(nombre + ': ' + f, !f.length); };
+const cambia = (hazB, f) => { const b = hazB(); f(b.puntos[0], b); return b; };
+const medio = (n, indirecta = false) => ({es: 'Medio ' + n, en: 'Outlet ' + n, url: 'https://medio' + n + '.example.com/x', primaria: false, indirecta});
+pasa('la vivienda, solo con la FHFA', vivienda());
+rechaza('Case-Shiller leído solo en ZeroHedge', caseShiller(), '(«0,2 %»): solo sale de fuentes indirectas (ZeroHedge)');
+espera('en ese caso falla esa cifra y ninguna más', fallosBorrador(caseShiller(), codigos).length === 1);
+rechaza('Case-Shiller sin decir de dónde sale', cambia(caseShiller, (x) => { x.cifras.pop(); }), 'es.hecho: la cifra «0,2»');
+rechaza('ZeroHedge declarado como medio normal', cambia(caseShiller, (x) => { x.fuentes[1].indirecta = false; }), 'zerohedge.com cuenta lo que publican otros');
+rechaza('ZeroHedge declarado como fuente primaria', cambia(caseShiller, (x) => { Object.assign(x.fuentes[1], {primaria: true, indirecta: false}); }), 'zerohedge.com cuenta lo que publican otros');
+rechaza('dos indirectas no suman', cambia(caseShiller, (x) => { x.fuentes.push(medio(3, true)); x.cifras[2].fuentes = [2, 3]; }), 'solo sale de fuentes indirectas');
+rechaza('un medio y una indirecta no bastan', cambia(caseShiller, (x) => { x.fuentes.push(medio(3)); x.cifras[2].fuentes = [2, 3]; }), 'solo la da un medio');
+pasa('con dos medios distintos, entra', cambia(caseShiller, (x) => { x.fuentes.push(medio(3), medio(4)); x.cifras[2].fuentes = [3, 4]; }));
+pasa('con la fuente primaria, entra', cambia(caseShiller, (x) => { x.fuentes[1] = {es: 'S&P Cotality', en: 'S&P Cotality', url: 'https://www.spglobal.com/x', primaria: true, indirecta: false}; }));
+pasa('fuera del punto y en «No he podido verificar», pasa', cambia(vivienda, (x, b) => { b.notas.sin_verificar.push({que: 'El Case-Shiller subió cerca de un 0,2 % en octubre', url: 'https://www.zerohedge.com/personal-finance/home-prices', motivo: 'Solo en ZeroHedge; no he encontrado la nota de S&P.'}); }));
+rechaza('una duda sin motivo', cambia(vivienda, (x, b) => { b.notas.sin_verificar.push({que: 'x', url: 'https://example.com'}); }), 'notas.sin_verificar');
+rechaza('falta sin_verificar', cambia(vivienda, (x, b) => { delete b.notas.sin_verificar; }), 'sin_verificar');
+rechaza('una cifra solo en la lectura', cambia(vivienda, (x) => { x.en.lectura += ' Rates are at 5%.'; }), 'en.lectura: la cifra «5»');
+rechaza('una cifra escrita con letras', cambia(vivienda, (x) => { x.es.lectura += ' Es el doble que antes.'; }), 'es.lectura: la cifra «doble»');
+rechaza('una entrada con dos cifras', cambia(vivienda, (x) => { x.cifras = [{es: x.es.hecho.slice(45, 110), en: '0.6%', fuentes: [1]}]; }), 'junta varias cifras');
+rechaza('la misma cifra dos veces en un texto', cambia(vivienda, (x) => { x.es.hecho += ' Otra zona bajó un 0,6 %.'; }), 'alarga el trozo');
+rechaza('una cifra que no está en el texto', cambia(vivienda, (x) => { x.cifras.push({es: '9 %', en: '9%', fuentes: [1]}); }), 'no está tal cual');
+rechaza('una fuente que no existe', cambia(vivienda, (x) => { x.cifras[0].fuentes = [2]; }), 'de 1 a 1');
+rechaza('sin la lista de cifras', cambia(vivienda, (x) => { delete x.cifras; }), 'falta cifras');
+const citada = (propias) => cambia(bueno, (x) => { x.opiniones[0].es.dice = 'Calcula que se vendieron 200.000 chips.'; x.opiniones[0].en.dice = 'Estimates that 200,000 chips were sold.'; x.opiniones[0].cifras_propias = propias; });
+pasa('una opinión con su propio cálculo', citada([{es: '200.000', en: '200,000'}]));
+rechaza('una opinión con una cifra sin declarar', citada([]), 'no está en cifras_propias');
+const cuenta = (t, l, n, o) => espera('cifras de «' + t + '»: ' + n, cifrasDe(t, l, o).length === n);
+cuenta('El 29 de diciembre, los días 24 y 25, en 2026, en octubre de 2026 y a las 20:00', 'es', 0);
+cuenta('On December 24 and 25, on December 29, 2026, on the 29th, in 2027', 'en', 0);
+cuenta('En diciembre 5,2 % y 2.000 millones, un 5,07 %, cientos de miles de millones y una quinta parte', 'es', 5);
+cuenta('In May 5% of 2,000, hundreds of billions, one-fifth and 2000 chips', 'en', 5);
+cuenta('De 1 a 10 años', 'es', 0, {plazo: true});
+espera('publicado, conserva la fuente de cada cifra', anade([], vivienda(), {revisado: false, hoy: HOY}, codigos)[0].puntos[0].cifras[0].fuentes[0] === 1);
+espera('publicado con una cifra mal, falla', fallosPublicados([{fecha: HOY, revisado: false, alias: '', puntos: caseShiller().puntos}], codigos).some((f) => f.includes('solo sale de fuentes indirectas')));
+
 const mano = {revisado: true, alias: 'Prueba', hoy: HOY}, sola = {revisado: false, hoy: HOY};
-const con = (nombre) => { const x = codigos.personas.find((y) => y.nombre === nombre); return {quien: nombre, fecha: '2026-12-25', url: 'https://example.com/b', es: {dice: 'Ve límites.', fuente: 'Blog', interes: x.interes.es}, en: {dice: 'Sees limits.', fuente: 'Blog', interes: x.interes.en}}; };
+const con = (nombre) => { const x = codigos.personas.find((y) => y.nombre === nombre); return {quien: nombre, fecha: '2026-12-25', url: 'https://example.com/b', cifras_propias: [], es: {dice: 'Ve límites.', fuente: 'Blog', interes: x.interes.es}, en: {dice: 'Sees limits.', fuente: 'Blog', interes: x.interes.en}}; };
 const dos = bueno(); dos.puntos[0].opiniones = [con('Leopold Aschenbrenner'), con('Paul Kedrosky')]; dos.notas.grupos = ['industria', 'esceptico'];
 espera('opiniones de dos grupos: ' + fallosBorrador(dos, codigos), !fallosBorrador(dos, codigos).length);
 const [industria, esceptico] = anade([], dos, sola, codigos)[0].puntos[0].opiniones;
@@ -75,7 +135,7 @@ const lista = anade([{fecha: '2026-11-01', revisado: true, alias: 'Prueba', punt
 espera('se publica, sin las notas y sin los de más de 30 días', lista.length === 1 && lista[0].alias === 'Prueba' && !('notas' in lista[0]) && !fallosPublicados(lista, codigos).length);
 espera('uno sin revisar queda marcado', anade([], bueno(), sola, codigos)[0].revisado === false);
 espera('uno sin revisar no sustituye a otro', /no sustituye/.test(lanza(() => anade(lista, bueno(), sola, codigos))));
-espera('uno sin revisar con instrucciones ocultas se para', /instrucciones/.test(lanza(() => anade([], {...bueno(), notas: {descartado: [], instrucciones: ['x'], grupos: [codigos.personas[0].grupo], lector: 'WebFetch'}}, sola, codigos))));
+espera('uno sin revisar con instrucciones ocultas se para', /instrucciones/.test(lanza(() => anade([], {...bueno(), notas: {descartado: [], instrucciones: ['x'], grupos: [codigos.personas[0].grupo], sin_verificar: [], lector: 'WebFetch'}}, sola, codigos))));
 espera('sin alias no hay revisado', /alias/.test(lanza(() => anade([], bueno(), {...mano, alias: ''}, codigos))));
 espera('un borrador viejo no se publica', /hoy es/.test(lanza(() => anade([], bueno(), {...mano, hoy: '2027-01-02'}, codigos))));
 
@@ -89,4 +149,4 @@ espera('la línea no lleva puntos', fallosPublicados([{...anade([], bueno(), sol
 espera('al informe del 30 dic 2026 no se le quita la nota', fallosPublicados([{fecha: '2026-12-30', revisado: false, alias: 'automático', puntos: []}], codigos).some((f) => f.includes('le falta la nota')));
 
 if (fallos.length) { console.error(fallos.map((f) => 'FALLO  ' + f).join('\n')); process.exit(1); }
-console.log('Informe del día: ' + (Object.keys(MALOS).length + 24) + ' pruebas correctas.');
+console.log('Informe del día: ' + hechas + ' pruebas correctas.');
