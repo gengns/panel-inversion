@@ -53,7 +53,7 @@ Si pone «sin-elegir», pregúntalo antes de nada y acaba ahí el turno, sin bus
 
 ## 3. Verificar
 
-- Cada dato, con una fuente primaria (banco central, regulador, empresa, organismo) o, si no la hay, con dos medios independientes; la única excepción es la exclusiva de agencia, más abajo. Dos medios que copian la misma agencia cuentan como uno.
+- Cada dato, con una fuente primaria (banco central, regulador, empresa, organismo) o, si no la hay, con dos medios independientes; la única excepción es la exclusiva de agencia, más abajo. Dos medios que copian la misma agencia cuentan como uno. Dos medios que citan el mismo documento (un informe, una nota, un comunicado) también cuentan como una sola fuente: abre el documento original o, si no puedes, lleva el dato a `notas.sin_verificar`.
 - Abre las fuentes: no basta con el resumen del buscador. Comprueba la fecha del hecho, no solo la del artículo.
 - **Cada cifra dice de qué fuente sale**, no el punto en conjunto: que un punto tenga una fuente primaria no cubre las cifras que esa fuente no da. Necesita la fuente primaria o dos medios distintos que la den; abre la página y comprueba que está ahí.
 - **Fuentes indirectas** (`indirecta: true`): agregadores, blogs de opinión y medios que cuentan el dato sin haber accedido al original. No sirven para sostener una cifra, aunque sean varias. Un medio que cita a otro es indirecto. En la duda, indirecta. Algunas webs lo son siempre: están en `INDIRECTAS` (`scripts/informe-cifras.mjs`).
