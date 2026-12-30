@@ -576,6 +576,10 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 .p27-cad-tar-t{display:flex;align-items:center;gap:8px;font-size:var(--cds-font-size-body)}
 .p27-cad-tar-t .p27-icono{width:24px;height:24px;margin:0;stroke:currentColor}
 .p27-cad-tar-t b{font-weight:var(--cds-font-weight-medium)}
+.p27-cad-tar-d{display:flex;flex-direction:column;gap:4px;font-variant-numeric:tabular-nums}
+.p27-cad-tar-d b{font-weight:var(--cds-font-weight-medium)}
+.p27-cad-tar-b{display:block;height:8px;border:1px solid currentColor;border-radius:999px;overflow:hidden}
+.p27-cad-tar-b span{display:block;height:100%;background:currentColor}
 .p27-cad-tar-n{font-variant-numeric:tabular-nums}
 .p27-cad-tarjeta[aria-pressed="false"] .p27-cad-tar-n{color:var(--color-fg-muted)}
 .p27-llena #cad-cual{display:flex}

@@ -2544,9 +2544,12 @@ dash.draw('cad-cual', (el) => {
     const b = pon('button', 'p27-segb p27-cad-tarjeta'), e = cadEstrechos(c), tit = pon('span', 'p27-cad-tar-t'), nombres = e.ns.slice(0, CAD_EMPATE).map((x) => x.n[l].nombre).join(', '), mas = e.ns.length - CAD_EMPATE;
     b.type = 'button'; b.dataset.cadCual = c.id; dash.marca(b, c.id === state.cad.cadena);
     tit.append(icono(c), pon('b', '', c[l].nombre));
-    b.append(tit, pon('span', 'p27-cad-tar-n', T('cad.tar.eslabones', {n: c.nodos.filter((n) => n.capa).length})),
+    // Cuántas respuestas tienen dato: siempre la cifra, y la barra solo la repite.
+    const datos = pon('span', 'p27-cad-tar-d'), barra = pon('span', 'p27-cad-tar-b'), lleno = pon('span'); lleno.style.width = 100 * (e.total - e.faltan) / e.total + '%'; barra.setAttribute('aria-hidden', 'true'); barra.append(lleno);
+    datos.append(pon('b', '', T('cad.tar.datos', {n: e.total - e.faltan, total: e.total})), barra);
+    b.append(tit, datos, pon('span', 'p27-cad-tar-n', T('cad.tar.eslabones', {n: c.nodos.filter((n) => n.capa).length})),
       pon('span', 'p27-cad-tar-e', !e.tope ? T('cad.tar.nada') : T(e.ns.length > 1 ? 'cad.tar.estrechos' : 'cad.tar.estrecho', {nombres: nombres + (mas > 0 ? ' ' + T('cad.tar.mas', {n: mas}) : '')})),
-      pon('span', 'p27-cad-tar-n', (e.tope ? T('cad.tar.si.' + (e.tope > 1 ? 'varios' : '1'), {si: e.tope}) + ' ' : '') + T('cad.tar.faltan', {n: e.faltan, total: e.total})));
+      ...(e.tope ? [pon('span', 'p27-cad-tar-n', T('cad.tar.si.' + (e.tope > 1 ? 'varios' : '1'), {si: e.tope}))] : []));
     return b;
   }));
 });

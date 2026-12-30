@@ -202,7 +202,7 @@
  "cad.tar.mas": "and {n} more",
  "cad.tar.si.1": "1 of 3 questions is met.",
  "cad.tar.si.varios": "{si} of 3 questions are met.",
- "cad.tar.faltan": "No data: {n} of the chain's {total} answers.",
+ "cad.tar.datos": "{n} of {total} with data",
  "cad.tar.nada": "Not enough data to say which is tightest.",
  "cad.todo_falta": "no data",
  "cad.vista": "What to look at",

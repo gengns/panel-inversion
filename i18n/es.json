@@ -202,7 +202,7 @@
  "cad.tar.mas": "y {n} más",
  "cad.tar.si.1": "Se cumple 1 de 3 preguntas.",
  "cad.tar.si.varios": "Se cumplen {si} de 3 preguntas.",
- "cad.tar.faltan": "Sin dato: {n} de las {total} respuestas de la cadena.",
+ "cad.tar.datos": "{n} de {total} con dato",
  "cad.tar.nada": "Sin datos para decir cuál es el más estrecho.",
  "cad.todo_falta": "sin dato",
  "cad.vista": "Qué mirar",
