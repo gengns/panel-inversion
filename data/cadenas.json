@@ -2277,6 +2277,14 @@
     "url": "https://www.jetro.go.jp/biznews/2026/11/dfd9100d347161f5.html",
     "fecha": "2026-11-13",
     "estado": "publica"
+   },
+   "eeuu_hts91": {
+    "es": "Arancel de aduanas de EE. UU., partidas 9903.91, texto vigente",
+    "en": "US tariff schedule, headings 9903.91, current text",
+    "url": "https://hts.usitc.gov/search?query=9903.91",
+    "fecha": "2026-12-30",
+    "estado": "publica",
+    "consulta": true
    }
   },
   "nodos": [
@@ -2461,11 +2469,11 @@
     ],
     "es": {
      "nombre": "Celdas",
-     "que": "Las piezas que guardan la electricidad. Un coche lleva cientos o miles, según su tamaño."
+     "que": "Las piezas que guardan la electricidad. Una batería lleva cientos o miles, según su tamaño."
     },
     "en": {
      "nombre": "Cells",
-     "que": "The parts that store electricity. A car has hundreds or thousands, depending on their size."
+     "que": "The parts that store the electricity. A battery holds hundreds or thousands, depending on its size."
     },
     "primero": {
      "es": "China hizo el 80 % de las celdas de batería del mundo en 2025.",
@@ -2552,6 +2560,16 @@
      }
     },
     "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a las baterías de litio de China que no son para coches, como las de la red, desde el 1 de enero de 2026. Las de coche ya lo pagaban.",
+      "en": "The US charges an additional 25% tariff on lithium batteries from China that are not for cars, such as those for the grid, since January 1, 2026. Car batteries already paid it.",
+      "fuente": [
+       "eeuu_301",
+       "eeuu_hts91"
+      ],
+      "revisado": "2026-12-30"
+     },
      {
       "efecto": "confirmar",
       "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a baterías de litio. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
@@ -4712,6 +4730,31 @@
       }
      ]
     }
+   },
+   {
+    "id": "baterias",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "red",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Baterías para la red",
+     "que": "Guardan electricidad cuando sobra y la devuelven cuando falta."
+    },
+    "en": {
+     "nombre": "Grid batteries",
+     "que": "Store electricity when there is too much and return it when there is too little."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true,
+    "cadena": "almacenamiento"
    }
   ]
  },
@@ -6223,6 +6266,350 @@
       "motivo": "dato"
      }
     ]
+   }
+  ]
+ },
+ {
+  "id": "almacenamiento",
+  "icono": "bateria",
+  "fecha": "2026-12-30",
+  "es": {
+   "nombre": "Baterías para la red"
+  },
+  "en": {
+   "nombre": "Grid batteries"
+  },
+  "resumen": {
+   "es": "No se ha encontrado un reparto público del coste. La mayor estrechez conocida está al principio: en la extracción y el refino del litio, los mismos del coche eléctrico. En lo propio de esta cadena, las empresas chinas montan el 76 % de los sistemas.",
+   "en": "No public cost breakdown was found. The tightest known point is at the start: lithium mining and refining, the same as for the electric car. In what is specific to this chain, Chinese companies assemble 76% of the systems.",
+   "coste": [],
+   "estrechez": [
+    "litio_ref",
+    "litio"
+   ]
+  },
+  "fuentes": {
+   "aie_min": {
+    "es": "Agencia Internacional de la Energía, minerales críticos 2026",
+    "en": "International Energy Agency, critical minerals 2026",
+    "url": "https://iea.blob.core.windows.net/assets/19c60aa0-ee07-4a20-a138-33c967ac5008/GlobalCriticalMineralsOutlook2026.pdf",
+    "fecha": "2026-07-01",
+    "estado": "publica"
+   },
+   "aie_etp": {
+    "es": "Agencia Internacional de la Energía, tecnologías energéticas 2026",
+    "en": "International Energy Agency, energy technologies 2026",
+    "url": "https://www.rinnovabili.it/wp-content/uploads/2026/03/EnergyTechnologyPerspectives2026.pdf",
+    "fecha": "2026-03-26",
+    "estado": "copia"
+   },
+   "wm_pcs": {
+    "es": "Wood Mackenzie, fabricantes de inversores para baterías",
+    "en": "Wood Mackenzie, battery inverter makers",
+    "url": "https://www.woodmac.com/press-releases/pcs-inverter-market-share-rankings-2026/",
+    "fecha": "2026-11-17",
+    "estado": "privada"
+   },
+   "wm_int": {
+    "es": "Wood Mackenzie, integradores de baterías",
+    "en": "Wood Mackenzie, battery integrators",
+    "url": "https://www.woodmac.com/press-releases/2026-bess-market-share-chinese-integrators-76-percent-global-dominance-2025/",
+    "fecha": "2026-06-29",
+    "estado": "privada"
+   },
+   "bnef_ess": {
+    "es": "BloombergNEF, coste de los sistemas de baterías 2026",
+    "en": "BloombergNEF, battery system costs 2026",
+    "url": "https://about.bnef.com/insights/commodities/energy-storage-costs-2026/",
+    "fecha": "2026-12-09",
+    "estado": "privada"
+   }
+  },
+  "nodos": [
+   {
+    "id": "almacen",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Batería para la red",
+     "que": "Contenedores llenos de baterías que guardan electricidad y la devuelven cuando hace falta."
+    },
+    "en": {
+     "nombre": "Grid battery",
+     "que": "Containers full of batteries that store electricity and return it when needed."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "En 2025 se instalaron unos 330 GWh, más de un 70 % por encima de 2024. Ya son más de una quinta parte del mercado mundial de baterías.",
+      "en": "About 330 GWh were installed in 2025, over 70% more than in 2024. That is already more than one-fifth of the world battery market.",
+      "fuente": "aie_min"
+     },
+     {
+      "es": "El 90 % usa celdas de hierro y fosfato (LFP), que no llevan níquel ni cobalto. Por eso esos dos no están en este dibujo.",
+      "en": "90% use iron-phosphate (LFP) cells, which contain no nickel or cobalt. That is why those two are not in this chart.",
+      "fuente": "aie_min"
+     },
+     {
+      "es": "Los minerales críticos son cerca del 2 % del precio de un sistema de dos horas.",
+      "en": "Critical minerals are about 2% of the price of a two-hour system.",
+      "fuente": "aie_min"
+     }
+    ]
+   },
+   {
+    "id": "celdas",
+    "de": "coche",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "almacen",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ]
+   },
+   {
+    "id": "catodo",
+    "de": "coche",
+    "capa": 2
+   },
+   {
+    "id": "anodo",
+    "de": "coche",
+    "capa": 2
+   },
+   {
+    "id": "litio_ref",
+    "de": "coche",
+    "capa": 3
+   },
+   {
+    "id": "fosforico",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "catodo",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Ácido fosfórico purificado",
+     "que": "Da el fosfato de las celdas de hierro y fosfato. Sale de la roca fosfática, la misma de los abonos."
+    },
+    "en": {
+     "nombre": "Purified phosphoric acid",
+     "que": "Provides the phosphate in iron-phosphate cells. It comes from phosphate rock, the same used for fertilizers."
+    },
+    "primero": {
+     "es": "China hizo el 70 % del que sirve para baterías en 2025.",
+     "en": "China made 70% of the kind suitable for batteries in 2025.",
+     "fuente": "aie_min",
+     "valor": 70,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 70
+       }
+      ],
+      "resto": 30,
+      "es": "Ácido fosfórico purificado.",
+      "en": "Purified phosphoric acid.",
+      "fuente": "aie_min"
+     }
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "grafito",
+    "de": "coche",
+    "capa": 3
+   },
+   {
+    "id": "litio",
+    "de": "coche",
+    "capa": 4
+   },
+   {
+    "id": "inversores",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "almacen",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Inversores",
+     "que": "Pasan la corriente continua de la batería a la alterna de la red, y al revés."
+    },
+    "en": {
+     "nombre": "Inverters",
+     "que": "Convert the battery's direct current into the grid's alternating current, and back."
+    },
+    "primero": {
+     "es": "Las empresas chinas entregaron el 62 % de los inversores para grandes baterías en 2025.",
+     "en": "Chinese companies delivered 62% of the inverters for large batteries in 2025.",
+     "fuente": "wm_pcs",
+     "valor": 62,
+     "ambito": "origen",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El primer fabricante es español, Power Electronics, seguido muy de cerca por Kehua y Sineng, de China. Los tres suman cerca del 43 %.",
+      "en": "The largest maker is Spanish, Power Electronics, closely followed by Kehua and Sineng, from China. The three add up to about 43%.",
+      "fuente": "wm_pcs"
+     },
+     {
+      "es": "En EE. UU. y Canadá, las empresas chinas solo entregaron el 11 %; en Europa, el 52 %.",
+      "en": "In the US and Canada, Chinese companies delivered only 11%; in Europe, 52%.",
+      "fuente": "wm_pcs"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "origen": {
+      "es": "Las empresas chinas entregaron el 62 % de los inversores para grandes baterías en 2025.",
+      "en": "Chinese companies delivered 62% of the inverters for large batteries in 2025.",
+      "fuente": "wm_pcs",
+      "valor": 62,
+      "pais": "cn",
+      "ano": 2025
+     }
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "gestion",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "almacen",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Sistemas de gestión",
+     "que": "La electrónica y el programa que vigilan cada celda y deciden cuándo cargar y descargar."
+    },
+    "en": {
+     "nombre": "Management systems",
+     "que": "The electronics and software that watch each cell and decide when to charge and discharge."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "En 2025, autoridades de EE. UU. y de la Unión Europea revisaron los módulos de comunicación de inversores y baterías importados, por si permitían manejarlos a distancia.",
+      "en": "In 2025, authorities in the US and the European Union examined the communication modules of imported inverters and batteries, in case they allowed remote control.",
+      "fuente": "aie_etp"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "integracion",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "almacen",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Integración",
+     "que": "Junta celdas, inversores, refrigeración y control en un sistema listo para conectar."
+    },
+    "en": {
+     "nombre": "Integration",
+     "que": "Brings cells, inverters, cooling and controls together in a system ready to connect."
+    },
+    "primero": {
+     "es": "Las empresas chinas montaron el 76 % de los sistemas del mundo en 2025.",
+     "en": "Chinese companies assembled 76% of the world's systems in 2025.",
+     "fuente": "wm_int",
+     "valor": 76,
+     "ambito": "origen",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Por empresas está más repartido: Tesla, Sungrow y BYD, las tres primeras, sumaron el 30 % en 2025.",
+      "en": "By company it is more spread out: Tesla, Sungrow and BYD, the top three, added up to 30% in 2025.",
+      "fuente": "wm_int"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "origen": {
+      "es": "Las empresas chinas montaron el 76 % de los sistemas del mundo en 2025.",
+      "en": "Chinese companies assembled 76% of the world's systems in 2025.",
+      "fuente": "wm_int",
+      "valor": 76,
+      "pais": "cn",
+      "ano": 2025
+     }
+    },
+    "comercio": [],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "Un sistema completo costó de media 109 dólares por kWh en 2026, un 9 % menos que en 2025. En China, 75.",
+       "en": "A complete system cost $109 per kWh on average in 2026, 9% less than in 2025. In China, $75.",
+       "fuente": "bnef_ess"
+      }
+     ]
+    }
    }
   ]
  }
