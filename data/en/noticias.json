@@ -1,5 +1,14 @@
 [
  {
+  "id": "n6786eb1167",
+  "fecha": "2026-12-30",
+  "titular": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+  "por_que": "",
+  "afecta": "AI infrastructure",
+  "fuente": "TechCrunch",
+  "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+ },
+ {
   "id": "n21022bb6a3",
   "fecha": "2026-12-29",
   "titular": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
@@ -61,14 +70,5 @@
   "afecta": "AI infrastructure",
   "fuente": "TechCrunch",
   "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
- },
- {
-  "id": "nfd11a2c641",
-  "fecha": "2026-12-22",
-  "titular": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
-  "por_que": "",
-  "afecta": "AI infrastructure",
-  "fuente": "TechCrunch",
-  "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/"
  }
 ]
