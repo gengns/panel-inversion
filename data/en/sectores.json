@@ -57,14 +57,16 @@
   "id": "roberthalf",
   "sector": "Recruitment (Robert Half and ManpowerGroup)",
   "direccion": "presionado",
-  "dato": "They fell in early 2026 on fear of AI and rebounded strongly: at August 18, Robert Half was up 94% from its February low and ManpowerGroup 120% from its March low. They are still far from their level of early 2022.",
+  "dato": "They fell in early 2026 on fear of AI and then rebounded: at December 29, Robert Half was worth 24.9% more than a year earlier and ManpowerGroup 49.1% more. They have lost part of the rebound: they are 27% and 30% below their high of those twelve months.",
   "caida": null,
   "periodo": "",
   "ref": [
-   "personal"
+   "personal",
+   "rhi_bolsa",
+   "man_bolsa"
   ],
-  "desde": "2026-02-01",
-  "hasta": "2026-08-18"
+  "desde": "2025-12-29",
+  "hasta": "2026-12-29"
  },
  {
   "id": "consultoras",
@@ -84,14 +86,15 @@
   "id": "legal",
   "sector": "Legal and data services",
   "direccion": "presionado",
-  "dato": "Thomson Reuters fell almost 18% during the February 3 session, on track for its lowest close since June 2021, after Anthropic launched an AI legal tool.",
+  "dato": "Thomson Reuters fell almost 18% during the February 3 session, after Anthropic launched an AI legal tool. At December 29 it was worth about 24% less than a year earlier.",
   "caida": null,
   "periodo": "",
   "ref": [
-   "thomson"
+   "thomson",
+   "tri_bolsa"
   ],
-  "desde": "2026-02-03",
-  "hasta": "2026-02-03"
+  "desde": "2025-12-29",
+  "hasta": "2026-12-29"
  },
  {
   "id": "chips",

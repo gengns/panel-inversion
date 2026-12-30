@@ -82,15 +82,15 @@
  },
  {
   "id": "india_salidas",
-  "indicador": "India: ventas netas de extranjeros, enero–octubre",
-  "valor": -2951.5,
+  "indicador": "India: saldo neto de los inversores extranjeros en 2026",
+  "valor": -1057.7,
   "unidad": "miles de millones de rupias",
-  "nota": "Solo acciones, en 2026",
+  "nota": "Solo acciones, hasta el 29 de diciembre. Hasta octubre habían vendido 2.951,5 más de lo que compraron; desde noviembre compran",
   "ref": [
    "nsdl"
   ],
   "desde": "2026-01-01",
-  "hasta": "2026-10-31"
+  "hasta": "2026-12-29"
  },
  {
   "id": "india_entradas",

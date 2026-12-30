@@ -383,5 +383,26 @@
   "en": "IZA, paper 18945",
   "url": "https://www.iza.org/publications/dp/18945/",
   "fecha": "2026-09"
+ },
+ {
+  "id": "rhi_bolsa",
+  "es": "StockAnalysis, Robert Half",
+  "en": "StockAnalysis, Robert Half",
+  "url": "https://stockanalysis.com/stocks/rhi/statistics/",
+  "fecha": "2026-12-29"
+ },
+ {
+  "id": "man_bolsa",
+  "es": "StockAnalysis, ManpowerGroup",
+  "en": "StockAnalysis, ManpowerGroup",
+  "url": "https://stockanalysis.com/stocks/man/statistics/",
+  "fecha": "2026-12-29"
+ },
+ {
+  "id": "tri_bolsa",
+  "es": "StockAnalysis, Thomson Reuters",
+  "en": "StockAnalysis, Thomson Reuters",
+  "url": "https://stockanalysis.com/stocks/tri/statistics/",
+  "fecha": "2026-12-29"
  }
 ]

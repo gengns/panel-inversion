@@ -82,15 +82,15 @@
  },
  {
   "id": "india_salidas",
-  "indicador": "India: net selling by foreign investors, January–October",
-  "valor": -2951.5,
+  "indicador": "India: net balance of foreign investors in 2026",
+  "valor": -1057.7,
   "unidad": "billion rupees",
-  "nota": "Stocks only, in 2026",
+  "nota": "Stocks only, to December 29. Through October they had sold 2,951.5 more than they bought; since November they have been buying",
   "ref": [
    "nsdl"
   ],
   "desde": "2026-01-01",
-  "hasta": "2026-10-31"
+  "hasta": "2026-12-29"
  },
  {
   "id": "india_entradas",

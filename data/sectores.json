@@ -57,14 +57,16 @@
   "id": "roberthalf",
   "sector": "Selección de personal (Robert Half y ManpowerGroup)",
   "direccion": "presionado",
-  "dato": "Cayeron a principios de 2026 por el miedo a la IA y rebotaron con fuerza: a 18 de agosto, Robert Half subía un 94 % desde su mínimo de febrero y ManpowerGroup, un 120 % desde el de marzo. Siguen lejos del nivel de principios de 2022.",
+  "dato": "Cayeron a principios de 2026 por el miedo a la IA y luego rebotaron: a 29 de diciembre, Robert Half valía un 24,9 % más que un año antes y ManpowerGroup, un 49,1 % más. Han perdido parte del rebote: están un 27 % y un 30 % por debajo de su máximo de esos doce meses.",
   "caida": null,
   "periodo": "",
   "ref": [
-   "personal"
+   "personal",
+   "rhi_bolsa",
+   "man_bolsa"
   ],
-  "desde": "2026-02-01",
-  "hasta": "2026-08-18"
+  "desde": "2025-12-29",
+  "hasta": "2026-12-29"
  },
  {
   "id": "consultoras",
@@ -84,14 +86,15 @@
   "id": "legal",
   "sector": "Servicios jurídicos y de datos",
   "direccion": "presionado",
-  "dato": "Thomson Reuters cayó casi un 18 % durante la sesión del 3 de febrero, camino de su cierre más bajo desde junio de 2021, tras lanzar Anthropic una herramienta jurídica de IA.",
+  "dato": "Thomson Reuters cayó casi un 18 % durante la sesión del 3 de febrero, tras lanzar Anthropic una herramienta jurídica de IA. A 29 de diciembre valía cerca de un 24 % menos que un año antes.",
   "caida": null,
   "periodo": "",
   "ref": [
-   "thomson"
+   "thomson",
+   "tri_bolsa"
   ],
-  "desde": "2026-02-03",
-  "hasta": "2026-02-03"
+  "desde": "2025-12-29",
+  "hasta": "2026-12-29"
  },
  {
   "id": "chips",
