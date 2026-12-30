@@ -5594,5 +5594,636 @@
     }
    }
   ]
+ },
+ {
+  "id": "cuantico",
+  "icono": "ondas",
+  "fecha": "2026-12-30",
+  "es": {
+   "nombre": "Ordenador cuántico"
+  },
+  "en": {
+   "nombre": "Quantum computer"
+  },
+  "resumen": {
+   "es": "No se ha encontrado un reparto público del coste. Cuatro eslabones cumplen una de las tres preguntas: la refrigeración y el helio-3, sin sustituto en los superconductores; el niobio, porque Brasil saca el 93 %; y los procesadores de la electrónica de control. La estrechez cambia según la tecnología: iones, átomos y luz dependen más de los láseres, de los que apenas hay datos.",
+   "en": "No public cost breakdown was found. Four links meet one of the three questions: cooling and helium-3, with no substitute in superconducting machines; niobium, because Brazil produces 93%; and the processors in the control electronics. The bottleneck depends on the technology: ions, atoms and light rely more on lasers, for which there is hardly any data.",
+   "coste": [],
+   "estrechez": [
+    "criogenia",
+    "helio3",
+    "niobio",
+    "logico"
+   ]
+  },
+  "fuentes": {
+   "wotr": {
+    "es": "War on the Rocks, puntos estrechos de la cuántica",
+    "en": "War on the Rocks, quantum chokepoints",
+    "url": "https://warontherocks.com/2025/10/the-supply-chain-chokepoints-in-quantum/",
+    "fecha": "2025-10-20",
+    "estado": "prensa"
+   },
+   "usgs_nb": {
+    "es": "USGS, niobio",
+    "en": "USGS, niobium",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-niobium.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_he": {
+    "es": "USGS, helio y gases nobles",
+    "en": "USGS, helium and rare gases",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "doe_he3": {
+    "es": "Departamento de Energía de EE. UU., oferta y demanda de helio-3",
+    "en": "US Department of Energy, supply and demand of helium-3",
+    "url": "https://www.isotopes.gov/Supply-and-Demand-of-Helium-3",
+    "fecha": "2026-12-30",
+    "estado": "publica",
+    "consulta": true
+   },
+   "tqi_he3": {
+    "es": "The Quantum Insider, acuerdo de Bluefors e Interlune",
+    "en": "The Quantum Insider, Bluefors and Interlune deal",
+    "url": "https://thequantuminsider.com/2025/09/17/bluefors-enters-deal-to-secure-lunar-helium-3-supply-from-interlune/",
+    "fecha": "2025-09-17",
+    "estado": "prensa"
+   },
+   "eeuu_ccl": {
+    "es": "EE. UU., lista de control de exportaciones, versión del 1 de diciembre de 2026",
+    "en": "US export control list, version of December 1, 2026",
+    "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774",
+    "fecha": "2026-12-01",
+    "estado": "publica"
+   }
+  },
+  "nodos": [
+   {
+    "id": "cuantico",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Ordenador cuántico",
+     "que": "Calcula con cúbits, que se construyen de varias maneras. Aquí van cuatro que compiten; no se sabe cuál se impondrá."
+    },
+    "en": {
+     "nombre": "Quantum computer",
+     "que": "Computes with qubits, which can be built in several ways. Here are four that compete; it is not known which will prevail."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Hay más tecnologías, como los espines en silicio, que necesitan un silicio muy puro.",
+      "en": "There are other technologies, such as spins in silicon, which need very pure silicon.",
+      "fuente": "wotr"
+     }
+    ]
+   },
+   {
+    "id": "superconductores",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "cuantico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Superconductores",
+     "que": "Circuitos de metal que solo funcionan casi al cero absoluto."
+    },
+    "en": {
+     "nombre": "Superconducting",
+     "que": "Metal circuits that only work close to absolute zero."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "iones",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "cuantico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Iones atrapados",
+     "que": "Átomos con carga eléctrica, sujetos en el vacío y manejados con láseres."
+    },
+    "en": {
+     "nombre": "Trapped ions",
+     "que": "Electrically charged atoms, held in a vacuum and handled with lasers."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "atomos",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "cuantico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Átomos neutros",
+     "que": "Átomos sin carga, como los de rubidio o estroncio, sujetos y manejados con láseres."
+    },
+    "en": {
+     "nombre": "Neutral atoms",
+     "que": "Atoms with no charge, such as rubidium or strontium, held and handled with lasers."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "fotonica",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "cuantico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Fotónica",
+     "que": "Usa partículas de luz que circulan por un chip."
+    },
+    "en": {
+     "nombre": "Photonic",
+     "que": "Uses particles of light that travel through a chip."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "criogenia",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "superconductores",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Refrigeración criogénica",
+     "que": "Neveras de dilución, que enfrían por debajo de 0,01 grados sobre el cero absoluto."
+    },
+    "en": {
+     "nombre": "Cryogenic cooling",
+     "que": "Dilution refrigerators, which cool to less than 0.01 degrees above absolute zero."
+    },
+    "primero": null,
+    "sustituto": {
+     "es": "No hay una alternativa comercial a gran escala para los ordenadores superconductores.",
+     "en": "There is no large-scale commercial alternative for superconducting computers.",
+     "fuente": "wotr",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Tres fabricantes dominan el mercado: Bluefors, Oxford Instruments y Janis Research. La fuente no da cuotas.",
+      "en": "Three makers dominate the market: Bluefors, Oxford Instruments and Janis Research. The source gives no shares.",
+      "fuente": "wotr"
+     },
+     {
+      "es": "Bluefors entrega en seis a nueve meses. Es un plazo de entrega, no lo que se tarda en ampliar una fábrica.",
+      "en": "Bluefors delivers in six to nine months. That is the delivery time, not the time to expand a factory.",
+      "fuente": "wotr"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Bluefors, el mayor fabricante.",
+       "en": "Bluefors, the largest maker.",
+       "fuente": "wotr",
+       "pais": "fi"
+      },
+      {
+       "es": "Fábrica de Bluefors en Syracuse, Nueva York.",
+       "en": "Bluefors factory in Syracuse, New York.",
+       "fuente": "wotr",
+       "pais": "us"
+      },
+      {
+       "es": "Oxford Instruments.",
+       "en": "Oxford Instruments.",
+       "fuente": "wotr",
+       "pais": "gb"
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. pide licencia para exportar a cualquier país las neveras más potentes de este tipo. Hay excepciones para países con controles parecidos.",
+      "en": "The US requires a license to export the most powerful refrigerators of this kind to any country. There are exceptions for countries with similar controls.",
+      "fuente": [
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "helio3",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "criogenia",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Helio-3",
+     "que": "Una variedad muy rara del helio. Es lo que permite a estas neveras llegar tan abajo."
+    },
+    "en": {
+     "nombre": "Helium-3",
+     "que": "A very rare form of helium. It is what lets these refrigerators get so cold."
+    },
+    "primero": null,
+    "sustituto": {
+     "es": "Sin helio-3, las neveras de dilución no alcanzan esa temperatura. Las que funcionan en circuito cerrado lo reutilizan.",
+     "en": "Without helium-3, dilution refrigerators cannot reach that temperature. Closed-loop ones reuse it.",
+     "fuente": "wotr",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Casi todo sale del tritio de los programas de armas nucleares, que se convierte en helio-3 con los años. No hay una cuota pública por países.",
+      "en": "Almost all of it comes from the tritium of nuclear weapons programs, which turns into helium-3 over the years. There is no public share by country.",
+      "fuente": "wotr"
+     },
+     {
+      "es": "El de EE. UU. sale de un solo sitio, en Carolina del Sur, y el Gobierno no publica cuánto.",
+      "en": "US helium-3 comes from a single site, in South Carolina, and the government does not publish how much.",
+      "fuente": "usgs_he"
+     },
+     {
+      "es": "Bluefors ha acordado comprar hasta 10.000 litros al año entre 2028 y 2037 a Interlune, que quiere traerlo de la Luna. Es un plan: nadie lo ha hecho todavía.",
+      "en": "Bluefors has agreed to buy up to 10,000 liters a year between 2028 and 2037 from Interlune, which wants to bring it from the Moon. It is a plan: nobody has done it yet.",
+      "fuente": "tqi_he3"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Savannah River, en Carolina del Sur: la única fuente del Departamento de Energía.",
+       "en": "Savannah River, in South Carolina: the Department of Energy's only source.",
+       "fuente": "doe_he3",
+       "pais": "us"
+      }
+     ]
+    },
+    "comercio": [],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "Entre 2.000 y 15.000 dólares el litro, según la prensa especializada, en septiembre de 2025. No hay un precio público.",
+       "en": "Between $2,000 and $15,000 per liter, according to the specialist press, in September 2025. There is no public price.",
+       "fuente": "tqi_he3"
+      }
+     ]
+    }
+   },
+   {
+    "id": "laser",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "iones",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "atomos",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "fotonica",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Láseres y óptica",
+     "que": "Láseres, espejos y detectores muy precisos para manejar átomos o luz."
+    },
+    "en": {
+     "nombre": "Lasers and optics",
+     "que": "Very precise lasers, mirrors and detectors to handle atoms or light."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Varios de estos láseres llevan tierras raras, como erbio, iterbio o neodimio, en cantidades muy pequeñas.",
+      "en": "Several of these lasers contain rare earths, such as erbium, ytterbium or neodymium, in very small amounts.",
+      "fuente": "wotr"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "niobato",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "laser",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Niobato de litio",
+     "que": "Un cristal que dirige la luz dentro de los chips fotónicos."
+    },
+    "en": {
+     "nombre": "Lithium niobate",
+     "que": "A crystal that steers light inside photonic chips."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "China tendría entre el 60 y el 70 % del mercado de los cristales de más calidad. Es una estimación que cita un artículo de opinión, sin año: no basta para contestar la primera pregunta.",
+      "en": "China is estimated to have 60% to 70% of the market for the highest-quality crystals. It is an estimate quoted in an opinion article, with no year: it is not enough to answer the first question.",
+      "fuente": "wotr"
+     },
+     {
+      "es": "Dos empresas dominan las obleas comerciales: Sumitomo Metal Mining, de Japón, y CASTECH, de China.",
+      "en": "Two companies dominate commercial wafers: Sumitomo Metal Mining, from Japan, and CASTECH, from China.",
+      "fuente": "wotr"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "cubits",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "superconductores",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "iones",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "fotonica",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Chips cuánticos",
+     "que": "Los chips donde están los cúbits: circuitos superconductores, trampas de iones o guías de luz."
+    },
+    "en": {
+     "nombre": "Quantum chips",
+     "que": "The chips that hold the qubits: superconducting circuits, ion traps or light guides."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Se fabrican con técnicas parecidas a las de los chips normales. No hay una fábrica compartida dedicada a ellos en EE. UU.",
+      "en": "They are made with techniques similar to those of ordinary chips. There is no shared factory dedicated to them in the US.",
+      "fuente": "wotr"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. pide licencia para exportar a cualquier país los ordenadores cuánticos a partir de 34 cúbits con pocos errores, y los chips de cúbits y piezas de control hechos para ellos. Hay excepciones para países con controles parecidos.",
+      "en": "The US requires a license to export to any country quantum computers with 34 or more qubits and few errors, and the qubit chips and control parts made for them. There are exceptions for countries with similar controls.",
+      "fuente": [
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "niobio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "cubits",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Niobio",
+     "que": "El metal de muchos circuitos superconductores. Casi todo el del mundo se usa para hacer acero."
+    },
+    "en": {
+     "nombre": "Niobium",
+     "que": "The metal in many superconducting circuits. Almost all of the world's supply is used to make steel."
+    },
+    "primero": {
+     "es": "Brasil sacó cerca del 93 % del niobio del mundo en 2025.",
+     "en": "Brazil produced about 93% of the world's niobium in 2025.",
+     "fuente": "usgs_nb",
+     "valor": 93,
+     "ambito": "pais",
+     "pais": "br",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "La cuota es de todo el niobio, no del que se purifica para circuitos cuánticos, del que no se ha encontrado un dato.",
+      "en": "The share is of all niobium, not of the purified kind used in quantum circuits, for which no figure was found.",
+      "fuente": "usgs_nb"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "br",
+        "valor": 93
+       },
+       {
+        "pais": "ca",
+        "valor": 5
+       }
+      ],
+      "resto": 2,
+      "es": "Niobio extraído de las minas, para todos los usos.",
+      "en": "Niobium mined, for all uses.",
+      "fuente": "usgs_nb"
+     }
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "control",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "superconductores",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "iones",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "atomos",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "fotonica",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Electrónica de control",
+     "que": "Los equipos que envían órdenes a los cúbits y leen el resultado."
+    },
+    "en": {
+     "nombre": "Control electronics",
+     "que": "The equipment that sends orders to the qubits and reads the result."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "La necesitan las cuatro tecnologías, y se apoya en chips avanzados hechos sobre todo en Asia.",
+      "en": "All four technologies need it, and it relies on advanced chips made mostly in Asia.",
+      "fuente": "wotr"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. pide licencia para exportar a cualquier país la electrónica hecha para los ordenadores cuánticos que controla. Hay excepciones para países con controles parecidos.",
+      "en": "The US requires a license to export to any country the electronics made for the quantum computers it controls. There are exceptions for countries with similar controls.",
+      "fuente": [
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "logico",
+    "de": "centro_datos",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "control",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ]
+   }
+  ]
  }
 ]
