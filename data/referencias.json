@@ -389,20 +389,30 @@
   "es": "StockAnalysis, Robert Half",
   "en": "StockAnalysis, Robert Half",
   "url": "https://stockanalysis.com/stocks/rhi/statistics/",
-  "fecha": "2026-12-29"
+  "fecha": "2026-12-29",
+  "agregador": true
  },
  {
   "id": "man_bolsa",
   "es": "StockAnalysis, ManpowerGroup",
   "en": "StockAnalysis, ManpowerGroup",
   "url": "https://stockanalysis.com/stocks/man/statistics/",
-  "fecha": "2026-12-29"
+  "fecha": "2026-12-29",
+  "agregador": true
+ },
+ {
+  "id": "man_cierre",
+  "es": "ManpowerGroup, cotizaciones históricas",
+  "en": "ManpowerGroup, historical prices",
+  "url": "https://investor.manpowergroup.com/stock-information/historical-price-lookup",
+  "fecha": "2026-12-28"
  },
  {
   "id": "tri_bolsa",
   "es": "StockAnalysis, Thomson Reuters",
   "en": "StockAnalysis, Thomson Reuters",
   "url": "https://stockanalysis.com/stocks/tri/statistics/",
-  "fecha": "2026-12-29"
+  "fecha": "2026-12-29",
+  "agregador": true
  }
 ]

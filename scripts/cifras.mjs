@@ -8,6 +8,8 @@ const dias = (f) => Math.floor((Date.now() - Date.parse(f.length > 7 ? f : new D
 const edad = (donde, f) => { if (!FECHA.test(f || '')) fallos.push(donde + ': falta la fecha'); else if (dias(f) > DIAS) viejas.push(donde + ': la cifra es del ' + f + ' (' + dias(f) + ' días)'); };
 const refs = new Map((await json('referencias')).map((r) => [r.id, r])), usadas = new Set();
 for (const r of refs.values()) if (!r.es || !r.en || !/^https:\/\//.test(r.url) || !FECHA.test(r.fecha)) fallos.push('referencias.json, ' + r.id + ': falta el nombre, el enlace https o la fecha');
+// Quien solo recopila datos de otros no es la fuente: se dice junto al enlace.
+for (const r of refs.values()) if (/stockanalysis\.com/.test(r.url) && r.agregador !== true) fallos.push('referencias.json, ' + r.id + ': falta la marca «agregador»');
 
 // Un texto habla de una subida o bajada en bolsa si junta un porcentaje con una de estas palabras.
 const MUEVE = /(^|[^\p{L}])(perdía|perdió|bajaba|bajó|cayó|caía|caen|cayeron|subía|subió|ganaba|ganó|caída de)(?!\p{L})/iu, PCT = /\d\s?%/;

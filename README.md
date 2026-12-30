@@ -184,8 +184,9 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 | S&P 500 | [Aviso de S&P Dow Jones Indices en FRED](https://fred.stlouisfed.org/series/SP500): prohíbe reproducirlo sin permiso escrito | Se muestra solo el último cierre, copiado a mano y con su fuente; no se publican series. Decisión del propietario: se mantiene mientras la web sea de uso particular y no comercial. La web y el repositorio son públicos, pero el enlace solo se comparte con conocidos. Revisar si eso cambia (más difusión, publicidad o cobro). |
 | Nasdaq Composite | [Aviso de Nasdaq en FRED](https://fred.stlouisfed.org/series/NASDAQCOM): exige permiso previo | Se muestra solo el último cierre, copiado a mano y con su fuente; no se publican series. Decisión del propietario: se mantiene mientras la web sea de uso particular y no comercial. La web y el repositorio son públicos, pero el enlace solo se comparte con conocidos. Revisar si eso cambia (más difusión, publicidad o cobro). |
 | Oro (CNBC) y mediana de objetivos (Reuters, en Yahoo Finance) | Cifras sueltas citadas de una noticia | sin revisar |
-| StockAnalysis (variación en un año de tres acciones, en «Sectores») | Cifras sueltas, copiadas a mano, con enlace | sin revisar |
-| Asociación Nuclear Mundial, BryceTech, Wood Mackenzie, War on the Rocks y PwC (en «Cadenas») | Cifras sueltas, con enlace; no se publican series ni tablas enteras | sin revisar |
+| StockAnalysis (Robert Half, Thomson Reuters y la distancia al máximo de ManpowerGroup, en «Sectores») | Cifras sueltas, copiadas a mano, con enlace y la marca «Leído en un agregador»: no se ha podido leer la fuente primaria |
+| ManpowerGroup (cierres de su web para inversores, en «Sectores») | Dos cierres, para calcular la variación; no se publica la serie | sin revisar |
+| Asociación Nuclear Mundial, BryceTech, Wood Mackenzie, War on the Rocks, PwC, Dell'Oro Group, Humanoid.guide, Data Center Knowledge y Modern Materials Handling (en «Cadenas») | Cifras sueltas, con enlace; no se publican series ni tablas enteras | sin revisar |
 
 ## Comparar carteras
 

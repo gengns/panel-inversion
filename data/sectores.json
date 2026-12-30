@@ -57,12 +57,13 @@
   "id": "roberthalf",
   "sector": "Selección de personal (Robert Half y ManpowerGroup)",
   "direccion": "presionado",
-  "dato": "Cayeron a principios de 2026 por el miedo a la IA y luego rebotaron: a 29 de diciembre, Robert Half valía un 24,9 % más que un año antes y ManpowerGroup, un 49,1 % más. Han perdido parte del rebote: están un 27 % y un 30 % por debajo de su máximo de esos doce meses.",
+  "dato": "Cayeron a principios de 2026 por el miedo a la IA y luego rebotaron: Robert Half valía a 29 de diciembre un 24,9 % más que un año antes, y ManpowerGroup cerró el 28 de diciembre un 44,9 % por encima del 29 de diciembre de 2025. Han perdido parte del rebote: están un 27 % y un 30 % por debajo de su máximo de esos doce meses.",
   "caida": null,
   "periodo": "",
   "ref": [
    "personal",
    "rhi_bolsa",
+   "man_cierre",
    "man_bolsa"
   ],
   "desde": "2025-12-29",

@@ -57,12 +57,13 @@
   "id": "roberthalf",
   "sector": "Recruitment (Robert Half and ManpowerGroup)",
   "direccion": "presionado",
-  "dato": "They fell in early 2026 on fear of AI and then rebounded: at December 29, Robert Half was worth 24.9% more than a year earlier and ManpowerGroup 49.1% more. They have lost part of the rebound: they are 27% and 30% below their high of those twelve months.",
+  "dato": "They fell in early 2026 on fear of AI and then rebounded: at December 29, Robert Half was worth 24.9% more than a year earlier, and ManpowerGroup's close on December 28 was 44.9% above that of December 29, 2025. They have lost part of the rebound: they are 27% and 30% below their high of those twelve months.",
   "caida": null,
   "periodo": "",
   "ref": [
    "personal",
    "rhi_bolsa",
+   "man_cierre",
    "man_bolsa"
   ],
   "desde": "2025-12-29",
