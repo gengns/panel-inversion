@@ -2476,7 +2476,7 @@ document.querySelectorAll('#al-add').forEach((btn) => {
   });
 });
 // --- Cadenas de dependencia (data/cadenas.json). Cada eslabón cuelga de uno o más de una capa anterior (`padres`), con su peso en el coste de ese y no en el del producto: no se multiplican.
-const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-faltan', 'cad-fuentes'];
+const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-temas', 'cad-faltan', 'cad-fuentes'];
 const CAD_PREGUNTAS = ['primero', 'sustituto', 'plazo'], CAD_CUOTA = 60, CAD_ANOS = 3; // los límites del método, que se explican en la página
 const CAD_VISTAS = ['coste', 'estrechez', 'fabrica'], CAD_MESES = 6; // una medida comercial sin revisar en más de estos meses «puede estar anticuada»
 // Las fuentes que cita algo, estén donde estén.
@@ -2560,6 +2560,20 @@ dash.draw('cad-enlaces', (el) => {
   fila('cad.enl.usa', con(otras.map((o) => [o.id, c.nodos.filter((n) => n.cadena === o.id)])));
   fila('cad.enl.comparte', con(otras.map((o) => [o.id, c.nodos.filter((n) => cadComparten(c, n).includes(o))])));
   el.hidden = !filas.length; el.replaceChildren(...filas);
+});
+// Lo que comparten varias cadenas, por temas (`tema` en cada eslabón). El orden es siempre este: no se ordenan por riesgo. Un tema que solo está en una cadena no sale.
+const CAD_TEMAS = ['cobre', 'tierras', 'chips', 'red', 'baterias'];
+dash.draw('cad-temas', (el) => {
+  const l = dash.idioma, veces = d3.rollup(cadenas().flatMap((c) => c.nodos.map((n) => cadOrigen(c, n))), (v) => v.length, (x) => x);
+  el.replaceChildren(...CAD_TEMAS.flatMap((t) => {
+    const filas = cadenas().map((c) => ({c: c, ns: c.nodos.filter((n) => n.tema === t)})).filter((f) => f.ns.length); if (filas.length < 2) return [];
+    const d = pon('article', 'p27-cad-tema'), ul = pon('ul'), ns = filas.flatMap((f) => f.ns).filter(cadPregunta), tope = d3.max(ns, (n) => cadNivel(n).si) || 0;
+    const nombres = [...new Set(ns.filter((n) => cadNivel(n).si === tope).map((n) => n[l].nombre))], mas = nombres.length - CAD_EMPATE;
+    ul.append(...filas.map((f) => { const li = pon('li'); li.append(cadBoton(f.c.id, f.ns[0].id), ' '); f.ns.forEach((n, i) => li.append(i ? ', ' : '', pon(veces.get(cadOrigen(f.c, n)) > 1 ? 'b' : 'span', '', n[l].nombre))); return li; }));
+    d.append(pon('h4', '', T('cad.tema.' + t)), pon('p', 'p27-k', T('cad.tema.cadenas', {n: filas.length})), pon('p', '', T('cad.tema.' + t + '.que')),
+      pon('p', '', !tope ? T('cad.tar.nada') : T(nombres.length > 1 ? 'cad.tar.estrechos' : 'cad.tar.estrecho', {nombres: nombres.slice(0, CAD_EMPATE).join(', ') + (mas > 0 ? ' ' + T('cad.tar.mas', {n: mas}) : '')}) + ' ' + T('cad.tar.si.' + (tope > 1 ? 'varios' : '1'), {si: tope})), ul);
+    return [d];
+  }));
 });
 dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => dash.marca(b, b.dataset.cadVista === state.cad.vista)); });
 dash.draw('cad-ayuda', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.replaceChildren(...(a ? [pon('b', 'p27-cad-ojo', a[dash.idioma]), ' '] : []), T('cad.ayuda.' + state.cad.vista)); });
@@ -2706,7 +2720,8 @@ function cadElige(id) { state.cad.nodo = id; dash.draw('cad'); dash.draw('cad-de
 function cadAcerca() { const t = document.querySelector('#cad-pantalla .p27-graf-cab'); if (t.getBoundingClientRect().top > window.innerHeight * 0.6) t.scrollIntoView({block: 'start'}); }
 document.getElementById('cadena-ir').addEventListener('click', (e) => { e.preventDefault(); if (state.cad.cadena !== 'centro_datos') cadCambia('centro_datos'); abre('cadenas'); document.getElementById('tab-cadenas').focus(); });
 document.getElementById('cad-cual').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-cual]'); if (!b || b.dataset.cadCual === state.cad.cadena) return; cadCambia(b.dataset.cadCual); CAD.forEach((n) => dash.draw(n)); document.querySelector('[data-cad-cual="' + state.cad.cadena + '"]').focus({preventScroll: true}); recuerda(); cadAcerca(); });
-document.getElementById('cad-pantalla').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-a]'); if (!b) return; const [id, nodo] = b.dataset.cadA.split('/'); cadCambia(id); if (nodo) state.cad.nodo = nodo; CAD.forEach((n) => dash.draw(n)); recuerda(); document.querySelector('[data-cad-cual="' + id + '"]').focus({preventScroll: true}); document.querySelector('#cad-pantalla .p27-graf-cab').scrollIntoView({block: 'start'}); });
+function cadLleva(e) { const b = e.target.closest('[data-cad-a]'); if (!b) return; const [id, nodo] = b.dataset.cadA.split('/'); cadCambia(id); if (nodo) state.cad.nodo = nodo; CAD.forEach((n) => dash.draw(n)); recuerda(); document.querySelector('[data-cad-cual="' + id + '"]').focus({preventScroll: true}); document.querySelector('#cad-pantalla .p27-graf-cab').scrollIntoView({block: 'start'}); }
+['cad-pantalla', 'cad-relaciones'].forEach((id) => document.getElementById(id).addEventListener('click', cadLleva));
 document.getElementById('cad-vista').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-vista]'); if (!b) return; state.cad.vista = b.dataset.cadVista; CAD.forEach((n) => dash.draw(n)); recuerda(); });
 document.getElementById('cad').addEventListener('click', (e) => {
   const b = e.target.closest('[data-cad-nodo]'); if (!b) return; cadElige(b.dataset.cadNodo);

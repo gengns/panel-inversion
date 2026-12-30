@@ -143,6 +143,8 @@ for (const c of cadCrudas) for (const n of c.nodos) {
   if (n.cadena && !cadCrudas.some((x) => x.id === n.cadena && x !== c)) mal('data/cadenas.json, ' + c.id + ', ' + n.id + ': no existe la cadena ' + n.cadena);
   if (n.de) for (const [f, x] of Object.entries(cadCrudas.find((o) => o.id === n.de)?.fuentes || {})) if (c.fuentes[f] && JSON.stringify(c.fuentes[f]) !== JSON.stringify(x)) mal('data/cadenas.json, ' + c.id + ': la fuente ' + f + ' no es la misma que en ' + n.de);
 }
+// Un tema con una sola cadena no saldría, y nadie se enteraría.
+for (const t of new Set(cadListas.flatMap((c) => c.nodos.map((n) => n.tema)).filter(Boolean))) if (!('cad.tema.' + t in es) || !new RegExp("CAD_TEMAS = \\[[^\\]]*'" + t + "'").test(app) || cadListas.filter((c) => c.nodos.some((n) => n.tema === t)).length < 2) mal('data/cadenas.json: el tema ' + t + ' no tiene texto, no está en CAD_TEMAS o solo está en una cadena');
 for (const c of cadListas) {
   const donde = 'data/cadenas.json, ' + c.id, porId = new Map(c.nodos.map((n) => [n.id, n])), num = (v) => v === null || (Number.isFinite(v) && v >= 0);
   const textos = (x, campos, que) => ['es', 'en'].forEach((l) => campos.forEach((k) => { if (typeof (k ? x[l]?.[k] : x[l]) !== 'string' || !(k ? x[l][k] : x[l]).trim()) mal(que + ': falta el texto en ' + l); }));

@@ -320,7 +320,8 @@
      "fuente": "epoch_cuota"
     },
     "plazo": null,
-    "notas": []
+    "notas": [],
+    "tema": "chips"
    },
    {
     "id": "hbm",
@@ -492,7 +493,8 @@
       "es": "No se ha encontrado una serie pública: la HBM se vende por contrato entre empresas.",
       "en": "No public series was found: HBM is sold under contracts between companies."
      }
-    }
+    },
+    "tema": "chips"
    },
    {
     "id": "empaquetado",
@@ -528,7 +530,8 @@
       "en": "In mid-2026, CoWoS supply fell about 20% short of demand, and the gap was expected to narrow to 10% by year-end.",
       "fuente": "trendforce"
      }
-    ]
+    ],
+    "tema": "chips"
    },
    {
     "id": "logico",
@@ -578,7 +581,8 @@
       "en": "The same report estimates Taiwan's share would fall to 47% by 2032 if the announced plants are built.",
       "fuente": "sia"
      }
-    ]
+    ],
+    "tema": "chips"
    },
    {
     "id": "euv",
@@ -629,7 +633,8 @@
       "en": "Its output is limited by the capacity of one key supplier, Carl Zeiss SMT.",
       "fuente": "asml_memoria"
      }
-    ]
+    ],
+    "tema": "chips"
    },
    {
     "id": "dram",
@@ -832,7 +837,8 @@
       "fuente": "idc_pc"
      }
     ],
-    "notas": []
+    "notas": [],
+    "tema": "chips"
    },
    {
     "id": "redes",
@@ -1055,7 +1061,8 @@
     "plazo": null,
     "notas": [],
     "grupo": true,
-    "cadena": "red"
+    "cadena": "red",
+    "tema": "red"
    },
    {
     "id": "turbinas",
@@ -1983,7 +1990,8 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "tema": "chips"
    },
    {
     "id": "sensores",
@@ -2096,7 +2104,8 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "tema": "baterias"
    }
   ]
  },
@@ -2448,7 +2457,8 @@
        "fuente": "aie_min"
       }
      ]
-    }
+    },
+    "tema": "baterias"
    },
    {
     "id": "celdas",
@@ -2589,7 +2599,8 @@
        "fuente": "bnef_mat"
       }
      ]
-    }
+    },
+    "tema": "baterias"
    },
    {
     "id": "catodo",
@@ -2677,7 +2688,8 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "tema": "baterias"
    },
    {
     "id": "anodo",
@@ -2753,7 +2765,8 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "tema": "baterias"
    },
    {
     "id": "litio_ref",
@@ -2837,7 +2850,8 @@
        "fuente": "aie_min"
       }
      ]
-    }
+    },
+    "tema": "baterias"
    },
    {
     "id": "litio",
@@ -2933,7 +2947,8 @@
     },
     "tablas": [
      "africa"
-    ]
+    ],
+    "tema": "baterias"
    },
    {
     "id": "niquel_ref",
@@ -3550,7 +3565,8 @@
     },
     "tablas": [
      "africa"
-    ]
+    ],
+    "tema": "baterias"
    },
    {
     "id": "motor",
@@ -3689,7 +3705,8 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "tema": "tierras"
    },
    {
     "id": "refino",
@@ -3779,7 +3796,8 @@
        "fuente": "usgs_tr"
       }
      ]
-    }
+    },
+    "tema": "tierras"
    },
    {
     "id": "mineria",
@@ -3900,7 +3918,8 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "tema": "tierras"
    },
    {
     "id": "electronica",
@@ -4220,7 +4239,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "red"
    },
    {
     "id": "subestaciones",
@@ -4337,7 +4357,8 @@
        "fuente": "aie_etp"
       }
      ]
-    }
+    },
+    "tema": "red"
    },
    {
     "id": "acero",
@@ -4456,7 +4477,8 @@
        "fuente": "aie_red"
       }
      ]
-    }
+    },
+    "tema": "red"
    },
    {
     "id": "cobre",
@@ -4564,7 +4586,8 @@
        "fuente": "usgs_cu"
       }
      ]
-    }
+    },
+    "tema": "cobre"
    },
    {
     "id": "aparamenta",
@@ -4603,7 +4626,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "red"
    },
    {
     "id": "lineas",
@@ -4669,7 +4693,8 @@
        "fuente": "aie_red"
       }
      ]
-    }
+    },
+    "tema": "red"
    },
    {
     "id": "aluminio",
@@ -4785,7 +4810,8 @@
     "plazo": null,
     "notas": [],
     "grupo": true,
-    "cadena": "almacenamiento"
+    "cadena": "almacenamiento",
+    "tema": "baterias"
    }
   ]
  },
@@ -6066,7 +6092,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "tierras"
    },
    {
     "id": "niobato",
@@ -6170,7 +6197,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "chips"
    },
    {
     "id": "niobio",
@@ -6299,7 +6327,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "chips"
    },
    {
     "id": "logico",
@@ -6484,7 +6513,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "baterias"
    },
    {
     "id": "grafito",
@@ -7216,7 +7246,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "chips"
    },
    {
     "id": "propulsion",
