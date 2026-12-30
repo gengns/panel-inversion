@@ -9,11 +9,20 @@
   "url": "https://www.elmundo.es/economia/ahorro-y-consumo/2026/12/30/6b2cf677e4d4d8a06d8b458d.html"
  },
  {
+  "id": "n0f7ac51cd7",
+  "fecha": "2026-12-30",
+  "titular": "Saiz destaca la moderación del IPC al 3,5% en diciembre y asegura que el Gobierno deja los \"deberes hechos\"",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/macroeconomia-00338/noticia-saiz-destaca-moderacion-ipc-35-diciembre-asegura-gobierno-deja-deberes-hechos-20261230094958.html"
+ },
+ {
   "id": "n286d120acd",
   "fecha": "2026-12-30",
-  "titular": "Las Bolsas desafían las dudas sobre la IA antes de despedir el año",
+  "titular": "El Ibex salva los 19.500 puntos en la penúltima sesión del año a la espera de las actas de la Fed",
   "por_que": "",
-  "afecta": "Infraestructura de IA",
+  "afecta": "Liquidez y Bolsa europea",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-30/la-bolsa-y-el-ibex-35.html"
  },
@@ -29,7 +38,7 @@
  {
   "id": "n37429b745c",
   "fecha": "2026-12-30",
-  "titular": "El responsable de IA de Meta califica a los humanos como \"retrasados\"",
+  "titular": "Alexandr Wang, jefe de IA de Meta a los 29 años, llama \"retrasados\" a los humanos",
   "por_que": "",
   "afecta": "Infraestructura de IA",
   "fuente": "El Mundo",
@@ -45,6 +54,15 @@
   "url": "https://www.expansion.com/tecnologia/2026/12/30/ibm-ia-descubrira-nuevas-vulnerabilidades-criptografia.html"
  },
  {
+  "id": "n3b9cbf088b",
+  "fecha": "2026-12-30",
+  "titular": "El Ibex 35 fía los 19.600 puntos a la última jornada del año con el crudo en 87 dólares el barril",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-fia-19600-puntos-ultima-jornada-ano-crudo-87-dolares-barril-20261230180137.html"
+ },
+ {
   "id": "n6929eba6ca",
   "fecha": "2026-12-30",
   "titular": "El oro defrauda como refugio en un año convulso y se desploma más del 30% desde sus máximos",
@@ -52,6 +70,15 @@
   "afecta": "Oro",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-30/el-oro-defrauda-como-refugio-en-un-ano-convulso-y-se-desploma-mas-del-30-desde-sus-maximos.html"
+ },
+ {
+  "id": "n78d97c00cb",
+  "fecha": "2026-12-30",
+  "titular": "Euríbor hoy, miércoles 30 de diciembre: cierra el año en máximos de 2024",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/30/6b34eb41fc6c83c8798b4594.html"
  },
  {
   "id": "n7f9980579b",
@@ -72,6 +99,15 @@
   "url": "https://cincodias.elpais.com/opinion/2026-12-30/chips-mas-ingresos-menos-confianza.html"
  },
  {
+  "id": "nba66da842e",
+  "fecha": "2026-12-30",
+  "titular": "España oficializa su candidatura para acoger la gigafactoría de IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/catalunya/2026/12/30/espana-oficializa-candidatura-acoger-gigafactoria-ia.html"
+ },
+ {
   "id": "nf2e575c20a",
   "fecha": "2026-12-30",
   "titular": "Ciberataques, burbuja de la IA o crisis climáticas: por dónde pueden venir los sobresaltos para el inversor en 2027",
@@ -88,6 +124,15 @@
   "afecta": "Emergentes y Bolsa mundial",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/mercados/2026/12/30/tierras-raras-cara-b-geopolitica-wall-street.html"
+ },
+ {
+  "id": "nfd3864fbd2",
+  "fecha": "2026-12-30",
+  "titular": "La inflación retrocede al 3,5% en diciembre por la bajada del precio de los carburantes",
+  "por_que": "",
+  "afecta": "Deuda pública",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-30/la-inflacion-cae-al-35-en-diciembre-por-la-bajada-del-precio-de-los-carburantes.html"
  },
  {
   "id": "n2ac9eccb89",
@@ -214,24 +259,6 @@
   "afecta": "Bolsa europea",
   "fuente": "Europa Press",
   "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-cierra-plano-salva-19500-puntos-ataque-eeuu-cuba-20261228180839.html"
- },
- {
-  "id": "n6e1b2a39d6",
-  "fecha": "2026-12-28",
-  "titular": "Trump señala a la Fed como el mayor enemigo de EEUU",
-  "por_que": "",
-  "afecta": "Liquidez",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-trump-senala-fed-mayor-enemigo-eeuu-20261228104816.html"
- },
- {
-  "id": "n70460ff13e",
-  "fecha": "2026-12-28",
-  "titular": "Indramind adquiere los activos de Graphext para ampliar sus capacidades en la IA agéntica y análisis de datos",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/noticia-indramind-adquiere-activos-graphext-ampliar-capacidades-ia-agentica-analisis-datos-20261228114130.html"
  },
  {
   "id": "n733de075cf",
@@ -403,23 +430,5 @@
   "afecta": "Infraestructura de IA",
   "fuente": "El Mundo",
   "url": "https://www.elmundo.es/economia/empresas/2026/12/25/6b2c087fe9cf4a09318b4570.html"
- },
- {
-  "id": "ne757002b05",
-  "fecha": "2026-12-25",
-  "titular": "Siete 'startups' españolas que no dependen de la IA para dejar huella",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/2026/12/25/6b2babe621efa0856b8b458a.html"
- },
- {
-  "id": "na42dd3c033",
-  "fecha": "2026-12-24",
-  "titular": "La ciberamenaza de la IA ya está aquí",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/economia/financial-times/2026/12/24/ciberamenaza-ia-aqui.html"
  }
 ]
