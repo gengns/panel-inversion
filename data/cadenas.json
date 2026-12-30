@@ -1085,7 +1085,7 @@
  {
   "id": "robot",
   "icono": "robot",
-  "fecha": "2026-12-29",
+  "fecha": "2026-12-30",
   "activos": [],
   "es": {
    "nombre": "Robot humanoide"
@@ -1094,8 +1094,8 @@
    "nombre": "Humanoid robot"
   },
   "resumen": {
-   "es": "El mayor coste está en los actuadores: el 51 %, en una proyección a 2030. La mayor estrechez conocida está en otros eslabones: los imanes, el refino y la minería de tierras raras. De la estrechez de los actuadores no se han encontrado datos.",
-   "en": "The largest cost is in the actuators: 51%, in a projection for 2030. The tightest known links are elsewhere: magnets, and rare earth refining and mining. No data was found on how tight actuators are.",
+   "es": "El mayor coste está en los actuadores: el 51 %, en una proyección a 2030. La mayor estrechez conocida está en otros eslabones: los imanes, el refino y la minería de tierras raras. De los actuadores se sabe poco: hay robots que prescinden de los lineales, y de los rotatorios no se han encontrado datos.",
+   "en": "The largest cost is in the actuators: 51%, in a projection for 2030. The tightest known links are elsewhere: magnets, and rare earth refining and mining. Little is known about the actuators: some robots do without linear ones, and no data was found on rotary ones.",
    "coste": [
     "lineales",
     "rotatorios"
@@ -1251,6 +1251,84 @@
     "url": "https://www.jetro.go.jp/biznews/2026/11/dfd9100d347161f5.html",
     "fecha": "2026-11-13",
     "estado": "publica"
+   },
+   "eeuu_hts99": {
+    "es": "Arancel de aduanas de EE. UU., capítulo 99, texto vigente",
+    "en": "US tariff schedule, chapter 99, current text",
+    "url": "https://hts.usitc.gov/reststop/file?release=currentRelease&filename=Chapter%2099",
+    "fecha": "2026-12-30",
+    "estado": "publica"
+   },
+   "eeuu_metales": {
+    "es": "Registro Federal de EE. UU., aranceles a los metales",
+    "en": "US Federal Register, metal tariffs",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06960.pdf",
+    "fecha": "2026-04-09",
+    "estado": "publica"
+   },
+   "eeuu_anexo1b": {
+    "es": "Casa Blanca, anexo I-B: productos con el arancel del 25 %",
+    "en": "White House, Annex I-B: products with the 25% tariff",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-B.pdf",
+    "fecha": "2026-06-01",
+    "estado": "publica"
+   },
+   "eeuu_hts": {
+    "es": "Arancel de aduanas de EE. UU., partidas 9903.82, texto vigente",
+    "en": "US tariff schedule, headings 9903.82, current text",
+    "url": "https://hts.usitc.gov/search?query=9903.82",
+    "fecha": "2026-12-30",
+    "estado": "publica",
+    "consulta": true
+   },
+   "hguide": {
+    "es": "Humanoid.guide, comparación de actuadores",
+    "en": "Humanoid.guide, actuator comparison",
+    "url": "https://humanoid.guide/linear-vs-rotary-actuators-humanoid-joints/",
+    "fecha": "2026-10-12",
+    "estado": "prensa"
+   },
+   "tolomatic": {
+    "es": "Tolomatic, fabricante de actuadores",
+    "en": "Tolomatic, actuator maker",
+    "url": "https://www.tolomatic.com/blog/linear-actuator-screw-technologies-ball-and-roller/",
+    "fecha": "2026-06-02",
+    "estado": "empresa"
+   },
+   "schaeffler": {
+    "es": "Schaeffler, en Robotics & Automation News",
+    "en": "Schaeffler, in Robotics & Automation News",
+    "url": "https://roboticsandautomationnews.com/2025/12/30/schaeffler-presents-innovative-planetary-gear-actuator-for-humanoid-robots/97939/",
+    "fecha": "2025-12-30",
+    "estado": "empresa"
+   },
+   "qualcomm": {
+    "es": "Qualcomm",
+    "en": "Qualcomm",
+    "url": "https://www.qualcomm.com/news/releases/2026/01/qualcomm-introduces-a-full-suite-of-robotics-technologies-power",
+    "fecha": "2026-01-05",
+    "estado": "empresa"
+   },
+   "agility": {
+    "es": "Modern Materials Handling, sobre el Digit 5",
+    "en": "Modern Materials Handling, on Digit 5",
+    "url": "https://www.mmh.com/article/industrial_humanoid_robot_is_engineered_to_work_safely_with_humans/Robotics",
+    "fecha": "2026-09-16",
+    "estado": "prensa"
+   },
+   "minebea": {
+    "es": "MinebeaMitsumi",
+    "en": "MinebeaMitsumi",
+    "url": "https://www.minebeamitsumi.com/english/news/press/2026/1211109_20895.html",
+    "fecha": "2026-12-08",
+    "estado": "empresa"
+   },
+   "eeuu_301": {
+    "es": "Registro Federal de EE. UU., aranceles a China",
+    "en": "US Federal Register, tariffs on China",
+    "url": "https://www.federalregister.gov/documents/2024/09/18/2024-21217/notice-of-modification-chinas-acts-policies-and-practices-related-to-technology-transfer",
+    "fecha": "2024-09-18",
+    "estado": "publica"
    }
   },
   "nodos": [
@@ -1377,7 +1455,12 @@
      "que": "They move a part of the robot in a straight line, like a muscle that stretches and shortens. They usually contain a motor and a screw."
     },
     "primero": null,
-    "sustituto": null,
+    "sustituto": {
+     "es": "Hay robots que mueven todas las articulaciones con actuadores rotatorios, como el G1 de Unitree. La rodilla pesa y se calienta más. Tesla y Apptronik usan los lineales donde hay más carga.",
+     "en": "Some robots move every joint with rotary actuators, such as Unitree's G1. The knee is heavier and runs hotter. Tesla and Apptronik use linear ones where the load is highest.",
+     "fuente": "hguide",
+     "hay": true
+    },
     "plazo": null,
     "notas": [
      {
@@ -1428,9 +1511,20 @@
      "que": "A precision screw that turns the motor's spin into a straight push and withstands heavy loads."
     },
     "primero": null,
-    "sustituto": null,
+    "sustituto": {
+     "es": "El husillo de bolas hace lo mismo, pero aguanta menos carga y dura menos: uno de rodillos puede durar hasta diez veces más. Lo dice un fabricante que vende los dos.",
+     "en": "A ball screw does the same job, but it bears less load and wears out sooner: a roller screw can last up to ten times longer. This comes from a maker that sells both.",
+     "fuente": "tolomatic",
+     "hay": false
+    },
     "plazo": null,
-    "notas": [],
+    "notas": [
+     {
+      "es": "Un robot puede prescindir de ellos si usa solo actuadores rotatorios.",
+      "en": "A robot can do without them if it uses only rotary actuators.",
+      "fuente": "hguide"
+     }
+    ],
     "fabrica": {
      "empresas": null,
      "paises": null
@@ -1440,7 +1534,18 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los husillos de bolas o de rodillos de China. Desde julio de 2026 se suma otro general, también para otros países: 12,5 % si viene de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 25% tariff on ball or roller screws from China. Since July 2026 a general tariff is added, also for other countries: 12.5% if it comes from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "rotatorios",
@@ -1539,7 +1644,12 @@
       }
      ]
     },
-    "sustituto": null,
+    "sustituto": {
+     "es": "Schaeffler vende para robots humanoides un actuador con engranajes planetarios, no armónicos, pensado para hombros, caderas y rodillas. No hay una comparación independiente.",
+     "en": "Schaeffler sells an actuator for humanoid robots with planetary gears, not harmonic ones, meant for shoulders, hips and knees. There is no independent comparison.",
+     "fuente": "schaeffler",
+     "hay": true
+    },
     "plazo": null,
     "notas": [
      {
@@ -1560,7 +1670,18 @@
        "fuente": "gasgoo"
       }
      ]
-    }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los reductores de velocidad de China. Desde julio de 2026 se suma otro general, también para otros países: 12,5 % si viene de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 25% tariff on speed reducers from China. Since July 2026 a general tariff is added, also for other countries: 12.5% if it comes from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "motores",
@@ -1603,7 +1724,18 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los motores eléctricos pequeños de China. Desde julio de 2026 se suma otro general, también para otros países: 12,5 % si viene de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 25% tariff on small electric motors from China. Since July 2026 a general tariff is added, also for other countries: 12.5% if it comes from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "imanes",
@@ -1734,7 +1866,13 @@
      "ano": null
     },
     "sustituto": null,
-    "plazo": null,
+    "plazo": {
+     "es": "MinebeaMitsumi empezará en abril de 2027 un edificio nuevo para rodamientos pequeños en su planta de Camboya, y prevé abrirlo a finales de agosto de 2028. Es un solo caso, aún no empezado, en una planta que ya existe.",
+     "en": "MinebeaMitsumi will start a new building for small bearings at its Cambodia plant in April 2027, and plans to open it in late August 2028. It is a single case, not yet started, at an existing plant.",
+     "fuente": "minebea",
+     "anos": 1.4,
+     "calculado": true
+    },
     "notas": [],
     "fabrica": {
      "paises": {
@@ -1763,7 +1901,29 @@
        "en": "published in June 2026; the source does not state the year of the data"
       }
      }
-    }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a muchos rodamientos de bolas, vengan de donde vengan, con excepciones por país de origen del metal, desde el 6 de abril de 2026.",
+      "en": "The US charges an additional 25% tariff on many ball bearings, wherever they come from, with exceptions depending on where the metal comes from, since April 6, 2026.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1b",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los rodamientos de bolas de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 25% tariff on ball bearings from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "codificadores",
@@ -1822,7 +1982,18 @@
        "en": "published in June 2026; the source does not state the year of the data"
       }
      }
-    }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los aparatos de medida de China. No se ha podido comprobar si los codificadores entran en esa partida: el buscador de resoluciones de aduanas no se deja leer.",
+      "en": "The US charges an additional 25% tariff on measuring devices from China. Whether encoders fall under that heading could not be checked: the customs rulings search cannot be read.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "placas",
@@ -1881,7 +2052,18 @@
        "en": "published in June 2026; the source does not state the year of the data"
       }
      }
-    }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a las placas de circuito impreso y los convertidores de potencia de China. Desde julio de 2026 se suma otro general, también para otros países: 12,5 % si viene de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 25% tariff on printed circuit boards and power converters from China. Since July 2026 a general tariff is added, also for other countries: 12.5% if it comes from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "manos",
@@ -1919,7 +2101,13 @@
     },
     "sustituto": null,
     "plazo": null,
-    "notas": [],
+    "notas": [
+     {
+      "es": "El Digit 5 de Agility usa pinzas intercambiables en vez de manos, para cajas y para atender máquinas. No se ha encontrado una comparación con una mano.",
+      "en": "Agility's Digit 5 uses swappable grippers instead of hands, for totes and machine tending. No comparison with a hand was found.",
+      "fuente": "agility"
+     }
+    ],
     "fabrica": {
      "empresas": null,
      "origen": {
@@ -1977,7 +2165,12 @@
      "que": "The robot's computer: it processes what the robot sees and decides how to move."
     },
     "primero": null,
-    "sustituto": null,
+    "sustituto": {
+     "es": "Qualcomm tiene un procesador para robots humanoides, el Dragonwing IQ10, y colabora con Figure en sus próximos robots. Lo dice la propia empresa.",
+     "en": "Qualcomm has a processor for humanoid robots, the Dragonwing IQ10, and is working with Figure on its next robots. This comes from the company itself.",
+     "fuente": "qualcomm",
+     "hay": true
+    },
     "plazo": null,
     "notas": [
      {
@@ -1996,7 +2189,27 @@
       "en": "No public price series was found."
      }
     },
-    "tema": "chips"
+    "tema": "chips",
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 50 % a los procesadores de China. Hay excepciones por producto.",
+      "en": "The US charges an additional 50% tariff on processors from China. There are exceptions by product.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "no",
+      "es": "Arancel de EE. UU. del 25 % a ciertos chips de IA, vengan de donde vengan, desde enero de 2026. No se cobra a los que son para robots de fábrica.",
+      "en": "US 25% tariff on certain AI chips, wherever they come from, since January 2026. It is not charged on those for factory robots.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "sensores",
@@ -2036,7 +2249,18 @@
       "es": "No se ha encontrado una serie pública de precios.",
       "en": "No public price series was found."
      }
-    }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los telémetros eléctricos de China. No se ha podido comprobar si el lidar de un robot entra en esa partida.",
+      "en": "The US charges an additional 25% tariff on electrical rangefinders from China. Whether a robot's lidar falls under that heading could not be checked.",
+      "fuente": [
+       "eeuu_hts99"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ]
    },
    {
     "id": "baterias",
@@ -2093,6 +2317,15 @@
      }
     },
     "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a las baterías de litio de China que no son para coches, desde el 1 de enero de 2026.",
+      "en": "The US charges an additional 25% tariff on lithium batteries from China that are not for cars, since January 1, 2026.",
+      "fuente": [
+       "eeuu_301"
+      ],
+      "revisado": "2026-12-30"
+     },
      {
       "efecto": "confirmar",
       "es": "China anunció en octubre de 2025 más controles a la exportación, entre ellos a baterías de litio. Están suspendidos hasta el 10 de enero de 2027, y no se sabe qué pasará después. Solo se han leído copias del anuncio: la web del ministerio rechaza la lectura automática.",
