@@ -4121,6 +4121,31 @@
     "grupo": true
    },
    {
+    "id": "nucleares",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "centrales",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Centrales nucleares",
+     "que": "Producen electricidad con el calor de la fisión del uranio."
+    },
+    "en": {
+     "nombre": "Nuclear plants",
+     "que": "Produce electricity from the heat of uranium fission."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true,
+    "cadena": "nuclear"
+   },
+   {
     "id": "turbinas",
     "capa": 2,
     "padres": [
@@ -4684,6 +4709,886 @@
        "es": "En EE. UU. costó de media 180 centavos de dólar la libra en 2025, frente a 129,5 en 2024. La cifra de 2025 es estimada.",
        "en": "In the US it averaged 180 US cents per pound in 2025, compared with 129.5 in 2024. The 2025 figure is an estimate.",
        "fuente": "usgs_al"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "nuclear",
+  "icono": "atomo",
+  "fecha": "2026-12-30",
+  "es": {
+   "nombre": "Energía nuclear"
+  },
+  "en": {
+   "nombre": "Nuclear power"
+  },
+  "aviso_coste": {
+   "es": "Hay dos cuentas distintas. El peso de las islas es sobre el coste de construir la central, y no suma 100: faltan la obra civil, el diseño y otros. El de los pasos del uranio es sobre el coste del combustible, que se paga mientras la central funciona.",
+   "en": "There are two separate sums. The share of the islands is of the cost of building the plant, and does not add up to 100: civil works, design and other items are missing. The share of the uranium steps is of the cost of the fuel, which is paid while the plant runs."
+  },
+  "resumen": {
+   "es": "De lo que se dibuja, lo que más pesa al construir es la isla nuclear, un 28 %. La estrechez que se conoce está en el enriquecimiento: ampliar una planta puede llevar más de tres años, y Rusia tiene cerca del 44 % de la capacidad.",
+   "en": "Of what is drawn, the nuclear island weighs most when building, at 28%. The known bottleneck is enrichment: expanding a plant can take more than three years, and Russia has about 44% of capacity.",
+   "coste": [
+    "isla"
+   ],
+   "estrechez": [
+    "enriquecimiento"
+   ]
+  },
+  "fuentes": {
+   "wna_coste": {
+    "es": "Asociación Nuclear Mundial, coste de la nuclear",
+    "en": "World Nuclear Association, nuclear economics",
+    "url": "https://world-nuclear.org/information-library/economic-aspects/economics-of-nuclear-power",
+    "fecha": "2026-12-22",
+    "estado": "privada"
+   },
+   "wna_mina": {
+    "es": "Asociación Nuclear Mundial, minería de uranio",
+    "en": "World Nuclear Association, uranium mining",
+    "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production",
+    "fecha": "2026-12-08",
+    "estado": "privada"
+   },
+   "wna_conv": {
+    "es": "Asociación Nuclear Mundial, conversión",
+    "en": "World Nuclear Association, conversion",
+    "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/conversion-and-deconversion",
+    "fecha": "2026-12-22",
+    "estado": "privada"
+   },
+   "wna_enr": {
+    "es": "Asociación Nuclear Mundial, enriquecimiento",
+    "en": "World Nuclear Association, enrichment",
+    "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/uranium-enrichment",
+    "fecha": "2026-12-22",
+    "estado": "privada"
+   },
+   "wna_haleu": {
+    "es": "Asociación Nuclear Mundial, combustible HALEU",
+    "en": "World Nuclear Association, HALEU fuel",
+    "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/high-assay-low-enriched-uranium-haleu",
+    "fecha": "2026-10-26",
+    "estado": "privada"
+   },
+   "wna_fab": {
+    "es": "Asociación Nuclear Mundial, fabricación del combustible",
+    "en": "World Nuclear Association, fuel fabrication",
+    "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/fuel-fabrication",
+    "fecha": "2026-12-23",
+    "estado": "privada"
+   },
+   "wna_pesada": {
+    "es": "Asociación Nuclear Mundial, fabricación pesada",
+    "en": "World Nuclear Association, heavy manufacturing",
+    "url": "https://world-nuclear.org/information-library/nuclear-power-reactors/other/heavy-manufacturing-of-power-plants",
+    "fecha": "2026-12-09",
+    "estado": "privada"
+   },
+   "ue_nuclear": {
+    "es": "Comisión Europea, programa indicativo nuclear, documento de trabajo",
+    "en": "European Commission, nuclear illustrative programme, working document",
+    "url": "https://data.consilium.europa.eu/doc/document/ST-10302-2025-ADD-1/en/pdf",
+    "fecha": "2025-06-13",
+    "estado": "publica"
+   },
+   "eeuu_uranio": {
+    "es": "Congreso de EE. UU., ley 118-62",
+    "en": "US Congress, Public Law 118-62",
+    "url": "https://www.govinfo.gov/content/pkg/PLAW-118publ62/html/PLAW-118publ62.htm",
+    "fecha": "2024-05-13",
+    "estado": "publica"
+   },
+   "gta_ru": {
+    "es": "Global Trade Alert, restricción rusa a la exportación",
+    "en": "Global Trade Alert, Russian export restriction",
+    "url": "https://globaltradealert.org/intervention/140583",
+    "fecha": "2025-01-15",
+    "estado": "registro"
+   },
+   "eeuu_minerales": {
+    "es": "Casa Blanca, minerales críticos procesados",
+    "en": "White House, processed critical minerals",
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/01/adjusting-imports-of-processed-critical-minerals-and-their-derivative-products-into-the-united-states/",
+    "fecha": "2026-01-14",
+    "estado": "publica"
+   },
+   "eeuu_anexo3": {
+    "es": "Casa Blanca, anexo III: productos con el arancel rebajado",
+    "en": "White House, Annex III: products with the reduced tariff",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-III.pdf",
+    "fecha": "2026-06-01",
+    "estado": "publica"
+   },
+   "eeuu_metales": {
+    "es": "Registro Federal de EE. UU., aranceles a los metales",
+    "en": "US Federal Register, metal tariffs",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06960.pdf",
+    "fecha": "2026-04-09",
+    "estado": "publica"
+   },
+   "eeuu_hts": {
+    "es": "Arancel de aduanas de EE. UU., partidas 9903.82, texto vigente",
+    "en": "US tariff schedule, headings 9903.82, current text",
+    "url": "https://hts.usitc.gov/search?query=9903.82",
+    "fecha": "2026-12-30",
+    "estado": "publica",
+    "consulta": true
+   }
+  },
+  "nodos": [
+   {
+    "id": "nuclear",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Central nuclear",
+     "que": "Una central de reactores, grande o de reactores modulares pequeños."
+    },
+    "en": {
+     "nombre": "Nuclear plant",
+     "que": "A plant with reactors, either large or small modular ones."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "En EE. UU., los dos últimos reactores grandes, Vogtle 3 y 4, costaron unos 35.000 millones de dólares y entraron en servicio en 2023 y 2024.",
+      "en": "In the US, the last two large reactors, Vogtle 3 and 4, cost about $35 billion and entered service in 2023 and 2024.",
+      "fuente": "wna_coste"
+     }
+    ]
+   },
+   {
+    "id": "isla",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "nuclear",
+      "peso": {
+       "valor": 28,
+       "min": null,
+       "max": null,
+       "fuente": "wna_coste",
+       "calculado": false,
+       "es": "Sobre el coste de construir la central, sin intereses. Reparto típico de 2020.",
+       "en": "Of the cost of building the plant, excluding interest. Typical breakdown from 2020."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Isla nuclear",
+     "que": "El reactor y todo lo que lo rodea y lo refrigera."
+    },
+    "en": {
+     "nombre": "Nuclear island",
+     "que": "The reactor and everything that surrounds and cools it."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "pesados",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "isla",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Componentes pesados del reactor",
+     "que": "La vasija, los generadores de vapor y otras piezas de acero forjado de una sola pieza."
+    },
+    "en": {
+     "nombre": "Heavy reactor components",
+     "que": "The vessel, the steam generators and other parts forged from a single piece of steel."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": {
+     "es": "Japan Steel Works anunció en julio de 2026 que quiere duplicar su capacidad de componentes nucleares para 2028. Es un plan de la empresa.",
+     "en": "Japan Steel Works announced in July 2026 that it wants to double its capacity for nuclear components by 2028. It is a company plan.",
+     "fuente": "wna_pesada",
+     "anos": 2
+    },
+    "notas": [
+     {
+      "es": "Las piezas más grandes piden prensas de unas 14.000 o 15.000 toneladas, que son pocas. Cada una da para unas cuatro vasijas al año.",
+      "en": "The largest parts need presses of about 14,000 to 15,000 metric tons, and there are few of them. Each one can turn out about four vessels a year.",
+      "fuente": "wna_pesada"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Forja pesada: Japan Steel Works.",
+       "en": "Heavy forging: Japan Steel Works.",
+       "fuente": "wna_pesada",
+       "pais": "jp"
+      },
+      {
+       "es": "Forja pesada: China First Heavy Industries, Erzhong y Shanghai Electric.",
+       "en": "Heavy forging: China First Heavy Industries, Erzhong and Shanghai Electric.",
+       "fuente": "wna_pesada",
+       "pais": "cn"
+      },
+      {
+       "es": "Forja pesada: Doosan y Taewoong.",
+       "en": "Heavy forging: Doosan and Taewoong.",
+       "fuente": "wna_pesada",
+       "pais": "kr"
+      },
+      {
+       "es": "Forja pesada: Le Creusot.",
+       "en": "Heavy forging: Le Creusot.",
+       "fuente": "wna_pesada",
+       "pais": "fr"
+      },
+      {
+       "es": "Forja pesada: OMZ Izhora, Atommash y otras dos.",
+       "en": "Heavy forging: OMZ Izhora, Atommash and two others.",
+       "fuente": "wna_pesada",
+       "pais": "ru"
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel total del 15 % a las piezas de reactor hechas con metal, hasta el 31 de diciembre de 2027. Es una rebaja temporal, con excepciones por país.",
+      "en": "The US charges a total tariff of 15% on reactor parts made of metal, until December 31, 2027. It is a temporary reduction, with exceptions by country.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo3",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "convencional",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "nuclear",
+      "peso": {
+       "valor": 15,
+       "min": null,
+       "max": null,
+       "fuente": "wna_coste",
+       "calculado": false,
+       "es": "Sobre el coste de construir la central, sin intereses. Reparto típico de 2020.",
+       "en": "Of the cost of building the plant, excluding interest. Typical breakdown from 2020."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Isla convencional",
+     "que": "Convierte el vapor del reactor en electricidad."
+    },
+    "en": {
+     "nombre": "Conventional island",
+     "que": "Turns the steam from the reactor into electricity."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "turbinas_vapor",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "convencional",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Turbinas de vapor",
+     "que": "Giran con el vapor y mueven el generador. Las de una central nuclear grande son más lentas y pesadas."
+    },
+    "en": {
+     "nombre": "Steam turbines",
+     "que": "Driven by the steam, they turn the generator. Those in a large nuclear plant are slower and heavier."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Fábrica de las turbinas Arabelle, en Belfort. La compró EDF en junio de 2024.",
+       "en": "Arabelle turbine factory, in Belfort. EDF bought it in June 2024.",
+       "fuente": "wna_pesada",
+       "pais": "fr"
+      }
+     ]
+    },
+    "comercio": [],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "combustible",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "nuclear",
+      "peso": null,
+      "motivo": "fuera"
+     }
+    ],
+    "es": {
+     "nombre": "Combustible",
+     "que": "El uranio ya preparado, en barras. Se compra cada pocos años mientras la central funciona."
+    },
+    "en": {
+     "nombre": "Fuel",
+     "que": "The uranium, ready to use, in rods. It is bought every few years while the plant runs."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "uranio",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "combustible",
+      "peso": {
+       "valor": 45,
+       "min": null,
+       "max": null,
+       "fuente": "wna_coste",
+       "calculado": false,
+       "es": "Sobre el coste de un kilo de combustible, con precios orientativos de noviembre de 2026.",
+       "en": "Of the cost of one kilogram of fuel, at indicative November 2026 prices."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Minería de uranio",
+     "que": "Saca el uranio de la tierra y lo deja en un concentrado."
+    },
+    "en": {
+     "nombre": "Uranium mining",
+     "que": "Takes uranium out of the ground and turns it into a concentrate."
+    },
+    "primero": {
+     "es": "Kazajistán sacó el 39 % del uranio de las minas del mundo en 2025.",
+     "en": "Kazakhstan produced 39% of the uranium mined in the world in 2025.",
+     "fuente": "wna_mina",
+     "valor": 39,
+     "ambito": "pais",
+     "pais": "kz",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Diez empresas sumaron cerca del 90 % de la producción en 2025.",
+      "en": "Ten companies accounted for about 90% of production in 2025.",
+      "fuente": "wna_mina"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "kz",
+        "valor": 39
+       },
+       {
+        "pais": "ca",
+        "valor": 20
+       },
+       {
+        "pais": "na",
+        "valor": 13
+       }
+      ],
+      "resto": 28,
+      "es": "Uranio extraído de las minas.",
+      "en": "Uranium mined.",
+      "fuente": "wna_mina"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "no",
+      "es": "EE. UU. negocia desde enero de 2026 acuerdos sobre minerales críticos procesados, y el uranio está entre ellos. Aquella orden no puso aranceles; no se ha comprobado qué pasó después.",
+      "en": "Since January 2026 the US has been negotiating agreements on processed critical minerals, which include uranium. That order did not set tariffs; what happened afterwards has not been checked.",
+      "fuente": [
+       "eeuu_minerales"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El concentrado de uranio cuesta unos 200 dólares el kilo. Es un precio orientativo de noviembre de 2026.",
+       "en": "Uranium concentrate costs about $200 per kilogram. This is an indicative price from November 2026.",
+       "fuente": "wna_coste"
+      }
+     ]
+    }
+   },
+   {
+    "id": "conversion",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "combustible",
+      "peso": {
+       "valor": 10,
+       "min": null,
+       "max": null,
+       "fuente": "wna_coste",
+       "calculado": false,
+       "es": "Sobre el coste de un kilo de combustible, con precios orientativos de noviembre de 2026.",
+       "en": "Of the cost of one kilogram of fuel, at indicative November 2026 prices."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Conversión",
+     "que": "Pasa el concentrado a un gas, el hexafluoruro de uranio, para poder enriquecerlo."
+    },
+    "en": {
+     "nombre": "Conversion",
+     "que": "Turns the concentrate into a gas, uranium hexafluoride, so that it can be enriched."
+    },
+    "primero": {
+     "es": "Francia, China y EE. UU. empatan, con cerca del 21 % de la capacidad cada uno.",
+     "en": "France, China and the US are tied, each with about 21% of capacity.",
+     "fuente": "ue_nuclear",
+     "valor": 21,
+     "ambito": "pais",
+     "pais": "fr",
+     "ano": null,
+     "calculado": true,
+     "cuando": {
+      "es": "dato publicado en junio de 2025",
+      "en": "figure published in June 2025"
+     }
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Las plantas produjeron en 2024 cerca del 91 % de lo que tienen autorizado.",
+      "en": "In 2024 the plants produced about 91% of what they are licensed for.",
+      "fuente": "wna_conv"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "capacidad",
+      "ano": null,
+      "reparto": [
+       {
+        "pais": "fr",
+        "valor": 21
+       },
+       {
+        "pais": "cn",
+        "valor": 21
+       },
+       {
+        "pais": "us",
+        "valor": 21
+       },
+       {
+        "pais": "ru",
+        "valor": 18
+       },
+       {
+        "pais": "ca",
+        "valor": 18
+       }
+      ],
+      "es": "Porcentajes calculados con las toneladas al año que publica la fuente. El primero de la lista está empatado con los dos siguientes. La cifra de China es incierta y la planta de EE. UU. produce menos de lo que podría.",
+      "en": "Percentages worked out from the yearly tonnage the source publishes. The first on the list is tied with the next two. The figure for China is uncertain, and the US plant produces less than it could.",
+      "fuente": "ue_nuclear",
+      "calculado": true,
+      "cuando": {
+       "es": "dato publicado en junio de 2025",
+       "en": "figure published in June 2025"
+      }
+     }
+    },
+    "comercio": [],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "Convertir un kilo de uranio cuesta unos 55 dólares. Es un precio orientativo de noviembre de 2026.",
+       "en": "Converting one kilogram of uranium costs about $55. This is an indicative price from November 2026.",
+       "fuente": "wna_coste"
+      }
+     ]
+    }
+   },
+   {
+    "id": "enriquecimiento",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "combustible",
+      "peso": {
+       "valor": 37,
+       "min": null,
+       "max": null,
+       "fuente": "wna_coste",
+       "calculado": false,
+       "es": "Sobre el coste de un kilo de combustible, con precios orientativos de noviembre de 2026.",
+       "en": "Of the cost of one kilogram of fuel, at indicative November 2026 prices."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Enriquecimiento",
+     "que": "Sube la parte del uranio que sirve de combustible, del 0,7 % natural a entre el 3 % y el 5 %."
+    },
+    "en": {
+     "nombre": "Enrichment",
+     "que": "Raises the share of uranium that works as fuel, from the natural 0.7% to between 3% and 5%."
+    },
+    "primero": {
+     "es": "Rusia tiene cerca del 44 % de la capacidad del mundo.",
+     "en": "Russia has about 44% of world capacity.",
+     "fuente": "ue_nuclear",
+     "valor": 44,
+     "ambito": "pais",
+     "pais": "ru",
+     "ano": null,
+     "calculado": true,
+     "cuando": {
+      "es": "dato publicado en junio de 2025",
+      "en": "figure published in June 2025"
+     }
+    },
+    "sustituto": null,
+    "plazo": {
+     "es": "Orano decidió en octubre de 2023 ampliar su planta de Francia: los primeros módulos se esperan en 2028 y el resto en 2030.",
+     "en": "Orano decided in October 2023 to expand its plant in France: the first modules are expected in 2028 and the rest in 2030.",
+     "fuente": "wna_enr",
+     "anos": 5
+    },
+    "notas": [
+     {
+      "es": "Urenco amplía más deprisa en EE. UU., en una planta que ya tiene: lo anunció en julio de 2023, las primeras máquinas empezaron en mayo de 2025 y espera acabar en 2027.",
+      "en": "Urenco is expanding faster in the US, at a plant it already has: it announced this in July 2023, the first machines started in May 2025, and it expects to finish in 2027.",
+      "fuente": "wna_enr"
+     }
+    ],
+    "fabrica": {
+     "empresas": {
+      "medida": "capacidad",
+      "periodo": {
+       "es": "dato publicado en junio de 2025",
+       "en": "figure published in June 2025"
+      },
+      "reparto": [
+       {
+        "nombre": "Rosatom",
+        "valor": 44
+       },
+       {
+        "nombre": "Urenco",
+        "valor": 28
+       },
+       {
+        "nombre": "CNNC",
+        "valor": 16
+       },
+       {
+        "nombre": "Orano",
+        "valor": 12
+       }
+      ],
+      "es": "Porcentajes calculados con la capacidad que publica la fuente.",
+      "en": "Percentages worked out from the capacity the source publishes.",
+      "fuente": "ue_nuclear",
+      "calculado": true
+     },
+     "paises": {
+      "medida": "capacidad",
+      "ano": null,
+      "reparto": [
+       {
+        "pais": "ru",
+        "valor": 44
+       },
+       {
+        "pais": "cn",
+        "valor": 16
+       },
+       {
+        "pais": "fr",
+        "valor": 12
+       },
+       {
+        "pais": "nl",
+        "valor": 8
+       },
+       {
+        "pais": "gb",
+        "valor": 7
+       },
+       {
+        "pais": "us",
+        "valor": 7
+       },
+       {
+        "pais": "de",
+        "valor": 6
+       }
+      ],
+      "es": "Porcentajes calculados con la capacidad que publica la fuente.",
+      "en": "Percentages worked out from the capacity the source publishes.",
+      "fuente": "ue_nuclear",
+      "calculado": true,
+      "cuando": {
+       "es": "dato publicado en junio de 2025",
+       "en": "figure published in June 2025"
+      }
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. prohíbe importar uranio poco enriquecido de Rusia desde el 11 de agosto de 2024. Puede dar permisos con un tope anual (464.183 kg en 2026 y 459.083 kg en 2027), que terminan como tarde el 1 de enero de 2028. La prohibición acaba el 31 de diciembre de 2040.",
+      "en": "The US has banned imports of low-enriched uranium from Russia since August 11, 2024. It can grant waivers up to a yearly cap (464,183 kg in 2026 and 459,083 kg in 2027), which end by January 1, 2028. The ban ends on December 31, 2040.",
+      "fuente": [
+       "eeuu_uranio"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "Rusia restringe desde noviembre de 2024 la exportación de uranio enriquecido a EE. UU., hasta el 31 de diciembre de 2027 según un registro privado. No se ha leído el decreto ruso.",
+      "en": "Russia has restricted exports of enriched uranium to the US since November 2024, until December 31, 2027 according to a private registry. The Russian decree itself has not been read.",
+      "fuente": [
+       "gta_ru"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "La unidad de trabajo de enriquecimiento cuesta unos 200 dólares; un kilo de combustible necesita unas 7,3. Es un precio orientativo de noviembre de 2026.",
+       "en": "One unit of enrichment work costs about $200; a kilogram of fuel needs about 7.3. This is an indicative price from November 2026.",
+       "fuente": "wna_coste"
+      }
+     ]
+    }
+   },
+   {
+    "id": "haleu",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "combustible",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Combustible avanzado (HALEU)",
+     "que": "Uranio enriquecido entre el 5 % y el 20 %. Lo necesitan más de la mitad de los diseños de reactor modular pequeño; los reactores de hoy, casi nunca."
+    },
+    "en": {
+     "nombre": "Advanced fuel (HALEU)",
+     "que": "Uranium enriched to between 5% and 20%. More than half of small modular reactor designs need it; today's reactors almost never do."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Solo Rusia y China pueden producirlo a gran escala, y solo una empresa rusa, Tenex, lo vende. La fuente no da cuotas.",
+      "en": "Only Russia and China can produce it at scale, and only one Russian company, Tenex, sells it. The source gives no shares.",
+      "fuente": "wna_haleu"
+     },
+     {
+      "es": "En EE. UU., Centrus produjo algo más de 1.900 kg entre octubre de 2023 y junio de 2026, en una planta de demostración.",
+      "en": "In the US, Centrus produced just over 1,900 kg between October 2023 and June 2026, at a demonstration plant.",
+      "fuente": "wna_haleu"
+     },
+     {
+      "es": "Los planes para ampliar dan plazos distintos: Centrus firmó un encargo en julio de 2026 y espera capacidad nueva en 2029; Urenco recibió ayuda británica en mayo de 2024 y apunta a 2031. Por eso la tercera pregunta queda sin contestar.",
+      "en": "Expansion plans give different timelines: Centrus signed an order in July 2026 and expects new capacity by 2029; Urenco received British funding in May 2024 and is aiming for 2031. That is why the third question is left unanswered.",
+      "fuente": "wna_haleu"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Planta de Centrus en Piketon, Ohio.",
+       "en": "Centrus plant in Piketon, Ohio.",
+       "fuente": "wna_haleu",
+       "pais": "us"
+      },
+      {
+       "es": "Planta de Urenco en Capenhurst.",
+       "en": "Urenco plant in Capenhurst.",
+       "fuente": "wna_haleu",
+       "pais": "gb",
+       "previsto": true
+      }
+     ]
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. prohíbe importar uranio poco enriquecido de Rusia desde el 11 de agosto de 2024. Puede dar permisos con un tope anual (464.183 kg en 2026 y 459.083 kg en 2027), que terminan como tarde el 1 de enero de 2028. La prohibición acaba el 31 de diciembre de 2040.",
+      "en": "The US has banned imports of low-enriched uranium from Russia since August 11, 2024. It can grant waivers up to a yearly cap (464,183 kg in 2026 and 459,083 kg in 2027), which end by January 1, 2028. The ban ends on December 31, 2040.",
+      "fuente": [
+       "eeuu_uranio"
+      ],
+      "revisado": "2026-12-30"
+     },
+     {
+      "efecto": "confirmar",
+      "es": "Rusia restringe desde noviembre de 2024 la exportación de uranio enriquecido a EE. UU., hasta el 31 de diciembre de 2027 según un registro privado. No se ha leído el decreto ruso.",
+      "en": "Russia has restricted exports of enriched uranium to the US since November 2024, until December 31, 2027 according to a private registry. The Russian decree itself has not been read.",
+      "fuente": [
+       "gta_ru"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "barras",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "combustible",
+      "peso": {
+       "valor": 8,
+       "min": null,
+       "max": null,
+       "fuente": "wna_coste",
+       "calculado": false,
+       "es": "Sobre el coste de un kilo de combustible, con precios orientativos de noviembre de 2026.",
+       "en": "Of the cost of one kilogram of fuel, at indicative November 2026 prices."
+      }
+     }
+    ],
+    "es": {
+     "nombre": "Fabricación del combustible",
+     "que": "Convierte el uranio enriquecido en pastillas y las mete en barras, a medida de cada reactor."
+    },
+    "en": {
+     "nombre": "Fuel fabrication",
+     "que": "Turns enriched uranium into pellets and packs them into rods, made to fit each reactor."
+    },
+    "primero": {
+     "es": "EE. UU. tiene cerca del 25 % de la capacidad para reactores de agua ligera, los más comunes.",
+     "en": "The US has about 25% of the capacity for light water reactors, the most common type.",
+     "fuente": "wna_fab",
+     "valor": 25,
+     "ambito": "pais",
+     "pais": "us",
+     "ano": null,
+     "calculado": true,
+     "cuando": {
+      "es": "dato publicado en 2025",
+      "en": "figure published in 2025"
+     }
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "capacidad",
+      "ano": null,
+      "reparto": [
+       {
+        "pais": "us",
+        "valor": 25
+       },
+       {
+        "pais": "ru",
+        "valor": 19
+       },
+       {
+        "pais": "cn",
+        "valor": 9
+       },
+       {
+        "pais": "fr",
+        "valor": 9
+       }
+      ],
+      "resto": 38,
+      "es": "Capacidad de montaje de barras para reactores de agua ligera. Porcentajes calculados con las toneladas que publica la fuente.",
+      "en": "Capacity to assemble rods for light water reactors. Percentages worked out from the tonnage the source publishes.",
+      "fuente": "wna_fab",
+      "calculado": true,
+      "cuando": {
+       "es": "dato publicado en 2025",
+       "en": "figure published in 2025"
+      }
+     }
+    },
+    "comercio": [],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "Fabricar un kilo de combustible cuesta unos 300 dólares. Es un precio orientativo de noviembre de 2026.",
+       "en": "Fabricating one kilogram of fuel costs about $300. This is an indicative price from November 2026.",
+       "fuente": "wna_coste"
       }
      ]
     }
