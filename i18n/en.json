@@ -272,6 +272,7 @@
  "cad.pais.ru": "Russia",
  "cad.pais.za": "South Africa",
  "cad.pais.zw": "Zimbabwe",
+ "cad.medida.lanzamientos": "Share of launches, {cuando}.",
  "cad.medida.baterias": "Share of the capacity of batteries installed in vehicles, {cuando}.",
  "cad.vista.fabrica": "Where it is made",
  "cadena.intro": "Behind AI there is a chain that runs from raw materials and energy to chips, data centers and the companies that sell and use it. If one link gets stuck, those that depend on it slow down. The {1} tab shows which parts a data center depends on, how much each one weighs in the cost and where bottlenecks may appear, with sources.",

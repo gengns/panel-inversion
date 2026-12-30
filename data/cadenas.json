@@ -4094,6 +4094,13 @@
     "url": "https://publications.europa.eu/resource/celex/32024R0573",
     "fecha": "2024-02-07",
     "estado": "publica"
+   },
+   "eeuu_anexo1b": {
+    "es": "Casa Blanca, anexo I-B: productos con el arancel del 25 %",
+    "en": "White House, Annex I-B: products with the 25% tariff",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-B.pdf",
+    "fecha": "2026-06-01",
+    "estado": "publica"
    }
   },
   "nodos": [
@@ -4195,7 +4202,19 @@
      "empresas": null,
      "paises": null
     },
-    "comercio": [],
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a las turbinas de gas pequeñas, de hasta 5.000 kW, con excepciones por país de origen del metal, desde el 6 de abril de 2026. Las grandes no están en la lista.",
+      "en": "The US charges an additional 25% tariff on small gas turbines, up to 5,000 kW, with exceptions depending on where the metal comes from, since April 6, 2026. Large ones are not on the list.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1b",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -4579,7 +4598,6 @@
      "empresas": null,
      "paises": null
     },
-    "comercio": [],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -4629,7 +4647,20 @@
      "empresas": null,
      "paises": null
     },
-    "comercio": [],
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los cables eléctricos aislados y del 50 % a los de cobre o aluminio sin aislar, con excepciones por país de origen del metal, desde el 6 de abril de 2026.",
+      "en": "The US charges an additional 25% tariff on insulated electric cables, and 50% on bare copper or aluminum ones, with exceptions depending on where the metal comes from, since April 6, 2026.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1a",
+       "eeuu_anexo1b",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
     "precio": {
      "sueltos": [
       {
@@ -4881,6 +4912,13 @@
     "fecha": "2026-12-30",
     "estado": "publica",
     "consulta": true
+   },
+   "eeuu_anexo1b": {
+    "es": "Casa Blanca, anexo I-B: productos con el arancel del 25 %",
+    "en": "White House, Annex I-B: products with the 25% tariff",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2026/06/Annex-I-B.pdf",
+    "fecha": "2026-06-01",
+    "estado": "publica"
    }
   },
   "nodos": [
@@ -5092,7 +5130,19 @@
       }
      ]
     },
-    "comercio": [],
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. cobra un arancel adicional del 25 % a los álabes de las turbinas de vapor, con excepciones por país de origen del metal, desde el 6 de abril de 2026.",
+      "en": "The US charges an additional 25% tariff on steam turbine blades, with exceptions depending on where the metal comes from, since April 6, 2026.",
+      "fuente": [
+       "eeuu_metales",
+       "eeuu_anexo1b",
+       "eeuu_hts"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -5959,7 +6009,6 @@
       }
      ]
     },
-    "comercio": [],
     "precio": {
      "sueltos": [
       {
@@ -6012,7 +6061,6 @@
      "empresas": null,
      "paises": null
     },
-    "comercio": [],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -6057,7 +6105,6 @@
      "empresas": null,
      "paises": null
     },
-    "comercio": [],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -6182,7 +6229,6 @@
       "fuente": "usgs_nb"
      }
     },
-    "comercio": [],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -6433,7 +6479,6 @@
       "fuente": "aie_min"
      }
     },
-    "comercio": [],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -6504,7 +6549,6 @@
       "ano": 2025
      }
     },
-    "comercio": [],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -6544,7 +6588,6 @@
      "empresas": null,
      "paises": null
     },
-    "comercio": [],
     "precio": {
      "sin": {
       "es": "No se ha encontrado un precio público.",
@@ -6600,7 +6643,6 @@
       "ano": 2025
      }
     },
-    "comercio": [],
     "precio": {
      "sueltos": [
       {
@@ -6609,6 +6651,704 @@
        "fuente": "bnef_ess"
       }
      ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "espacio",
+  "icono": "cohete",
+  "fecha": "2026-12-30",
+  "es": {
+   "nombre": "Satélites y lanzadores"
+  },
+  "en": {
+   "nombre": "Satellites and launchers"
+  },
+  "resumen": {
+   "es": "No se ha encontrado un reparto público del coste. La mayor estrechez conocida está en las tierras raras de los imanes, las mismas del coche y del robot. En lo propio de esta cadena, China hace el 99 % del galio, y las empresas de EE. UU. suben más del 84 % del peso que llega a la órbita.",
+   "en": "No public cost breakdown was found. The tightest known point is the rare earths in magnets, the same as for the car and the robot. In what is specific to this chain, China makes 99% of gallium, and US companies carry over 84% of the weight that reaches orbit.",
+   "coste": [],
+   "estrechez": [
+    "imanes",
+    "refino",
+    "mineria"
+   ]
+  },
+  "fuentes": {
+   "bryce": {
+    "es": "BryceTech, lanzamientos de 2025",
+    "en": "BryceTech, launches in 2025",
+    "url": "https://brycetech.com/reports/report-documents/global-orbital-activity-2025/BryceTech_Orbital_Launches_2025.pdf",
+    "fecha": "2026-03-23",
+    "estado": "privada"
+   },
+   "gao": {
+    "es": "GAO (EE. UU.), cadenas de suministro del espacio",
+    "en": "US GAO, space supply chains",
+    "url": "https://files.gao.gov/reports/GAO-27-108683/index.html",
+    "fecha": "2026-11-17",
+    "estado": "publica"
+   },
+   "pwc": {
+    "es": "PwC y AIA, cadena de suministro espacial de EE. UU.",
+    "en": "PwC and AIA, US space supply chain",
+    "url": "https://pwc.com/us/en/industries/industrial-products/library/assets/pwc-aia-space-supply-chain.pdf",
+    "fecha": "2026-03-17",
+    "estado": "privada"
+   },
+   "doe_pv": {
+    "es": "Departamento de Energía de EE. UU., energía solar en el espacio",
+    "en": "US Department of Energy, solar power in space",
+    "url": "https://www.energy.gov/documents/2026-ieso-space-photovoltaics-workshop-0",
+    "fecha": "2026-09-28",
+    "estado": "publica"
+   },
+   "govini": {
+    "es": "Breaking Defense, motores de combustible sólido",
+    "en": "Breaking Defense, solid rocket motors",
+    "url": "https://breakingdefense.com/2026/01/with-the-boom-for-solid-rocket-motors-for-missiles-a-perilous-crunch-in-the-supply-chain/",
+    "fecha": "2026-01-12",
+    "estado": "prensa"
+   },
+   "usgs_ga": {
+    "es": "USGS, galio",
+    "en": "USGS, gallium",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gallium.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_ge": {
+    "es": "USGS, germanio",
+    "en": "USGS, germanium",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-germanium.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_he": {
+    "es": "USGS, helio y gases nobles",
+    "en": "USGS, helium and rare gases",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "eeuu_ccl": {
+    "es": "EE. UU., lista de control de exportaciones, versión del 1 de diciembre de 2026",
+    "en": "US export control list, version of December 1, 2026",
+    "url": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774/appendix-Supplement%20No.%201%20to%20Part%20774",
+    "fecha": "2026-12-01",
+    "estado": "publica"
+   }
+  },
+  "nodos": [
+   {
+    "id": "espacio",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Satélites y lanzadores",
+     "que": "Un satélite en órbita, el cohete que lo sube y los equipos que hablan con él desde la Tierra."
+    },
+    "en": {
+     "nombre": "Satellites and launchers",
+     "que": "A satellite in orbit, the rocket that takes it there and the equipment that talks to it from Earth."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "En 2025 hubo 325 lanzamientos y se enviaron 4.544 naves. El 85 % de las naves las subió SpaceX.",
+      "en": "In 2025 there were 325 launches, carrying 4,544 spacecraft. SpaceX launched 85% of the spacecraft.",
+      "fuente": "bryce"
+     }
+    ]
+   },
+   {
+    "id": "lanzador",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "espacio",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Lanzador",
+     "que": "El cohete que lleva los satélites a la órbita."
+    },
+    "en": {
+     "nombre": "Launcher",
+     "que": "The rocket that carries satellites into orbit."
+    },
+    "primero": {
+     "es": "Las dos cifras son de empresas de EE. UU. y de 2025, pero no miden lo mismo: contando cohetes se quedan justo por debajo del límite; contando el peso que subieron, lo pasan de largo.",
+     "en": "Both figures are for US companies in 2025, but they do not measure the same thing: counting rockets, they fall just below the limit; counting the weight carried, they are well over it.",
+     "medidas": [
+      {
+       "es": "Las empresas de EE. UU. hicieron el 59 % de los lanzamientos en 2025: 193 de 325.",
+       "en": "US companies made 59% of launches in 2025: 193 of 325.",
+       "fuente": "bryce",
+       "valor": 59,
+       "ambito": "pais",
+       "pais": "us",
+       "ano": 2025
+      },
+      {
+       "es": "Subieron más del 84 % del peso: solo SpaceX y ULA, 2.296 de unas 2.712 toneladas.",
+       "en": "They carried over 84% of the weight: SpaceX and ULA alone, 2,296 of about 2,712 metric tons.",
+       "fuente": "bryce",
+       "valor": 84,
+       "ambito": "pais",
+       "pais": "us",
+       "ano": 2025,
+       "calculado": true
+      }
+     ]
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": {
+      "medida": "lanzamientos",
+      "periodo": {
+       "es": "2025",
+       "en": "2025"
+      },
+      "reparto": [
+       {
+        "nombre": "SpaceX",
+        "valor": 51
+       },
+       {
+        "nombre": "CASC",
+        "valor": 21
+       }
+      ],
+      "resto": 28,
+      "es": "Porcentajes calculados con los 325 lanzamientos: 165 de SpaceX y 68 de CASC, de China.",
+      "en": "Percentages worked out from the 325 launches: 165 by SpaceX and 68 by CASC, from China.",
+      "fuente": "bryce",
+      "calculado": true
+     },
+     "paises": {
+      "medida": "lanzamientos",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "us",
+        "valor": 59
+       },
+       {
+        "pais": "cn",
+        "valor": 29
+       },
+       {
+        "pais": "ru",
+        "valor": 5
+       }
+      ],
+      "resto": 7,
+      "es": "Por el país de la empresa que lanza, no por el lugar del lanzamiento. Lo de China y Rusia está calculado con 93 y 17 lanzamientos.",
+      "en": "By the home country of the company that launches, not by launch site. The figures for China and Russia are worked out from 93 and 17 launches.",
+      "fuente": "bryce",
+      "calculado": true
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. controla la exportación de los lanzadores como material de defensa, con reglas propias y más estrictas que las del resto de esta cadena.",
+      "en": "The US controls exports of launch vehicles as defense items, under separate and stricter rules than for the rest of this chain.",
+      "fuente": [
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "motores",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "lanzador",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Motores",
+     "que": "Empujan el cohete quemando el propelente."
+    },
+    "en": {
+     "nombre": "Engines",
+     "que": "Push the rocket by burning the propellant."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "En EE. UU., los fabricantes de motores grandes de combustible sólido pasaron de seis a dos entre 1995 y 2017.",
+      "en": "In the US, makers of large solid-fuel motors went from six to two between 1995 and 2017.",
+      "fuente": "govini"
+     },
+     {
+      "es": "Las toberas de carbono de esos motores pasan por una cadena larga y frágil, y la compiten los fabricantes de misiles. La fuente ha encontrado tres proveedores grandes de su tejido en EE. UU.",
+      "en": "The carbon nozzles of those motors go through a long, fragile chain, and missile makers compete for them. The source found three major suppliers of their fabric in the US.",
+      "fuente": "pwc"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "propelentes",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "lanzador",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Propelentes",
+     "que": "El combustible y lo que lo hace arder sin aire. Pueden ser líquidos o sólidos."
+    },
+    "en": {
+     "nombre": "Propellants",
+     "que": "The fuel and what makes it burn without air. They can be liquid or solid."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "EE. UU. tiene una sola fábrica de perclorato de amonio, la base del combustible sólido. En junio de 2025 anunció una inversión de 100 millones de dólares para producir más. No se ha encontrado cuánto hacen otros países.",
+      "en": "The US has a single producer of ammonium perchlorate, the basis of solid fuel. In June 2025 it announced a $100 million investment to make more. How much other countries make was not found.",
+      "fuente": "govini"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "satelite",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "espacio",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Satélite",
+     "que": "La nave que se queda en órbita: comunicaciones, observación, navegación."
+    },
+    "en": {
+     "nombre": "Satellite",
+     "que": "The craft that stays in orbit: communications, observation, navigation."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "solar",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "satelite",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Paneles solares espaciales",
+     "que": "Dan la electricidad al satélite y aguantan la radiación."
+    },
+    "en": {
+     "nombre": "Space solar panels",
+     "que": "Power the satellite and withstand radiation."
+    },
+    "primero": null,
+    "sustituto": {
+     "es": "El silicio, más barato, sustituye a las células de galio y germanio en muchos satélites. Starlink lo usa: rinde menos y pide paneles más grandes.",
+     "en": "Silicon, which is cheaper, replaces gallium and germanium cells in many satellites. Starlink uses it: it is less efficient and needs larger panels.",
+     "fuente": "doe_pv",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Las células de alto rendimiento las hacen pocas empresas: Spectrolab, SolAero, Azur Space y Sharp, entre otras. La fuente no da cuotas.",
+      "en": "High-performance cells are made by few companies, including Spectrolab, SolAero, Azur Space and Sharp. The source gives no shares.",
+      "fuente": "doe_pv"
+     },
+     {
+      "es": "Solo un proveedor tiene aprobado para el espacio el vidrio que protege las células, según los programas de defensa de EE. UU.",
+      "en": "Only one supplier has space approval for the glass that protects the cells, according to US defense programs.",
+      "fuente": "gao"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. controla la exportación de las células solares para el espacio que rinden más del 20 %. Según el país de destino, hace falta licencia.",
+      "en": "The US controls exports of space solar cells with an efficiency above 20%. Depending on the destination, a license is needed.",
+      "fuente": [
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "galio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "solar",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Galio",
+     "que": "Metal de las células solares de alto rendimiento y de muchos chips de radio. Sale al procesar la bauxita del aluminio."
+    },
+    "en": {
+     "nombre": "Gallium",
+     "que": "A metal in high-performance solar cells and many radio chips. It comes from processing bauxite for aluminum."
+    },
+    "primero": {
+     "es": "China hizo el 99 % del galio sin refinar del mundo en 2025.",
+     "en": "China made 99% of the world's unrefined gallium in 2025.",
+     "fuente": "usgs_ga",
+     "valor": 99,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 99
+       }
+      ],
+      "resto": 1,
+      "es": "Galio primario de baja pureza, para todos los usos.",
+      "en": "Low-purity primary gallium, for all uses.",
+      "fuente": "usgs_ga"
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China controla la exportación de galio desde agosto de 2023. En noviembre de 2025 levantó por un año el veto a EE. UU.; no se ha comprobado qué pasó después. Se ha leído en un resumen del USGS, no en el anuncio original.",
+      "en": "China has controlled gallium exports since August 2023. In November 2025 it lifted its ban on the US for one year; what happened afterwards has not been checked. This was read in a USGS summary, not in the original announcement.",
+      "fuente": [
+       "usgs_ga"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "EE. UU. lo importó a unos 580 dólares el kilo de media en 2025, un 30 % más que en 2024. La cifra de 2025 es estimada.",
+       "en": "The US imported it at about $580 per kilogram on average in 2025, 30% more than in 2024. The 2025 figure is an estimate.",
+       "fuente": "usgs_ga"
+      }
+     ]
+    }
+   },
+   {
+    "id": "germanio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "solar",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Germanio",
+     "que": "La base sobre la que se fabrican las células solares de alto rendimiento."
+    },
+    "en": {
+     "nombre": "Germanium",
+     "que": "The base on which high-performance solar cells are built."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "China es el primer productor, pero casi ningún fabricante publica cuánto hace, así que no hay una cuota fiable.",
+      "en": "China is the largest producer, but almost no maker publishes how much it makes, so there is no reliable share.",
+      "fuente": "usgs_ge"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "confirmar",
+      "es": "China exige permiso para exportar germanio desde agosto de 2023 y vetó las ventas a EE. UU. en diciembre de 2024. No se ha comprobado si el veto sigue. Se ha leído en un resumen del USGS, no en el anuncio original.",
+      "en": "China has required a permit to export germanium since August 2023 and banned sales to the US in December 2024. Whether the ban still applies has not been checked. This was read in a USGS summary, not in the original announcement.",
+      "fuente": [
+       "usgs_ge"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El metal costó unos 4.100 dólares el kilo de media en 2025, el doble que en 2024. La cifra de 2025 es estimada.",
+       "en": "The metal cost about $4,100 per kilogram on average in 2025, twice as much as in 2024. The 2025 figure is an estimate.",
+       "fuente": "usgs_ge"
+      }
+     ]
+    }
+   },
+   {
+    "id": "radiacion",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "satelite",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Electrónica resistente a la radiación",
+     "que": "Chips hechos para que la radiación del espacio no los estropee ni cambie sus datos."
+    },
+    "en": {
+     "nombre": "Radiation-hardened electronics",
+     "que": "Chips built so that radiation in space does not damage them or change their data."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Dos programas de satélites de EE. UU. señalan estos procesadores como un riesgo de suministro.",
+      "en": "Two US satellite programs name these processors as a supply risk.",
+      "fuente": "gao"
+     },
+     {
+      "es": "Aguantar la radiación y otros requisitos puede hacer que una pieza cueste hasta 100 veces más que la normal.",
+      "en": "Withstanding radiation and other requirements can make a part cost up to 100 times more than an ordinary one.",
+      "fuente": "gao"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "EE. UU. controla la exportación de los chips resistentes a la radiación. Según el tipo y el país de destino, hace falta licencia.",
+      "en": "The US controls exports of radiation-hardened chips. Depending on the type and the destination, a license is needed.",
+      "fuente": [
+       "eeuu_ccl"
+      ],
+      "revisado": "2026-12-30"
+     }
+    ],
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "propulsion",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "satelite",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Propulsión en órbita",
+     "que": "Motores eléctricos pequeños que mantienen al satélite en su sitio, a menudo con un gas noble."
+    },
+    "en": {
+     "nombre": "In-orbit propulsion",
+     "que": "Small electric thrusters that keep the satellite in place, often with a noble gas."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "xenon",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "propulsion",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Xenón y kriptón",
+     "que": "Los gases que expulsan esos motores. Se sacan del aire en muy pequeña cantidad."
+    },
+    "en": {
+     "nombre": "Xenon and krypton",
+     "que": "The gases those thrusters expel. They are taken from the air in very small amounts."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "EE. UU. importó cerca del 98 % del xenón que usó en 2025 y el 93 % del kriptón. La fuente no da la cuota de cada país productor.",
+      "en": "The US imported about 98% of the xenon it used in 2025 and 93% of the krypton. The source does not give the share of each producing country.",
+      "fuente": "usgs_he"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "imanes",
+    "de": "coche",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "satelite",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ]
+   },
+   {
+    "id": "refino",
+    "de": "coche",
+    "capa": 3
+   },
+   {
+    "id": "mineria",
+    "de": "coche",
+    "capa": 4
+   },
+   {
+    "id": "terminales",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "espacio",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Antenas y terminales",
+     "que": "Los equipos que reciben la señal en tierra, y los enlaces por láser entre satélites."
+    },
+    "en": {
+     "nombre": "Antennas and terminals",
+     "que": "The equipment that receives the signal on the ground, and the laser links between satellites."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Los terminales de comunicación por láser son otro riesgo de suministro en dos programas de EE. UU.; en uno, dos contratistas dependen del mismo proveedor.",
+      "en": "Laser communication terminals are another supply risk in two US programs; in one of them, two contractors depend on the same supplier.",
+      "fuente": "gao"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
     }
    }
   ]
