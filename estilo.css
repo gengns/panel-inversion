@@ -585,6 +585,10 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 /* Lo que une esta cadena con las demás. */
 .p27-cad-enlaces{display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-caption)}
 .p27-cad-enlaces[hidden]{display:none}
+.p27-cad-activos,.p27-ficha-cad{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:var(--cds-font-size-caption)}
+.p27-ficha-cad[hidden]{display:none}
+.p27-cad-activos b{font-weight:var(--cds-font-weight-medium)}
+.p27-cad-activos .p27-segb{display:inline-flex;align-items:center;gap:6px}
 .p27-cad-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:var(--cds-gap-md,12px);margin-top:12px}
 .p27-cad-tema{display:flex;flex-direction:column;gap:6px;padding:var(--cds-pad-md) var(--cds-pad-lg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);font-size:var(--cds-font-size-caption)}
 .p27-cad-tema h4,.p27-cad-tema p{margin:0}

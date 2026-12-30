@@ -904,9 +904,11 @@ dash.draw('c-rango', (el) => {
   const fichas = new Map(Array.from(el.querySelectorAll('.p27-ficha'), (d) => [d.dataset.b, d]));
   el.replaceChildren(...items.map((it) => {
     let f = fichas.get(it.a.id);
-    if (!f) { f = pon('article', 'p27-ficha'); f.dataset.b = it.a.id; f.append(pon('details'), pon('button', 'p27-link')); f.lastChild.type = 'button'; }
+    if (!f) { f = pon('article', 'p27-ficha'); f.dataset.b = it.a.id; f.append(pon('details'), pon('div', 'p27-ficha-cad'), pon('button', 'p27-link')); f.lastChild.type = 'button'; }
     f.dataset.g = it.a.grupo; f.style.setProperty('--barra', CON_SERIE.includes(it.a.id) ? colorActivo(it.a) : 'var(--grupo)');
     const d = f.firstChild, btn = f.lastChild, dentro = it.a.id in state.pesos;
+    const suyas = cadenas().filter((c) => c.activos.includes(it.a.id)); f.children[1].hidden = !suyas.length;
+    if (f.children[1].dataset.l !== dash.idioma) { f.children[1].dataset.l = dash.idioma; f.children[1].replaceChildren(...(suyas.length ? [pon('span', '', T('ficha.cadena')), ...suyas.map((c) => cadBoton(c.id))] : [])); }
     btn.textContent = T(dentro ? 'ficha.quitar' : 'ficha.anadir'); btn.setAttribute('aria-label', T(dentro ? 'activo.aria.quitar' : 'activo.aria.anadir', {activo: it.a.nombre}));
     const s = pon('summary'), track = pon('div', 'p27-track p27-track1'), v = pon('div', 'p27-ficha-v');
     const cien = () => { const r = pon('div', 'p27-ref'); r.style.left = (100 / tope) * 100 + '%'; return r; };
@@ -2476,7 +2478,7 @@ document.querySelectorAll('#al-add').forEach((btn) => {
   });
 });
 // --- Cadenas de dependencia (data/cadenas.json). Cada eslabón cuelga de uno o más de una capa anterior (`padres`), con su peso en el coste de ese y no en el del producto: no se multiplican.
-const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-temas', 'cad-faltan', 'cad-fuentes'];
+const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-activos', 'cad-temas', 'cad-faltan', 'cad-fuentes'];
 const CAD_PREGUNTAS = ['primero', 'sustituto', 'plazo'], CAD_CUOTA = 60, CAD_ANOS = 3; // los límites del método, que se explican en la página
 const CAD_VISTAS = ['coste', 'estrechez', 'fabrica'], CAD_MESES = 6; // una medida comercial sin revisar en más de estos meses «puede estar anticuada»
 // Las fuentes que cita algo, estén donde estén.
@@ -2574,6 +2576,11 @@ dash.draw('cad-temas', (el) => {
       pon('p', '', !tope ? T('cad.tar.nada') : T(nombres.length > 1 ? 'cad.tar.estrechos' : 'cad.tar.estrecho', {nombres: nombres.slice(0, CAD_EMPATE).join(', ') + (mas > 0 ? ' ' + T('cad.tar.mas', {n: mas}) : '')}) + ' ' + T('cad.tar.si.' + (tope > 1 ? 'varios' : '1'), {si: tope})), ul);
     return [d];
   }));
+});
+// A qué activos del catálogo toca la cadena (`activos`), en el orden del catálogo. Si no hay ninguno, se dice.
+dash.draw('cad-activos', (el) => {
+  const suyos = dash.data('activos').data.filter((a) => cadena().activos.includes(a.id));
+  el.replaceChildren(...(suyos.length ? [pon('b', '', T('cad.activos')), ...suyos.map((a) => { const b = pon('button', 'p27-segb'); b.type = 'button'; b.dataset.cadActivo = a.id; b.append(icono(a), a.nombre); return b; }), pon('span', 'p27-k', T('cad.activos.nota'))] : [pon('span', 'p27-k', T('cad.activos.no'))]));
 });
 dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => dash.marca(b, b.dataset.cadVista === state.cad.vista)); });
 dash.draw('cad-ayuda', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.replaceChildren(...(a ? [pon('b', 'p27-cad-ojo', a[dash.idioma]), ' '] : []), T('cad.ayuda.' + state.cad.vista)); });
@@ -2721,6 +2728,9 @@ function cadAcerca() { const t = document.querySelector('#cad-pantalla .p27-graf
 document.getElementById('cadena-ir').addEventListener('click', (e) => { e.preventDefault(); if (state.cad.cadena !== 'centro_datos') cadCambia('centro_datos'); abre('cadenas'); document.getElementById('tab-cadenas').focus(); });
 document.getElementById('cad-cual').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-cual]'); if (!b || b.dataset.cadCual === state.cad.cadena) return; cadCambia(b.dataset.cadCual); CAD.forEach((n) => dash.draw(n)); document.querySelector('[data-cad-cual="' + state.cad.cadena + '"]').focus({preventScroll: true}); recuerda(); cadAcerca(); });
 function cadLleva(e) { const b = e.target.closest('[data-cad-a]'); if (!b) return; const [id, nodo] = b.dataset.cadA.split('/'); cadCambia(id); if (nodo) state.cad.nodo = nodo; CAD.forEach((n) => dash.draw(n)); recuerda(); document.querySelector('[data-cad-cual="' + id + '"]').focus({preventScroll: true}); document.querySelector('#cad-pantalla .p27-graf-cab').scrollIntoView({block: 'start'}); }
+// De la ficha de un activo a su cadena, y de la cadena a la ficha del activo, que se busca sin filtro para que esté a la vista.
+document.getElementById('c-rango').addEventListener('click', (e) => { if (!e.target.closest('[data-cad-a]')) return; abre('cadenas'); cadLleva(e); });
+document.querySelector('[data-draw="cad-activos"]').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-activo]'); if (!b) return; const id = b.dataset.cadActivo; state.filtro = ''; abre('plazo'); const f = document.querySelector('#c-rango [data-b="' + id + '"]'); f.querySelector('summary').focus({preventScroll: true}); f.scrollIntoView({block: 'center'}); });
 ['cad-pantalla', 'cad-relaciones'].forEach((id) => document.getElementById(id).addEventListener('click', cadLleva));
 document.getElementById('cad-vista').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-vista]'); if (!b) return; state.cad.vista = b.dataset.cadVista; CAD.forEach((n) => dash.draw(n)); recuerda(); });
 document.getElementById('cad').addEventListener('click', (e) => {

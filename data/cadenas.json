@@ -3,6 +3,10 @@
   "id": "centro_datos",
   "icono": "servidor",
   "fecha": "2026-12-29",
+  "activos": [
+   "ia",
+   "cobre"
+  ],
   "es": {
    "nombre": "Centro de datos de IA"
   },
@@ -1082,6 +1086,7 @@
   "id": "robot",
   "icono": "robot",
   "fecha": "2026-12-29",
+  "activos": [],
   "es": {
    "nombre": "Robot humanoide"
   },
@@ -2113,6 +2118,7 @@
   "id": "coche",
   "icono": "coche",
   "fecha": "2026-12-30",
+  "activos": [],
   "es": {
    "nombre": "Coche eléctrico"
   },
@@ -3998,6 +4004,10 @@
   "id": "red",
   "icono": "torre",
   "fecha": "2026-12-30",
+  "activos": [
+   "ia",
+   "cobre"
+  ],
   "es": {
    "nombre": "Red eléctrica"
   },
@@ -4819,6 +4829,9 @@
   "id": "nuclear",
   "icono": "atomo",
   "fecha": "2026-12-30",
+  "activos": [
+   "nuclear"
+  ],
   "es": {
    "nombre": "Energía nuclear"
   },
@@ -5718,6 +5731,9 @@
   "id": "cuantico",
   "icono": "ondas",
   "fecha": "2026-12-30",
+  "activos": [
+   "cuantica"
+  ],
   "es": {
    "nombre": "Ordenador cuántico"
   },
@@ -6348,6 +6364,7 @@
   "id": "almacenamiento",
   "icono": "bateria",
   "fecha": "2026-12-30",
+  "activos": [],
   "es": {
    "nombre": "Baterías para la red"
   },
@@ -6689,6 +6706,7 @@
   "id": "espacio",
   "icono": "cohete",
   "fecha": "2026-12-30",
+  "activos": [],
   "es": {
    "nombre": "Satélites y lanzadores"
   },
