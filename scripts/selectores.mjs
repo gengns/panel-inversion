@@ -83,7 +83,7 @@ async function revisa() {
       const r = document.querySelector('#constructor .p27-rng'); r.value = +r.value + 7; r.dispatchEvent(new Event('input', {bubbles: true})); await espera(50);
       if (ops(g).some(si) || !cual.classList.contains('p27-propia') || !cual.textContent) mal.push('plantillas: al mover un deslizador no sale «Reparto personalizado»');
       // La partida lleva su propio selector.
-      document.getElementById('juego-abrir').click(); await espera(60); document.querySelector('[data-empieza="azar"]').click(); await espera(500); document.getElementById('juego-avanzar').click(); await espera(500);
+      document.getElementById('juego-abrir').click(); await espera(60); await prueba(document.getElementById('juego-modo'), 'juego-modo (' + tema + ')'); document.querySelector('[data-modo="escenario"]').click(); await espera(60); document.querySelector('[data-empieza="azar"]').click(); await espera(500); document.getElementById('juego-avanzar').click(); await espera(500);
       const d = document.querySelector('#juego-decide [data-unica]'); if (!d || !ve(d)) mal.push('partida: no sale el selector de cada año'); else await prueba(d, 'juego-decide (' + tema + ')');
       if (!document.querySelector('#juego .p27-migas').textContent) mal.push('partida: no dice dónde se está');
       document.getElementById('juego-abandona').click(); await espera(60);

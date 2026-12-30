@@ -38,7 +38,7 @@ const pick = (rows, expr) => {
   return rows.find((r) => String(r[col]) === val) || null;
 };
 const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
-const state = {real: REAL_INICIAL, plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false, cad: {cadena: 'centro_datos', vista: 'coste', nodo: 'centro'}};
+const state = {real: REAL_INICIAL, juegoModo: 'escenario', plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false, cad: {cadena: 'centro_datos', vista: 'coste', nodo: 'centro'}};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -334,7 +334,7 @@ const nomEsc = (id) => T('esc.' + id);
 const MAX_ANOS = 10;
 // En qué euros está lo que se ve; va junto a las cifras.
 const moneda = () => T(state.real ? 'moneda.hoy' : 'moneda.sin');
-dash.draw('moneda', (el) => { el.textContent = moneda(); });
+dash.draw('moneda', (el) => { el.textContent = el.closest('#juego') ? juegoMoneda() : moneda(); });
 dash.draw('nota', (el) => { el.textContent = T(el.dataset.nota + (state.real ? '.hoy' : '.sin'), {plazo: anosTxt(state.plazo)}); });
 dash.draw('real', (el) => { el.checked = state.real; });
 const tasaDe = (fila, n) => (fila ? +(n <= 5 ? fila['a' + (2026 + n)] : fila.largo) || 0 : 0);
@@ -670,6 +670,7 @@ dash.draw('catalogo', (el) => {
   if (!document.getElementById('catalogo').open) return;
   const m = mesaCatalogo(), plazo = m === state ? state.plazo : state.juego.plazo;
   const finales = dash.data('indices').data.filter((r) => r.anos === plazo);
+  const enReal = m !== state && !!state.juego.desde; ['propio', 'catalogo-sup', 'catalogo-nota'].forEach((id) => { document.getElementById(id).hidden = enReal; }); document.getElementById('catalogo-real').hidden = !enReal; // ahí no hay supuestos
   const foco = el.contains(document.activeElement) ? document.activeElement.closest('[data-b]') : null;
   el.replaceChildren(...porGrupo(catalogo()).map(({g, lista}) => {
     const s = document.createElement('section'); s.dataset.g = g;
@@ -679,8 +680,9 @@ dash.draw('catalogo', (el) => {
       const c = desdeMolde('molde-tarjeta', a), rs = finales.filter((r) => r.bloque_id === a.id).map((r) => real(r.indice, r.anos, r.escenario_id)), dentro = a.id in m.pesos;
       ponNombre(c.querySelector('h4'), a);
       c.querySelector('.p27-que').textContent = a.que_es;
-      c.querySelector('.p27-activo-r').textContent = T('activo.rango', {plazo: anosTxt(plazo), moneda: moneda(), min: F.eur(d3.min(rs)), max: F.eur(d3.max(rs))});
-      c.querySelector('[data-anade]').hidden = dentro;
+      const sirve = !enReal || jugable(a.id); // con un periodo real solo valen los activos con histórico
+      c.querySelector('.p27-activo-r').textContent = enReal ? T(sirve ? 'real.con' : 'real.no', {serie: sirve ? T('real.serie.' + a.id) : ''}) : T('activo.rango', {plazo: anosTxt(plazo), moneda: moneda(), min: F.eur(d3.min(rs)), max: F.eur(d3.max(rs))});
+      c.querySelector('[data-anade]').hidden = dentro || !sirve;
       c.querySelectorAll('[data-dentro], [data-quitar]').forEach((x) => { x.hidden = !dentro; });
       c.querySelector('[data-borra]').hidden = g !== 'propio' || m !== state; // en plena partida no se borra del catálogo
       return c;
@@ -1810,9 +1812,29 @@ const seur = (v) => (v >= 0 ? '+' : '') + F.eur(v);
 const pctDe = (v, base) => fijo6((v / base - 1) * 100);
 // `suyos`: copia de los activos propios de una partida guardada, por si ya no están en el catálogo.
 const juegoTasas = (esc, suyos = []) => { const t = new Map(tasasPropias(suyos).concat(dash.data('tasas').data).filter((s) => s.escenario_id === esc).map((s) => [s.bloque_id, s])); return (b, n) => tasaDe(t.get(b), n) / 100; };
+// --- Periodos reales: en vez de un escenario, `j.desde` es el primer año de un tramo del histórico, elegido al azar. No se dice cuál hasta el final.
+// Con qué serie publicada se juega cada activo. Los que no están aquí no tienen histórico publicable y no pueden jugarse.
+const SERIE_REAL = {liquidez: 'liquidez', bonos: 'bund', oro: 'oro', plata: 'plata', cobre: 'basicos', global: 'bolsa_USA', europa: 'bolsa_DEU'};
+const jugable = (b) => Object.hasOwn(SERIE_REAL, b);
+let _pasado = null;
+// {anos: años que tienen todas las series, `de(serie, año)`: por cuánto se multiplicó ese año}. Todas las carteras se juegan con los mismos años: así se puede añadir cualquier activo y lo que falta en el catálogo no delata el periodo.
+function pasado() {
+  const largas = dash.data('largas').data; if (_pasado && _pasado.largas === largas) return _pasado;
+  const cierres = new Map([...Object.values(SERIE_REAL), 'inflacion'].map((id) => { const s = largas.find((x) => x.id === id); return [id, {s: s, v: new Map(s.pts.filter((p) => p.v != null && p.m % 12 === 11).map((p) => [anoDe(p.m), p.v]))}]; }));
+  const de = (id, a) => { const {s, v} = cierres.get(id); return (s.anual && !(s.comprobado && a >= s.comprobado[0] && a <= s.comprobado[1])) ? NaN : v.get(a) / v.get(a - 1); };
+  return (_pasado = {largas: largas, de: de, cierres: cierres, anos: d3.range(GRAF_DESDE, anoDe(finGraf()) + 1).filter((a) => [...cierres.keys()].every((id) => Number.isFinite(de(id, a))))});
+}
+const periodos = (plazo) => { const hay = new Set(pasado().anos); return pasado().anos.filter((a) => d3.range(plazo).every((i) => hay.has(a + i))); };
+const periodoTxt = (desde, plazo) => (plazo > 1 ? T('real.periodo', {desde: desde, hasta: desde + plazo - 1}) : String(desde));
+// Sin inflación: la de su escenario, que es un supuesto, o la que hubo en esos años.
+const juegoHoy = (j, v, n) => { if (!j.desde) return enHoy(v, n, j.esc); for (let i = 0; i < n; i++) v /= pasado().de('inflacion', j.desde + i); return v; };
+const juegoVe = (j, v, n) => (state.real ? juegoHoy(j, v, n) : v);
+const juegoModo = () => (state.juego ? (state.juego.desde ? 'real' : 'escenario') : state.juegoModo);
+const juegoMoneda = () => (state.real && juegoModo() === 'real' ? T('moneda.inicio') : moneda());
+const juegoNombre = (j) => (j.desde ? periodoTxt(j.desde, j.plazo) : nomEsc(j.esc));
 // Cada año: lo que valía cada activo al empezarlo (con el cambio de reparto ya hecho), al acabarlo, y el total.
 function juegoAnos(j, esc = j.esc, cambios = j.cambios, hasta = j.n) {
-  const tasa = juegoTasas(esc, j.propios), reparte = (pesos, total) => Object.fromEntries(Object.keys(pesos).filter((b) => pesos[b] > 0).map((b) => [b, (total * pesos[b]) / 100]));
+  const tasa = j.desde ? (b, n) => pasado().de(SERIE_REAL[b], j.desde + n - 1) - 1 : juegoTasas(esc, j.propios), reparte = (pesos, total) => Object.fromEntries(Object.keys(pesos).filter((b) => pesos[b] > 0).map((b) => [b, (total * pesos[b]) / 100]));
   let v = reparte(j.inicial, j.importe);
   const out = [{n: 0, antes: v, valores: v, total: j.importe}];
   for (let n = 1; n <= hasta; n++) {
@@ -1822,7 +1844,7 @@ function juegoAnos(j, esc = j.esc, cambios = j.cambios, hasta = j.n) {
   }
   return out;
 }
-const juegoReal = (v, n) => real(v, n, state.juego.esc);
+const juegoReal = (v, n) => juegoVe(state.juego, v, n);
 const juegoTotal = () => { const j = state.juego; return juegoReal(juegoAnos(j)[j.n].total, j.n); };
 const juegoAcabada = () => !!state.juego && state.juego.n >= state.juego.plazo;
 // Lo que pesa hoy cada activo, en puntos enteros: de ahí parte «Cambiar el reparto».
@@ -1835,7 +1857,13 @@ function juegoCambio(j) {
   const nuevo = sinCeros(j.mesa.pesos);
   return JSON.stringify(nuevo) === JSON.stringify(sinCeros(juegoSemilla(j))) ? null : nuevo;
 }
-const juegoTitular = (esc, n) => T('juego.tit.' + esc + '.' + (n <= 5 ? n : 'largo'));
+// En un periodo real, el titular solo dice cómo fue el año para la bolsa y la deuda, tal como se ven las cifras (con o sin inflación): sin fechas, causas ni nombres que lo delaten.
+const juegoTitular = (j, n) => {
+  if (!j.desde) return T('juego.tit.' + j.esc + '.' + (n <= 5 ? n : 'largo'));
+  const a = j.desde + n - 1, p = (id) => (pasado().de(SERIE_REAL[id], a) / (state.real ? pasado().de('inflacion', a) : 1) - 1) * 100, x = p('global'), y = p('europa'), b = (x + y) / 2, d = p('bonos');
+  const bolsa = x * y < 0 && Math.abs(x - y) > 15 ? 'mixta' : b <= -15 ? 'hunde' : b < -3 ? 'baja' : b <= 3 ? 'plana' : b < 20 ? 'sube' : 'dispara', deuda = d < -1 ? 'baja' : d <= 1 ? 'plana' : 'sube';
+  return T('real.tit.bolsa.' + bolsa) + ' ' + T('real.tit.deuda.' + deuda);
+};
 const juegoCambiosEn = (j) => Object.keys(j.cambios).map(Number).sort((a, b) => a - b);
 function juegoGuarda() {
   const j = state.juego;
@@ -1844,10 +1872,10 @@ function juegoGuarda() {
 // Lo guardado solo vale si está entero: activos que existen, repartos que suman 100 y años posibles.
 function juegoLee(g) {
   const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x), entre = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
-  const vale = (p) => obj(p) && Object.keys(p).every((b) => activo(b) && entre(p[b], 0, 100)) && d3.sum(Object.values(p)) === 100;
-  if (!obj(g) || !ESCS.includes(g.esc) || !entre(g.plazo, 1, MAX_ANOS) || !entre(g.n, 0, g.plazo) || !(Number.isFinite(g.importe) && g.importe > 0) || !vale(g.inicial) || !obj(g.cambios)) return null;
+  const deReal = obj(g) && g.desde != null, vale = (p) => obj(p) && Object.keys(p).every((b) => activo(b) && (!deReal || jugable(b)) && entre(p[b], 0, 100)) && d3.sum(Object.values(p)) === 100;
+  if (!obj(g) || !entre(g.plazo, 1, MAX_ANOS) || !(deReal ? periodos(g.plazo).includes(g.desde) : ESCS.includes(g.esc)) || !entre(g.n, 0, g.plazo) || !(Number.isFinite(g.importe) && g.importe > 0) || !vale(g.inicial) || !obj(g.cambios)) return null;
   if (!Object.keys(g.cambios).every((n) => entre(+n, 1, g.n - 1) && vale(g.cambios[n]))) return null;
-  const j = {esc: g.esc, mano: g.mano === true, importe: g.importe, plazo: g.plazo, inicial: g.inicial, cambios: g.cambios, n: g.n, decision: 'igual', mesa: null, cartera: typeof g.cartera === 'string' ? g.cartera.slice(0, 40) : '', guardada: typeof g.guardada === 'string' ? g.guardada : null};
+  const j = {esc: deReal ? null : g.esc, desde: deReal ? g.desde : null, fuera: deReal && Array.isArray(g.fuera) ? g.fuera.filter((b) => typeof b === 'string') : [], mano: g.mano === true, importe: g.importe, plazo: g.plazo, inicial: g.inicial, cambios: g.cambios, n: g.n, decision: 'igual', mesa: null, cartera: typeof g.cartera === 'string' ? g.cartera.slice(0, 40) : '', guardada: typeof g.guardada === 'string' ? g.guardada : null};
   if (obj(g.mesa) && (vale(g.mesa.pesos) || (obj(g.mesa.pesos) && !Object.keys(g.mesa.pesos).length))) j.mesa = {pesos: g.mesa.pesos, candados: new Set((Array.isArray(g.mesa.candados) ? g.mesa.candados : []).filter((b) => b in g.mesa.pesos))};
   if (DECISIONES.includes(g.decision) && (g.decision !== 'cambiar' || j.mesa)) j.decision = g.decision;
   return j;
@@ -1867,6 +1895,7 @@ dash.draw('juego', (el) => {
   document.querySelectorAll('#h-cartera, #acciones, .p27-cartera, #comparar, #partidas').forEach((x) => { x.hidden = dentro; });
   document.getElementById('plazo-bar').hidden = dentro && state.tab === 'cartera';
   document.getElementById('juego-inicio').hidden = !!j; document.getElementById('juego-tablero').hidden = !j;
+  el.querySelectorAll('[data-de-modo]').forEach((x) => { x.hidden = x.dataset.deModo !== juegoModo(); });
 });
 // Pantalla de inicio: cartera, importe, plazo y escenario.
 dash.draw('juego-carteras', (el) => {
@@ -1878,13 +1907,35 @@ dash.draw('juego-carteras', (el) => {
   document.getElementById('juego-sin').hidden = !nada;
   document.querySelectorAll('#juego-inicio [data-empieza], #juego-mano').forEach((b) => { b.disabled = nada; });
 });
+dash.draw('juego-modo', (el) => { el.querySelectorAll('[data-modo]').forEach((b) => dash.marca(b, b.dataset.modo === state.juegoModo)); });
+// Antes de jugar un periodo real: con qué serie va cada activo, cuáles no tienen y cómo queda la cartera sin ellos.
+const juegoElegida = () => { const c = carterasGuardadas().find((x) => x.r.id === document.getElementById('juego-cartera').value); return c ? {pesos: pesosDe(c.r), propios: c.r.propios, nombre: c.r.nombre} : null; };
+dash.draw('real-inicio', (el) => {
+  const c = juegoElegida(), pesos = c ? c.pesos : state.pesos, todos = catalogo().concat((c && c.propios || []).filter((p) => !activo(p.id)).map((p) => ({...p, grupo: 'propio'}))), van = todos.filter((a) => pesos[a.id] > 0), con = van.filter((a) => jugable(a.id)), sin = van.filter((a) => !jugable(a.id)), en = (id) => document.getElementById('real-' + id);
+  const plazo = +document.getElementById('juego-plazo').value, ps = periodos(plazo), anos = pasado().anos;
+  en('cuantos').textContent = T('real.cuantos', {plazo: anosTxt(plazo), n: ps.length, desde: anos[0], hasta: anos[anos.length - 1]});
+  en('series').replaceChildren(...con.map((a) => { const li = pon('li'); li.append(icono(a), pon('b', '', nomActivo(a)), pon('span', 'p27-k', T('real.serie.' + a.id))); return li; }));
+  en('fuera').hidden = !sin.length; en('vuelve').hidden = !sin.length;
+  const total = d3.sum(van, (a) => pesos[a.id]), nuevos = con.length ? proporcion(con.map((a) => a.id), pesos, 100) : {};
+  en('fuera').textContent = !sin.length ? '' : T('real.fuera', {lista: sin.map(nomActivo).join(', '), peso: F.pct0((100 * d3.sum(sin, (a) => pesos[a.id])) / total)}) + ' ' + (con.length ? T('real.resto', {lista: con.map((a) => nomActivo(a) + ' ' + F.pct0(nuevos[a.id])).join(', ')}) : T('real.nada'));
+  const b = el.querySelector('[data-empieza]'); b.disabled = !con.length; b.textContent = T(sin.length && con.length ? 'real.empieza.resto' : 'real.empieza');
+});
+// Su aviso: cuántos periodos hay y hasta dónde llegan los datos salen de los propios datos.
+dash.draw('real-aviso', (el) => {
+  const {anos, cierres} = pasado(), usa = cierres.get('bolsa_USA');
+  el.replaceChildren(); conEnlaces(el, T('real.aviso', {desde: anos[0], hasta: anos[anos.length - 1], n: periodos(state.juego ? state.juego.plazo : +document.getElementById('juego-plazo').value).length, fin: d3.max(usa.v.keys()), comprobado: usa.s.comprobado[1]}), [pon('strong', '', T('real.aviso.titulo'))]);
+});
 dash.draw('juego-plazo-txt', (el) => { el.textContent = anosTxt(+document.getElementById('juego-plazo').value); });
 // Tablero.
-dash.draw('juego-ano', (el) => { const j = state.juego; if (j) el.textContent = T('juego.ano', {n: j.n, plazo: j.plazo, ano: 2026 + j.n}); });
-dash.draw('juego-esc', (el) => { const j = state.juego; el.hidden = !j || !j.mano; if (j) el.textContent = T('juego.esc.mano', {escenario: nomEsc(j.esc)}); });
+dash.draw('juego-ano', (el) => { const j = state.juego; if (j) el.textContent = T(j.desde && !juegoAcabada() ? 'real.ano' : 'juego.ano', {n: j.n, plazo: j.plazo, ano: juegoEje(j) + j.n}); });
+// El año 0 del eje: 2026 o, en un periodo real, 0 mientras se juega y el año anterior al primero cuando ya se ha descubierto.
+const juegoEje = (j) => (!j.desde ? 2026 : juegoAcabada() ? j.desde - 1 : 0);
+const finDe = (j) => (x) => (j.desde && !juegoAcabada() ? T('real.fin_ano', {n: x}) : T('final_de', {ano: x}));
+dash.draw('real-recorte', (el) => { const j = state.juego, sin = j && j.desde ? j.fuera.map(activo).filter(Boolean) : []; el.hidden = !sin.length; el.textContent = sin.length ? T('real.recorte', {lista: sin.map(nomActivo).join(', ')}) : ''; });
+dash.draw('juego-esc', (el) => { const j = state.juego; el.hidden = !j || !j.mano; if (j && j.mano) el.textContent = T('juego.esc.mano', {escenario: nomEsc(j.esc)}); });
 dash.draw('juego-titular', (el) => {
   const j = state.juego; if (!j) return;
-  el.textContent = j.n ? juegoTitular(j.esc, j.n) : T('juego.inicio');
+  el.textContent = j.n ? juegoTitular(j, j.n) : T('juego.inicio');
   if (_avanza) { el.classList.remove('p27-entra'); void el.offsetWidth; el.classList.add('p27-entra'); }
 });
 dash.draw('juego-total', (el) => {
@@ -1893,14 +1944,14 @@ dash.draw('juego-total', (el) => {
   if (!el._cifra || !el.contains(el._cifra)) { el._cifra = pon('span', 'p27-hero-v'); el._cifra._v = null; }
   cuenta(el._cifra, v, F.eur);
   const linea = (clave, base) => { const p = pon('span', '', T(clave) + ': '); p.append(frente(fijo6(v - base), 0, F.spct(pctDe(v, base)) + ' · ' + seur(fijo6(v - base)))); return p; };
-  const k = pon('span', 'p27-hero-k', T(j.n ? 'juego.total' : 'juego.empiezas') + ' '); k.append(pon('span', 'p27-chip p27-moneda', moneda()));
+  const k = pon('span', 'p27-hero-k', T(j.n ? 'juego.total' : 'juego.empiezas') + ' '); k.append(pon('span', 'p27-chip p27-moneda', juegoMoneda()));
   el.replaceChildren(k, el._cifra, ...(j.n ? [linea('juego.este_ano', juegoReal(a[j.n - 1].total, j.n - 1)), linea('juego.desde', j.importe)] : []));
 });
 dash.draw('juego-anuncio', (el) => {
   const j = state.juego; if (!j || !j.n) { el.textContent = ''; return; }
   if (!_avanza) return;
   const a = juegoAnos(j), v = juegoReal(a[j.n].total, j.n);
-  el.textContent = T('juego.anuncio', {n: j.n, plazo: j.plazo, titular: juegoTitular(j.esc, j.n), total: F.eur(v), moneda: moneda(), cambio: F.spct(pctDe(v, juegoReal(a[j.n - 1].total, j.n - 1)))});
+  el.textContent = T('juego.anuncio', {n: j.n, plazo: j.plazo, titular: juegoTitular(j, j.n), total: F.eur(v), moneda: juegoMoneda(), cambio: F.spct(pctDe(v, juegoReal(a[j.n - 1].total, j.n - 1)))});
 });
 dash.draw('juego-activos', (el) => {
   const j = state.juego; if (!j) return;
@@ -1936,27 +1987,27 @@ dash.draw('juego-avanzar', (el) => {
   el.hidden = juegoAcabada(); el.disabled = vacia; document.getElementById('juego-vacia').hidden = !vacia;
 });
 dash.draw('juego-abandonar', (el) => { el.hidden = juegoAcabada(); });
-// Lo que habría pasado con la cartera inicial sin tocarla: cada escenario con su propia inflación.
-const juegoIntacta = (j) => ESCS.map((e) => ({id: e, valores: juegoAnos(j, e, {}, j.plazo).map((x) => real(x.total, x.n, e))}));
+// Lo que habría pasado con la cartera inicial sin tocarla: en cada escenario o en cada periodo real de ese plazo, con su propia inflación.
+const juegoIntacta = (j) => (j.desde ? periodos(j.plazo).map((d) => ({...j, desde: d})) : ESCS.map((e) => ({...j, esc: e}))).map((k) => ({id: k.desde || k.esc, nombre: juegoNombre(k), valores: juegoAnos(k, k.esc, {}, k.plazo).map((x) => juegoVe(k, x.total, x.n))}));
 dash.draw('juego-linea', (el) => {
   const j = state.juego; if (!j) { el.replaceChildren(); return; }
-  const fin = juegoAcabada(), pts = (v) => v.map((y, n) => ({x: 2026 + n, y: y})), mia = pts(juegoAnos(j).map((x) => juegoReal(x.total, x.n)));
+  const fin = juegoAcabada(), x0 = juegoEje(j), pts = (v) => v.map((y, n) => ({x: x0 + n, y: y})), mia = pts(juegoAnos(j).map((x) => juegoReal(x.total, x.n)));
   const series = [{id: 'partida', name: T('juego.fin.partida'), color: 'var(--cartera-1)', on: true, values: mia}], o = {};
   if (fin) {
     const t = juegoIntacta(j);
-    series.push({id: 'sin', name: T('juego.graf.sin'), color: 'var(--color-fg-muted)', dash: '7 4', values: pts(t.find((x) => x.id === j.esc).valores)});
-    o.banda = d3.range(j.plazo + 1).map((n) => ({x: 2026 + n, min: d3.min(t, (x) => x.valores[n]), max: d3.max(t, (x) => x.valores[n])}));
+    series.push({id: 'sin', name: T('juego.graf.sin'), color: 'var(--color-fg-muted)', dash: '7 4', values: pts(t.find((x) => x.id === (j.desde || j.esc)).valores)});
+    o.banda = d3.range(j.plazo + 1).map((n) => ({x: x0 + n, min: d3.min(t, (x) => x.valores[n]), max: d3.max(t, (x) => x.valores[n])}));
   }
   const cs = juegoCambiosEn(j);
-  lineas(el, series, {...o, sinOrden: true, leyendaAbajo: true, xs: d3.range(j.plazo + 1).map((n) => 2026 + n), marcas: cs.map((n) => mia[n]), extra: (x) => (cs.includes(x - 2026) ? ['◆ ' + T('juego.cambio')] : []),
-    fmt: F.eur, tick: F.eur, base: j.importe, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('juego.graf.aria', {moneda: moneda(), cambios: cs.length ? cs.map((n) => 2026 + n).join(', ') : T('juego.graf.ninguno')})});
+  lineas(el, series, {...o, sinOrden: true, leyendaAbajo: true, xs: d3.range(j.plazo + 1).map((n) => x0 + n), marcas: cs.map((n) => mia[n]), extra: (x) => (cs.includes(x - x0) ? ['◆ ' + T('juego.cambio')] : []),
+    fmt: F.eur, tick: F.eur, base: j.importe, titulo: (a) => finDe(j)(a) + ' · ' + juegoMoneda(), aria: T('juego.graf.aria', {moneda: juegoMoneda(), cambios: cs.length ? cs.map((n) => finDe(j)(x0 + n)).join(', ') : T('juego.graf.ninguno')})});
 });
 dash.draw('juego-l-rango', (el) => { el.hidden = !juegoAcabada(); });
 dash.draw('juego-l-cambio', (el) => { el.hidden = !state.juego || !juegoCambiosEn(state.juego).length; });
 dash.draw('juego-historia', (el) => {
   const j = state.juego; if (!j) { el.replaceChildren(); return; }
   el.replaceChildren(...juegoAnos(j).slice(1).map((x) => {
-    const tr = pon('tr'), th = pon('th', '', 2026 + x.n), que = pon('td', '', juegoTitular(j.esc, x.n)); th.scope = 'row';
+    const tr = pon('tr'), th = pon('th', '', juegoEje(j) + x.n), que = pon('td', '', juegoTitular(j, x.n)); th.scope = 'row';
     if (j.cambios[x.n]) que.append(pon('div', 'p27-k', '◆ ' + T('juego.cambio')));
     tr.append(th, que, pon('td', 'p27-r', F.eur(juegoReal(x.total, x.n))));
     return tr;
@@ -1967,14 +2018,19 @@ dash.draw('juego-pasado', (el) => { el.hidden = !state.juego || !state.juego.n; 
 dash.draw('juego-fin', (el) => {
   const j = state.juego; el.hidden = !juegoAcabada(); if (el.hidden) return;
   document.getElementById('h-juego-fin').textContent = T('juego.fin.titulo', {plazo: anosTxt(j.plazo)});
-  document.getElementById('juego-era').textContent = T('juego.esc.era', {escenario: nomEsc(j.esc)});
-  const nota = document.getElementById('juego-era-nota'); nota.replaceChildren(); conEnlaces(nota, T('escnota.' + j.esc), [pon('b', '', T('escnota.' + j.esc + '.titulo'))]);
-  const fines = juegoIntacta(j).map((x) => ({id: x.id, y: x.valores[j.plazo]})), orden = fines.slice().sort((a, b) => a.y - b.y), peor = orden[0], mejor = orden[orden.length - 1];
+  document.getElementById('juego-era').textContent = j.desde ? T(j.plazo > 1 ? 'real.era' : 'real.era.uno', {desde: j.desde, hasta: j.desde + j.plazo - 1}) : T('juego.esc.era', {escenario: nomEsc(j.esc)});
+  const nota = document.getElementById('juego-era-nota'); nota.replaceChildren();
+  if (j.desde) { // los mismos episodios que marca «Histórico»
+    const eps = dash.data('episodios').data.filter((e) => anoDe(mesN(e.mes)) >= j.desde && anoDe(mesN(e.mes)) < j.desde + j.plazo);
+    if (!eps.length) nota.textContent = T('real.episodios.no');
+    else { nota.append(T('real.episodios') + ' '); eps.forEach((e, i) => nota.append(i ? '; ' : '', pon('b', '', e.nombre), ': ' + e.que_paso + ' (', enlaceA(e.url, e.fuente), ')')); }
+  } else conEnlaces(nota, T('escnota.' + j.esc), [pon('b', '', T('escnota.' + j.esc + '.titulo'))]);
+  const fines = juegoIntacta(j).map((x) => ({id: x.id, nombre: x.nombre, y: x.valores[j.plazo]})), orden = fines.slice().sort((a, b) => a.y - b.y), peor = orden[0], mejor = orden[orden.length - 1];
   document.getElementById('juego-refs').replaceChildren(...[
     ['juego.fin.partida', F.eur(juegoTotal())],
-    ['juego.fin.sin', F.eur(fines.find((x) => x.id === j.esc).y)],
-    ['juego.fin.rango', T('juego.fin.rango.v', {min: F.eur(peor.y), peor: nomEsc(peor.id), max: F.eur(mejor.y), mejor: nomEsc(mejor.id)})],
-  ].flatMap(([k, v]) => [pon('dt', '', T(k)), pon('dd', '', v)]));
+    [j.desde ? 'real.fin.sin' : 'juego.fin.sin', F.eur(fines.find((x) => x.id === (j.desde || j.esc)).y)],
+    [j.desde ? 'real.fin.rango' : 'juego.fin.rango', T('juego.fin.rango.v', {min: F.eur(peor.y), peor: peor.nombre, max: F.eur(mejor.y), mejor: mejor.nombre})],
+  ].flatMap(([k, v]) => [pon('dt', '', T(k, {n: fines.length})), pon('dd', '', v)]));
   document.getElementById('juego-fin-igual').hidden = juegoCambiosEn(j).length > 0;
 });
 // --- Partidas guardadas: se guardan al terminar, con el resultado tal como se vio (con y sin inflación). No se recalculan aunque cambien los supuestos: se marcan.
@@ -1986,14 +2042,14 @@ let _renombra = null; // la partida a la que se le está cambiando el nombre
 const centimos = (v) => Math.round(v * 100) / 100;
 // Totales de cada año, en euros de hoy y sin descontar: lo jugado y la cartera inicial sin tocar.
 function partidaTotales(j) {
-  const de = (cambios) => { const t = juegoAnos(j, j.esc, cambios, j.plazo).map((x) => x.total); return {hoy: t.map((v, n) => centimos(enHoy(v, n, j.esc))), sin: t.map(centimos)}; };
+  const de = (cambios) => { const t = juegoAnos(j, j.esc, cambios, j.plazo).map((x) => x.total); return {hoy: t.map((v, n) => centimos(juegoHoy(j, v, n))), sin: t.map(centimos)}; };
   return {total: de(j.cambios), intacta: de({})};
 }
 const TOTALES = [['total', 'hoy'], ['total', 'sin'], ['intacta', 'hoy'], ['intacta', 'sin']];
 // Una fila guardada solo vale si está entera; las que no, no se enseñan.
 function partidaVale(r) {
   const obj = (x) => !!x && typeof x === 'object' && !Array.isArray(x), reparto = (p) => obj(p) && Object.values(p).every(Number.isFinite);
-  return obj(r) && typeof r.id === 'string' && ESCS.includes(r.esc) && Number.isInteger(r.plazo) && r.plazo >= 1 && r.plazo <= MAX_ANOS && Number.isFinite(r.importe) && r.importe > 0 &&
+  return obj(r) && typeof r.id === 'string' && (r.desde != null ? Number.isInteger(r.desde) && r.desde >= GRAF_DESDE && Object.keys(r.inicial || {}).every(jugable) : ESCS.includes(r.esc)) && Number.isInteger(r.plazo) && r.plazo >= 1 && r.plazo <= MAX_ANOS && Number.isFinite(r.importe) && r.importe > 0 &&
     reparto(r.inicial) && obj(r.cambios) && Object.keys(r.cambios).every((n) => +n >= 1 && +n < r.plazo && reparto(r.cambios[n])) && Array.isArray(r.propios) &&
     TOTALES.every(([a, b]) => obj(r[a]) && Array.isArray(r[a][b]) && r[a][b].length === r.plazo + 1 && r[a][b].every(Number.isFinite));
 }
@@ -2007,18 +2063,22 @@ function partidasGuardadas() {
 }
 // ¿Darían hoy los supuestos otra cifra que la guardada?
 function partidaAntigua(r) {
+  if (r.desde && !periodos(r.plazo).includes(r.desde)) return true;
   const t = partidaTotales(r);
   return TOTALES.some(([a, b]) => t[a][b].some((v, n) => Math.abs(v - r[a][b][n]) > 0.011));
 }
 const partidasElegidas = () => partidasGuardadas().map((p) => ({...p, puesto: state.part.puestos.indexOf(p.r.id)})).filter((p) => p.puesto >= 0);
 const partidaVe = (r, que) => r[que][state.real ? 'hoy' : 'sin']; // los totales que tocan según «Descontar la inflación»
-const partidaDatos = (r) => T('part.datos', {escenario: nomEsc(r.esc), plazo: anosTxt(r.plazo), importe: F.eur(r.importe)});
+const partidaDatos = (r) => T('part.datos', {escenario: juegoNombre(r) + (r.fuera && r.fuera.length ? ' · ' + T('real.reescalada') : ''), plazo: anosTxt(r.plazo), importe: F.eur(r.importe)});
 const partidaRepetible = (r) => Object.keys(r.inicial).every((b) => activo(b) || r.propios.some((p) => p.id === b));
+// De qué es cada partida: un escenario inventado o un periodo que ocurrió.
+const partidaMarca = (r) => pon('span', 'p27-chip' + (r.desde ? ' p27-pasado' : ' p27-sup'), T(r.desde ? 'marca.real' : 'marca.supuesto'));
+const partidaAntes = (r) => pon('span', 'p27-chip p27-antiguo', T(r.desde ? 'part.antes.real' : 'part.antes'));
 async function partidaGuarda() {
   const j = state.juego;
   if (!juegoAcabada() || j.guardada || partidasGuardadas().length >= MAX_PARTIDAS) return;
   const usa = new Set([j.inicial, ...Object.values(j.cambios)].flatMap(Object.keys)), id = 'p' + Date.now();
-  const fila = {nombre: '', cartera: j.cartera, fecha: hoyISO(), esc: j.esc, mano: j.mano, plazo: j.plazo, importe: j.importe, inicial: j.inicial, cambios: j.cambios, propios: guardadas('propios').filter((p) => usa.has(p.id)), ...partidaTotales(j)};
+  const fila = {nombre: '', cartera: j.cartera, fecha: hoyISO(), esc: j.esc, ...(j.desde ? {desde: j.desde, fuera: j.fuera} : {}), mano: j.mano, plazo: j.plazo, importe: j.importe, inicial: j.inicial, cambios: j.cambios, propios: guardadas('propios').filter((p) => usa.has(p.id)), ...partidaTotales(j)};
   if (_borrada && _borrada.col === 'partidas') olvidaBorrada(); // la nueva puede ocupar el último hueco
   j.guardada = id; // antes de guardar, para que no se guarde dos veces
   if (!await guarda('partidas', id, fila)) j.guardada = null;
@@ -2032,7 +2092,7 @@ dash.draw('part-llena', (el) => {
   const ps = partidasGuardadas(), sel = document.getElementById('part-quitar'), antes = sel.value;
   el.hidden = !juegoAcabada() || !!state.juego.guardada || ps.length < MAX_PARTIDAS; if (el.hidden) return;
   document.getElementById('part-llena-nota').textContent = T('part.llena', {n: ps.length});
-  sel.replaceChildren(...[['', T('part.llena.elige')], ...ps.map((p) => [p.r.id, p.nombre + ' · ' + partidaDatos(p.r)])].map(([v, t]) => { const o = pon('option', '', t); o.value = v; return o; }));
+  sel.replaceChildren(...[['', T('part.llena.elige')], ...ps.map((p) => [p.r.id, p.nombre + ' · ' + T(p.r.desde ? 'marca.real' : 'bloques.escenario') + ': ' + partidaDatos(p.r)])].map(([v, t]) => { const o = pon('option', '', t); o.value = v; return o; }));
   if (ps.some((p) => p.r.id === antes)) sel.value = antes;
   document.getElementById('part-cambia').disabled = !sel.value;
 });
@@ -2050,8 +2110,8 @@ dash.draw('part-lista', (el) => {
     }
     const b = boton('p27-segb p27-comp-b', 'elige', id); dash.marca(b, i >= 0); b.disabled = i < 0 && lleno;
     b.append(i >= 0 ? muestraCartera(i) : MUESTRA_VACIA()); if (i >= 0) { b.dataset.serieB = id; b.style.setProperty('--serie', colorCartera(i)); } b.append(p.nombre);
-    const datos = pon('span', 'p27-k', partidaDatos(p.r)), hace = pon('span', 'p27-part-hace'), repite = boton('p27-segb', 'repite', id, T('part.repite'), T('part.repite.aria', {nombre: p.nombre}));
-    if (partidaAntigua(p.r)) datos.append(' ', pon('span', 'p27-chip p27-antiguo', T('part.antes')));
+    const datos = pon('span', 'p27-k'), hace = pon('span', 'p27-part-hace'), repite = boton('p27-segb', 'repite', id, T('part.repite'), T(p.r.desde ? 'part.repite.aria.real' : 'part.repite.aria', {nombre: p.nombre}));
+    datos.append(partidaMarca(p.r), ' ', partidaDatos(p.r)); if (partidaAntigua(p.r)) datos.append(' ', partidaAntes(p.r));
     if (!partidaRepetible(p.r)) { repite.disabled = true; datos.append(' ', T('part.repite.falta')); }
     hace.append(repite, boton('p27-link', 'renombra', id, T('part.renombra'), T('part.renombra.aria', {nombre: p.nombre})), boton('p27-x', 'borra', id, '×', T('part.borrar', {nombre: p.nombre})));
     li.append(b, datos, hace); return li;
@@ -2063,33 +2123,36 @@ dash.draw('part-estado', (el) => {
   el.textContent = !n ? T('part.vacio') : !k ? T('comp.elige') : k >= MAX_COMP ? T('comp.lleno') : '';
 });
 dash.draw('part-antes', (el) => { el.hidden = !partidasGuardadas().some((p) => partidaAntigua(p.r)); });
+dash.draw('part-marca', (el) => { const ps = partidasGuardadas(); el.hidden = ps.length > 0 && ps.every((p) => p.r.desde); }); // cada partida lleva además la suya
 dash.draw('part-res', (el) => { el.hidden = !partidasElegidas().length; });
+const partidasReales = (ps) => ps.some((p) => p.r.desde); // si hay un periodo real, el eje cuenta años de partida
 const partidasBase = (ps) => new Set(ps.map((p) => p.r.importe)).size > 1; // con importes distintos, el gráfico va a base 100
 dash.draw('part-base', (el) => {
-  const ps = partidasElegidas(), t = [partidasBase(ps) ? T('part.base') : '', new Set(ps.map((p) => p.r.plazo)).size > 1 ? T('part.plazos') : ''].filter(Boolean);
+  const ps = partidasElegidas(), t = [partidasBase(ps) ? T('part.base') : '', new Set(ps.map((p) => p.r.plazo)).size > 1 ? T('part.plazos') : '', partidasReales(ps) ? T('part.eje') + (state.real ? ' ' + T('part.inflacion') : '') : ''].filter(Boolean);
   el.textContent = t.join(' '); el.hidden = !t.length;
 });
 dash.draw('part-linea', (el) => {
   const ps = partidasElegidas(); if (!ps.length || !el.clientWidth) { el.replaceChildren(); return; }
-  const cien = partidasBase(ps), fmt = cien ? F.d1 : F.eur, uni = cien ? T('part.base100', {moneda: moneda()}) : moneda();
-  const series = ps.map((p) => ({id: p.r.id, name: p.nombre, color: colorCartera(p.puesto), dash: TRAZOS_CARTERA[p.puesto], cambios: juegoCambiosEn(p.r), values: partidaVe(p.r, 'total').map((v, n) => ({x: 2026 + n, y: cien ? (v / p.r.importe) * 100 : v}))}));
-  lineas(el, series, {sinOrden: true, leyendaAbajo: true, xs: d3.range(d3.max(ps, (p) => p.r.plazo) + 1).map((n) => 2026 + n), fmt: fmt, tick: cien ? F.int : F.eur, base: cien ? 100 : ps[0].r.importe,
-    marcas: series.flatMap((s) => s.cambios.map((n) => ({...s.values[n], color: s.color, serie: s.id}))), extra: (x) => series.filter((s) => s.cambios.includes(x - 2026)).map((s) => '◆ ' + T('part.cambio', {nombre: s.name})),
-    titulo: (a) => T('final_de', {ano: a}) + ' · ' + uni,
-    aria: T('part.aria', {moneda: uni, lista: series.map((s) => T('part.aria.una', {nombre: s.name, total: fmt(s.values[s.values.length - 1].y), cambios: s.cambios.length ? s.cambios.map((n) => 2026 + n).join(', ') : T('juego.graf.ninguno')})).join(' ')})});
+  const x0 = partidasReales(ps) ? 0 : 2026, fin = (a) => T(x0 ? 'final_de' : 'real.fin_ano', x0 ? {ano: a} : {n: a}), cien = partidasBase(ps), fmt = cien ? F.d1 : F.eur, uni = cien ? T('part.base100', {moneda: moneda()}) : moneda();
+  const series = ps.map((p) => ({id: p.r.id, name: p.nombre, color: colorCartera(p.puesto), dash: TRAZOS_CARTERA[p.puesto], cambios: juegoCambiosEn(p.r), values: partidaVe(p.r, 'total').map((v, n) => ({x: x0 + n, y: cien ? (v / p.r.importe) * 100 : v}))}));
+  lineas(el, series, {sinOrden: true, leyendaAbajo: true, xs: d3.range(d3.max(ps, (p) => p.r.plazo) + 1).map((n) => x0 + n), fmt: fmt, tick: cien ? F.int : F.eur, base: cien ? 100 : ps[0].r.importe,
+    marcas: series.flatMap((s) => s.cambios.map((n) => ({...s.values[n], color: s.color, serie: s.id}))), extra: (x) => series.filter((s) => s.cambios.includes(x - x0)).map((s) => '◆ ' + T('part.cambio', {nombre: s.name})),
+    titulo: (a) => fin(a) + ' · ' + uni,
+    aria: T('part.aria', {moneda: uni, lista: series.map((s) => T('part.aria.una', {nombre: s.name, total: fmt(s.values[s.values.length - 1].y), cambios: s.cambios.length ? s.cambios.map((n) => fin(x0 + n)).join(', ') : T('juego.graf.ninguno')})).join(' ')})});
 });
 // Cifras en color neutro y sin flechas, como al final de la partida. En el móvil, cada celda lleva su título (`data-k`).
 dash.draw('part-tabla', (el) => {
   el.replaceChildren(...partidasElegidas().map((p) => {
     const tr = pon('tr'), th = pon('th'), n = pon('span', 'p27-comp-n'), r = p.r; th.scope = 'row'; n.append(muestraCartera(p.puesto), p.nombre); th.append(n);
-    if (partidaAntigua(r)) th.append(pon('span', 'p27-chip p27-antiguo', T('part.antes')));
+    if (partidaAntigua(r)) th.append(partidaAntes(r));
     const celda = (k, texto, clase) => { const td = pon('td', clase, texto); td.dataset.k = T(k); return td; };
     const cifra = (k, que) => { const v = partidaVe(r, que)[r.plazo], td = celda(k, F.eur(v), 'p27-r'); td.append(pon('small', '', F.spct(pctDe(v, r.importe)))); return td; };
-    tr.append(th, celda('bloques.escenario', nomEsc(r.esc)), celda('part.col.plazo', anosTxt(r.plazo), 'p27-r'), celda('part.col.importe', F.eur(r.importe), 'p27-r'), cifra('part.col.resultado', 'total'), cifra('juego.graf.sin', 'intacta'));
+    const que = celda('part.col.que', juegoNombre(r) + ' '); que.append(partidaMarca(r));
+    tr.append(th, que, celda('part.col.plazo', anosTxt(r.plazo), 'p27-r'), celda('part.col.importe', F.eur(r.importe), 'p27-r'), cifra('part.col.resultado', 'total'), cifra('juego.graf.sin', 'intacta'));
     return tr;
   }));
 });
-const PART = ['part-guardada', 'part-llena', 'part-lista', 'part-estado', 'part-antes', 'part-res', 'part-base', 'part-linea', 'part-tabla'];
+const PART = ['part-marca', 'part-guardada', 'part-llena', 'part-lista', 'part-estado', 'part-antes', 'part-res', 'part-base', 'part-linea', 'part-tabla'];
 // Acciones de «Mi cartera». La que no se puede usar se ve desactivada, sigue en el recorrido del teclado y dice qué falta.
 function accion(el, disponible, nota) {
   el.querySelector('button').setAttribute('aria-disabled', disponible ? 'false' : 'true'); el.querySelector('p').textContent = nota;
@@ -2097,7 +2160,7 @@ function accion(el, disponible, nota) {
 dash.draw('accion-jugar', (el) => { const hay = Object.keys(state.pesos).length > 0 || guardadas('carteras').length > 0; accion(el, hay, T(hay ? 'juego.abrir.nota' : 'juego.sin_cartera')); });
 dash.draw('accion-carteras', (el) => { const n = guardadas('carteras').length; accion(el, n >= 2, n >= 2 ? T('accion.carteras.nota') : T('accion.carteras.faltan', {n: n})); });
 dash.draw('accion-partidas', (el) => { const n = partidasGuardadas().length; accion(el, n >= 2, n >= 2 ? T('accion.partidas.nota') : T('accion.partidas.faltan', {n: n})); });
-const JUEGO = ['accion-jugar', 'accion-carteras', 'accion-partidas', 'juego', 'juego-carteras', 'juego-plazo-txt', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
+const JUEGO = ['accion-jugar', 'accion-carteras', 'accion-partidas', 'juego', 'juego-carteras', 'juego-modo', 'juego-plazo-txt', 'real-inicio', 'real-aviso', 'real-recorte', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
 
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
@@ -2340,7 +2403,7 @@ restConfirma.addEventListener('click', (e) => { if (e.target === restConfirma) r
 function restablece() {
   try { localStorage.removeItem('panel-inversion:partidas'); } catch (e) { /* sin almacenamiento */ }
   state.part = partInicial(); _renombra = null; olvidaBorrada();
-  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoInicio = false; ponImporte(); plantilla('equilibrado'); abre('cartera');
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoInicio = false; state.juegoModo = 'escenario'; ponImporte(); plantilla('equilibrado'); abre('cartera');
 }
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
@@ -2800,7 +2863,7 @@ const enJuego = (id) => document.getElementById('juego-' + id);
 function juegoRellena() { // al elegir una cartera guardada se proponen su importe y su plazo
   const c = carterasGuardadas().find((x) => x.r.id === enJuego('cartera').value);
   enJuego('importe').value = (c && +c.r.importe) || state.importe;
-  enJuego('plazo').value = Math.min(MAX_ANOS, Math.max(1, (c && +c.r.plazo) || state.plazo)); dash.draw('juego-plazo-txt');
+  enJuego('plazo').value = Math.min(MAX_ANOS, Math.max(1, (c && +c.r.plazo) || state.plazo)); ['juego-plazo-txt', 'real-inicio', 'real-aviso'].forEach((n) => dash.draw(n));
 }
 function juegoPrepara() {
   state.juego = null; state.juegoInicio = true; redibuja();
@@ -2808,17 +2871,18 @@ function juegoPrepara() {
   document.getElementById('h-juego').focus();
 }
 function juegoSale() { state.juego = null; state.juegoInicio = false; redibuja(); enJuego('abrir').focus(); }
-function juegoEmpieza(esc) {
-  const c = carterasGuardadas().find((x) => x.r.id === enJuego('cartera').value), importe = enJuego('importe').valueAsNumber;
+function juegoEmpieza(esc, pasado) {
+  const importe = enJuego('importe').valueAsNumber;
   if (!(importe > 0)) { enJuego('importe').focus(); return; }
-  juegoLanza(c && {pesos: pesosDe(c.r), propios: c.r.propios, nombre: c.r.nombre}, importe, +enJuego('plazo').value, esc);
+  juegoLanza(juegoElegida(), importe, +enJuego('plazo').value, esc, pasado);
 }
 // Empieza con una cartera guardada o la de otra partida (`c`) o, sin ella, con la de la página. Sin `esc`, el escenario sale al azar.
-async function juegoLanza(c, importe, plazo, esc) {
+// Con `pasado`, en vez de un escenario sale al azar un periodo real, y los activos sin histórico se quedan fuera: el resto se reescala a 100.
+async function juegoLanza(c, importe, plazo, esc, pasado) {
   if (c) for (const p of c.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p); // como al abrirla: vuelven sus activos propios
-  const pesos = c ? c.pesos : state.pesos, van = Object.keys(pesos).filter((b) => +pesos[b] > 0 && activo(b));
+  const pesos = c ? c.pesos : state.pesos, todos = Object.keys(pesos).filter((b) => +pesos[b] > 0 && activo(b)), van = todos.filter((b) => !pasado || jugable(b)), azar = (xs) => xs[Math.floor(Math.random() * xs.length)];
   if (!van.length) return;
-  state.juego = {esc: esc || ESCS[Math.floor(Math.random() * ESCS.length)], mano: !!esc, importe: importe, plazo: plazo, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null, cartera: (c && c.nombre) || '', guardada: null};
+  state.juego = {esc: pasado ? null : esc || azar(ESCS), desde: pasado ? azar(periodos(plazo)) : null, fuera: todos.filter((b) => !van.includes(b)), mano: !!esc, importe: importe, plazo: plazo, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null, cartera: (c && c.nombre) || '', guardada: null};
   state.juegoInicio = false; redibuja(); enJuego('avanzar').focus();
 }
 let _ultimoAno = 0;
@@ -2854,7 +2918,7 @@ partLista.addEventListener('click', async (e) => {
     const p = state.part.puestos, k = p.indexOf(id);
     if (k >= 0) p[k] = null; else { const libre = d3.range(MAX_COMP).find((n) => !p[n]); if (libre == null) return; p[libre] = id; }
     partCambia();
-  } else if (b.dataset.que === 'repite') juegoLanza({pesos: r.inicial, propios: r.propios, nombre: r.cartera}, r.importe, r.plazo, null);
+  } else if (b.dataset.que === 'repite') juegoLanza({pesos: r.inicial, propios: r.propios, nombre: r.cartera}, r.importe, r.plazo, null, !!r.desde);
   else if (b.dataset.que === 'renombra') { _renombra = id; dash.draw('part-lista'); partFoco('nombre-' + id); }
   else if (b.dataset.que === 'cancela') partSinNombre(id);
   else if (b.dataset.que === 'borra') { const vecina = ps[i + 1] || ps[i - 1], teclado = e.detail === 0; if (await borraConVuelta('partidas', r, ps[i].nombre, teclado) && !teclado) partFoco(vecina ? 'borra-' + vecina.r.id : ''); }
@@ -2881,9 +2945,12 @@ enJuego('abandona').addEventListener('click', () => { confirma.close(); juegoSal
 confirma.addEventListener('click', (e) => { if (e.target === confirma) confirma.close(); });
 document.querySelectorAll('[data-juego-sale]').forEach((b) => { b.addEventListener('click', juegoSale); });
 enJuego('cartera').addEventListener('change', juegoRellena);
-enJuego('plazo').addEventListener('input', () => dash.draw('juego-plazo-txt'));
+enJuego('plazo').addEventListener('input', () => ['juego-plazo-txt', 'real-inicio', 'real-aviso'].forEach((n) => dash.draw(n)));
+const ponModo = (m) => { state.juegoModo = m; redibuja(); };
+enJuego('modo').addEventListener('click', (e) => { const b = e.target.closest('[data-modo]'); if (b) ponModo(b.dataset.modo); });
+document.getElementById('real-vuelve').addEventListener('click', () => { ponModo('escenario'); document.querySelector('#juego-modo [data-modo="escenario"]').focus(); });
 enJuego('mano').addEventListener('click', () => { const f = enJuego('elige'); f.hidden = !f.hidden; enJuego('mano').setAttribute('aria-expanded', f.hidden ? 'false' : 'true'); });
-document.querySelectorAll('[data-empieza]').forEach((b) => { b.addEventListener('click', () => juegoEmpieza(b.dataset.empieza === 'mano' ? enJuego('escenario').value : null)); });
+document.querySelectorAll('[data-empieza]').forEach((b) => { b.addEventListener('click', () => juegoEmpieza(b.dataset.empieza === 'mano' ? enJuego('escenario').value : null, b.dataset.empieza === 'real')); });
 let _imp = null;
 window.addEventListener('beforeprint', () => {
   if (_imp) return;

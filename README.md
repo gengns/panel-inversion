@@ -198,11 +198,13 @@ En «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con 
 
 Las cifras son los mismos supuestos inventados del resto de la página, sin azar: una partida no predice nada ni recomienda ningún reparto. Los cambios de reparto no cuentan comisiones ni impuestos. Los titulares de cada año están en `i18n/`, en las claves `juego.tit.*`.
 
+Al empezar se puede elegir «Un periodo real»: el panel saca al azar un tramo del histórico, no dice cuál y la cartera avanza con lo que ocurrió esos años, descontando (o no) la inflación que hubo. Al final se descubre el periodo, con los episodios de «Histórico» que caían dentro. Usa solo series ya publicadas en `data/series.json` y `data/jst.json`: la bolsa de EE. UU. hace de «mundial» y la alemana, de «europea», porque las de Kenneth French no se pueden redistribuir. Los activos sin serie (emergentes, IA, cuántica, nuclear, bitcoin y los propios) no pueden jugarse y el resto se reescala a 100. Los periodos van de 1973, cuando empieza el bono alemán, a 2015, hasta donde está comprobada la bolsa de EE. UU.: hay 39 de cinco años, y muchos comparten años.
+
 ### Comparar partidas
 
-Las partidas terminadas se guardan solas en el navegador, hasta 20; con el cupo lleno, se elige cuál quitar. En «Comparar partidas» se les puede cambiar el nombre, borrarlas una a una, repetirlas (misma cartera, plazo e importe, y un escenario al azar) y superponer hasta cuatro, con un ◆ en cada cambio de reparto. Si empezaron con importes distintos, el gráfico va a base 100; la tabla va siempre en euros.
+Las partidas terminadas se guardan solas en el navegador, hasta 20; con el cupo lleno, se elige cuál quitar. En «Comparar partidas» se les puede cambiar el nombre, borrarlas una a una, repetirlas (misma cartera, plazo e importe, y un escenario o un periodo al azar) y superponer hasta cuatro, con un ◆ en cada cambio de reparto. Si empezaron con importes distintos, el gráfico va a base 100; la tabla va siempre en euros.
 
-Las cifras son las que se vieron al jugar. Si después cambian los supuestos de ese escenario, la partida lleva la marca «Supuestos anteriores». «Restablecer» borra las partidas guardadas, tras pedir confirmación; las carteras se quedan.
+Las cifras son las que se vieron al jugar. Si después cambian los supuestos de ese escenario o los datos de ese periodo, la partida lleva la marca «Supuestos anteriores» o «Datos anteriores». «Restablecer» borra las partidas guardadas, tras pedir confirmación; las carteras se quedan.
 
 ## Histórico
 

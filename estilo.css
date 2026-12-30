@@ -439,6 +439,13 @@
 .p27-salir:hover{border-color:var(--color-fg)}
 html:has(#juego:not([hidden])){scroll-padding-top:120px}
 @media print{.p27-juego-cab{position:static}.p27-salir{display:none}}
+.p27-juego [data-de-modo][hidden]{display:none!important}
+.p27-real{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.p27-real h3,.p27-real p{margin:0}
+.p27-real-series{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.p27-real-series li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.p27-real-series b{font-weight:var(--cds-font-weight-medium)}
+.p27-pasado{font-size:12px;font-weight:var(--cds-font-weight-medium);vertical-align:middle}
 .p27-juego-tablero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md);align-items:start}
 .p27-juego-col{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
 .p27-juego-plazo{display:flex;align-items:center;gap:10px;min-height:36px}

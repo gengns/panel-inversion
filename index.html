@@ -92,12 +92,18 @@
   <div class="p27-juego" id="juego" data-draw="juego" hidden>
     <div class="p27-juego-cab">
       <p class="p27-migas" data-draw="migas" data-vista="juego.titulo"></p>
-      <h2 id="h-juego" tabindex="-1"><span data-i18n="juego.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h2>
+      <h2 id="h-juego" tabindex="-1"><span data-i18n="juego.titulo"></span> <span class="p27-chip p27-sup" data-de-modo="escenario" data-i18n="marca.supuesto"></span><span class="p27-chip p27-pasado" data-de-modo="real" data-i18n="marca.real" hidden></span></h2>
       <button type="button" class="p27-salir" id="juego-salir" data-i18n="juego.salir"><span aria-hidden="true">←</span></button>
     </div>
-    <aside class="p27-warn" id="juego-aviso" data-i18n="juego.aviso"><strong data-i18n="juego.aviso.titulo"></strong></aside>
+    <aside class="p27-warn" id="juego-aviso" data-de-modo="escenario" data-i18n="juego.aviso"><strong data-i18n="juego.aviso.titulo"></strong></aside>
+    <aside class="p27-warn" id="real-aviso" data-de-modo="real" data-draw="real-aviso" hidden></aside>
     <div class="p27-card" id="juego-inicio">
-      <p class="p27-note" data-i18n="juego.que_es"></p>
+      <div class="p27-seg" role="group" data-unica="si" data-i18n-aria="juego.modo.aria" id="juego-modo" data-draw="juego-modo">
+        <button type="button" class="p27-segb" data-modo="escenario" data-i18n="juego.modo.escenario"></button>
+        <button type="button" class="p27-segb" data-modo="real" data-i18n="juego.modo.real"></button>
+      </div>
+      <p class="p27-note" data-de-modo="escenario" data-i18n="juego.que_es"></p>
+      <p class="p27-note" data-de-modo="real" data-i18n="real.que_es" hidden></p>
       <div class="p27-controls">
         <label class="p27-ctl"><span class="p27-k" data-i18n="juego.cartera"></span><select class="dash-select" id="juego-cartera" data-draw="juego-carteras"></select></label>
         <label class="p27-ctl"><span class="p27-k" data-i18n="importe"></span><input class="p27-input" id="juego-importe" type="number" min="100" step="1000" value="50000" inputmode="numeric"></label>
@@ -105,15 +111,26 @@
       </div>
       <p class="p27-k" data-i18n="juego.copia"></p>
       <p class="p27-k" id="juego-sin" hidden data-i18n="juego.sin_cartera"></p>
-      <div class="p27-seg">
+      <div class="p27-real" data-de-modo="real" data-draw="real-inicio" hidden>
+        <p class="p27-k" id="real-cuantos"></p>
+        <h3 class="p27-k" data-i18n="real.series"></h3>
+        <ul class="p27-real-series" id="real-series"></ul>
+        <p class="p27-note" id="real-fuera" role="status" hidden></p>
+        <div class="p27-seg">
+          <button type="button" class="p27-btn" data-empieza="real"></button>
+          <button type="button" class="p27-segb" id="real-vuelve" data-i18n="real.vuelve" hidden></button>
+          <button type="button" class="p27-link" data-juego-sale data-i18n="juego.volver"></button>
+        </div>
+      </div>
+      <div class="p27-seg" data-de-modo="escenario">
         <button type="button" class="p27-btn" data-empieza="azar" data-i18n="juego.azar"></button>
         <button type="button" class="p27-segb" id="juego-mano" aria-expanded="false" aria-controls="juego-elige" data-i18n="juego.mano"></button>
         <button type="button" class="p27-link" data-juego-sale data-i18n="juego.volver"></button>
       </div>
-      <div class="p27-controls" id="juego-elige" hidden>
+      <div data-de-modo="escenario"><div class="p27-controls" id="juego-elige" hidden>
         <label class="p27-ctl"><span class="p27-k" data-i18n="bloques.escenario"></span><select class="dash-select" id="juego-escenario"><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
         <button type="button" class="p27-btn" data-empieza="mano" data-i18n="juego.empezar"></button>
-      </div>
+      </div></div>
     </div>
     <div class="p27-juego-tablero" id="juego-tablero" hidden>
       <p class="p27-oculto" data-draw="juego-anuncio" role="status"></p>
@@ -125,7 +142,8 @@
           <p class="p27-k"><span class="p27-chip p27-moneda" data-draw="moneda"></span></p>
           <dl class="p27-refs" id="juego-refs"></dl>
           <p class="p27-k" id="juego-fin-igual" hidden data-i18n="juego.fin.igual"></p>
-          <p class="p27-k" data-i18n="juego.fin.nota"></p>
+          <p class="p27-k" data-de-modo="escenario" data-i18n="juego.fin.nota"></p>
+          <p class="p27-k" data-de-modo="real" data-i18n="real.fin.nota" hidden></p>
           <p class="p27-k" data-draw="part-guardada" role="status"></p>
           <p class="p27-bad p27-unsaved" hidden data-i18n="guardar.error"></p>
           <div class="p27-part-llena" data-draw="part-llena" hidden>
@@ -140,6 +158,7 @@
         <div class="p27-card">
           <p class="p27-k" data-draw="juego-ano"></p>
           <p class="p27-k" data-draw="juego-esc" hidden></p>
+          <p class="p27-k" data-draw="real-recorte" hidden></p>
           <p class="p27-juego-titular" data-draw="juego-titular"></p>
           <div class="p27-hero" data-draw="juego-total"></div>
           <div class="p27-juego-decide" id="juego-decide" data-draw="juego-decide" hidden>
@@ -163,19 +182,22 @@
       <div class="p27-juego-col">
         <div class="p27-card p27-pantalla">
           <div class="p27-graf-cab"><h3 id="h-juego-graf"><span data-i18n="juego.graf"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
-          <p class="p27-k p27-solo-llena"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <b data-i18n="juego.aviso.titulo"></b></p>
+          <p class="p27-k p27-solo-llena" data-de-modo="escenario"><span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <b data-i18n="juego.aviso.titulo"></b></p>
+          <p class="p27-k p27-solo-llena" data-de-modo="real" hidden><span class="p27-chip p27-pasado" data-i18n="marca.real"></span> <b data-i18n="real.aviso.titulo"></b></p>
           <div class="p27-line p27-lienzo" data-draw="juego-linea"></div>
           <ul class="p27-leyenda" data-i18n-aria="leyenda.aria">
             <li><i class="p27-l-base"></i><span data-i18n="juego.graf.base"></span></li>
             <li data-draw="juego-l-cambio" hidden><b class="p27-l-hito" aria-hidden="true">◆</b><span data-i18n="juego.cambio"></span></li>
-            <li data-draw="juego-l-rango" hidden><i class="p27-l-banda"></i><span data-i18n="juego.graf.rango"></span></li>
+            <li data-draw="juego-l-rango" hidden><i class="p27-l-banda"></i><span data-de-modo="escenario" data-i18n="juego.graf.rango"></span><span data-de-modo="real" data-i18n="real.graf.rango" hidden></span></li>
           </ul>
-          <p class="p27-k p27-solo-llena" data-i18n="juego.aviso"><strong data-i18n="juego.aviso.titulo"></strong></p>
+          <p class="p27-k p27-solo-llena" data-de-modo="escenario" data-i18n="juego.aviso"><strong data-i18n="juego.aviso.titulo"></strong></p>
+          <p class="p27-k p27-solo-llena" data-de-modo="real" data-draw="real-aviso" hidden></p>
         </div>
         <div class="p27-card">
           <h3 id="h-juego-activos"><span data-i18n="juego.activos"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
           <ul class="p27-juego-activos" data-draw="juego-activos" data-i18n-aria="juego.activos.aria"></ul>
           <p class="p27-k" data-i18n="juego.activos.nota"></p>
+          <p class="p27-k" data-de-modo="real" data-i18n="real.sustituye" hidden></p>
         </div>
         <details class="p27-more p27-card" data-draw="juego-pasado" hidden>
           <summary data-i18n="juego.historia"></summary>
@@ -278,14 +300,14 @@
   </div>
   <div class="p27-card" id="partidas">
     <div class="p27-migas-f p27-no-llena"><p class="p27-migas" data-draw="migas" data-vista="accion.partidas"></p><button type="button" class="p27-salir" data-vuelve data-i18n="migas.vuelve"><span aria-hidden="true">←</span></button></div>
-    <h3 id="h-partidas" tabindex="-1"><span data-i18n="part.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
+    <h3 id="h-partidas" tabindex="-1"><span data-i18n="part.titulo"></span> <span class="p27-chip p27-sup" data-draw="part-marca" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
     <p class="p27-note" data-i18n="part.nota"></p>
     <p class="p27-bad p27-unsaved" hidden data-i18n="guardar.error"></p>
     <ul class="p27-partidas" id="part-lista" aria-labelledby="h-partidas" data-draw="part-lista"></ul>
     <p class="p27-k" data-draw="part-estado" role="status"></p>
     <p class="p27-note" data-draw="part-antes" hidden data-i18n="part.antes.nota"><span class="p27-chip p27-antiguo" data-i18n="part.antes"></span></p>
     <div class="p27-pantalla" id="part-res" data-draw="part-res" hidden>
-      <p class="p27-llena-t"><strong data-i18n="part.titulo"></strong> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></p>
+      <p class="p27-llena-t"><strong data-i18n="part.titulo"></strong> <span class="p27-chip p27-sup" data-draw="part-marca" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></p>
       <div class="p27-graf-cab"><p class="p27-note" data-draw="part-base"></p><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
       <div class="p27-line p27-lienzo" id="part-linea" data-draw="part-linea"></div>
       <p class="p27-k p27-no-llena" data-i18n="luz.ayuda"></p>
@@ -294,7 +316,7 @@
         <li><b class="p27-l-hito" aria-hidden="true">◆</b><span data-i18n="juego.cambio"></span></li>
       </ul>
       <div class="p27-tablewrap p27-no-llena"><table class="p27-table p27-heat p27-comp-tabla p27-part-tabla" id="t-part" aria-labelledby="h-partidas">
-        <thead><tr><th data-i18n="part.col.partida"></th><th data-i18n="bloques.escenario"></th><th class="p27-r" data-i18n="part.col.plazo"></th><th class="p27-r" data-i18n="part.col.importe"></th><th class="p27-r" data-i18n="part.col.resultado"></th><th class="p27-r" data-i18n="juego.graf.sin"></th></tr></thead>
+        <thead><tr><th data-i18n="part.col.partida"></th><th data-i18n="part.col.que"></th><th class="p27-r" data-i18n="part.col.plazo"></th><th class="p27-r" data-i18n="part.col.importe"></th><th class="p27-r" data-i18n="part.col.resultado"></th><th class="p27-r" data-i18n="juego.graf.sin"></th></tr></thead>
         <tbody data-draw="part-tabla"></tbody>
       </table></div>
       <p class="p27-k p27-no-llena" data-i18n="part.tabla.nota"></p>
@@ -321,11 +343,12 @@
 <dialog class="p27-dialogo" id="catalogo" aria-labelledby="h-catalogo">
   <div class="p27-dialogo-c">
     <div class="p27-dialogo-h">
-      <h2 id="h-catalogo"><span data-i18n="catalogo.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h2>
+      <h2 id="h-catalogo"><span data-i18n="catalogo.titulo"></span> <span class="p27-chip p27-sup" id="catalogo-sup" data-i18n="marca.supuesto"></span></h2>
       <button type="button" class="p27-btn" id="catalogo-cerrar" data-i18n="catalogo.cerrar"></button>
       <p class="p27-tope" data-draw="tope" role="status"></p>
     </div>
-    <p class="p27-k" data-draw="nota" data-nota="catalogo.nota"></p>
+    <p class="p27-k" id="catalogo-nota" data-draw="nota" data-nota="catalogo.nota"></p>
+    <p class="p27-k" id="catalogo-real" data-i18n="real.catalogo" hidden></p>
     <div data-draw="catalogo">—</div>
     <form class="p27-card" id="propio" data-g="propio" novalidate>
       <h3 id="h-propio" data-i18n="propio.titulo"></h3>
