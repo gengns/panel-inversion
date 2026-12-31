@@ -65,6 +65,11 @@ for (const z of await json('termo-historia')) {
   if (!FECHA.test(a.fecha || '') || mal(a.fuentes) || a.filas.some((f) => f.todo.concat(f.sin_covid).some((c) => !c.desde || !c.hasta))) fallos.push('adelantos.json: falta la fecha, el periodo o la fuente'); }
 for (const r of await json('termometro')) { if (!r.fuente || !/^https:\/\//.test(r.url) || !Number.isFinite(r.valor)) fallos.push('termometro.json, ' + r.id + ': falta el valor, la fuente o el enlace https'); edad('termometro.json, ' + r.id, r.fecha, r.fecha?.length > 7 ? DIAS : 75); }
 for (const r of await json('seguimiento')) { if (!r.fuente || !/^https:\/\//.test(r.url) || r.puntos.at(-1)?.[0] !== r.fecha) fallos.push('seguimiento.json, ' + r.id + ': falta la fuente, el enlace https o la fecha'); edad('seguimiento.json, ' + r.id, r.fecha, r.fecha?.length > 7 ? DIAS : 75); }
+// Índice de bolsa del Banco Mundial: llega con unos cuatro meses de retraso, así que avisa a los 200 días.
+for (const z of await json('bolsa')) {
+  const n = (t) => +t.slice(0, 4) * 12 + +t.slice(5); if (z.valores.length !== n(z.hasta) - n(z.desde) + 1 || z.valores[0] !== 100 || z.valores.at(-1) === null || z.valores.some((v) => v !== null && !(v > 0))) fallos.push('bolsa.json, ' + z.id + ': los meses no cuadran o hay un valor imposible');
+  if (!z.fuente || !/^https:\/\//.test(z.url) || !z.licencia || !FECHA.test(z.leido || '')) fallos.push('bolsa.json, ' + z.id + ': falta la fuente, el enlace https, la licencia o la fecha de lectura'); edad('bolsa.json, ' + z.id, z.hasta, 200);
+}
 
 if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));
 viejas.forEach((t) => console.log((process.env.GITHUB_ACTIONS ? '::warning::' : 'AVISO  ') + t));

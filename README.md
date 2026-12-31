@@ -50,6 +50,7 @@ Lo más habitual es tocar solo `data/`:
 - `reparto.json`: las tres plantillas
 - `historico.json`: lo peor, lo típico y lo mejor que ha pasado con cada activo; lo escribe `scripts/historico.mjs`, no lo edites a mano
 - `series.json` y `jst.json`: las series del gráfico de la pestaña «Histórico»; los escribe el mismo script
+- `bolsa.json`: el índice mensual de bolsa del Banco Mundial, para «Histórico» y «Desde que la creaste»; lo escribe la lectura diaria, no lo edites a mano
 - `correlaciones.json`: la tabla de correlaciones, ya calculada; la escribe el mismo script
 - `ano2026.json` y `cifrasia.json`: «La cadena de la IA en cifras», en «A fondo»; a mano, cada cifra con su fuente, su fecha, su enlace y el mismo `estado` que en `cadenas.json`. En `ano2026.json`, además, el periodo exacto (`desde`, `hasta`; un mes sin día es la media de ese mes) y la moneda
 - `referencias.json`: las fuentes de las demás cifras, con su enlace y su fecha; cada dato las cita en `ref`, y las de mercado llevan además su periodo (`desde`, `hasta`). `node scripts/cifras.mjs` falla si falta algo y avisa de las que tienen más de 30 días
@@ -281,8 +282,9 @@ La píldora de «Mi cartera», y la última columna de la comparación, dicen cu
 | Liquidez | Índice compuesto del €STR, Banco Central Europeo | diaria |
 | Deuda pública a medio plazo | Curva de deuda AAA de la zona euro a 5 años, Banco Central Europeo; el rendimiento de tenerla es un cálculo propio | diaria |
 | Oro, plata y cobre | Banco Mundial, medias mensuales pasadas a euros | mensual: no se mueven hasta que sale la media del mes siguiente |
+| Bolsa mundial y mercados emergentes | Banco Mundial (GEM), bolsa de los países de renta alta y de los países en desarrollo, en euros. Son índices de referencia, no las bolsas que dice el nombre del activo | mensual, con unos cuatro meses de retraso: hasta que sale el mes en que se creó la cartera cuentan como sin cambio, y la píldora dice cuántos esperan |
 
-Los demás cuentan como sin cambio, y la píldora dice cuántos son. No tienen serie las bolsas, la infraestructura de IA, la cuántica, la nuclear ni bitcoin: no se ha encontrado ninguna fuente al día con licencia clara y que permita la lectura automática. `data/seguimiento.json` lo escribe `scripts/mercado.mjs` con `scripts/seguimiento.mjs`, a base 100 y nunca como precios; `node scripts/seguimiento-prueba.mjs` comprueba los cálculos sin red.
+Los demás cuentan como sin cambio, y la píldora dice cuántos son. No tienen serie la bolsa europea (el Banco Mundial solo da países sueltos y no se compone aquí un índice con ellos), la infraestructura de IA, la cuántica, la nuclear ni bitcoin: no se ha encontrado ninguna fuente al día con licencia clara y que permita la lectura automática. `data/seguimiento.json` lo escribe `scripts/mercado.mjs` con `scripts/seguimiento.mjs`, a base 100 y nunca como precios; `node scripts/seguimiento-prueba.mjs` comprueba los cálculos sin red.
 
 ## Zonas y pestañas
 
@@ -345,7 +347,16 @@ Los colores (`--serie-*`, en `base.css`) siguen lo que representa cada serie: or
 | Oro, plata, cobre e índices de metales preciosos y básicos | Banco Mundial | mensual, desde 1960 |
 | Liquidez y deuda alemana a 5 años | Bundesbank y BCE | mensual, desde 1959 y 1972 |
 | Precios en Alemania y en la zona euro | Bundesbank y Eurostat | mensual, desde 1950 y 1996 |
+| Bolsa de países de renta alta y de países en desarrollo | Banco Mundial (Global Economic Monitor) | mensual, desde 1990 |
 | Bolsa y deuda pública de EE. UU., Alemania y España | JST | anual, de 1950 a 2020 |
+
+#### La bolsa mensual del Banco Mundial
+
+`data/bolsa.json` guarda dos agregados del Global Economic Monitor (`DSTKMKTXD`): «High Income Countries» y «Developing Countries». Es una serie aparte: no se une a la anual de JST. La escribe `scripts/mercado.mjs` con `scripts/bolsa.mjs` una vez al día como mucho, y solo si hay un dato nuevo; `node scripts/bolsa.mjs` la rehace entera y `node scripts/bolsa-prueba.mjs` comprueba los cálculos sin red. Se pasa de dólares a euros con el cambio medio de cada mes (Bundesbank hasta 1998 y BCE después).
+
+- **Qué no se sabe:** la fuente solo dice «World Bank staff calculations based on Datastream and IMF International Finance Statistics data». No dice qué índice usa en cada país, qué países entran en cada grupo ni si es el cierre o la media del mes. La página lo avisa siempre que se elige.
+- **Qué se ha comprobado aquí** (31 dic 2026, frente a las bolsas de Kenneth French, en dólares y con dividendos): se parece más a la media del mes (correlación de 0,85 y 0,88) que al cierre (0,70 y 0,75), y sube menos: de enero de 1991 a agosto de 2026, un 6,9 % anual frente a un 9,0 % en los países de renta alta, y un 6,4 % frente a un 9,0 % en los países en desarrollo. Encaja con que una parte de los índices no lleve dividendos.
+- **Qué no cubre:** no hay agregado mundial ni europeo. Falta enero de 2018 y no se rellena. El 31 de diciembre de 2026 el último mes era agosto.
 
 #### Recesiones y curva de tipos
 
@@ -413,6 +424,7 @@ No es automático a propósito: un mes más apenas cambia el resultado y convien
 |---|---|---|
 | Kenneth French | [Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html): permite publicar estadísticas y gráficos, prohíbe redistribuir los datos y avisa de que puede retirar el permiso | leído el 28 dic 2026 |
 | Banco Mundial | [Condiciones de los datos](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets): CC BY 4.0, salvo los datos de terceros que lo indiquen. Los precios vienen en parte de terceros: se publican a base 100 y se retiran si alguien reclama | leído el 28 dic 2026 |
+| Banco Mundial, índice de bolsa (GEM) | [Ficha del catálogo](https://datacatalog.worldbank.org/search/dataset/0037798/global-economic-monitor): CC BY 4.0. Duda: son cálculos del Banco Mundial hechos en parte con datos de Datastream, un proveedor privado, y la ficha no pone ninguna condición aparte. Se publica en euros y a base 100 | leído el 31 dic 2026; aceptada por el propietario |
 | JST | [Base de datos](https://www.macrohistory.net/database/): CC BY-NC-SA 4.0. Obliga a citar el artículo, a compartir con la misma licencia y a no darle uso comercial. `data/jst.json` lleva esa licencia y la cita completa | leído el 28 dic 2026 |
 | Bundesbank | [Condiciones de uso](https://www.bundesbank.de/en/homepage/user-information/terms-of-use-642972?index=2): libre, citando la fuente y sin alterar los datos | leído el 28 dic 2026 |
 | BCE | [Aviso legal](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): libre; si se hacen cálculos, hay que decirlo | leído el 28 dic 2026 |

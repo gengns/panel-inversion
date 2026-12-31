@@ -1,6 +1,6 @@
 // Actualiza los datos automáticos de data/mercado.json y data/en/mercado.json con fuentes oficiales.
 // Solo cambia valor, fecha y, en la Letra, url. Los datos con modo "manual" no se tocan.
-// También escribe data/tension.json, el indicador de tensión de los mercados del BCE (CISS), y data/termometro.json (termometro.mjs) y data/seguimiento.json (seguimiento.mjs), y añade a data/curva.json los meses que terminan (curva.mjs).
+// También escribe data/tension.json, el indicador de tensión de los mercados del BCE (CISS), y data/termometro.json (termometro.mjs) y data/seguimiento.json (seguimiento.mjs) y data/bolsa.json (bolsa.mjs), y añade a data/curva.json los meses que terminan (curva.mjs).
 // Cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00 de España
 // (`diaDeMercado`, en registro.mjs). Las que fallan se reintentan en la ejecución siguiente,
 // hasta INTENTOS veces al día. La cuenta se guarda en scripts/mercado-estado.json.
@@ -13,11 +13,12 @@ import {alarga, textoCurva} from './curva.mjs';
 import {junta, SERIES as DE_HISTORIA, texto as textoHistoria} from './historia.mjs';
 import {admite, FUENTES, ORDEN} from './termometro.mjs';
 import * as seguimiento from './seguimiento.mjs';
+import * as bolsa from './bolsa.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const ARCHIVOS = [DATOS + '/mercado.json', DATOS + '/en/mercado.json'];
 const TENSION = DATOS + '/tension.json';
-const TERMOMETRO = DATOS + '/termometro.json', SEGUIMIENTO = DATOS + '/seguimiento.json', CURVA = DATOS + '/curva.json', HISTORIA = DATOS + '/termo-historia.json';
+const TERMOMETRO = DATOS + '/termometro.json', SEGUIMIENTO = DATOS + '/seguimiento.json', BOLSA = DATOS + '/bolsa.json', CURVA = DATOS + '/curva.json', HISTORIA = DATOS + '/termo-historia.json';
 const ESTADO = process.argv[3] || fileURLToPath(new URL('mercado-estado.json', import.meta.url));
 const INTENTOS = 3; // al día
 const AVISO_BOE = 3; // días seguidos sin leer la Letra para preguntar si pasa a manual
@@ -182,6 +183,16 @@ async function guardaSeguimiento() {
   await writeFile(SEGUIMIENTO + '.tmp', texto); await rename(SEGUIMIENTO + '.tmp', SEGUIMIENTO); console.log('seguimiento.json: guardado.');
 }
 
+// El índice de bolsa del Banco Mundial: se relee entero y solo se guarda si hay algún dato distinto y fiable.
+async function leeBolsa() {
+  try {
+    const viejo = await readFile(BOLSA, 'utf8').catch(() => ''), g = Object.fromEntries((viejo ? JSON.parse(viejo) : []).map(({id, ...r}) => [id, r])), nuevo = await bolsa.lee(pide, hoy);
+    for (const [id, r] of Object.entries(nuevo)) { const vale = bolsa.admite(id, r, g[id]); if (vale) g[id] = bolsa.junta(g[id], vale); }
+    const texto = bolsa.texto(g); if (texto !== viejo) { await writeFile(BOLSA + '.tmp', texto); await rename(BOLSA + '.tmp', BOLSA); console.log('bolsa.json: guardado.'); }
+    return {detalle: Object.keys(g).map((id) => id + ', hasta ' + g[id].hasta).join(' · '), fallo: false};
+  } catch (e) { return {detalle: motivo(e) + '; se conserva lo anterior', fallo: true, motivo: motivo(e)}; }
+}
+
 // La curva de «Histórico»: si un mes nuevo no encaja, se queda como estaba y `cifras.mjs` avisa cuando se haga antigua.
 async function guardaCurva() {
   for (const z of curvas) {
@@ -233,6 +244,7 @@ const LECTORES = [
   ['BCE, tensión', null, leeTension], // va en su propio archivo
   ...Object.keys(FUENTES).map((f) => [f, null, () => leeTermometro(f)]), // y el termómetro, en el suyo
   ...Object.keys(seguimiento.FUENTES).map((f) => [f, null, () => leeSeguimiento(f)]),
+  ['Banco Mundial, bolsa', null, leeBolsa],
 ];
 const pendientes = LECTORES.filter(([fuente]) => !estado.leidas.includes(fuente));
 if (!pendientes.length || estado.intentos >= INTENTOS) {

@@ -1,0 +1,32 @@
+// Comprueba, sin red, los cálculos del índice de bolsa del Banco Mundial (bolsa.mjs) y que el archivo publicado cumple sus reglas.
+import {readFile} from 'node:fs/promises';
+import {admite, aEuros, deApi, GRUPOS, junta, texto} from './bolsa.mjs';
+
+const fallos = []; let n = 0;
+const es = (que, bien) => { n++; if (!bien) fallos.push(que); }, falla = (f) => { try { f(); return false; } catch { return true; } };
+const cambio = [['1990-01', 1], ['1990-02', 1.25], ['1990-03', 1], ['1990-04', 1]], hoy = '1990-05-10';
+const r = aEuros([['1990-01', 200], ['1990-02', 250], ['1990-04', 220]], cambio, hoy);
+es('pasa a euros y a base 100', r.valores[0] === 100 && r.valores[1] === 100 && r.valores[3] === 110);
+es('un mes que falta es un hueco', r.valores[2] === null && r.hasta === '1990-04');
+es('el mes en curso no entra', aEuros([['1990-01', 200], ['1990-02', 210]], cambio, '1990-02-20').hasta === '1990-01');
+es('sin el primer mes no vale', falla(() => aEuros([['1990-02', 200]], cambio, hoy)));
+const z = (...valores) => ({desde: '1990-01', hasta: '1990-0' + valores.length, valores});
+es('uno que alarga lo guardado vale', admite('x', z(100, 101, 102), z(100, 101)));
+es('una revisión pequeña vale', admite('x', z(100, 102, 103), z(100, 101)));
+es('si acaba antes no se toca', admite('x', z(100), z(100, 101)) === null);
+es('un salto imposible no vale', falla(() => admite('x', z(100, 160))));
+es('un salto tras un hueco tampoco', falla(() => admite('x', z(100, null, 160))));
+es('cambiar lo publicado no vale', falla(() => admite('x', z(100, 110), z(100, 101))));
+es('perder un mes publicado tampoco', falla(() => admite('x', z(100, null, 102), z(100, 101, 102))));
+es('sin nada nuevo se queda la fecha de lectura', junta({leido: 'a', valores: [100]}, {leido: 'b', valores: [100]}).leido === 'a');
+const v = (p, t, value) => ({variable: [{concept: 'Country', id: p}, {concept: 'Series', id: 'DSTKMKTXD'}, {concept: 'Time', id: t}], value});
+const api = deApi(JSON.stringify({pages: 1, source: {data: [v('HIY', '2026M08', 5), v('HIY', '2026Q3', 6), v('HIY', '2026', 7), v('DEV', '2026M08', null), v('USA', '2026M08', 8)]}}));
+es('de la respuesta solo valen los meses de los dos grupos', JSON.stringify(api) === '{"HIY":[["2026-08",5]],"DEV":[]}');
+es('otra respuesta no vale', falla(() => deApi('[{"message":[]}]')));
+const publicado = await readFile(new URL('../data/bolsa.json', import.meta.url), 'utf8'), g = JSON.parse(publicado);
+es('están los dos grupos', g.map((x) => x.id).join() === Object.keys(GRUPOS).join());
+g.forEach((x) => es(x.id + ' cumple las reglas', !falla(() => admite(x.id, x))));
+es('el archivo se escribe igual', texto(Object.fromEntries(g.map(({id, ...x}) => [id, x]))) === publicado);
+fallos.forEach((t) => console.error('FALLO  ' + t));
+console.log(fallos.length ? fallos.length + ' fallos.' : 'Bolsa del Banco Mundial: ' + n + ' casos correctos.');
+process.exit(fallos.length ? 1 : 0);
