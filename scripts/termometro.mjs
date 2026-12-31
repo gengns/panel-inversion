@@ -63,9 +63,11 @@ const csv = (texto) => {
 const SERIES = {largo: 'YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y', corto: 'YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M', m1: 'BSI.M.U2.Y.V.M10.X.I.U2.2300.Z01.A', m3: 'BSI.M.U2.Y.V.M30.X.I.U2.2300.Z01.A', tipo: 'FM.D.U2.EUR.4F.KR.DFR.LEV'};
 const pideBce = async (pide, serie, resto) => csv(await pide(BCE + serie.replace('.', '/') + '?detail=dataonly&format=csvdata' + resto));
 
-async function tesoro(pide, hoy) {
+// Desde el mes anterior o, si a la curva de «Histórico» le faltan meses, desde el último que tiene (`desde`).
+async function tesoro(pide, hoy, desde) {
+  const atras = desde ? (+hoy.slice(0, 4) - desde.slice(0, 4)) * 12 + +hoy.slice(5, 7) - +desde.slice(5, 7) : 1, meses = Array.from({length: Math.min(12, Math.max(1, atras)) + 1}, (_, i) => i).reverse();
   const mes = (n) => { const d = new Date(hoy + 'T00:00:00Z'); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - n); return d.toISOString().slice(0, 7).replace('-', ''); };
-  const xml = await Promise.all([1, 0].map((n) => pide('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=' + mes(n))));
+  const xml = await Promise.all(meses.map((n) => pide('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=' + mes(n))));
   return [...xml.join('').matchAll(/<m:properties>[\s\S]*?<\/m:properties>/g)].map(([e]) => { const c = (k) => (e.match('<d:' + k + '[^>]*>([^<]*)<') || [])[1]; return {fecha: (c('NEW_DATE') || '').slice(0, 10), largo: num(c('BC_10YEAR')), corto: num(c('BC_3MONTH'))}; });
 }
 async function curvaEuro(pide) {
@@ -107,14 +109,16 @@ async function bls(pide) {
 }
 
 // De cada fuente, qué lecturas da: {id: datos}. `antes` son las guardadas, por id.
+// En `mensual.dias` deja los datos diarios de cada curva, para la de «Histórico» (curva.mjs); `mensual.hasta` es el último mes que tiene.
+const apunta = (mensual, zona, dias) => { mensual.dias[zona] = dias.map((d) => ({fecha: d.fecha, valor: d.largo - d.corto})); return dias; };
 export const FUENTES = {
-  'Tesoro de EE. UU., curva': async (pide, hoy, antes) => ({curva_usa: {...curva(await tesoro(pide, hoy), antes.curva_usa), modo: 'auto', calculo: true, fuente: 'tesoro', url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=' + hoy.slice(0, 4)}}),
-  'BCE, termómetro': async (pide, hoy, antes) => {
+  'Tesoro de EE. UU., curva': async (pide, hoy, antes, mensual = {hasta: {}, dias: {}}) => ({curva_usa: {...curva(apunta(mensual, 'usa', await tesoro(pide, hoy, mensual.hasta.usa)), antes.curva_usa), modo: 'auto', calculo: true, fuente: 'tesoro', url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=' + hoy.slice(0, 4)}}),
+  'BCE, termómetro': async (pide, hoy, antes, mensual = {hasta: {}, dias: {}}) => {
     const [c, t, m1, m3, p] = await Promise.all([curvaEuro(pide), pideBce(pide, SERIES.tipo, ''), pideBce(pide, SERIES.m1, '&lastNObservations=12'), pideBce(pide, SERIES.m3, '&lastNObservations=12'), eurostat(pide)]);
     const tipos = t.filter((x) => x.fecha <= hoy);
     const m = (id, o) => ({...dinero(o, p), modo: 'auto', calculo: true, fuente: 'bce_eurostat', url: FICHA + 'BSI/' + SERIES[id]});
     return {
-      curva_euro: {...curva(c, antes.curva_euro), modo: 'auto', calculo: true, fuente: 'bce', url: FICHA + 'YC/' + SERIES.largo},
+      curva_euro: {...curva(apunta(mensual, 'euro', c), antes.curva_euro), modo: 'auto', calculo: true, fuente: 'bce', url: FICHA + 'YC/' + SERIES.largo},
       m1: m('m1', m1), m3: m('m3', m3),
       tipo_bce: {...tipo(tipos), sin_cambio: await ultimaSinCambio('el BCE', () => decisionesBce(pide, hoy), tipos, 7, hoy), modo: 'auto', fuente: 'bce', url: FICHA + 'FM/' + SERIES.tipo},
     };

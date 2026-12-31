@@ -36,7 +36,7 @@ jobs:
         id: guardar
         if: ${{ !cancelled() }} # si falla una de las dos lecturas, se guarda la otra
         run: |
-          git add data/noticias.json data/en/noticias.json data/archivo.json data/en/archivo.json data/lectura.json data/mercado.json data/en/mercado.json data/tension.json data/termometro.json scripts/mercado-estado.json
+          git add data/noticias.json data/en/noticias.json data/archivo.json data/en/archivo.json data/lectura.json data/mercado.json data/en/mercado.json data/tension.json data/termometro.json data/curva.json scripts/mercado-estado.json
           if git diff --cached --quiet; then
             echo "Sin cambios"
             exit 0
@@ -46,7 +46,7 @@ jobs:
           datos=$(git diff --cached --name-only -- data)
           if [ -z "$datos" ]; then
             git commit -m "Anota la lectura de los datos de mercado"
-          elif echo "$datos" | grep -qE 'mercado|tension|termometro'; then
+          elif echo "$datos" | grep -qE 'mercado|tension|termometro|curva'; then
             git commit -m "Actualiza los datos de mercado"
           elif [ "$datos" = data/lectura.json ]; then
             git commit -m "Anota la hora de la lectura"

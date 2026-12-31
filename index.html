@@ -553,6 +553,8 @@
     <label class="p27-casilla"><input type="checkbox" name="base"><span data-i18n="graf.base"></span></label>
     <label class="p27-casilla"><input type="checkbox" name="log"><span data-i18n="graf.log"></span></label>
     <div class="p27-ctl"><span class="p27-k" id="k-graf-lee" data-i18n="graf.lee"></span><div class="p27-seg" id="graf-lee" data-draw="graf-lee" role="group" data-unica="si" aria-labelledby="k-graf-lee"><button type="button" class="p27-segb" data-lee="valor" data-i18n="graf.lee.valor"></button><button type="button" class="p27-segb" data-lee="veces" data-i18n="graf.lee.veces"></button><button type="button" class="p27-segb" data-lee="anual" data-i18n="graf.lee.anual"></button></div></div>
+    <div class="p27-ctl"><span class="p27-k" id="k-graf-rec" data-i18n="graf.rec"></span><div class="p27-seg" id="graf-rec" data-draw="graf-rec" role="group" data-unica="si" aria-labelledby="k-graf-rec"><button type="button" class="p27-segb" data-zona="usa" data-i18n="graf.fondo.usa"></button><button type="button" class="p27-segb" data-zona="euro" data-i18n="graf.fondo.euro"></button><button type="button" class="p27-segb" data-zona="no" data-i18n="graf.fondo.no"></button></div></div>
+    <div class="p27-ctl"><span class="p27-k" id="k-graf-curva" data-i18n="graf.curva"></span><div class="p27-seg" id="graf-curva" data-draw="graf-curva" role="group" data-unica="si" aria-labelledby="k-graf-curva"><button type="button" class="p27-segb" data-zona="usa" data-i18n="graf.fondo.usa"></button><button type="button" class="p27-segb" data-zona="euro" data-i18n="graf.fondo.euro"></button><button type="button" class="p27-segb" data-zona="no" data-i18n="graf.fondo.no"></button></div></div>
   </div>
   <div class="p27-warn p27-conclusion" data-draw="graf-aviso" hidden><strong data-i18n="graf.aviso.titulo"></strong><span data-i18n="graf.aviso"></span></div>
   <div class="p27-card">
@@ -564,6 +566,7 @@
     <p class="p27-eje" data-draw="graf-eje"></p>
     <p class="p27-k" data-draw="graf-eje-anual" data-i18n="graf.eje.anual" hidden></p>
     <div class="p27-line p27-zoom p27-lienzo" id="graf" data-draw="graf">—</div>
+    <p class="p27-k p27-fondo-que" data-draw="graf-fondo-que" hidden></p>
     <p class="p27-k" data-draw="graf-detalle" role="status"></p>
     </div>
     <div class="p27-graf-resto">
@@ -628,6 +631,8 @@
     <h3 id="h-graf-fuentes" data-i18n="graf.fuentes"></h3>
     <p class="p27-k" data-i18n="graf.calculo"></p>
     <ul class="p27-fuentes" data-draw="graf-fuentes">—</ul>
+    <h4 id="h-graf-rec" data-i18n="graf.rec.titulo"></h4>
+    <ul class="p27-fuentes" data-draw="graf-recesiones">—</ul>
     <p class="p27-k" data-draw="cor-fuentes">—</p>
   </div>
 </section>

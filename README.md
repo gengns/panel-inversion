@@ -200,7 +200,7 @@ Fijadas el 31 de diciembre de 2026, antes de calcular ningún resultado por acti
 
 | Caso | Regla, mes a mes | Datos |
 |---|---|---|
-| Curva invertida | media del mes por debajo de 0 | EE. UU., 10 años menos 3 meses: Reserva Federal (vía FRED) hasta 1989 y Tesoro desde 1990 |
+| Curva invertida | media del mes por debajo de 0 | EE. UU., 10 años menos 3 meses: Reserva Federal (vía FRED) hasta 1989, pasada a rentabilidad, y Tesoro desde 1990: `data/curva.json` |
 | Condiciones financieras estrechas | media del mes entre el 20 % más alto desde 1980 | CISS del BCE |
 | Tipos bajando y tipos subiendo, zona euro | 0,25 puntos o más, frente a seis meses antes | tipo de descuento del Bundesbank hasta 1998 y facilidad de depósito del BCE desde 1999; no se comparan entre sí, así que no hay dato en la primera mitad de 1999 |
 | Tipos bajando y tipos subiendo, EE. UU. | igual | tipo efectivo de los fondos federales, media del mes |
@@ -296,6 +296,25 @@ Los colores (`--serie-*`, en `base.css`) siguen lo que representa cada serie: or
 | Liquidez y deuda alemana a 5 años | Bundesbank y BCE | mensual, desde 1959 y 1972 |
 | Precios en Alemania y en la zona euro | Bundesbank y Eurostat | mensual, desde 1950 y 1996 |
 | Bolsa y deuda pública de EE. UU., Alemania y España | JST | anual, de 1950 a 2020 |
+
+#### Recesiones y curva de tipos
+
+Son dos selectores, cada uno con EE. UU., zona euro o «No mostrar». «Recesiones» (EE. UU., al entrar) sombrea las de esa zona; «Curva de tipos» (apagada al entrar) la dibuja en una banda bajo el gráfico, con su propia escala: nunca en un segundo eje. Van siempre con el aviso de que no anuncian lo que viene.
+
+| Dato | Fuente | Detalle |
+|---|---|---|
+| Recesiones de EE. UU. | [NBER](https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions) | Por meses. «Permission to copy is granted, provided attribution of source is given» |
+| Recesiones de la zona euro | Fechas del CEPR en documentos del BCE: [boletín de abril de 2009](https://www.ecb.europa.eu/pub/pdf/other/mb200904_focus06.en.pdf) y [Occasional Paper 354, de 2024](https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op354~c8083b0b57.en.pdf) | Por trimestres, desde 1970. La web del CEPR no admite la lectura automática. De la de 2011 el BCE da el inicio (T4), no el pico; el final de la de 2020 es el que calcula el BCE |
+| Curva de EE. UU. | Reserva Federal, vía FRED (`GS10` y `TB3MS`), hasta 1989; Tesoro desde 1990 | Media de cada mes, desde abril de 1953 |
+| Curva de la zona euro | BCE, deuda con nota AAA | Media de cada mes, desde septiembre de 2004 |
+
+- `TB3MS` viene al descuento: se pasa a rentabilidad (365·d / (360 − 0,91·d)) para compararla con la del Tesoro. Donde se solapan, desde 1990, las dos curvas difieren 0,01 puntos de media y 0,13 como mucho.
+- El sombreado va del final del mes (o trimestre) del pico al final del valle.
+- `data/curva.json` lo escribe entero `node scripts/curva.mjs`, a mano y una vez al año. Entre medias, la lectura diaria añade cada mes que termina, con los mismos datos diarios (Tesoro y BCE) y la misma media: antes recalcula el último mes guardado y, si no sale igual, no añade nada. `cifras.mjs` avisa si la curva pasa de 75 días.
+- En EE. UU. la fuente cambia en enero de 1990, de la Reserva Federal al Tesoro: lo marca una línea de puntos en la banda.
+- Las series de «Histórico» se actualizan una vez al año; con la curva a la vista, el eje llega hasta el último mes de la curva.
+- `data/recesiones.json` se actualiza a mano, mirando las dos fuentes.
+- Se comprueba con `node scripts/recesiones-prueba.mjs --navegador`.
 
 #### El abanico del pasado
 

@@ -1011,7 +1011,7 @@ dash.draw('c-rango', (el) => {
 const FAMILIAS = ['metales', 'dinero', 'precios', 'bolsa', 'deuda'];
 const GRAF_DESDE = 1950;
 // Empieza en 1973 porque la deuda alemana, una de las series iniciales, tiene su primer dato en dic 1972: así no sale nada más abrir el aviso de fecha común.
-const grafInicial = () => ({series: ['oro', 'bund', 'ipc_de', 'bolsa_USA', 'bolsa_DEU'], desde: 1973, hasta: null, base: true, propio: false, log: false, lee: 'valor', ocultas: [], abanico: false, elegida: null});
+const grafInicial = () => ({series: ['oro', 'bund', 'ipc_de', 'bolsa_USA', 'bolsa_DEU'], desde: 1973, hasta: null, base: true, propio: false, log: false, lee: 'valor', ocultas: [], abanico: false, elegida: null, rec: 'usa', curva: 'no'});
 const MAX_GRAF = 8; // más líneas a la vez no se distinguen
 const LECTURAS = ['valor', 'veces', 'anual'];
 state.graf = grafInicial();
@@ -1148,7 +1148,8 @@ const TRAZO_SERIE = {oro: '2 3', plata: '12 3 2 3', cobre: '4 2', preciosos: '12
 const MARCA_PAIS = {USA: d3.symbolCircle, DEU: d3.symbolSquare, ESP: d3.symbolTriangle}; // la de sus datos anuales
 const colorSerie = (s) => ({color: 'var(--serie-' + (s.pais || s.id).toLowerCase() + ', var(--color-fg-muted))', dash: TRAZO_SERIE[s.pais ? s.familia : s.id], marca: s.pais ? MARCA_PAIS[s.pais] || d3.symbolDiamond : null});
 const muestraSerie = (s, ancho) => trazo(colorSerie(s), ancho);
-const finGraf = () => d3.max(dibujables(), (s) => s.pts[s.pts.length - 1].m);
+// Las series acaban en su última actualización, que es anual; con la curva de tipos a la vista, el eje llega hasta el último mes de la curva.
+const finGraf = () => { const c = curvaDatos(); return Math.max(d3.max(dibujables(), (s) => s.pts[s.pts.length - 1].m), c ? c.m1 : 0); };
 let _grafBase = null; // mientras se arrastra, se pellizca o gira la rueda, el mes que valía 100 al empezar: se recalcula al soltar
 // Las series elegidas dentro del periodo, a base 100 y, si se pide, sin la inflación. Un valor nulo es un hueco: ahí se corta la línea.
 // Con g.base, todas valen 100 en `comun`, la primera fecha en que todas tienen dato, y se dibujan desde ahí; con g.propio, cada una en su primer dato del tramo.
@@ -1242,7 +1243,7 @@ dash.draw('graf-depende', (el) => {
   const de = (a) => { const p = s.pts.find((x) => x.m === a * 12 - 1), x = (u.v / p.v) * inf(p.m, u.m); return {v: F.eur(100 * x), x: F.por(x), r: anualTxt(anualDe(x, u.m - p.m))}; }, p = de(a1), q = de(a2);
   el.textContent = T(state.real ? 'graf.depende.hoy' : 'graf.depende.sin', {pais: T('pais.' + s.pais), a1: a1, a2: a2, fin: anoDe(u.m), v1: p.v, x1: p.x, r1: p.r, v2: q.v, x2: q.x, r2: q.r, comprobado: s.comprobado[0]});
 });
-const TRAMO = ['graf-anos', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf', 'graf-sugiere', 'graf-log-que', 'graf-leyenda', 'graf-episodios']; // lo que cambia al mover el tramo
+const TRAMO = ['graf-anos', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-leyenda', 'graf-episodios']; // lo que cambia al mover el tramo
 let _grafVista = null, _grafMes = null; // el último dibujo y el mes que se estaba leyendo
 // Los datos no dan para acercar más de un año: la nota de debajo del gráfico lo dice durante unos segundos.
 let _tope = 0;
@@ -1283,15 +1284,49 @@ function ejeFechas(ini, fin, x, ancho, w) {
   rot.forEach((r) => { const l = ancho(r.t) / 2; r.x = Math.max(l, Math.min(w - l, r.x)); });
   return {rot: rot, rayas: rayas, filas: 1 + d3.max(rot, (r) => r.fila)};
 }
+// --- Recesiones sombreadas (`state.graf.rec`) y curva de tipos (`state.graf.curva`), cada una con su zona. La curva va en una banda propia bajo el gráfico, con su escala, y nunca en un segundo eje.
+const ZONAS = ['no', 'usa', 'euro'];
+const mesFin = (t) => (t[5] === 'T' ? +t.slice(0, 4) * 12 + t[6] * 3 - 1 : mesN(t)); // el último mes de un trimestre
+const mesFondo = (t) => (t[5] === 'T' ? T('graf.trimestre.ano', {n: t[6], a: t.slice(0, 4)}) : mesTxt(mesN(t)));
+// Una recesión va desde el final del mes (o trimestre) del pico hasta el final del valle. Si la fuente da el trimestre en que empieza, desde el anterior.
+function recDatos() {
+  const r = dash.data('recesiones').data.find((x) => x.zona === state.graf.rec);
+  return r ? {zona: r.zona, tramos: r.recesiones.map((x) => ({a: x.pico ? mesFin(x.pico) : mesFin(x.empieza) - 3, b: mesFin(x.valle)}))} : null;
+}
+function curvaDatos() {
+  const c = dash.data('curva').data.find((x) => x.zona === state.graf.curva); if (!c) return null;
+  const m0 = mesN(c.desde), fs = c.fuentes.map((f) => ({id: f.id, m: mesN(f.desde)}));
+  return {zona: c.zona, ps: c.valores.map((v, i) => ({m: m0 + i, v: v})), m0: m0, m1: m0 + c.valores.length - 1, fuentes: fs, de: (m) => fs.filter((f) => f.m <= m).pop()};
+}
+const enRecesion = (r, m) => r.tramos.some((t) => m > t.a && m <= t.b);
+for (const q of ['rec', 'curva']) dash.draw('graf-' + q, (el) => { el.querySelectorAll('[data-zona]').forEach((b) => dash.marca(b, b.dataset.zona === state.graf[q])); });
+dash.draw('graf-fondo-que', (el) => {
+  const r = recDatos(), c = curvaDatos(); el.hidden = !r && !c; el.replaceChildren(); if (el.hidden) return;
+  const m = (k, t) => { const s = pon('span', 'p27-fondo-l'); s.append(pon('i', k), pon('span', '', t)); el.append(s); };
+  if (r) { m('p27-l-rec', T('graf.fondo.rec.' + r.zona)); if (r.zona === 'euro') el.append(T('graf.fondo.rec.antes') + ' '); }
+  if (c) { m('p27-l-inv', T('graf.fondo.inv')); el.append(T('graf.fondo.curva.' + c.zona, {desde: mesTxt(c.m0), hasta: mesTxt(c.m1)}) + ' '); const t = trazadas(); c.fuentes.slice(1).forEach((f, i) => f.m - 1 > t.ini && f.m <= t.fin && el.append(T('graf.curva.cambio', {mes: mesTxt(f.m), antes: T('graf.curva.fuente.' + c.fuentes[i].id), nueva: T('graf.curva.fuente.' + f.id)}) + ' ')); }
+  el.append(pon('b', '', T(c ? 'graf.fondo.aviso' : 'graf.fondo.aviso.rec')));
+});
+dash.draw('graf-recesiones', (el) => {
+  const cs = dash.data('curva').data;
+  el.replaceChildren(...dash.data('recesiones').data.flatMap((z) => {
+    const c = cs.find((x) => x.zona === z.zona), li = pon('li'), lc = pon('li');
+    li.append(pon('b', '', T('graf.rec.' + z.zona)), ' ' + z.recesiones.map((r) => T(r.pico ? 'graf.rec.tramo' : 'graf.rec.empieza', {a: mesFondo(r.pico || r.empieza), b: mesFondo(r.valle)}) + (r.valle_bce ? ' ' + T('graf.rec.valle_bce') : '')).join('; ') + '. ' + T('graf.rec.fuente', {fecha: F.date(z.leido)}) + ' ');
+    z.fuentes.forEach((x, i) => li.append(i ? '; ' : '', enlaceA(x.url, x.fuente))); li.append('. ' + T('graf.rec.nota.' + z.zona));
+    lc.append(pon('b', '', T('graf.curva.' + z.zona)), ' ' + T('graf.curva.que') + ' ');
+    c.fuentes.forEach((x, i) => lc.append(i ? '; ' : '', enlaceA(x.url, x.fuente), ' (' + T('graf.curva.periodo', {desde: mesTxt(mesN(x.desde)), hasta: mesTxt(mesN(x.hasta))}) + ')')); lc.append('. ' + T('graf.curva.leido', {fecha: F.date(c.leido)}) + ' ' + T('graf.curva.nota.' + z.zona));
+    return [li, lc];
+  }));
+});
 dash.draw('graf', (el) => {
   if (!el.clientWidth) return; // pestaña oculta: no se conoce el ancho
   const datos = trazadas(), {ini, fin, comun, series} = datos, con = vistas(datos), g = state.graf, foco = !!_grafVista && document.activeElement === _grafVista.svg;
   el.replaceChildren(); _grafVista = null;
   if (!con.length) { luz('graf').v = null; el.classList.remove('p27-resaltando'); el.textContent = T(!series.length ? 'graf.vacio' : series.some((q) => q.ultimo) ? 'graf.ocultas' : 'graf.fuera'); return; }
   el.classList.toggle('p27-cerca', !grafZoom.lleno());
-  const w = el.clientWidth, h = altoDe(el, w < 600 ? 360 : 460), mr = 14;
+  const w = el.clientWidth, rec = recDatos(), curva = curvaDatos(), alto = curva ? (w < 600 ? 74 : 84) : 0, h = altoDe(el, (w < 600 ? 360 : 460) + alto), banda = curva && h < 340 ? 58 : alto, mr = 14; // en un móvil apaisado, a pantalla completa, la banda deja sitio al gráfico
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0)
-    .attr('aria-label', T(enVeces() ? 'graf.aria.veces' : 'graf.aria', {moneda: moneda(), desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + grafLee(x, x.ultimo, F.int)).join('; ')}));
+    .attr('aria-label', T(enVeces() ? 'graf.aria.veces' : 'graf.aria', {moneda: moneda(), desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + grafLee(x, x.ultimo, F.int)).join('; ')}) + (rec ? ' ' + T('graf.fondo.aria.' + rec.zona, {n: rec.tramos.filter((r) => r.b > ini && r.a < fin).length}) : '') + (curva ? ' ' + T('graf.curva.aria.' + curva.zona) : ''));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
   const ys = con.flatMap((x) => x.vals.filter((p) => p.y != null).map((p) => p.y)), [y0, y1] = d3.extent(g.base && _grafBase == null ? ys.concat(100) : ys), aire = (y1 - y0 || 1) * 0.05;
   let y = g.log ? d3.scaleLog().domain([y0 * 0.92, y1 * 1.08]) : d3.scaleLinear().domain([Math.max(0, y0 - aire), y1 + aire]);
@@ -1306,14 +1341,38 @@ dash.draw('graf', (el) => {
     q.fila = filas.findIndex((f) => f + 8 < q.ini); if (q.fila < 0) q.fila = filas.push(0) - 1;
     filas[q.fila] = q.ini + l;
   });
-  const fechas = ejeFechas(ini, fin, x, ancho, w), mb = 12 + fechas.filas * 14, mt = 10 + filas.length * 15; y.range([h - mb, mt]); med.remove();
+  const fechas = ejeFechas(ini, fin, x, ancho, w), pie = h - 12 - fechas.filas * 14, mb = h - pie + banda, mt = 10 + filas.length * 15; y.range([h - mb, mt]); med.remove();
   marcas.forEach((t) => {
     svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(rotulo(t));
   });
   const total = anoDe(fin) - g.desde + 1;
-  fechas.rayas.forEach((r) => { svg.append('line').attr('x1', r.x).attr('x2', r.x).attr('y1', h - mb).attr('y2', h - mb + (r.larga ? 7 : 4)).style('stroke', 'var(--cds-chart-muted)'); });
-  fechas.rot.forEach((r) => { svg.append('text').attr('class', 'p27-tick').attr('data-fecha', r.fila).attr('x', r.x).attr('y', h - mb + 19 + r.fila * 14).attr('text-anchor', 'middle').text(r.t); });
+  fechas.rayas.forEach((r) => { svg.append('line').attr('x1', r.x).attr('x2', r.x).attr('y1', pie).attr('y2', pie + (r.larga ? 7 : 4)).style('stroke', 'var(--cds-chart-muted)'); });
+  fechas.rot.forEach((r) => { svg.append('text').attr('class', 'p27-tick').attr('data-fecha', r.fila).attr('x', r.x).attr('y', pie + 19 + r.fila * 14).attr('text-anchor', 'middle').text(r.t); });
+  if (rec) {
+    const tramo = (a, b) => { const x0 = x(Math.max(a, ini)), x1 = x(Math.min(b, fin)); return x1 > x0 ? {x: x0, w: Math.max(2, x1 - x0)} : null; };
+    const s = svg.append('g').attr('class', 'p27-recesiones');
+    rec.tramos.map((q) => tramo(q.a, q.b)).filter(Boolean).forEach((q) => {
+      s.append('rect').attr('x', q.x).attr('width', q.w).attr('y', mt).attr('height', pie - mt);
+      s.append('rect').attr('class', 'p27-rec-b').attr('x', q.x).attr('width', q.w).attr('y', mt - 4).attr('height', 4); // la barra que la marca también sin depender del tono
+    });
+  }
+  if (curva) {
+    // La banda de la curva: su propia escala, con el cero siempre a la vista.
+    const b0 = h - mb + 26, ps = curva.ps.filter((p) => p.m >= ini && p.m <= fin), g2 = svg.append('g').attr('class', 'p27-curva');
+    g2.append('text').attr('class', 'p27-tick p27-curva-t').attr('x', ml).attr('y', b0 - 7).text(T(w < 600 ? 'graf.curva.corta' : 'graf.curva.rotulo.' + curva.zona));
+    if (ps.length < 2) g2.append('text').attr('class', 'p27-tick p27-curva-t').attr('x', ml).attr('y', b0 + 22).text(T('graf.curva.sin'));
+    else {
+      const [v0, v1] = d3.extent(ps.map((p) => p.v).concat(0, 1)), cy = d3.scaleLinear().domain([v0, v1]).range([pie - 5, b0 + 2]);
+      if (ps[0].m > ini) g2.append('g').attr('class', 'p27-sindatos').append('rect').attr('x', ml).attr('width', x(ps[0].m) - ml).attr('y', b0).attr('height', pie - b0);
+      const cero = cy(0), marca = Math.floor(v1);
+      [0].concat(cero - cy(marca) > 11 ? marca : []).forEach((t) => g2.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', cy(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t ? '+' : '') + F.int(t)));
+      g2.append('path').attr('class', 'p27-curva-inv').attr('d', d3.area().x((p) => x(p.m)).y0(cero).y1((p) => Math.max(cero, cy(p.v)))(ps));
+      curva.fuentes.slice(1).filter((f) => f.m - 1 > ini && f.m <= fin).forEach((f) => g2.append('line').attr('class', 'p27-curva-f').attr('x1', x(f.m - 0.5)).attr('x2', x(f.m - 0.5)).attr('y1', b0).attr('y2', pie)); // donde cambia la fuente
+      g2.append('line').attr('class', 'p27-curva-0').attr('x1', ml).attr('x2', w - mr).attr('y1', cero).attr('y2', cero);
+      g2.append('path').attr('class', 'p27-curva-l').attr('d', d3.line().x((p) => x(p.m)).y((p) => cy(p.v))(ps));
+    }
+  }
   // Zona donde las series anuales ya no tienen datos.
   const anuales = con.filter((q) => q.s.anual), corte = d3.max(anuales, (q) => q.ultimo.m);
   const hayZona = anuales.length > 0 && corte < fin - 11;
@@ -1341,7 +1400,7 @@ dash.draw('graf', (el) => {
   });
   // El rótulo va encima de las líneas, para que no lo tachen.
   if (hayZona) svg.append('g').attr('class', 'p27-sindatos').append('text').attr('class', 'p27-tick').attr('x', w - mr - 4).attr('y', h - mb - 8).attr('text-anchor', 'end').text(T('graf.zona', {a: anoDe(corte)}));
-  const regla = svg.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--color-fg)').style('display', 'none');
+  const regla = svg.append('line').attr('y1', mt).attr('y2', pie).style('stroke', 'var(--color-fg)').style('display', 'none');
   const tip = pon('div', 'p27-tip'); tip.hidden = true; el.append(tip);
   let k = Math.max(ini, Math.min(fin, _grafMes == null ? fin : _grafMes));
   // El valor de cada serie en ese mes; de las anuales, su último dato, sin interpolar. Si no hay, se dice.
@@ -1350,10 +1409,13 @@ dash.draw('graf', (el) => {
     k = _grafMes = Math.max(ini, Math.min(fin, m));
     regla.attr('x1', x(k)).attr('x2', x(k)).style('display', null);
     tip.replaceChildren(pon('div', 'p27-tip-h', mesTxt(k) + ' · ' + moneda()), ...filasTip('graf', con.map((q) => ({q: q, p: lee(q, k)})).sort((a, b) => (b.p ? b.p.y : -1) - (a.p ? a.p.y : -1)).map(({q, p}) => ({id: q.s.id, s: q, t: nomSerie(q.s) + ': ' + (p ? grafLee(q, p, num) + (q.s.anual ? ' (' + T(esMedia(q.s, p.m) ? 'graf.cierre.media' : 'graf.cierre', {a: anoDe(p.m)}) + ')' : '') : T('sin_dato'))}))));
+    const fila = (t) => tip.append(pon('div', 'p27-tip-fondo', t));
+    if (curva) { const v = curva.ps[k - curva.m0]; fila(T('graf.curva.tip.' + curva.zona) + ': ' + (v ? T('termo.puntos', {v: conSigno(v.v)}) + ' (' + (v.v < 0 ? T('graf.curva.invertida') + '; ' : '') + T('graf.curva.fuente.' + curva.de(k).id) + ')' : T('sin_dato'))); }
+    if (rec && enRecesion(rec, k)) fila(T('graf.fondo.rec.' + rec.zona));
     tip.hidden = false; ponTip('graf', tip, x(k), {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
   };
   const calla = () => { tip.hidden = true; regla.style('display', 'none'); };
-  const mk = cajaMarca(svg, x, mt, h - mb, (a, b) => [a * 12 - 1, Math.min(fin, b * 12 + 11)], (a, b, px) => {
+  const mk = cajaMarca(svg, x, mt, pie, (a, b) => [a * 12 - 1, Math.min(fin, b * 12 + 11)], (a, b, px) => {
     regla.style('display', 'none'); tip.replaceChildren(pon('div', 'p27-tip-h', a === b ? String(a) : T('zoom.tramo', {desde: a, hasta: b})));
     tip.classList.remove('p27-tip-min', 'p27-tip-sola'); tip.style.width = ''; tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = mt + 'px';
   });
@@ -1597,7 +1659,7 @@ dash.draw('cor-fuentes', (el) => {
   conEnlaces(el, T('cor.fuentes', {fecha: F.date(c.fecha)}) + c.fuentes.map((f, i) => (i ? ', ' : ' ') + '{' + (i + 1) + '}').join('') + '.', c.fuentes.map((f) => enlaceA(f.url, f.fuente)));
 });
 const COR = ['cor-vista', 'cor-nota', 'cor-desde', 'cor-tabla', 'cor-detalle'];
-const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico', ...COR];
+const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf-rec', 'graf-curva', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico', ...COR];
 
 dash.draw('heat', (body) => {
   const g = dash.data('simulacion');
@@ -2520,7 +2582,8 @@ function recupera() {
     ['desde', 'hasta'].forEach((q) => { if (Number.isInteger(s.cor[q])) state.cor[q] = s.cor[q]; }); // el dibujo descarta un tramo que no quepa
   }
   if (s.graf && typeof s.graf === 'object') {
-    const g = s.graf, u = anoDe(finGraf());
+    const g = s.graf; for (const q of ['rec', 'curva']) if (ZONAS.includes(g[q])) state.graf[q] = g[q];
+    const u = anoDe(finGraf()); // después de la curva, que puede alargar el eje
     if (Array.isArray(g.series)) state.graf.series = dibujables().map((x) => x.id).filter((id) => g.series.includes(id)).slice(0, MAX_GRAF);
     if (Array.isArray(g.ocultas)) state.graf.ocultas = state.graf.series.filter((id) => g.ocultas.includes(id));
     if (LECTURAS.includes(g.lee)) state.graf.lee = g.lee; state.graf.propio = g.propio === true;
@@ -2719,6 +2782,11 @@ document.getElementById('graf-ajustes').addEventListener('change', (e) => {
   state.graf[name] = checked; if (name === 'base') state.graf.propio = false; grafCambia();
 });
 document.getElementById('graf-lee').addEventListener('click', (e) => { const b = e.target.closest('[data-lee]'); if (!b) return; state.graf.lee = b.dataset.lee; grafCambia(); });
+for (const q of ['rec', 'curva']) document.getElementById('graf-' + q).addEventListener('click', (e) => {
+  const b = e.target.closest('[data-zona]'), g = state.graf; if (!b) return; g[q] = b.dataset.zona;
+  const u = anoDe(finGraf()); g.desde = Math.min(g.desde, u); if (g.hasta >= u) g.hasta = null; // sin la curva, el eje puede acabar antes
+  grafCambia();
+});
 document.querySelector('#graf-comun button').addEventListener('click', () => { const g = state.graf, junta = g.base && !g.propio; g.base = true; g.propio = junta; grafCambia(); });
 document.querySelector('#graf-sugiere button').addEventListener('click', () => { state.graf.log = true; grafCambia(); document.querySelector('#graf-ajustes [name="log"]').focus({preventScroll: true}); });
 // Ocultar, mostrar y aislar desde la leyenda.

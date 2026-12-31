@@ -1,0 +1,26 @@
+[
+{"zona": "usa", "fecha_por": "NBER", "desde": "1950-01", "leido": "2026-12-31", "fuentes": [{"fuente": "National Bureau of Economic Research (NBER)", "url": "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions"}],
+ "recesiones": [
+  {"pico": "1948-11", "valle": "1949-10"},
+  {"pico": "1953-07", "valle": "1954-05"},
+  {"pico": "1957-08", "valle": "1958-04"},
+  {"pico": "1960-04", "valle": "1961-02"},
+  {"pico": "1969-12", "valle": "1970-11"},
+  {"pico": "1973-11", "valle": "1975-03"},
+  {"pico": "1980-01", "valle": "1980-07"},
+  {"pico": "1981-07", "valle": "1982-11"},
+  {"pico": "1990-07", "valle": "1991-03"},
+  {"pico": "2001-03", "valle": "2001-11"},
+  {"pico": "2007-12", "valle": "2009-06"},
+  {"pico": "2020-02", "valle": "2020-04"}
+ ]},
+{"zona": "euro", "fecha_por": "CEPR", "desde": "1970-01", "leido": "2026-12-31", "fuentes": [{"fuente": "European Central Bank, Monthly Bulletin, April 2009", "url": "https://www.ecb.europa.eu/pub/pdf/other/mb200904_focus06.en.pdf"}, {"fuente": "European Central Bank, Occasional Paper 354 (2024)", "url": "https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op354~c8083b0b57.en.pdf"}],
+ "recesiones": [
+  {"pico": "1974-T3", "valle": "1975-T1", "ref": 0},
+  {"pico": "1980-T1", "valle": "1982-T3", "ref": 0},
+  {"pico": "1992-T1", "valle": "1993-T3", "ref": 0},
+  {"pico": "2008-T1", "valle": "2009-T2", "ref": 1},
+  {"empieza": "2011-T4", "valle": "2013-T1", "ref": 1},
+  {"pico": "2019-T4", "valle": "2020-T2", "valle_bce": true, "ref": 1}
+ ]}
+]

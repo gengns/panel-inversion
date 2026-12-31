@@ -47,6 +47,15 @@ for (const r of await json('mercado')) edad('mercado.json, ' + r.id, r.fecha);
 for (const r of await json('tension')) { if (!r.fuente || !/^https:\/\//.test(r.url) || !FECHA.test(r.desde || '') || !FECHA.test(r.alto?.fecha || '')) fallos.push('tension.json, ' + r.id + ': falta la fuente, el enlace https o el periodo'); edad('tension.json, ' + r.id, r.fecha); }
 
 // Termómetro: los datos mensuales salen con uno o dos meses de retraso, así que avisan a los 75 días, como en la página.
+for (const z of await json('recesiones')) {
+  if (!z.leido || !z.fuentes?.length || z.fuentes.some((x) => !x.fuente || !/^https:\/\//.test(x.url))) fallos.push('recesiones.json, ' + z.zona + ': falta la fecha de lectura o la fuente con enlace https');
+  const orden = z.recesiones.map((r) => [r.pico || r.empieza, r.valle]).flat(); if (orden.some((x) => !/^\d{4}-(\d\d|T[1-4])$/.test(x)) || orden.some((x, i) => i && x <= orden[i - 1])) fallos.push('recesiones.json, ' + z.zona + ': fechas mal escritas o desordenadas');
+}
+for (const z of await json('curva')) {
+  const n = (t) => +t.slice(0, 4) * 12 + +t.slice(5); if (z.valores.length !== n(z.hasta) - n(z.desde) + 1 || z.valores.some((v) => !Number.isFinite(v) || Math.abs(v) > 10)) fallos.push('curva.json, ' + z.zona + ': los meses no cuadran o hay un valor imposible');
+  edad('curva.json, ' + z.zona, z.hasta, 75);
+  if (!z.leido || !z.fuentes?.length || z.fuentes.some((x) => !x.fuente || !/^https:\/\//.test(x.url) || !x.desde || !x.hasta)) fallos.push('curva.json, ' + z.zona + ': falta la fecha de lectura, la fuente o su periodo');
+}
 for (const r of await json('termometro')) { if (!r.fuente || !/^https:\/\//.test(r.url) || !Number.isFinite(r.valor)) fallos.push('termometro.json, ' + r.id + ': falta el valor, la fuente o el enlace https'); edad('termometro.json, ' + r.id, r.fecha, r.fecha?.length > 7 ? DIAS : 75); }
 
 if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));
