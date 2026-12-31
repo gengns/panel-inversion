@@ -617,13 +617,13 @@
 </section>
 
 <section class="p27-sec p27-panel" id="hoy" data-panel="hoy" role="tabpanel" aria-labelledby="tab-hoy" hidden>
-  <h2 id="h-hoy" data-i18n="hoy.titulo"></h2>
-  <div class="p27-card" id="termometro">
-    <h3 id="h-termometro" data-i18n="termo.titulo"></h3>
-    <p class="p27-note"><span data-i18n="termo.aviso"></span> <span data-i18n="termo.pulsa"></span></p>
+  <h2 class="p27-oculto" id="h-hoy" data-i18n="hoy.titulo"></h2>
+  <div id="termometro">
+    <h3 class="p27-oculto" id="h-termometro" data-i18n="termo.titulo"></h3>
     <div class="p27-lecs" data-draw="lecturas" role="group" data-unica="puede" aria-labelledby="h-termometro">—</div>
-    <p class="p27-note" id="termo-ir" data-i18n="termo.ir"><a href="#veces" data-i18n="termo.ir.veces"></a><a href="#adelantos" data-i18n="termo.ir.adelantos"></a></p>
-    <details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p class="p27-k" data-draw="termometro-pie">—</p></details>
+    <div class="p27-lecs-pie"><p class="p27-k"><span data-i18n="termo.pulsa"></span> <span data-i18n="termo.aviso"></span></p>
+    <p class="p27-k" id="termo-ir" data-i18n="termo.ir"><a href="#veces" data-i18n="termo.ir.veces"></a><a href="#adelantos" data-i18n="termo.ir.adelantos"></a></p>
+    <details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p class="p27-k" data-draw="termometro-pie">—</p></details></div>
   </div>
   <div class="p27-card p27-pantalla" id="lectura" hidden>
     <div class="p27-graf-cab"><h3 data-draw="lectura-titulo"></h3><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
@@ -644,26 +644,26 @@
   </div>
   <div class="p27-hoy">
     <div class="p27-card" id="informe-card">
-      <h3 id="h-informe" data-i18n="informe.titulo"></h3>
+      <h3 class="p27-oculto" id="h-informe" data-i18n="informe.titulo"></h3>
       <div data-draw="informe">—</div>
       <details class="p27-more" id="informes-antes" hidden><summary data-i18n="informe.antes"></summary>
         <div data-draw="informes-antes"></div></details>
       <details class="p27-more" id="analisis"><summary data-i18n="analisis.titulo"></summary>
         <p class="p27-k" data-i18n="analisis.nota"></p>
+        <p class="p27-note" id="resumen" data-i18n="resumen"><b data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp_mediana">—</b><b data-draw="num" data-fmt="spct" data-source="potencial">—</b><b data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=sp500">—</b><b data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</b></p>
         <div class="p27-news" data-draw="noticias" data-source="analisis">—</div></details>
     </div>
     <div class="p27-hoy-lado">
     <div class="p27-card" id="mercados-card">
-      <h3 id="h-mercados" data-i18n="mercado.titulo"></h3>
+      <div class="p27-merc-cab"><h3 id="h-mercados" data-i18n="mercado.titulo"></h3><span class="p27-k" data-i18n="mercado.leyenda"></span></div>
       <div id="mercados" data-draw="mercados"></div>
-      <p class="p27-note" id="resumen" data-i18n="resumen"><b data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp_mediana">—</b><b data-draw="num" data-fmt="spct" data-source="potencial">—</b><b data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=sp500">—</b><b data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</b></p>
       <details class="p27-more" id="mercados-de"><summary data-i18n="mercado.fuentes"></summary><p class="p27-k" data-i18n="mercado.nota"></p><ul class="p27-cifras" data-draw="mercados-fuentes"></ul></details>
     </div>
     <div class="p27-card" id="titulares-card">
       <h3 id="h-noticias" data-i18n="noticias.titulo"></h3>
-      <div class="p27-news" data-draw="noticias" data-hasta="4" data-source="noticias">—</div>
+      <div class="p27-news" data-draw="noticias" data-hasta="2" data-source="noticias">—</div>
       <details class="p27-more" id="mas-noticias"><summary data-i18n="noticias.mas"></summary>
-        <div class="p27-news" data-draw="noticias" data-desde="4" data-source="noticias">—</div></details>
+        <div class="p27-news" data-draw="noticias" data-desde="2" data-source="noticias">—</div></details>
       <details class="p27-more" id="archivo"><summary data-i18n="archivo.titulo"></summary>
         <p class="p27-note p27-archivo-aviso" data-i18n="archivo.aviso"></p>
         <div data-draw="archivo">

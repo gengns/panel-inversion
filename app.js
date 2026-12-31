@@ -1719,16 +1719,22 @@ dash.draw('c-bloques', (el) => {
 
 const DIAS_LETRA = 45; // la Letra sale de una subasta al mes
 const mercadoViejo = (r) => (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > (r.id === 'letra12' ? DIAS_LETRA : DIAS_ANTIGUO);
+const MERCADO_CERCA = ['sp500', 'nasdaq', 'us10y', 'bund10y', 'brent', 'oro', 'eurusd'];
 dash.draw('mercados', (el) => {
   const d = listo(el, ['mercado']); if (!d) return;
-  const tb = pon('table', 'p27-table p27-merc'), cab = pon('tr'), cabeza = pon('thead'), cuerpo = pon('tbody');
-  cab.append(...['mercado.col.que', 'mercado.col.valor', 'comun.fecha'].map((k, i) => { const x = pon('th', i === 1 ? 'p27-r' : '', T(k)); x.scope = 'col'; return x; })); cabeza.append(cab);
-  d[0].forEach((r) => {
-    const tr = pon('tr'), th = pon('th', '', r.indicador), v = pon('td', 'p27-r'), f = pon('td', '', F.date(r.fecha)), viejo = mercadoViejo(r); th.scope = 'row';
-    v.append(pon('b', '', cifra(r))); if (r.unidad !== '%') v.append(' ', pon('small', 'p27-k', r.unidad));
-    f.append(pon('span', 'p27-chip' + (viejo ? ' p27-antiguo' : ''), T(viejo ? 'mercado.antiguo' : 'mercado.aldia'))); tr.append(th, v, f); cuerpo.append(tr);
-  });
-  tb.setAttribute('aria-labelledby', 'h-mercados'); tb.append(cabeza, cuerpo); el.replaceChildren(tb);
+  // A la vista, los más seguidos; el resto, a un clic.
+  const tabla = (filas) => {
+    const tb = pon('table', 'p27-table p27-merc'), cab = pon('tr'), cabeza = pon('thead', 'p27-oculto'), cuerpo = pon('tbody');
+    cab.append(...['mercado.col.que', 'mercado.col.valor', 'comun.fecha'].map((k) => { const x = pon('th', '', T(k)); x.scope = 'col'; return x; })); cabeza.append(cab);
+    filas.forEach((r) => {
+      const tr = pon('tr'), th = pon('th', '', r.indicador), v = pon('td', 'p27-r'), f = pon('td', 'p27-k'), viejo = mercadoViejo(r), punto = pon('span', 'p27-punto' + (viejo ? ' p27-punto-no' : '')); th.scope = 'row';
+      v.append(pon('b', '', cifra(r))); if (r.unidad !== '%') v.append(' ', pon('small', 'p27-k', r.unidad));
+      punto.append(pon('span', 'p27-oculto', T(viejo ? 'mercado.antiguo' : 'mercado.aldia'))); f.append(punto, F.date(r.fecha)); tr.append(th, v, f); cuerpo.append(tr);
+    });
+    tb.setAttribute('aria-labelledby', 'h-mercados'); tb.append(cabeza, cuerpo); return tb;
+  };
+  const abierto = !!el.querySelector('details')?.open, mas = pon('details', 'p27-more'), cerca = d[0].filter((r) => MERCADO_CERCA.includes(r.id)), resto = d[0].filter((r) => !MERCADO_CERCA.includes(r.id));
+  mas.open = abierto; mas.append(pon('summary', '', T('mercado.mas')), tabla(resto)); el.replaceChildren(tabla(cerca), ...(resto.length ? [mas] : []));
 });
 dash.draw('mercados-fuentes', (el) => {
   const d = listo(el, ['mercado']); if (!d) return;
@@ -1782,8 +1788,8 @@ dash.draw('lecturas', (el) => {
     filas.forEach(([nombre, id]) => {
       const r = id === 'ciss' ? tension() : termoDe(id), b = pon('button', 'p27-segb p27-lec'); b.type = 'button'; b.dataset.lectura = id; b.append(pon('span', 'p27-lec-n', T('termo.' + nombre))); fila.append(b);
       if (!r) { b.append(pon('span', '', T('sin_dato'))); b.disabled = true; dash.marca(b, false); return; }
-      b.append(pon('span', 'p27-lec-v', id === 'ciss' ? F.d3(r.valor) : termoValor(r)), pon('span', 'p27-lec-d', id === 'ciss' ? F.date(r.fecha) : termoFecha(r)), pon('span', 'p27-lec-q', id === 'ciss' ? tensionPuesto(r) : termoPuesto(r)));
-      if (id === 'ciss' ? tensionVieja(r) : termoViejo(r)) b.append(pon('span', 'p27-lec-d', T('mercado.antiguo')));
+      b.append(pon('span', 'p27-lec-v', id === 'ciss' ? F.d3(r.valor) : termoValor(r))); const pie = pon('span', 'p27-lec-p'); pie.append(pon('span', 'p27-lec-d', id === 'ciss' ? F.date(r.fecha) : termoFecha(r)), ' · ', pon('span', 'p27-lec-q', id === 'ciss' ? tensionPuesto(r) : termoPuesto(r))); b.append(pie);
+      if (id === 'ciss' ? tensionVieja(r) : termoViejo(r)) pie.append(' ', pon('b', '', T('mercado.antiguo')));
       dash.marca(b, state.lectura === id); b.setAttribute('aria-controls', id === 'ciss' ? 'tension' : 'lectura');
     });
     return s;
@@ -1980,13 +1986,19 @@ dash.draw('noticias-fecha', (el) => {
 // --- Informe del día: lo escribe /informe (data/informes.json), con sus textos en los dos idiomas. La marca y el aviso de cada informe se ven siempre.
 const DIAS_INFORME = 30, INFORME_ANTIGUO = 3;
 const informes = () => dash.data('informes').data.filter((r) => (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 <= DIAS_INFORME);
+// El hecho se enseña hasta el final de su primera frase; el resto sigue en el desplegable. Un punto de abreviatura («EE. UU.», «U.S.») no acaba la frase.
+function primeraFrase(t) {
+  for (const m of t.matchAll(/[.!?][»”"]?\s+(?=[\p{Lu}\d¿¡«“"])/gu)) { const antes = t.slice(0, m.index + 1); if (!/(^|[\s(.])(\p{Lu}{1,2}|Sra?|Dra?|Mrs?|Ms|St|Inc|Corp|vs|No|núm|art)\.$/u.test(antes)) return [t.slice(0, m.index + m[0].trimEnd().length), t.slice(m.index + m[0].length)]; }
+  return [t, ''];
+}
 function pintaInforme(r) {
   if (r.incidencia === 'sin_generar') return pon('p', 'p27-inf-aviso p27-inf-ojo', T('informe.sin_generar', {fecha: F.date(r.fecha)}));
   const l = dash.idioma, quien = pon('p', 'p27-k', T(r.revisado ? 'informe.por' : r.alias ? 'informe.auto' : 'informe.tarea', {fecha: F.date(r.fecha), alias: r.alias}));
   const chips = pon('span', 'p27-chips'); chips.append(pon('span', 'p27-chip ' + (r.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(r.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
   if ((Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > INFORME_ANTIGUO) chips.append(pon('span', 'p27-chip p27-antiguo', T('informe.antiguo')));
   const caja = pon('div', 'p27-inf');
-  caja.append(quien, chips, pon('p', 'p27-inf-aviso' + (r.revisado ? '' : ' p27-inf-ojo'), T(r.revisado ? 'informe.aviso.si' : 'informe.aviso.no')));
+  const cab = pon('div', 'p27-inf-cab'); cab.append(pon('span', 'p27-inf-t', T('informe.titulo')), quien, chips);
+  caja.append(cab, pon('p', 'p27-inf-aviso' + (r.revisado ? '' : ' p27-inf-ojo'), T(r.revisado ? 'informe.aviso.si' : 'informe.aviso.no')));
   if (r.incidencia === 'otro_lector') caja.append(pon('p', 'p27-inf-aviso p27-inf-ojo', T('informe.otro_lector')));
   if (!r.puntos.length) caja.append(pon('p', '', T('informe.nada')));
   // Cada párrafo empieza diciendo qué es: hecho, opinión de alguien o lectura propia.
@@ -1998,23 +2010,30 @@ function pintaInforme(r) {
   r.puntos.forEach((x) => {
     const s = pon('section', 'p27-inf-punto');
     s.append(pon('h4', '', x[l].titular));
-    if (x[l].hecho) s.append(parrafo('', T('informe.hecho', {fecha: F.date(x.fecha)}), x[l].hecho, x.fuentes.map((f) => enlaceA(f.url, f.primaria ? T('informe.primaria', {fuente: f[l]}) : f.indirecta ? T('informe.indirecta', {fuente: f[l]}) : f[l]))));
+    // A la vista, el hecho; con un clic, la lectura propia, las opiniones con su interés y de dónde sale cada cifra. Sin hecho, a la vista va la lectura.
+    const lectura = parrafo('p27-inf-lec', T('informe.lectura'), x[l].lectura, []), mas = pon('details', 'p27-more p27-leer p27-inf-mas');
+    mas.append(pon('summary', '', T('informe.mas.' + (!x[l].hecho ? 'opinion' : x.opiniones.length ? 'todo' : x.cifras?.length ? 'cifras' : 'lectura'))));
+    if (x[l].hecho) {
+      const [antes, resto] = primeraFrase(x[l].hecho), f = pon('p', 'p27-k', T('informe.fuentes') + ' '); s.append(parrafo('', T('informe.hecho', {fecha: F.date(x.fecha)}), antes, []));
+      x.fuentes.forEach((q, i) => f.append(i ? ' · ' : '', enlaceA(q.url, q.primaria ? T('informe.primaria', {fuente: q[l]}) : q.indirecta ? T('informe.indirecta', {fuente: q[l]}) : q[l]))); if (resto) mas.append(pon('p', '', resto)); mas.append(f);
+    }
     // Lo que solo publica una agencia lleva su marca a la vista: el hecho entero o, si el hecho tiene otra fuente, las cifras que solo da ella.
     const solas = x.agencia ? [[x.agencia]] : d3.groups((x.cifras || []).filter((c) => c.agencia), (c) => c.agencia);
     solas.forEach(([agencia, cs]) => s.append(pon('p', 'p27-inf-aviso p27-inf-ojo', T(cs ? 'informe.una.cifras' : 'informe.una', {agencia: agencia, cifras: (cs || []).map((c) => T('informe.cita', {v: c[l]})).join(', ')}))));
     // De qué fuente sale cada cifra. El informe del 30 dic 2026 es anterior y no lo lleva.
-    if (x.cifras?.length) { const de = pon('details', 'p27-more p27-leer p27-inf-cifras'), ul = pon('ul'); ul.append(...x.cifras.map((c) => pon('li', '', T('informe.cifra', {cifra: c[l], fuentes: c.fuentes.map((n) => x.fuentes[n - 1][l]).join(', ')})))); de.append(pon('summary', '', T('informe.cifras')), ul); s.append(de); }
+    if (x.cifras?.length) { mas.classList.add('p27-inf-cifras'); const ul = pon('ul'); ul.append(...x.cifras.map((c) => pon('li', '', T('informe.cifra', {cifra: c[l], fuentes: c.fuentes.map((n) => x.fuentes[n - 1][l]).join(', ')})))); mas.append(pon('strong', '', T('informe.cifras')), ul); }
     x.opiniones.forEach((o) => {
       const p = parrafo('p27-inf-op', T('informe.opinion', {quien: o.quien, fecha: F.date(o.fecha)}), o[l].dice, [enlaceA(o.url, o[l].fuente)]);
       p.firstChild.after(' ', pon('span', 'p27-chip p27-inf-grupo', T('informe.grupo.' + o.grupo)));
       p.append(pon('span', 'p27-k p27-inf-int', T('informe.interes', {v: o[l].interes})));
       // Nota fija de esa persona, con sus fuentes: acompaña cualquier cita suya.
       if (o.nota) { const n = pon('span', 'p27-inf-int p27-inf-nota'); n.append(pon('strong', '', T('informe.nota')), ' ' + o.nota[l]); o.nota.fuentes.forEach((f, i) => n.append(i ? ' · ' : ' ', enlaceA(f.url, f[l]))); p.append(n); }
-      s.append(p);
+      mas.append(p);
     });
-    s.append(parrafo('p27-inf-lec', T('informe.lectura'), x[l].lectura, []));
+    if (x[l].hecho) mas.append(lectura); else s.append(lectura);
     const toca = [...x.activos.map((id) => activo(id)?.nombre || id), ...x.escenarios.map((id) => T('informe.escenario', {nombre: nomEsc(id)}))];
-    s.append(pon('p', 'p27-k', T('informe.toca', {v: toca.join(' · ')})));
+    mas.append(pon('p', 'p27-k', T('informe.toca', {v: toca.join(' · ')})));
+    s.append(mas);
     caja.append(s);
   });
   return caja;

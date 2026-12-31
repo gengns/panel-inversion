@@ -1081,8 +1081,8 @@
  "calculo.onza": "${v} per ounce",
  "termo.titulo": "The present, in nine readings",
  "termo.aviso": "It describes the present with official data. It does not predict recessions, rises or falls, or say what to do with your money.",
- "termo.recesion": "Recession: the yield curve",
- "termo.liquidez": "Liquidity: money in the euro area",
+ "termo.recesion": "Recession · yield curve",
+ "termo.liquidez": "Liquidity · euro area",
  "termo.tipos": "Official interest rates",
  "termo.inflacion": "12-month inflation",
  "termo.recesion.que": "What it measures: how much more government debt pays at 10 years than at 3 months, in percentage points. It normally pays more in the long run; when it pays less, the curve is “inverted.” It has inverted before several recessions, but several began after the curve had turned positive again (in the US, those of 1990, 2001 and 2007), and at other times none came.",
@@ -1311,7 +1311,7 @@
  "expl.estado.mck_encuesta": "It is what the people surveyed by McKinsey answered. The dashboard’s owner read it on their website.",
  "graf.conclusion.media": "In “{s}”, the value on that date uses the average price for the year, not the closing price.",
  "termo.pulsa": "Select a reading to see its chart, what it measures and where it comes from.",
- "termo.tension": "Stress in the markets",
+ "termo.tension": "Market stress",
  "termo.ciss": "Euro area",
  "termo.puesto": "Higher than {pc} of the months since {ano}.",
  "termo.puesto.baja": "No month since {ano} has been lower.",
@@ -1383,5 +1383,12 @@
  "graf.igual": "All line charts work the same way",
  "graf.igual.que": "The same zoom, highlighting and full screen across the dashboard. Tap a line to highlight it.",
  "familia.indices": "Metals (indices)",
- "graf.conclusion.moneda": "In {moneda}."
+ "graf.conclusion.moneda": "In {moneda}.",
+ "mercado.leyenda": "● up to date · ○ old data",
+ "mercado.mas": "More markets",
+ "informe.mas.cifras": "More detail, our own reading and where each figure comes from",
+ "informe.mas.lectura": "More detail and our own reading",
+ "informe.mas.opinion": "Who says it and what interest they may have",
+ "informe.mas.todo": "More detail, opinions, our own reading and where each figure comes from",
+ "informe.fuentes": "Sources:"
 }

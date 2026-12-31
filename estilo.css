@@ -770,19 +770,22 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 @media (max-width:999px){#graf-lado{order:2}}
 .p27-llena #graf-lado{border:0;padding:0}
 /* «Hoy»: la fila de lecturas, y debajo el informe con los mercados y los titulares al lado. */
-.p27-lecs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md)}
-.p27-lec-g{display:flex;flex-direction:column;gap:8px;min-width:0}.p27-lec-g h4{margin:0}
-.p27-lec-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1}
-.p27-lec.p27-segb{display:flex;flex-direction:column;gap:2px;min-width:0;min-height:44px;padding:8px 12px;text-align:left;line-height:1.35;border-radius:12px;white-space:normal;overflow-wrap:anywhere}
-.p27-lec-v{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
-.p27-lec-q{margin-top:auto;padding-top:4px}
-.p27-lec[aria-pressed="false"] .p27-lec-d{color:var(--color-fg-muted)}
-@media (min-width:700px) and (max-width:1099px){.p27-lecs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.p27-lecs{grid-template-columns:repeat(4,minmax(0,2fr)) minmax(0,1fr)}.p27-lec-g:last-child .p27-lec-f{grid-template-columns:minmax(0,1fr)}.p27-lec.p27-segb{padding:8px 10px}.p27-lec-g h4{min-height:3em;display:flex;align-items:flex-end}}
+/* Lecturas: una tarjeta por tema, con una o dos lecturas que se pulsan. */
+.p27-lecs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.p27-lec-g{display:flex;flex-direction:column;min-width:0;padding:12px 8px 6px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px}
+.p27-lec-g h4{margin:0 8px 2px;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);text-transform:uppercase;letter-spacing:.04em;color:var(--color-fg-muted)}
+.p27-lec-f{display:flex;flex-direction:column;flex:1}
+.p27-lec.p27-segb{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 10px;min-width:0;min-height:44px;padding:5px 8px;text-align:left;line-height:1.35;border-color:transparent;border-radius:9px;white-space:normal;overflow-wrap:anywhere}
+.p27-lec.p27-segb[aria-pressed="false"]{background:none}.p27-lec.p27-segb[aria-pressed="false"]:hover{background:var(--color-bg)}
+.p27-lec-v{grid-column:1;grid-row:1;font-family:var(--font-anthropic-serif);font-size:23px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.p27-lec-n{grid-column:2;grid-row:1}
+.p27-lec-p{grid-column:1/-1}
+.p27-lec[aria-pressed="false"] .p27-lec-p{color:var(--color-fg-muted)}
+.p27-lecs-pie{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-top:10px}.p27-lecs-pie p{margin:0}.p27-lecs-pie details[open]{flex-basis:100%}
+.p27-lecs-pie a{color:inherit}
 .p27-hoy,.p27-hoy-lado{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
-@media (min-width:1000px){.p27-hoy{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+@media (min-width:1000px){.p27-hoy{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,31vw,520px);gap:20px;align-items:start}}
 .p27-merc th,.p27-merc td{vertical-align:top}.p27-merc tbody th{font-weight:400;text-align:left;text-transform:none;color:var(--color-fg)}
-.p27-merc td:last-child{white-space:nowrap}.p27-merc td .p27-chip{display:block;width:fit-content;margin-top:2px}
 .p27-inf-cifras ul{margin:4px 0;padding-left:20px}
 .p27-acc-f{display:block;font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted)}
 .p27-acc>summary>span:first-child{display:inline}
@@ -952,3 +955,13 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 .p27-igual p{margin:0}.p27-igual p>*{display:block;max-width:none}
 .p27-graf-resto>.p27-more>summary{font-size:14px;font-weight:400}
 .p27-graf-pies{display:flex;flex-wrap:wrap;gap:6px 32px}.p27-graf-pies>p{flex:1 1 320px}.p27-graf-pies>[hidden]{display:none}
+/* «Hoy»: mercados en filas de una línea e informe con el hecho a la vista y lo demás plegado. */
+.p27-merc-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+#mercados{width:100%}.p27-merc :is(th,td){padding:7px 0 7px 10px;font-size:14px}.p27-merc tr>:first-child{padding-left:0}
+#mercados .p27-more>summary,#mercados-de>summary,#mas-noticias>summary,#archivo>summary{font-size:14px;font-weight:400}#mercados .p27-more{margin-top:8px}
+.p27-merc td:last-child{width:1%;font-size:13px;white-space:nowrap}
+.p27-punto{display:inline-block;position:relative;vertical-align:middle;font-size:0;line-height:0;width:8px;height:8px;margin-right:6px;border:1.5px solid var(--color-fg-muted);border-radius:50%;background:var(--color-fg-muted);box-sizing:border-box}.p27-punto-no{background:none}
+.p27-inf-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.p27-inf-t{font-size:17px;font-weight:var(--cds-font-weight-medium)}
+.p27-inf{font-size:14px;gap:10px}.p27-inf-punto{gap:4px;padding-top:10px}
+.p27-inf-punto h4{font-family:var(--font-anthropic-serif);font-size:18px;font-weight:600;line-height:1.3}
+.p27-inf-mas>:not(summary){margin-top:8px}.p27-inf-lec{font-style:normal}

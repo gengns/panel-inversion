@@ -1081,8 +1081,8 @@
  "calculo.onza": "{v} dólares por onza",
  "termo.titulo": "El presente, en nueve lecturas",
  "termo.aviso": "Describe el presente con datos oficiales. No predice recesiones, subidas ni caídas, ni dice qué hacer con tu dinero.",
- "termo.recesion": "Recesión: la curva de tipos",
- "termo.liquidez": "Liquidez: el dinero en la zona euro",
+ "termo.recesion": "Recesión · curva de tipos",
+ "termo.liquidez": "Liquidez · zona euro",
  "termo.tipos": "Tipos de interés oficiales",
  "termo.inflacion": "Inflación en 12 meses",
  "termo.recesion.que": "Qué mide: cuánto más paga la deuda pública a 10 años que a 3 meses, en puntos porcentuales. Lo normal es que pague más a largo plazo; cuando paga menos, la curva está «invertida». Se ha invertido antes de varias recesiones, pero varias empezaron después de que la curva volviera a ser positiva (en EE. UU., las de 1990, 2001 y 2007), y otras veces no llegó ninguna.",
@@ -1311,7 +1311,7 @@
  "expl.estado.mck_encuesta": "Es lo que contestaron las personas encuestadas por McKinsey. Lo leyó en su web el propietario del panel.",
  "graf.conclusion.media": "En «{s}», el dato de esa fecha usa el precio medio del año, no el de cierre.",
  "termo.pulsa": "Pulsa una lectura para ver su gráfico, qué mide y de dónde sale.",
- "termo.tension": "Tensión en los mercados",
+ "termo.tension": "Tensión de los mercados",
  "termo.ciss": "Zona euro",
  "termo.puesto": "Más alta que el {pc} de los meses desde {ano}.",
  "termo.puesto.baja": "Ningún mes desde {ano} ha estado más bajo.",
@@ -1383,5 +1383,12 @@
  "graf.igual": "Todos los gráficos de líneas se manejan igual",
  "graf.igual.que": "El mismo zoom, el mismo resaltado y la misma pantalla completa en todo el panel. Pulsa una línea para resaltarla.",
  "familia.indices": "Metales (índices)",
- "graf.conclusion.moneda": "En {moneda}."
+ "graf.conclusion.moneda": "En {moneda}.",
+ "mercado.leyenda": "● al día · ○ dato antiguo",
+ "mercado.mas": "Más mercados",
+ "informe.mas.cifras": "Más detalle, lectura propia y de dónde sale cada cifra",
+ "informe.mas.lectura": "Más detalle y lectura propia",
+ "informe.mas.opinion": "Quién lo dice y qué interés puede tener",
+ "informe.mas.todo": "Más detalle, opiniones, lectura propia y de dónde sale cada cifra",
+ "informe.fuentes": "Fuentes:"
 }

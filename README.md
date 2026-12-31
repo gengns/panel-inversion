@@ -286,6 +286,10 @@ A la izquierda, la cartera en una sola tarjeta: una fila por activo con su peso,
 
 A la izquierda, las series con casillas; a la derecha, el gráfico, con la frase que resume el tramo como título. A la vista están metales, bolsa, deuda y liquidez, y las recesiones y la curva de tipos. En «Más opciones» están las demás series (índices de metales, deuda por países, bolsa mensual e inflación), los años, la escala, la base 100 y la zona de las recesiones y de la curva. Debajo del gráfico se despliega el valor final de cada serie, con los botones para ocultarla o dejarla sola.
 
+## Disposición de «Hoy»
+
+Arriba, nueve lecturas en cinco tarjetas; al pulsar una sale su gráfico. Debajo, a la izquierda, el informe del día: de cada punto se ve el titular y la primera frase, y un clic abre el resto, con las fuentes. A la derecha, siete mercados y dos titulares, con los demás a un clic.
+
 ## Desde que creaste la cartera
 
 La píldora de «Mi cartera», y la última columna de la comparación, dicen cuánto habría cambiado desde el día en que se creó la parte de la cartera que se puede medir, y qué parte es: «▲ +1,0 % en el 60 % de tu cartera con seguimiento». De lo demás no dicen nada. Si la parte medida es menos de la mitad, la cifra va en texto normal, sin flecha ni color. Al pulsar la píldora sale la lista de activos en tres grupos (con dato, con sus fechas; los que esperan su primer dato; sin seguimiento) y se elige entre porcentaje y euros. Es un cálculo con índices de referencia, no el resultado de ningún producto real. La fecha y los pesos de partida se guardan solo en el navegador; si cambias los pesos, pregunta si la cuenta empieza de nuevo.
