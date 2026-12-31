@@ -736,4 +736,35 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 /* Con cuatro cartas por fila, el resultado pasa debajo y su cifra acompaña en una línea fija arriba. */
 @media (min-width:900px){.p27-cartera.p27-con-cartas{grid-template-columns:minmax(0,1fr)}.p27-con-cartas #resultado{position:static;max-height:none}}
 @media (min-width:700px){.p27-cartas-res:not([hidden]){display:block;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--color-border-line)}html:has(#cartas-res:not([hidden])){scroll-padding-top:64px}}
+/* Partida con cartas: la cartera es una mano, la decisión va debajo y el aviso, al pie. Lo propio de cada vista lleva p27-solo-cartas o p27-solo-lista. */
+.p27-con-mano .p27-solo-lista,.p27-juego:not(.p27-con-mano) .p27-solo-cartas{display:none!important}
+/* En la cabecera fija, el año y su marca van juntos y siempre a la vista; la del título sobra mientras se juega. */
+.p27-juego-marca{display:flex;align-items:center;gap:8px;flex-basis:100%;margin:0;font-size:var(--cds-font-size-caption)}
+.p27-juego-marca[hidden]{display:none}
+.p27-juego-marca .p27-chip{flex:none}
+.p27-con-mano .p27-juego-cab:has(#juego-marca:not([hidden])) h2 .p27-chip{display:none}
+html:has(#juego.p27-con-mano:not([hidden])){scroll-padding-top:140px}
+.p27-con-mano #juego-mesa>.p27-vista-f{justify-content:flex-end}
+@media (max-width:599px){.p27-con-mano .p27-salir{font-size:var(--cds-font-size-caption);padding-inline:10px}}
+.p27-mano{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.p27-mano .p27-carta{gap:4px;padding:10px}
+.p27-mano .p27-carta-i{padding:6px;margin-bottom:4px}
+.p27-mano .p27-carta-i svg{width:80px;height:48px;stroke-width:2.6}
+.p27-mano h4{margin:0 0 auto;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);line-height:1.3;overflow-wrap:anywhere}
+.p27-mano-v{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.p27-mano-c{display:flex;flex-wrap:wrap;gap:0 8px;font-variant-numeric:tabular-nums}
+.p27-mano-c .p27-k{flex-basis:100%}
+.p27-con-mano :is(.p27-btn,.p27-segb,.p27-salir,.p27-llena-b,.p27-blk [data-quitar]),.p27-con-mano .p27-seg .p27-link{min-width:44px;min-height:44px}
+.p27-con-mano .p27-blk{grid-template-columns:44px minmax(0,1fr) 44px 9.5em}
+.p27-con-mano .p27-blk :is(.p27-mini,.p27-candado){width:44px;height:44px}
+.p27-con-mano .p27-blk .p27-rng{height:44px;margin:0}
+.p27-con-mano summary{min-height:44px;align-content:center}
+@media (max-width:599px){.p27-con-mano .p27-blk{grid-template-columns:44px minmax(0,1fr) minmax(44px,auto);grid-template-areas:"n n c" "m r p" "v v q"}.p27-con-mano .p27-blk :is(.p27-mini[data-paso="5"],.p27-candado){justify-self:end}.p27-con-mano .p27-blk-v{text-align:left}}
+#juego-pie p{margin:0}
+.p27-con-mano .p27-juego-dice{display:grid;gap:var(--cds-gap-sm) 32px;align-items:start}
+@media (min-width:600px){.p27-mano{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+@media (min-width:800px){.p27-con-mano .p27-juego-dice{grid-template-columns:minmax(0,1fr) auto}.p27-con-mano .p27-juego-dice .p27-juego-titular{font-size:var(--cds-font-size-title)}}
+@media (min-width:1000px){.p27-con-mano .p27-juego-tablero{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.p27-gira{animation:p27gira .35s var(--cds-ease-out,ease-out)}}
+@keyframes p27gira{from{transform:perspective(700px) rotateY(80deg);opacity:.3}}
 @media print{.p27-vista,.p27-carta-c{display:none}.p27-carta{break-inside:avoid}}

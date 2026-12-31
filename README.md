@@ -72,6 +72,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
+| `scripts/portada-prueba.mjs`, `cartas-prueba.mjs` y `partida-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban la portada, las cartas de activo y la partida con cartas; lo común está en `navegador.mjs` |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, exclusivas de agencia sin su «según», fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene las listas de agencias y de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
 | `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
@@ -196,6 +197,12 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 
 En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese navegador: un gráfico año a año en el escenario que elijas y una tabla con el peor, el típico (el del medio) y el mejor de los cinco escenarios. Todas usan el plazo y el importe de la página, aunque se guardaran con otros. Van en el orden en que se guardaron, no de mejor a peor.
 
+## Portada y cartas
+
+Al entrar sin elegir pestaña se abre una portada con cinco accesos: tu cartera, jugar una partida, qué está pasando, las cadenas y la historia. «Atrás» o el título devuelven a ella. Los enlaces directos (`#hoy`, `#cadenas`…) siguen abriendo su pestaña.
+
+El selector «Cartas / Lista» cambia cómo se ven el catálogo, «Mi cartera» y el Modo partida: con «Cartas», cada activo es una carta con su dibujo; con «Lista», todo queda como antes. Las cifras y los mandos son los mismos en las dos vistas. Quien entra por primera vez ve «Cartas»; quien ya tenía algo guardado, «Lista»; después se respeta lo que elija cada uno. Los dibujos son propios y están en `data/ilustraciones.json`.
+
 ## Modo partida
 
 En «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con una copia de una cartera, sin saber cuál de los cinco escenarios ha tocado (o eligiéndolo a mano). En la lista de carteras guardadas, «Jugar» empieza al momento con esa cartera, su importe y su plazo, y un escenario al azar, sin cambiar la que está abierta. Tras cada año se puede seguir igual, cambiar el reparto o volver al inicial. Al final se descubre el escenario y se ve qué habría pasado sin tocar nada y el rango entre el peor y el mejor escenario. «Salir del modo partida», arriba, está siempre a la vista; con la partida a medias, pide confirmación.
@@ -203,6 +210,8 @@ En «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con 
 Las cifras son los mismos supuestos inventados del resto de la página, sin azar: una partida no predice nada ni recomienda ningún reparto. Los cambios de reparto no cuentan comisiones ni impuestos. Los titulares de cada año están en `i18n/`, en las claves `juego.tit.*`.
 
 Al empezar se puede elegir «Un periodo real»: el panel saca al azar un tramo del histórico, no dice cuál y la cartera avanza con lo que ocurrió esos años, descontando (o no) la inflación que hubo. Al final se descubre el periodo, con los episodios de «Histórico» que caían dentro. Usa solo series ya publicadas en `data/series.json` y `data/jst.json`: la bolsa de EE. UU. hace de «mundial» y la alemana, de «europea», porque las de Kenneth French no se pueden redistribuir. Los activos sin serie (emergentes, IA, cuántica, nuclear, bitcoin y los propios) no pueden jugarse y el resto se reescala a 100. Los periodos van de 1973, cuando empieza el bono alemán, a 2015, hasta donde está comprobada la bolsa de EE. UU.: hay 39 de cinco años, y muchos comparten años.
+
+Con la vista «Cartas», la cartera de la partida es una mano: una carta por activo, con su parte de la mano, lo que vale y lo que ha cambiado ese año. La decisión va debajo y el aviso, al pie. Solo cambia la presentación: las reglas, los cálculos y las partidas guardadas son los mismos.
 
 ### Comparar partidas
 

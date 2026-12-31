@@ -2004,6 +2004,7 @@ dash.draw('juego', (el) => {
   document.querySelectorAll('#h-cartera, #acciones, .p27-cartera, #comparar, #partidas').forEach((x) => { x.hidden = dentro; });
   document.getElementById('plazo-bar').hidden = dentro && state.tab === 'cartera';
   document.getElementById('juego-inicio').hidden = !!j; document.getElementById('juego-tablero').hidden = !j;
+  document.getElementById('juego-marca').hidden = !j; el.classList.toggle('p27-con-mano', conCartas()); // con «Cartas», la cartera es una mano y el aviso va al pie
   el.querySelectorAll('[data-de-modo]').forEach((x) => { x.hidden = x.dataset.deModo !== juegoModo(); });
 });
 // Pantalla de inicio: cartera, importe, plazo y escenario.
@@ -2036,7 +2037,9 @@ dash.draw('real-aviso', (el) => {
 });
 dash.draw('juego-plazo-txt', (el) => { el.textContent = anosTxt(+document.getElementById('juego-plazo').value); });
 // Tablero.
-dash.draw('juego-ano', (el) => { const j = state.juego; if (j) el.textContent = T(j.desde && !juegoAcabada() ? 'real.ano' : 'juego.ano', {n: j.n, plazo: j.plazo, ano: juegoEje(j) + j.n}); });
+// En la mano, la línea del año dice si el escenario o el periodo sigue oculto. Se sabe si se eligió a mano o al acabar.
+const juegoQue = (j) => (juegoAcabada() || j.mano ? T('juego.mano.visto.' + juegoModo(), {nombre: juegoNombre(j)}) : T('juego.mano.oculto.' + juegoModo()));
+dash.draw('juego-ano', (el) => { const j = state.juego; if (j) el.textContent = conCartas() ? T('juego.mano.ano', {n: j.n, plazo: j.plazo, que: juegoQue(j)}) : T(j.desde && !juegoAcabada() ? 'real.ano' : 'juego.ano', {n: j.n, plazo: j.plazo, ano: juegoEje(j) + j.n}); });
 // El año 0 del eje: 2026 o, en un periodo real, 0 mientras se juega y el año anterior al primero cuando ya se ha descubierto.
 const juegoEje = (j) => (!j.desde ? 2026 : juegoAcabada() ? j.desde - 1 : 0);
 const finDe = (j) => (x) => (j.desde && !juegoAcabada() ? T('real.fin_ano', {n: x}) : T('final_de', {ano: x}));
@@ -2053,7 +2056,7 @@ dash.draw('juego-total', (el) => {
   if (!el._cifra || !el.contains(el._cifra)) { el._cifra = pon('span', 'p27-hero-v'); el._cifra._v = null; }
   cuenta(el._cifra, v, F.eur);
   const linea = (clave, base) => { const p = pon('span', '', T(clave) + ': '); p.append(frente(fijo6(v - base), 0, F.spct(pctDe(v, base)) + ' · ' + seur(fijo6(v - base)))); return p; };
-  const k = pon('span', 'p27-hero-k', T(j.n ? 'juego.total' : 'juego.empiezas') + ' '); k.append(pon('span', 'p27-chip p27-moneda', juegoMoneda()));
+  const k = pon('span', 'p27-hero-k', T(!j.n ? 'juego.empiezas' : conCartas() ? 'juego.mano.total' : 'juego.total') + ' '); k.append(pon('span', 'p27-chip p27-moneda', juegoMoneda()));
   el.replaceChildren(k, el._cifra, ...(j.n ? [linea('juego.este_ano', juegoReal(a[j.n - 1].total, j.n - 1)), linea('juego.desde', j.importe)] : []));
 });
 dash.draw('juego-anuncio', (el) => {
@@ -2062,9 +2065,34 @@ dash.draw('juego-anuncio', (el) => {
   const a = juegoAnos(j), v = juegoReal(a[j.n].total, j.n);
   el.textContent = T('juego.anuncio', {n: j.n, plazo: j.plazo, titular: juegoTitular(j, j.n), total: F.eur(v), moneda: juegoMoneda(), cambio: F.spct(pctDe(v, juegoReal(a[j.n - 1].total, j.n - 1)))});
 });
+// Lo que vale hoy cada activo de la partida, su parte del total y lo que ha cambiado este año: lo mismo para la lista y para la mano.
+function juegoTiene(j, a = juegoAnos(j)) {
+  const hoy = a[j.n];
+  return porGrupo(catalogo().filter((x) => x.id in hoy.valores)).flatMap((x) => x.lista).map((x) => {
+    const v = juegoReal(hoy.valores[x.id], j.n), antes = j.n ? juegoReal(hoy.antes[x.id], j.n - 1) : v, d = fijo6(v - antes);
+    return {x: x, v: v, peso: F.pct0((hoy.valores[x.id] / hoy.total) * 100), d: d, pct: F.spct(pctDe(v, antes)), eur: seur(d)};
+  });
+}
+dash.draw('juego-mano', (el) => {
+  const j = state.juego; if (!j) return;
+  const tiene = juegoTiene(j), firma = JSON.stringify([dash.idioma, tiene.map(({x}) => [x.id, x.nombre])]);
+  if (el.dataset.firma !== firma) {
+    el.dataset.firma = firma;
+    el.replaceChildren(...tiene.map(({x}) => {
+      const c = pon('li', 'p27-carta'), i = pon('div', 'p27-carta-i'); i.append(ilustracion(x));
+      c.dataset.b = x.id; c.dataset.g = x.grupo; c.style.setProperty('--activo', colorActivo(x));
+      c.append(i, pon('h4', '', nomActivo(x)), pon('p', 'p27-k'), pon('p', 'p27-mano-v'), pon('p', 'p27-mano-c')); return c;
+    }));
+  }
+  tiene.forEach((t, i) => {
+    const c = el.children[i]; c.querySelector('.p27-k').textContent = T('juego.mano.peso', {peso: t.peso}); cuenta(c.querySelector('.p27-mano-v'), t.v, F.eur);
+    c.querySelector('.p27-mano-c').replaceChildren(...(j.n ? [pon('span', 'p27-k', T('juego.este_ano')), frente(t.d, 0, t.pct), ' ', pon('span', t.d >= 0 ? 'p27-ok' : 'p27-bad', t.eur)] : []));
+    if (_avanza) { c.classList.remove('p27-gira'); void c.offsetWidth; c.classList.add('p27-gira'); }
+  });
+});
 dash.draw('juego-activos', (el) => {
   const j = state.juego; if (!j) return;
-  const a = juegoAnos(j), hoy = a[j.n], lista = porGrupo(catalogo().filter((x) => x.id in hoy.valores)).flatMap((x) => x.lista);
+  const a = juegoAnos(j), tiene = juegoTiene(j, a), lista = tiene.map((t) => t.x);
   const max = d3.max(a, (x) => d3.max(Object.values(x.valores), (v) => juegoReal(v, x.n)));
   const firma = JSON.stringify([dash.idioma, lista.map((x) => [x.id, x.nombre])]);
   if (el.dataset.firma !== firma) { // las filas se conservan de un año a otro para que la barra se mueva
@@ -2076,17 +2104,16 @@ dash.draw('juego-activos', (el) => {
       return f;
     }));
   }
-  lista.forEach((x, i) => {
-    const f = el.children[i], v = juegoReal(hoy.valores[x.id], j.n), antes = j.n ? juegoReal(hoy.antes[x.id], j.n - 1) : v, d = fijo6(v - antes);
-    f.querySelector('.p27-bar').style.width = (v / max) * 100 + '%';
-    f.querySelector('.p27-juego-peso').textContent = ' · ' + F.pct0((hoy.valores[x.id] / hoy.total) * 100);
+  tiene.forEach((t, i) => {
+    const f = el.children[i]; f.querySelector('.p27-bar').style.width = (t.v / max) * 100 + '%'; f.querySelector('.p27-juego-peso').textContent = ' · ' + t.peso;
     const [v1, v2] = f.querySelector('.p27-val').children;
-    cuenta(v1, v, F.eur); v2.replaceChildren(...(j.n ? [frente(d, 0, F.spct(pctDe(v, antes)) + ' · ' + seur(d))] : []));
+    cuenta(v1, t.v, F.eur); v2.replaceChildren(...(j.n ? [frente(t.d, 0, t.pct + ' · ' + t.eur)] : []));
   });
 });
 dash.draw('juego-decide', (el) => {
   const j = state.juego; el.hidden = !j || !j.n || juegoAcabada(); if (!j) return;
   el.querySelectorAll('[data-decide]').forEach((b) => { dash.marca(b, b.dataset.decide === j.decision); });
+  document.getElementById('h-juego-decide').textContent = conCartas() ? T('juego.mano.decide', {n: j.n + 1}) : T('juego.decide');
   document.getElementById('juego-editor').hidden = j.decision !== 'cambiar';
   const lista = catalogo().filter((a) => j.inicial[a.id] > 0).map((a) => nomActivo(a) + ' ' + F.pct0(j.inicial[a.id])).join(', ');
   document.getElementById('juego-nota').textContent = T('juego.nota.' + j.decision, {lista: lista});
@@ -2269,7 +2296,7 @@ function accion(el, disponible, nota) {
 dash.draw('accion-jugar', (el) => { const hay = Object.keys(state.pesos).length > 0 || guardadas('carteras').length > 0; accion(el, hay, T(hay ? 'juego.abrir.nota' : 'juego.sin_cartera')); });
 dash.draw('accion-carteras', (el) => { const n = guardadas('carteras').length; accion(el, n >= 2, n >= 2 ? T('accion.carteras.nota') : T('accion.carteras.faltan', {n: n})); });
 dash.draw('accion-partidas', (el) => { const n = partidasGuardadas().length; accion(el, n >= 2, n >= 2 ? T('accion.partidas.nota') : T('accion.partidas.faltan', {n: n})); });
-const JUEGO = ['accion-jugar', 'accion-carteras', 'accion-partidas', 'juego', 'juego-carteras', 'juego-modo', 'juego-plazo-txt', 'real-inicio', 'real-aviso', 'real-recorte', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
+const JUEGO = ['accion-jugar', 'accion-carteras', 'accion-partidas', 'juego', 'juego-carteras', 'juego-modo', 'juego-plazo-txt', 'real-inicio', 'real-aviso', 'real-recorte', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-mano', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
 
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
@@ -3047,7 +3074,10 @@ enJuego('avanzar').addEventListener('click', () => {
   const c = juegoCambio(j); if (c) j.cambios[j.n] = c;
   j.n++; j.decision = 'igual'; j.mesa = null; arrastre = null; tope(false);
   _avanza = true; redibuja(); _avanza = false;
-  if (juegoAcabada()) { document.getElementById('h-juego-fin').focus(); partidaGuarda(); }
+  if (juegoAcabada()) { document.getElementById('h-juego-fin').focus(); partidaGuarda(); return; }
+  // Con muchas cartas el botón queda lejos del titular: si no se ve, se sube hasta él para leer qué ha pasado.
+  const t = enJuego('titular');
+  if (conCartas() && t.getBoundingClientRect().top < document.querySelector('.p27-juego-cab').getBoundingClientRect().bottom) { t.focus({preventScroll: true}); enJuego('mesa').scrollIntoView({block: 'start', behavior: ANIMA ? 'smooth' : 'auto'}); }
 });
 enJuego('decide').addEventListener('click', (e) => {
   const b = e.target.closest('[data-decide]'), j = state.juego; if (!b || !j) return;
