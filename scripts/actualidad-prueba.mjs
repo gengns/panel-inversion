@@ -29,5 +29,5 @@ const mira = (ancho) => async (o) => {
   o.espera('botones de 44 px con el dedo o de 30 con el ratón', await o.js("[...document.querySelectorAll('#al-add')].every((b) => b.getBoundingClientRect().height >= 30)")); o.espera('nada se sale', await o.js('document.documentElement.scrollWidth <= innerWidth'));
   await o.ve('#fechas'); o.espera('«Fechas» tiene la próxima, sin titular enorme', await o.js("(() => { const p = document.getElementById('k-proxima'); return p.checkVisibility() && p.textContent.length > 20 && parseFloat(getComputedStyle(p.querySelector('span')).fontSize) < 22; })()"));
 };
-await Promise.all([recorre('es 1366 px', 1366, 'es', mira(1366)), recorre('en 380 px', 380, 'en', mira(380)), recorre('en 1920 px', 1920, 'en', mira(1920))]);
+await Promise.all([recorre('es 1366 px', 1366, 'es', mira(1366)), recorre('en 380 px', 380, 'en', mira(380)), recorre('es 340 px', 340, 'es', mira(340)), recorre('en 1920 px', 1920, 'en', mira(1920))]);
 acaba('Actualidad');

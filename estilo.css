@@ -854,3 +854,4 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 .p27-cuenta{display:inline-grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:999px;font-size:12px;font-weight:700;color:var(--color-bg);background:var(--color-fg)}
 [aria-selected="true"]>.p27-cuenta{color:var(--color-fg);background:var(--color-bg)}.p27-cuenta[hidden]{display:none}
 .p27-al-ya{padding:12px 16px;border:1px solid var(--color-borde-control);border-left:5px solid var(--color-fg);border-radius:8px}.p27-al-ya p{margin:0 0 8px}.p27-al-ya[hidden]{display:none}
+@media (max-width:599px){.p27-merc td small{display:block}.p27-merc .p27-chip{padding:1px 6px}.p27-merc .p27-r{white-space:normal}.p27-merc th,.p27-merc td{padding-left:0;padding-right:8px;white-space:normal}.p27-merc tr>:last-child{padding-right:0}}
