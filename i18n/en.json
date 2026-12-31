@@ -1076,5 +1076,10 @@
  "carta.mejor": "Best scenario",
  "carta.peor": "Worst scenario",
  "carta.sin": "Not enough history.",
- "carta.tipico": "Typical result since {desde}: {v}."
+ "carta.tipico": "Typical result since {desde}: {v}.",
+ "calculo.marca": "Own calculation with the source’s prices",
+ "calculo.de": "From {de} ({desde}) to {a} ({hasta}): {cambio}.",
+ "calculo.medio": "At {fecha}, {v}: {cambio}.",
+ "calculo.puntos": "{v} points",
+ "calculo.onza": "${v} per ounce"
 }

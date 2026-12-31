@@ -2,67 +2,96 @@
  {
   "id": "cloud",
   "activo": "Software en la nube",
-  "cambio": 16.32,
+  "cambio": 24.4,
   "desde": "2025-12-31",
-  "hasta": "2026-09-30",
+  "hasta": "2026-12-29",
   "moneda": "Dólares, con dividendos",
-  "mide": "Índice BVP Nasdaq Emerging Cloud. Tuvo un mal comienzo: a 31 de marzo perdía un 21,9 %",
-  "fuente": "Nasdaq",
-  "url": "https://indexes.nasdaqomx.com/docs/FS_EMCLOUDT.pdf",
-  "fecha": "2026-09-30",
-  "estado": "publica"
+  "mide": "Índice BVP Nasdaq Emerging Cloud",
+  "fuente": "Nasdaq, vía FRED",
+  "url": "https://fred.stlouisfed.org/series/NASDAQEMCLOUDT",
+  "fecha": "2026-12-29",
+  "estado": "publica",
+  "calculo": {
+   "de": 1691.27,
+   "a": 2103.99,
+   "unidad": "puntos",
+   "medio": {
+    "fecha": "2026-03-31",
+    "valor": 1320.56
+   }
+  }
  },
  {
   "id": "em",
   "activo": "Bolsas emergentes",
-  "cambio": 10.87,
+  "cambio": 7.0,
   "desde": "2025-12-31",
-  "hasta": "2026-11-30",
+  "hasta": "2026-12-30",
   "moneda": "Dólares, con dividendos",
   "mide": "Índice MSCI Emerging Markets",
   "fuente": "MSCI",
-  "url": "https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-gross.pdf",
-  "fecha": "2026-11-30",
-  "estado": "publica"
+  "url": "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=GRTR&start_date=20251231&end_date=20261230&data_frequency=DAILY&index_codes=891800",
+  "fecha": "2026-12-30",
+  "estado": "publica",
+  "calculo": {
+   "de": 3833.62,
+   "a": 4102.14,
+   "unidad": "puntos"
+  }
  },
  {
   "id": "sp",
   "activo": "S&P 500 (bolsa de EE. UU.)",
-  "cambio": 7.29,
+  "cambio": 8.0,
   "desde": "2025-12-31",
-  "hasta": "2026-11-30",
+  "hasta": "2026-12-29",
   "moneda": "Dólares, sin dividendos",
-  "mide": "Cálculo propio: de 6.845,50 a 7.344,73 puntos",
+  "mide": "Índice S&P 500",
   "fuente": "S&P Dow Jones Indices, vía FRED",
   "url": "https://fred.stlouisfed.org/series/SP500",
-  "fecha": "2026-11-30",
-  "estado": "publica"
+  "fecha": "2026-12-29",
+  "estado": "publica",
+  "calculo": {
+   "de": 6845.5,
+   "a": 7393.4,
+   "unidad": "puntos"
+  }
  },
  {
   "id": "oro",
   "activo": "Oro",
-  "cambio": -16.4,
-  "desde": "2025-12-31",
-  "hasta": "2026-11-30",
+  "cambio": -18.18,
+  "desde": "2025-12-30",
+  "hasta": "2026-12-29",
   "moneda": "Dólares",
-  "mide": "Precio de referencia de Londres (LBMA, tarde)",
+  "mide": "Precio de referencia de Londres (LBMA, tarde). El de partida es del 30 de diciembre de 2025, el último de ese año en el gráfico de la fuente",
   "fuente": "Consejo Mundial del Oro",
-  "url": "https://www.gold.org/goldhub/research/gold-outlook-2027",
-  "fecha": "2026-12-10",
-  "estado": "publica"
+  "url": "https://www.gold.org/goldhub/data/gold-prices",
+  "fecha": "2026-12-29",
+  "estado": "publica",
+  "calculo": {
+   "de": 4367.8,
+   "a": 3573.7,
+   "unidad": "onza"
+  }
  },
  {
   "id": "nifty",
   "activo": "Servicios informáticos de la India",
-  "cambio": -11.72,
+  "cambio": -16.19,
   "desde": "2025-12-31",
-  "hasta": "2026-11-30",
+  "hasta": "2026-12-30",
   "moneda": "Rupias, sin dividendos",
   "mide": "Índice Nifty IT",
   "fuente": "NSE Indices",
-  "url": "https://www.niftyindices.com/Factsheet/ind_nifty_it.pdf",
-  "fecha": "2026-11-30",
-  "estado": "publica"
+  "url": "https://www.niftyindices.com/Daily_Snapshot/ind_close_all_30122026.csv",
+  "fecha": "2026-12-30",
+  "estado": "publica",
+  "calculo": {
+   "de": 37884.05,
+   "a": 31749.55,
+   "unidad": "puntos"
+  }
  },
  {
   "id": "plata",
@@ -71,10 +100,15 @@
   "desde": "2025-12",
   "hasta": "2026-11",
   "moneda": "Dólares",
-  "mide": "Cálculo propio con el precio medio de cada mes: de 62,3 a 47,4 dólares por onza. Medido igual, el oro bajó un 11,3 %",
+  "mide": "Precio medio de cada mes. Medido igual, el oro bajó un 11,3 %",
   "fuente": "Banco Mundial",
   "url": "https://www.worldbank.org/en/research/commodity-markets",
   "fecha": "2026-12-02",
-  "estado": "publica"
+  "estado": "publica",
+  "calculo": {
+   "de": 62.3,
+   "a": 47.4,
+   "unidad": "onza"
+  }
  }
 ]

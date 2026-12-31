@@ -2,67 +2,96 @@
  {
   "id": "cloud",
   "activo": "Cloud software",
-  "cambio": 16.32,
+  "cambio": 24.4,
   "desde": "2025-12-31",
-  "hasta": "2026-09-30",
+  "hasta": "2026-12-29",
   "moneda": "Dollars, with dividends",
-  "mide": "BVP Nasdaq Emerging Cloud Index. It started badly: by March 31 it was down 21.9%",
-  "fuente": "Nasdaq",
-  "url": "https://indexes.nasdaqomx.com/docs/FS_EMCLOUDT.pdf",
-  "fecha": "2026-09-30",
-  "estado": "publica"
+  "mide": "BVP Nasdaq Emerging Cloud Index",
+  "fuente": "Nasdaq, via FRED",
+  "url": "https://fred.stlouisfed.org/series/NASDAQEMCLOUDT",
+  "fecha": "2026-12-29",
+  "estado": "publica",
+  "calculo": {
+   "de": 1691.27,
+   "a": 2103.99,
+   "unidad": "puntos",
+   "medio": {
+    "fecha": "2026-03-31",
+    "valor": 1320.56
+   }
+  }
  },
  {
   "id": "em",
   "activo": "Emerging-market stocks",
-  "cambio": 10.87,
+  "cambio": 7.0,
   "desde": "2025-12-31",
-  "hasta": "2026-11-30",
+  "hasta": "2026-12-30",
   "moneda": "Dollars, with dividends",
   "mide": "MSCI Emerging Markets Index",
   "fuente": "MSCI",
-  "url": "https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-gross.pdf",
-  "fecha": "2026-11-30",
-  "estado": "publica"
+  "url": "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=GRTR&start_date=20251231&end_date=20261230&data_frequency=DAILY&index_codes=891800",
+  "fecha": "2026-12-30",
+  "estado": "publica",
+  "calculo": {
+   "de": 3833.62,
+   "a": 4102.14,
+   "unidad": "puntos"
+  }
  },
  {
   "id": "sp",
   "activo": "S&P 500 (US stocks)",
-  "cambio": 7.29,
+  "cambio": 8.0,
   "desde": "2025-12-31",
-  "hasta": "2026-11-30",
+  "hasta": "2026-12-29",
   "moneda": "Dollars, without dividends",
-  "mide": "Own calculation: from 6,845.50 to 7,344.73 points",
+  "mide": "S&P 500 Index",
   "fuente": "S&P Dow Jones Indices, via FRED",
   "url": "https://fred.stlouisfed.org/series/SP500",
-  "fecha": "2026-11-30",
-  "estado": "publica"
+  "fecha": "2026-12-29",
+  "estado": "publica",
+  "calculo": {
+   "de": 6845.5,
+   "a": 7393.4,
+   "unidad": "puntos"
+  }
  },
  {
   "id": "oro",
   "activo": "Gold",
-  "cambio": -16.4,
-  "desde": "2025-12-31",
-  "hasta": "2026-11-30",
+  "cambio": -18.18,
+  "desde": "2025-12-30",
+  "hasta": "2026-12-29",
   "moneda": "Dollars",
-  "mide": "London benchmark price (LBMA, PM)",
+  "mide": "London benchmark price (LBMA, PM). The starting price is from December 30, 2025, the last one that year in the source’s chart",
   "fuente": "World Gold Council",
-  "url": "https://www.gold.org/goldhub/research/gold-outlook-2027",
-  "fecha": "2026-12-10",
-  "estado": "publica"
+  "url": "https://www.gold.org/goldhub/data/gold-prices",
+  "fecha": "2026-12-29",
+  "estado": "publica",
+  "calculo": {
+   "de": 4367.8,
+   "a": 3573.7,
+   "unidad": "onza"
+  }
  },
  {
   "id": "nifty",
   "activo": "Indian IT services",
-  "cambio": -11.72,
+  "cambio": -16.19,
   "desde": "2025-12-31",
-  "hasta": "2026-11-30",
+  "hasta": "2026-12-30",
   "moneda": "Rupees, without dividends",
   "mide": "Nifty IT Index",
   "fuente": "NSE Indices",
-  "url": "https://www.niftyindices.com/Factsheet/ind_nifty_it.pdf",
-  "fecha": "2026-11-30",
-  "estado": "publica"
+  "url": "https://www.niftyindices.com/Daily_Snapshot/ind_close_all_30122026.csv",
+  "fecha": "2026-12-30",
+  "estado": "publica",
+  "calculo": {
+   "de": 37884.05,
+   "a": 31749.55,
+   "unidad": "puntos"
+  }
  },
  {
   "id": "plata",
@@ -71,10 +100,15 @@
   "desde": "2025-12",
   "hasta": "2026-11",
   "moneda": "Dollars",
-  "mide": "Own calculation from each month’s average price: from $62.3 to $47.4 per ounce. Measured the same way, gold fell 11.3%",
+  "mide": "Each month’s average price. Measured the same way, gold fell 11.3%",
   "fuente": "World Bank",
   "url": "https://www.worldbank.org/en/research/commodity-markets",
   "fecha": "2026-12-02",
-  "estado": "publica"
+  "estado": "publica",
+  "calculo": {
+   "de": 62.3,
+   "a": 47.4,
+   "unidad": "onza"
+  }
  }
 ]

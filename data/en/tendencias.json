@@ -78,13 +78,15 @@
  {
   "id": "t9",
   "tendencia": "Gold",
-  "dato": "Down 16.4% in 2026 at November 30, in dollars, after setting a record in January",
+  "dato": "Down 18.2% in 2026 at December 29, in dollars, after setting a record in January",
   "lectura": "Central banks keep buying; it works as insurance if the economy worsens.",
   "ref": [
+   "oro_lbma",
    "oro"
   ],
-  "desde": "2025-12-31",
-  "hasta": "2026-11-30"
+  "desde": "2025-12-30",
+  "hasta": "2026-12-29",
+  "calculo": "oro"
  },
  {
   "id": "t10",

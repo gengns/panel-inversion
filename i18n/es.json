@@ -1076,5 +1076,10 @@
  "carta.mejor": "Mejor escenario",
  "carta.peor": "Peor escenario",
  "carta.sin": "Sin histórico suficiente.",
- "carta.tipico": "Lo típico desde {desde}: {v}."
+ "carta.tipico": "Lo típico desde {desde}: {v}.",
+ "calculo.marca": "Cálculo propio con precios de la fuente",
+ "calculo.de": "De {de} ({desde}) a {a} ({hasta}): {cambio}.",
+ "calculo.medio": "A {fecha}, {v}: {cambio}.",
+ "calculo.puntos": "{v} puntos",
+ "calculo.onza": "{v} dólares por onza"
 }

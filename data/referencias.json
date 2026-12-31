@@ -112,6 +112,13 @@
   "fecha": "2026-12-16"
  },
  {
+  "id": "oro_lbma",
+  "es": "Precio LBMA, en el Consejo Mundial del Oro",
+  "en": "LBMA price, at the World Gold Council",
+  "url": "https://www.gold.org/goldhub/data/gold-prices",
+  "fecha": "2026-12-29"
+ },
+ {
   "id": "oro",
   "es": "Consejo Mundial del Oro",
   "en": "World Gold Council",
@@ -141,10 +148,10 @@
  },
  {
   "id": "sp500",
-  "es": "Cálculo propio con datos de S&P Dow Jones Indices, vía FRED",
-  "en": "Own calculation with S&P Dow Jones Indices data, via FRED",
+  "es": "S&P Dow Jones Indices, vía FRED",
+  "en": "S&P Dow Jones Indices, via FRED",
   "url": "https://fred.stlouisfed.org/series/SP500",
-  "fecha": "2026-11-30"
+  "fecha": "2026-12-29"
  },
  {
   "id": "despidos",
@@ -183,10 +190,10 @@
  },
  {
   "id": "msci",
-  "es": "MSCI (PDF)",
-  "en": "MSCI (PDF)",
-  "url": "https://www.msci.com/documents/10199/255599/msci-emerging-markets-index-gross.pdf",
-  "fecha": "2026-11-30"
+  "es": "MSCI, datos diarios",
+  "en": "MSCI, daily data",
+  "url": "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD&index_variant=GRTR&start_date=20251231&end_date=20261230&data_frequency=DAILY&index_codes=891800",
+  "fecha": "2026-12-30"
  },
  {
   "id": "redwheel",
@@ -239,10 +246,10 @@
  },
  {
   "id": "nube",
-  "es": "Nasdaq (PDF)",
-  "en": "Nasdaq (PDF)",
-  "url": "https://indexes.nasdaqomx.com/docs/FS_EMCLOUDT.pdf",
-  "fecha": "2026-09-30"
+  "es": "Nasdaq, vía FRED",
+  "en": "Nasdaq, via FRED",
+  "url": "https://fred.stlouisfed.org/series/NASDAQEMCLOUDT",
+  "fecha": "2026-12-29"
  },
  {
   "id": "servicenow",
@@ -267,10 +274,10 @@
  },
  {
   "id": "niftyit",
-  "es": "NSE Indices (PDF)",
-  "en": "NSE Indices (PDF)",
-  "url": "https://www.niftyindices.com/Factsheet/ind_nifty_it.pdf",
-  "fecha": "2026-11-30"
+  "es": "NSE Indices, datos diarios",
+  "en": "NSE Indices, daily data",
+  "url": "https://www.niftyindices.com/Daily_Snapshot/ind_close_all_30122026.csv",
+  "fecha": "2026-12-30"
  },
  {
   "id": "icici",

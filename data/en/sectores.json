@@ -3,14 +3,15 @@
   "id": "saas",
   "sector": "Cloud software (SaaS)",
   "direccion": "presionado",
-  "dato": "The BVP Nasdaq Emerging Cloud Index was down 21.9% for the year at March 31; by September 30 it was up 16.3%. AI agents make cheaper what used to be sold by license.",
+  "dato": "The BVP Nasdaq Emerging Cloud Index was down 21.9% for the year at March 31; by December 29 it was up 24.4%. AI agents make cheaper what used to be sold by license.",
   "caida": null,
   "periodo": "",
   "ref": [
    "nube"
   ],
   "desde": "2025-12-31",
-  "hasta": "2026-09-30"
+  "hasta": "2026-12-29",
+  "calculo": "cloud"
  },
  {
   "id": "servicenow",
@@ -44,14 +45,15 @@
   "sector": "Indian IT services (Nifty IT)",
   "direccion": "presionado",
   "dato": "AI is estimated to possibly take between 2% and 3% a year off revenue from traditional services over the next couple of years.",
-  "caida": -11.7,
-  "periodo": "from Dec 31, 2025 to Nov 30, 2026, in rupees",
+  "caida": -16.2,
+  "periodo": "from Dec 31, 2025 to Dec 30, 2026, in rupees",
   "ref": [
    "niftyit",
    "icici"
   ],
   "desde": "2025-12-31",
-  "hasta": "2026-11-30"
+  "hasta": "2026-12-30",
+  "calculo": "nifty"
  },
  {
   "id": "roberthalf",

@@ -131,6 +131,7 @@ dash.draw('tabla', (body) => {
         s.className = 'p27-chip ' + (CHIP[v] || ''); s.textContent = T('postura.' + v); td.append(s);
       } else td.textContent = conMercado(show(c.fmt, v));
       if (c.refs && r.ref) td.append(refs(r.ref));
+      if (c.refs && r.calculo) td.append(calculoDe(r.calculo));
       tr.append(td);
     });
     body.append(tr);
@@ -141,6 +142,13 @@ dash.draw('tabla', (body) => {
 function refs(ids) {
   const p = pon('p', 'p27-k p27-de', T('refs.titulo')), R = dash.data('referencias').data;
   ids.forEach((id, i) => { const f = R.find((x) => x.id === id); if (f) p.append(i ? ' · ' : '', enlaceA(f.url, f[dash.idioma]), ' (' + (f.fecha.length > 7 ? F.date(f.fecha) : F.date(f.fecha + '-01').replace(/\b0?1,? /, '')) + ')'); if (f?.agregador) p.append(' ', pon('span', 'p27-chip p27-cad-ojo', T('refs.agregador'))); });
+  return p;
+}
+// Una variación calculada aquí: su marca y los precios de partida y de llegada, que están una sola vez, en data/ano2026.json.
+function calculoDe(id) {
+  const r = dash.data('ano2026').data.find((x) => x.id === id), k = r.calculo, precio = (v) => T('calculo.' + k.unidad, {v: r.desde.length > 7 ? F.d2(v) : F.d1(v)}), p = pon('p', 'p27-k p27-de');
+  p.append(pon('span', 'p27-chip', T('calculo.marca')), ' ', T('calculo.de', {de: precio(k.de), desde: anoDia(r.desde), a: precio(k.a), hasta: anoDia(r.hasta), cambio: F.spct(r.cambio)}));
+  if (k.medio) p.append(' ', T('calculo.medio', {fecha: anoDia(k.medio.fecha), v: precio(k.medio.valor), cambio: F.spct((k.medio.valor / k.de - 1) * 100)}));
   return p;
 }
 dash.draw('refs', (el) => { const d = listo(el, [el.dataset.source, 'referencias']); if (d) el.replaceChildren(refs([...new Set(d[0].flatMap((r) => r.ref || []))])); });
@@ -2892,7 +2900,7 @@ dash.draw('c-2026', (el) => {
   const d = listo(el, ['ano2026']); if (!d) return;
   barras(el, deMas(d[0]).map((r) => ({label: r.activo, values: [{v: r.cambio, color: r.cambio < 0 ? 'var(--cds-chart-status-critical)' : C(0), name: T('ano.variacion')}], note: anoPeriodo(r) + ' · ' + r.moneda})), {fmt: F.spct, aria: T('ano.aria')});
 });
-dash.draw('ano-fuentes', (el) => { const d = listo(el, ['ano2026']); if (d) el.replaceChildren(...deMas(d[0]).map((r) => conCifra(r, r.activo + ': ' + F.spct(r.cambio), anoPeriodo(r) + '. ' + r.moneda + '.', r.mide + '.'))); });
+dash.draw('ano-fuentes', (el) => { const d = listo(el, ['ano2026']); if (d) el.replaceChildren(...deMas(d[0]).map((r) => { const li = conCifra(r, r.activo + ': ' + F.spct(r.cambio), anoPeriodo(r) + '. ' + r.moneda + '.', r.mide + '.'); li.append(calculoDe(r.id)); return li; })); });
 dash.draw('cifrasia', (el) => { const d = listo(el, ['cifrasia']); if (d) el.replaceChildren(...d[0].map((r) => conCifra(r, r.eslabon, r.dato))); });
 // Las fichas de un eslabón: quién lo fabrica, qué medidas comerciales le afectan y qué se sabe de su precio.
 const cadDatos = (xs) => xs.flatMap((x) => [pon('p', '', x[dash.idioma]), ...[].concat(x.fuente).map((f) => cadFuente(f, x.calculado))]);

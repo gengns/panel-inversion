@@ -25,6 +25,13 @@ for (const n of ['emergentes', 'sectores', 'tendencias', 'expertos', 'senales', 
   if (n === 'objetivos') edad(donde, r.fecha);
 }
 for (const r of refs.keys()) if (!usadas.has(r)) fallos.push('referencias.json, ' + r + ': no la usa ninguna cifra');
+// Una variación calculada aquí lleva sus precios de partida y de llegada, y el porcentaje tiene que salir de ellos. Los demás archivos citan la de ano2026.json con `calculo`.
+const ano = new Map((await json('ano2026')).map((r) => [r.id, r]));
+for (const r of ano.values()) if (!(r.calculo?.de > 0 && r.calculo.a > 0) || Math.abs((r.calculo.a / r.calculo.de - 1) * 100 - r.cambio) > 0.0051) fallos.push('ano2026.json, ' + r.id + ': el porcentaje no sale de sus precios (calculo)');
+for (const n of ['emergentes', 'sectores', 'tendencias']) for (const r of await json(n)) if (r.calculo) {
+  const a = ano.get(r.calculo), v = r.valor ?? r.caida;
+  if (!a || a.desde !== r.desde || a.hasta !== r.hasta || (v != null && Math.abs(v - a.cambio) > 0.051)) fallos.push(n + '.json, ' + r.id + ': no coincide con ' + r.calculo + ' en ano2026.json');
+}
 for (const r of await json('ano2026')) { if (!FECHA.test(r.desde || '') || !r.moneda) fallos.push('ano2026.json, ' + r.id + ': falta el periodo o la moneda'); edad('ano2026.json, ' + r.id, r.hasta); }
 for (const c of await json('cadenas')) for (const n of c.nodos) {
   if (n.precio?.tienda) edad('cadenas.json, ' + n.id + ', precio', n.precio.tienda.fechas.at(-1));
