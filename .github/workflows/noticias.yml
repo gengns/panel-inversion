@@ -111,11 +111,52 @@ jobs:
           git push origin HEAD:main
           echo "cambio=si" >> "$GITHUB_OUTPUT"
 
-  # Publica la última versión de main: tras un push, si hay noticias o datos nuevos o al lanzarlo a mano.
+  # Abre la página en un navegador y comprueba la portada, las cartas y la partida. Solo tras un push o al lanzarlo a mano: las lecturas programadas no cambian el código.
+  # Ejecuta un navegador de fuera, así que va sin ningún permiso y en máquinas aparte de la que publica.
+  pruebas:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false # si falla una, se ven también las demás
+      matrix:
+        prueba: [portada, cartas, partida]
+    env:
+      # Chrome sin ventana, de «Chrome for Testing». Al cambiar la versión, cambia también su sha256.
+      VERSION: 159.0.8154.112
+      SHA256: 698e182d4e1144476a76e1453057a7cd8b4a5532270ff8813942df620b02a802
+    outputs:
+      clave: ${{ steps.clave.outputs.clave }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: clave
+        name: Calcular la huella del código
+        run: echo "clave=$(bash scripts/clave.sh)" >> "$GITHUB_OUTPUT"
+      - id: navegador
+        name: Recuperar el navegador de la caché
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/navegador
+          key: navegador-${{ env.VERSION }}-${{ env.SHA256 }}
+      - name: Descargar el navegador
+        if: steps.navegador.outputs.cache-hit != 'true'
+        run: |
+          curl -fsS --retry 3 -o "$RUNNER_TEMP/navegador.zip" "https://storage.googleapis.com/chrome-for-testing-public/$VERSION/linux64/chrome-headless-shell-linux64.zip"
+          echo "$SHA256  $RUNNER_TEMP/navegador.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/navegador.zip" -d ~/navegador
+      - name: Pasar la prueba
+        env:
+          PRUEBA: ${{ matrix.prueba }}
+        run: CHROME="$HOME/navegador/chrome-headless-shell-linux64/chrome-headless-shell" bash scripts/prueba-ci.sh "$PRUEBA"
+
+  # Publica la última versión de main: tras un push, si hay noticias o datos nuevos o al lanzarlo a mano. Nunca un código que no haya pasado las pruebas de navegador.
   publicar:
-    needs: [actualizar, informe]
+    needs: [actualizar, informe, pruebas]
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || needs.pruebas.result == 'success') &&
       (github.event_name != 'schedule' || needs.actualizar.outputs.cambio == 'si' || needs.informe.outputs.cambio == 'si')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -133,6 +174,38 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Calcular la huella del código
+        run: echo "CLAVE=$(bash scripts/clave.sh)" >> "$GITHUB_ENV"
+      # Una lectura programada no pasa las pruebas: mira si este mismo código ya las pasó.
+      - id: pasada
+        name: Buscar si este código ya pasó las pruebas
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: pasada.txt
+          key: pasada-${{ env.CLAVE }}
+      - id: sigue
+        name: Decidir si se publica
+        env:
+          PROGRAMADA: ${{ github.event_name == 'schedule' }}
+          YA: ${{ steps.pasada.outputs.cache-hit }}
+          PROBADA: ${{ needs.pruebas.outputs.clave }}
+        run: |
+          if [ "$PROGRAMADA" = true ] && [ "$YA" != true ]; then
+            t="No se publica: no consta que el código de main haya pasado las pruebas de navegador. Si hay un push en marcha, publicará él; si no, corrige lo que falle o lanza este workflow a mano."
+            echo "### ❌ $t" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$t"; exit 1
+          fi
+          if [ "$PROGRAMADA" != true ] && [ "$CLAVE" != "$PROBADA" ]; then
+            t="En main hay ya un código más nuevo que el probado aquí: lo publica su propia ejecución."
+            echo "$t" >> "$GITHUB_STEP_SUMMARY"; echo "::notice::$t"; exit 0
+          fi
+          echo "$CLAVE" > pasada.txt; echo "publica=si" >> "$GITHUB_OUTPUT"
+      - name: Apuntar que este código ha pasado las pruebas
+        if: github.event_name != 'schedule' && steps.sigue.outputs.publica == 'si'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: pasada.txt
+          key: pasada-${{ env.CLAVE }}
       - name: Comprobar los textos en español e inglés
         run: node scripts/idiomas.mjs
       - name: Comprobar que las cifras llevan fuente, fecha y periodo
@@ -145,8 +218,10 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html favicon.svg app.js motor.js base.css estilo.css data i18n vendor _site/
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - if: steps.sigue.outputs.publica == 'si'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - if: steps.sigue.outputs.publica == 'si'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: pagina
