@@ -1,5 +1,32 @@
 [
  {
+  "id": "n42c0e5e438",
+  "fecha": "2026-12-31",
+  "titular": "El mayor goleador del Ibex este 2026 tiene fuerza para subir más del 10%",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/inversion/2026/12/31/mayor-goleador-ibex-2026-fuerza-subir-10.html"
+ },
+ {
+  "id": "n593d9be422",
+  "fecha": "2026-12-31",
+  "titular": "2027: el año del zarpazo (o del hartazgo) definitivo de la IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/algoritmo/2026/12/31/6b354ca1fdddff60368b456d.html"
+ },
+ {
+  "id": "n707f5c3185",
+  "fecha": "2026-12-31",
+  "titular": "El año en el que la IA dio el gran salto en la ciencia",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/tecnologia/2026/12/31/ano-ia-dio-gran-salto-ciencia.html"
+ },
+ {
   "id": "n030731e3af",
   "fecha": "2026-12-30",
   "titular": "El euríbor está a más del 3% y tiende al alza: ¿sale a cuenta cambiar una hipoteca variable a fija?",
@@ -97,6 +124,15 @@
   "afecta": "Bolsa europea",
   "fuente": "Europa Press",
   "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-abre-alza-02-roza-19600-puntos-crudo-cayendo-debajo-90-dolares-20261230091554.html"
+ },
+ {
+  "id": "n83af5632a7",
+  "fecha": "2026-12-30",
+  "titular": "El detenido en Barcelona usó la IA maliciosa Artex para convertir su ordenador en \"un ejército\" de 'hackers' atacando la DGT",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/30/6b351cfc21efa0fc288b45bb.html"
  },
  {
   "id": "nb767a510bb",
@@ -315,15 +351,6 @@
   "url": "https://www.expansion.com/empresas/2026/12/28/ferrovial-agita-wall-street-relevar-goldman-sachs-bofa-broker.html"
  },
  {
-  "id": "n15713d903e",
-  "fecha": "2026-12-27",
-  "titular": "El control de Anthropic, insuficiente frente a agentes de IA “rebeldes”",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/economia/financial-times/2026/12/27/control-anthropic-insuficiente-frente-agentes-ia-rebeldes.html"
- },
- {
   "id": "n2a61182d96",
   "fecha": "2026-12-27",
   "titular": "De una fábrica en China a su árbol de Navidad: así opera la ruta del papel asiático que tiene en jaque a la industria española",
@@ -331,15 +358,6 @@
   "afecta": "Emergentes",
   "fuente": "El Mundo",
   "url": "https://www.elmundo.es/economia/empresas/2026/12/26/6b197555fdddff39488b4590.html"
- },
- {
-  "id": "n422fb62b16",
-  "fecha": "2026-12-27",
-  "titular": "Trump cambia de opinión y no firmará la ley de control de chips que rechaza China",
-  "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/economia/2026/12/27/trump-cambia-opinion-firmara-ley-control-chips-rechaza-china.html"
  },
  {
   "id": "n4b474f994f",
@@ -358,15 +376,6 @@
   "afecta": "Liquidez",
   "fuente": "El Mundo",
   "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/27/6b2bed9fe9cf4adc1e8b456f.html"
- },
- {
-  "id": "n816e239265",
-  "fecha": "2026-12-27",
-  "titular": "Trump dice que no firmará la ley sobre control de exportaciones de chips, pero dejará que entre en vigor",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/2026/12/27/6b31875721efa08c4f8b4578.html"
  },
  {
   "id": "n99df7bf4aa",
@@ -421,14 +430,5 @@
   "afecta": "Infraestructura de IA",
   "fuente": "El País",
   "url": "https://elpais.com/economia/negocios/2026-12-26/asi-sera-la-economia-mundial-en-2027-el-ano-de-la-verdad-para-la-inteligencia-artificial.html"
- },
- {
-  "id": "n22361c5693",
-  "fecha": "2026-12-25",
-  "titular": "El año en el que la IA nos condenará a reinventarnos todos los días",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/empresas/2026/12/25/6b2c087fe9cf4a09318b4570.html"
  }
 ]

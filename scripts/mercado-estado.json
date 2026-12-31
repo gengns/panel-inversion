@@ -1,13 +1,18 @@
 {
  "dia": "2026-12-30",
- "intentos": 2,
+ "intentos": 3,
  "leidas": [
   "BCE",
   "Tesoro de EE. UU.",
   "Bundesbank",
   "EIA",
   "BOE",
-  "BCE, tensión"
+  "BCE, tensión",
+  "Tesoro de EE. UU., curva",
+  "BCE, termómetro",
+  "Reserva Federal",
+  "Eurostat, inflación",
+  "BLS, inflación"
  ],
  "fallos": {}
 }
