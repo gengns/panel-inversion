@@ -1,6 +1,6 @@
 {
  "dia": "2026-12-31",
- "intentos": 1,
+ "intentos": 2,
  "leidas": [
   "BCE",
   "Tesoro de EE. UU.",
@@ -15,7 +15,8 @@
   "BLS, inflación",
   "BCE, seguimiento",
   "Banco Mundial, seguimiento",
-  "Banco Mundial, bolsa"
+  "Banco Mundial, bolsa",
+  "Taiwán, oro"
  ],
  "fallos": {}
 }

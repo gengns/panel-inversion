@@ -78,14 +78,28 @@
  },
  {
   "id": "oro",
-  "indicador": "Oro",
-  "valor": 3607.3,
+  "indicador": "Oro, media del día en Taipéi",
+  "valor": 3549.2,
   "unidad": "$ por onza",
-  "fecha": "2026-12-23",
-  "modo": "manual",
-  "fuente": "CNBC",
-  "url": "https://www.cnbc.com/2026/12/23/gold-price-today-federal-reserve-metals.html",
-  "nota": "Precio al contado durante la sesión"
+  "fecha": "2026-12-31",
+  "modo": "auto",
+  "fuente": "Cálculo propio con datos abiertos de Taiwán",
+  "url": "https://data.gov.tw/dataset/32443",
+  "nota": "Precio medio de lo negociado ese día en la Bolsa de Taipéi (TPEx), por 3,75 gramos, pasado a onzas y a dólares con el cambio del Banco Central de Taiwán. Puede separarse algo del precio de Londres o de Nueva York",
+  "fuentes": [
+   {
+    "id": "tpex",
+    "url": "https://data.gov.tw/dataset/32443"
+   },
+   {
+    "id": "cbc",
+    "url": "https://data.gov.tw/dataset/7232"
+   }
+  ],
+  "licencia": {
+   "texto": "The Open Data is made available to the public under the Open Government Data License, User can make use of it when complying to the condition and obligation of its terms.",
+   "url": "https://data.gov.tw/license"
+  }
  },
  {
   "id": "eurusd",

@@ -1385,6 +1385,8 @@
  "graf.conclusion.moneda": "En {moneda}.",
  "mercado.leyenda": "● al día · ○ dato antiguo",
  "mercado.mas": "Más mercados",
+ "mercado.de.tpex": "Bolsa de Taipéi (TPEx), por medio de la Oficina de Valores y Futuros de Taiwán: precio del oro al contado",
+ "mercado.de.cbc": "Banco Central de Taiwán: cierre del cambio del dólar entre bancos",
  "informe.mas.cifras": "Más detalle, lectura propia y de dónde sale cada cifra",
  "informe.mas.lectura": "Más detalle y lectura propia",
  "informe.mas.opinion": "Quién lo dice y qué interés puede tener",

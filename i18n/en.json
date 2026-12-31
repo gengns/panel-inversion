@@ -1385,6 +1385,8 @@
  "graf.conclusion.moneda": "In {moneda}.",
  "mercado.leyenda": "● up to date · ○ old data",
  "mercado.mas": "More markets",
+ "mercado.de.tpex": "Taipei Exchange (TPEx), via Taiwan’s Securities and Futures Bureau: daily spot price of gold",
+ "mercado.de.cbc": "Central Bank of the Republic of China (Taiwan): interbank closing rate for the dollar",
  "informe.mas.cifras": "More detail, our own reading and where each figure comes from",
  "informe.mas.lectura": "More detail and our own reading",
  "informe.mas.opinion": "Who says it and what interest they may have",

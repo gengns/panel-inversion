@@ -167,7 +167,8 @@ Cada dato de `mercado.json` lleva `fuente`, `url`, `fecha` y `modo`. La página 
 | Bono alemán a 10 años | automático | Bundesbank, bono a 10 años más reciente |
 | Letra a 12 meses | automático | BOE, tipo marginal; se publica unas dos semanas después de la subasta |
 | Brent | automático | EIA, precio al contado; se publica una vez por semana |
-| S&P 500, Nasdaq, oro y mediana de objetivos | manual | la que indique cada dato |
+| Oro | automático | cálculo propio: precio medio del día en la Bolsa de Taipéi, en dólares por onza con el cambio del Banco Central de Taiwán (`scripts/oro.mjs`) |
+| S&P 500, Nasdaq y mediana de objetivos | manual | la que indique cada dato |
 | Tensión de los mercados (`tension.json`) | automático | BCE, CISS de la zona euro, diario |
 | Historia de cada lectura (`termo-historia.json`) | automático | Las mismas fuentes que el termómetro, mes a mes; el IPC de EE. UU. desde 1950, del BLS, leído en FRED |
 | Termómetro (`termometro.json`) | automático | Tesoro de EE. UU., BCE, Reserva Federal, Eurostat y BLS; ver «Termómetro» |
@@ -175,6 +176,18 @@ Cada dato de `mercado.json` lleva `fuente`, `url`, `fecha` y `modo`. La página 
 `node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada vez que lee las noticias, programado o a mano, pero cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00, hora de España, porque el BCE y el Bundesbank publican por la tarde. Si GitHub no lanza ninguna entre las 18:00 y medianoche, lee la primera del día siguiente, y a las 18:00 empieza otra vez la cuenta. Las que fallan se reintentan en la ejecución siguiente, hasta tres intentos al día. La cuenta está en `scripts/mercado-estado.json`: para forzar otra lectura, borra ahí el contenido de `dia`. El resumen de la ejecución dice si el mercado se leyó, se saltó o falló, y por qué. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución con la causa. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
 
 La tensión de los mercados es el [indicador compuesto de tensión sistémica del BCE](https://data.ecb.europa.eu/data/datasets/CISS/data-information) (CISS, serie `CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX`), que va de 0 a 1 y junta 15 medidas de intermediarios financieros, mercado monetario, bolsa, bonos y divisas. Es público y se lee por la misma vía que los tipos de cambio del BCE. Cada día se pide la serie entera desde 1999 y se guardan el último dato, el más alto, qué parte de los días fue menor (`debajo`) y el último dato de cada semana, con tres decimales. El puesto y la selección semanal son cálculos propios y la página lo dice. Si la serie llega incompleta, trae un valor fuera de 0 a 1 o el BCE cambia el pasado (un método nuevo), no se guarda nada y la lectura sale como fallida.
+
+El oro es lo que se paga en Taipéi, no el precio de Londres (LBMA), que pide licencia: el 31 dic 2026 daba 3.549,2 $ por onza. La fuente solo ofrece el último día; si un precio salta más de un 15 % frente al guardado, se conserva el anterior y hay que mirarlo a mano.
+
+Fuentes estudiadas el 31 dic 2026 y no usadas:
+
+| Fuente | Qué hay | Por qué no |
+|---|---|---|
+| BCE, conjunto FM: [S&P 500](https://data-api.ecb.europa.eu/service/data/FM/M.US.USD.DS.EI.S_PCOMP.HSTA?lastNObservations=3&format=csvdata) y [EURO STOXX](https://data-api.ecb.europa.eu/service/data/FM/M.U2.EUR.DS.EI.DJEURST.HSTA?lastNObservations=3&format=csvdata) | Solo media mensual (desde 1964 y 1986), sin serie diaria ni Nasdaq | Son de DataStream, y el BCE [excluye de la reutilización libre](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html) los datos de terceros sin permiso de quien los origina. Lo decide el propietario |
+| Bundesbank, oro (`BBEX3.D.XAU.DEM.EA.AC.C01`) | Fráncfort, en marcos | Acaba en 1998; no hay serie de Londres |
+| [Banco Nacional de Ucrania](https://bank.gov.ua/en/open-data), oro | Diario, como dato abierto | Lo calcula con precios de Bloomberg. Lo decide el propietario |
+| Banco Nacional de Polonia, oro | Diario | No se ha encontrado una licencia |
+| Banco Central de Brasil, Nasdaq y Dow Jones | Series diarias | Acaban en 2019 |
 
 Para cambiar un dato manual, edita `valor`, `fecha` y, si hace falta, `fuente` y `url` en los dos archivos.
 
@@ -262,7 +275,8 @@ Las dos tablas se comprueban con `node scripts/veces-prueba.mjs --navegador`.
 | Tesoro de EE. UU. | [Avisos del sitio](https://home.treasury.gov/subfooter/site-policies-and-notices): no dice nada expreso; es un dato del Gobierno federal | sin revisar |
 | S&P 500 | [Aviso de S&P Dow Jones Indices en FRED](https://fred.stlouisfed.org/series/SP500): prohíbe reproducirlo sin permiso escrito | Se muestra solo el último cierre, copiado a mano y con su fuente; no se publican series. Decisión del propietario: se mantiene mientras la web sea de uso particular y no comercial. La web y el repositorio son públicos, pero el enlace solo se comparte con conocidos. Revisar si eso cambia (más difusión, publicidad o cobro). |
 | Nasdaq Composite | [Aviso de Nasdaq en FRED](https://fred.stlouisfed.org/series/NASDAQCOM): exige permiso previo | Se muestra solo el último cierre, copiado a mano y con su fuente; no se publican series. Decisión del propietario: se mantiene mientras la web sea de uso particular y no comercial. La web y el repositorio son públicos, pero el enlace solo se comparte con conocidos. Revisar si eso cambia (más difusión, publicidad o cobro). |
-| Oro (CNBC) y mediana de objetivos (Reuters, en Yahoo Finance) | Cifras sueltas citadas de una noticia | sin revisar |
+| Oro: Bolsa de Taipéi ([conjunto 32443](https://data.gov.tw/dataset/32443)) y Banco Central de Taiwán ([conjunto 7232](https://data.gov.tw/dataset/7232)) | [Licencia de datos abiertos del Gobierno de Taiwán, 1.0](https://data.gov.tw/en/license): libre para cualquier uso, compatible con CC BY 4.0, con una atribución obligatoria que va en «De dónde sale cada dato»; sin ella, el permiso no vale. Las [condiciones de la web de TPEx](https://www.tpex.org.tw/en-us/gtsm_disclaimer.html) prohíben publicar lo suyo salvo lo que ofrece en ese portal, como esta tabla | leído el 31 dic 2026 |
+| Mediana de objetivos (Reuters, en Yahoo Finance) | Cifra suelta citada de una noticia | sin revisar |
 | StockAnalysis (Robert Half, Thomson Reuters y la distancia al máximo de ManpowerGroup, en «Sectores») | Cifras sueltas, copiadas a mano, con enlace y la marca «Leído en un agregador»: no se ha podido leer la fuente primaria |
 | Nasdaq Emerging Cloud (vía FRED), MSCI Emergentes y Nifty IT (NSE Indices), en «Lo que hizo cada pieza en 2026» | Niveles sueltos, copiados a mano, para calcular la variación: el de partida y el de llegada, y en el de Nasdaq también el del 31 de marzo; no se publica la serie | sin revisar |
 | Oro (precio LBMA de la tarde, en la web del Consejo Mundial del Oro) | Dos precios sueltos para calcular la variación. Esa web avisa de que retiró el histórico a petición de ICE Benchmark Administration, que lo administra | sin revisar; no se publica la serie |

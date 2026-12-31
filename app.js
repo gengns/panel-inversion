@@ -1738,7 +1738,10 @@ dash.draw('mercados', (el) => {
 });
 dash.draw('mercados-fuentes', (el) => {
   const d = listo(el, ['mercado']); if (!d) return;
-  el.replaceChildren(...d[0].map((r) => { const li = pon('li'), p = pon('p', 'p27-k'); conEnlaces(p, T('mercado.fuente'), [enlaceA(r.url, r.fuente)]); p.append(' ', pon('span', 'p27-chip', T('modo.' + r.modo))); li.append(pon('b', '', r.indicador), p, pon('p', 'p27-k', r.nota)); return li; }));
+  el.replaceChildren(...d[0].map((r) => { const li = pon('li'), p = pon('p', 'p27-k'); conEnlaces(p, T('mercado.fuente'), [enlaceA(r.url, r.fuente)]); p.append(' ', pon('span', 'p27-chip', T('modo.' + r.modo))); li.append(pon('b', '', r.indicador), p, pon('p', 'p27-k', r.nota));
+    // Los datos abiertos de Taiwán piden decir quién los da, de qué año son, cómo se llaman y su licencia, con su frase: sin eso, el permiso no vale.
+    if (r.licencia) { const a = pon('p', 'p27-k'); r.fuentes.forEach((f, i) => a.append(i ? '; ' : '', enlaceA(f.url, T('mercado.de.' + f.id)), ' (' + r.fecha.slice(0, 4) + ')')); a.append('. ' + r.licencia.texto + ' ', enlaceA(r.licencia.url, 'Open Government Data License')); li.append(a); }
+    return li; }));
 });
 
 // Termómetro: cuatro lecturas del presente. Cada frase sale de los números de termometro.json: sin colores de alarma, sin predecir y sin conectarlo con la cartera.

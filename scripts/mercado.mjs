@@ -14,6 +14,7 @@ import {junta, SERIES as DE_HISTORIA, texto as textoHistoria} from './historia.m
 import {admite, FUENTES, ORDEN} from './termometro.mjs';
 import * as seguimiento from './seguimiento.mjs';
 import * as bolsa from './bolsa.mjs';
+import * as oro from './oro.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const ARCHIVOS = [DATOS + '/mercado.json', DATOS + '/en/mercado.json'];
@@ -36,6 +37,7 @@ const LIMITES = {
   bund10y: {min: -2, max: 15, salto: 0.5},
   letra12: {min: -2, max: 15, salto: 1},
   brent: {min: 10, max: 250, salto: 0.25, relativo: true},
+  oro: {min: 500, max: 20000, salto: 0.15, relativo: true}, // la fuente solo da el último día: un salto mayor no se confirma solo y hay que mirarlo a mano
   eurusd: {min: 0.6, max: 1.8, salto: 0.05, relativo: true},
   usdjpy: {min: 60, max: 300, salto: 0.05, relativo: true},
 };
@@ -240,6 +242,7 @@ const LECTORES = [
   ['Tesoro de EE. UU.', {us10y: tesoroEeuu}],
   ['Bundesbank', {bund10y: bundesbank}],
   ['EIA', {brent: eia}],
+  ['Taiwán, oro', {oro: () => oro.lee(pide)}],
   ['BOE', {letra12: boe}],
   ['BCE, tensión', null, leeTension], // va en su propio archivo
   ...Object.keys(FUENTES).map((f) => [f, null, () => leeTermometro(f)]), // y el termómetro, en el suyo
