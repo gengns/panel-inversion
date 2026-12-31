@@ -1,5 +1,14 @@
 [
  {
+  "id": "n076ad0d590",
+  "fecha": "2026-12-31",
+  "titular": "Las gestoras centran sus inversiones de 2027 en los ganadores de la IA y en la vuelta de la renta fija",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-gestoras-centran-inversiones-2027-ganadores-ia-vuelta-renta-fija-20261231123003.html"
+ },
+ {
   "id": "n35245f25c6",
   "fecha": "2026-12-31",
   "titular": "La pérdida de biodiversidad, una amenaza latente para la solvencia de las empresas del Ibex 35",
@@ -63,6 +72,15 @@
   "url": "https://www.expansion.com/tecnologia/2026/12/31/ano-ia-dio-gran-salto-ciencia.html"
  },
  {
+  "id": "n9835b5e328",
+  "fecha": "2026-12-31",
+  "titular": "El Euríbor despide el año en el 3,335%, su nivel más alto desde julio de 2024",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/euribor/2026/12/31/euribor-despide-ano-3-335-nivel-alto-julio-2024.html"
+ },
+ {
   "id": "n9ff255109e",
   "fecha": "2026-12-31",
   "titular": "El Ibex 35 amanece con una caída del 0,39%, hasta 19.485 puntos, en la última jornada del año",
@@ -74,11 +92,29 @@
  {
   "id": "nb65ae4643b",
   "fecha": "2026-12-31",
-  "titular": "Petróleo, inflación y dudas en la IA: las Bolsas sortean un campo de minas para cerrar 2026 en positivo",
+  "titular": "El Ibex cierra con una subida del 12,8% un año marcado por la crisis petrolera, la inflación y las dudas en la IA",
   "por_que": "",
-  "afecta": "Infraestructura de IA y Deuda pública",
+  "afecta": "Infraestructura de IA, Deuda pública y Bolsa europea",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-31/petroleo-inflacion-y-dudas-en-la-ia-las-bolsas-sortean-un-campo-de-minas-para-cerrar-2026-en-positivo.html"
+ },
+ {
+  "id": "nc958964fa9",
+  "fecha": "2026-12-31",
+  "titular": "Repsol lidera el Ibex 35 con una revalorización del 84,93% en 2026",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/energia-00341/noticia-repsol-lidera-ibex-35-revalorizacion-8493-2026-20261231142712.html"
+ },
+ {
+  "id": "nd97509783b",
+  "fecha": "2026-12-31",
+  "titular": "El Ibex 35 cierra 2026 con un alza del 12,79% y encadena cuatro ejercicios consecutivos de subidas",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-cierra-2026-alza-1279-encadena-cuatro-ejercicios-consecutivos-subidas-20261231142332.html"
  },
  {
   "id": "nea747cce77",
@@ -90,13 +126,22 @@
   "url": "https://elpais.com/economia/negocios/2026-12-31/denodl-aplica-ia-al-suelo-para-no-malgastar-agua.html"
  },
  {
-  "id": "neae8815843",
+  "id": "neb2743bab1",
   "fecha": "2026-12-31",
-  "titular": "Las Bolsas recortan en la última sesión del año, lastradas por las actas de la Fed",
+  "titular": "El Ibex cierra 2026 con un alza del 12,8% y pone el broche a un ciclo de subidas de cuatro años que llevan a la bolsa española a duplicar su valor",
   "por_que": "",
-  "afecta": "Liquidez",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-31/las-bolsas-recortan-en-la-ultima-sesion-del-ano-lastradas-por-las-actas-de-la-fed.html"
+  "afecta": "Bolsa europea",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/31/6b3638ecfdddfffd1f8b4576.html"
+ },
+ {
+  "id": "nfbbe7d24a6",
+  "fecha": "2026-12-31",
+  "titular": "Un mundo llevado 'al límite' empieza a contar cada dólar invertido en IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/31/6b2bf4e8e85eced1358b456e.html"
  },
  {
   "id": "n030731e3af",
@@ -270,24 +315,6 @@
   "url": "https://www.europapress.es/economia/finanzas-00340/noticia-lula-nombra-rossano-maranho-nuevo-consejero-delegado-banco-do-brasil-20261229205130.html"
  },
  {
-  "id": "n437c8cd86a",
-  "fecha": "2026-12-29",
-  "titular": "Los CEOs de Anthropic, Google, Meta, OpenAI y SpaceX comparecerán en el Congreso de EEUU en febrero",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/noticia-ceos-anthropic-google-meta-openai-spacex-compareceran-congreso-eeuu-febrero-20261229192656.html"
- },
- {
-  "id": "n55d7ddd3ac",
-  "fecha": "2026-12-29",
-  "titular": "El Ibex 35 cierra en tablas en los 19.500 puntos con el crudo en 90 dólares ante la incertidumbre geopolítica",
-  "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-cierra-tablas-19500-puntos-crudo-90-dolares-incertidumbre-geopolitica-20261229180456.html"
- },
- {
   "id": "n5d5e275d16",
   "fecha": "2026-12-29",
   "titular": "El revés más inquietante del bum de la inteligencia artificial",
@@ -295,15 +322,6 @@
   "afecta": "Infraestructura de IA",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/opinion/2026-12-29/el-reves-mas-inquietante-del-bum-de-la-inteligencia-artificial.html"
- },
- {
-  "id": "n88d74e0671",
-  "fecha": "2026-12-29",
-  "titular": "El Ibex 35 se mantiene plano en la media sesión en los 19.500 puntos, con el crudo en más de 90 dólares",
-  "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-mantiene-plano-media-sesion-19500-puntos-crudo-mas-90-dolares-20261229122734.html"
  },
  {
   "id": "n8f1b8f5523",
@@ -405,33 +423,6 @@
   "url": "https://elpais.com/economia/2026-12-28/singapur-imputa-a-megaspeed-en-el-centro-del-escandalo-de-nvidia.html"
  },
  {
-  "id": "nf21347ad4f",
-  "fecha": "2026-12-28",
-  "titular": "Ferrovial agita Wall Street al relevar a Goldman Sachs por BofA como bróker",
-  "por_que": "",
-  "afecta": "Bolsa mundial",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/empresas/2026/12/28/ferrovial-agita-wall-street-relevar-goldman-sachs-bofa-broker.html"
- },
- {
-  "id": "n2a61182d96",
-  "fecha": "2026-12-27",
-  "titular": "De una fábrica en China a su árbol de Navidad: así opera la ruta del papel asiático que tiene en jaque a la industria española",
-  "por_que": "",
-  "afecta": "Emergentes",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/empresas/2026/12/26/6b197555fdddff39488b4590.html"
- },
- {
-  "id": "n4b474f994f",
-  "fecha": "2026-12-27",
-  "titular": "Desde la Inteligencia Artificial, que se tira a la piscina (y al Mar del Norte), hasta el 'libertario' Milei que mete a Argentina en el 'rescate permanente'",
-  "por_que": "",
-  "afecta": "Infraestructura de IA y Emergentes",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/27/6b2bf984fc6c83e9658b4587.html"
- },
- {
   "id": "nabea4ee081",
   "fecha": "2026-12-27",
   "titular": "EE UU estrecha el control sobre el puñado de fabricantes de chips que cambiará el mundo",
@@ -448,5 +439,14 @@
   "afecta": "Deuda pública",
   "fuente": "El País",
   "url": "https://elpais.com/economia/2026-12-26/que-sube-y-que-baja-en-2027-la-inflacion-se-modera-pero-la-vivienda-seguira-encareciendose.html"
+ },
+ {
+  "id": "n754c000793",
+  "fecha": "2026-12-26",
+  "titular": "La falta de electricidad amenaza con desenchufar la fiebre de la IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/opinion/2026-12-26/la-falta-de-electricidad-amenaza-con-desenchufar-la-fiebre-de-la-ia.html"
  }
 ]

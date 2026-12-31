@@ -1,6 +1,6 @@
 {
- "dia": "2026-12-30",
- "intentos": 3,
+ "dia": "2026-12-31",
+ "intentos": 1,
  "leidas": [
   "BCE",
   "Tesoro de EE. UU.",
@@ -12,7 +12,10 @@
   "BCE, termómetro",
   "Reserva Federal",
   "Eurostat, inflación",
-  "BLS, inflación"
+  "BLS, inflación",
+  "BCE, seguimiento",
+  "Banco Mundial, seguimiento",
+  "Banco Mundial, bolsa"
  ],
  "fallos": {}
 }

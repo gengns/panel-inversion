@@ -1,10 +1,10 @@
 [
  {
   "id": "curva_usa",
-  "valor": 0.6,
-  "fecha": "2026-12-30",
+  "valor": 0.75,
+  "fecha": "2026-12-31",
   "invertida": "2025-10-16",
-  "positiva": "2026-12-30",
+  "positiva": "2026-12-31",
   "modo": "auto",
   "calculo": true,
   "fuente": "tesoro",
