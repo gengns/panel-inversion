@@ -8,7 +8,7 @@ const juega = `(() => { state.juego = null; abre('partida'); juegoPrepara(); jue
 const GRAFICOS = [
   ['el camino de la cartera', '#cartera', 'document.getElementById("camino").open = true', '[data-draw="res-linea"]', 5], ['cada activo año a año', '#plazo', 'document.getElementById("bloques-det").open = true', '[data-draw="c-bloques"]', 5],
   ['comparar carteras', '#cartera', guarda, '[data-draw="comp-linea"]', 1], ['la partida', '#partida', juega, '[data-draw="juego-linea"]', 1],
-  ['la tensión', '#tension', '0', '[data-draw="tension"]', 1], ['una lectura del termómetro', '#hoy', 'lecturaAbre("m3")', '[data-draw="lectura-graf"]', 1], ['las correlaciones', '#juntos', '0', '#cor-detalle .p27-line', 1], ['el histórico', '#historico', '0', '#graf', 4],
+  ['la tensión', '#tension', '0', '[data-draw="tension"]', 1], ['una lectura del termómetro', '#hoy', 'lecturaAbre("m3")', '[data-draw="lectura-graf"]', 1], ['las correlaciones', '#juntos', '0', '#cor-detalle .p27-line', 1], ['el histórico', '#historico', '0', '#graf', 3],
 ];
 const mira = (lista) => async (o) => {
   for (const [nombre, enlace, antes, sel, lineas] of lista) {

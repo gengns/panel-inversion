@@ -7,7 +7,7 @@ const mira = (ancho) => async (o) => {
   const caja = (s) => o.js(`(() => { const b = document.querySelector(${JSON.stringify(s)}).getBoundingClientRect(); return {x: b.left, y: b.top + scrollY, d: b.right, h: b.height}; })()`);
   const graf = await caja('#graf'), lado = await caja('#graf-lado');
   o.espera('el gráfico se ve al entrar', graf.y < 850 * 0.75, graf);
-  o.espera(ancho >= 1000 ? 'las series, al lado del gráfico' : 'las series, debajo del gráfico', ancho >= 1000 ? lado.x >= graf.d && lado.y < graf.y : lado.y > graf.y + graf.h, [graf, lado]);
+  o.espera(ancho >= 1000 ? 'las series, a la izquierda del gráfico' : 'las series, debajo del gráfico', ancho >= 1000 ? lado.d <= graf.x && lado.y < graf.y : lado.y > graf.y + graf.h, [graf, lado]);
   const f = await o.js("(() => { const p = document.querySelector('[data-draw=\"graf-conclusion\"]'); return {t: p.textContent, y: p.getBoundingClientRect().bottom + scrollY}; })()");
   // La frase, calculada aquí por otro camino: con los valores que valen 100 al empezar.
   const cuenta = await o.js(`(() => { const q = vistas(trazadas()).filter((x) => x.s.familia !== 'precios'), fin = Math.min(...q.map((x) => x.ultimo.m)); return q.map((x) => F.eur(x.vals.filter((p) => p.y != null && p.m <= fin).at(-1).y)).sort((a, b) => a.replace(/\\D/g, '') - b.replace(/\\D/g, '')); })()`);

@@ -423,7 +423,7 @@ const trazo = (s, ancho = 26) => { const g = d3.create('svg').attr('width', anch
 // Con un clic queda fijada (`fija`) y manda sobre lo que se señale (`pasa`), hasta otro clic en ella, en otra línea o fuera.
 // Cada dibujo deja en ponVista() su svg, su recuadro de valores, los puntos de sus líneas en píxeles, `lee(px)`, `relee()`, `calla()` y `orden()`: las series de arriba abajo en el punto que se lee.
 const CERCA = 20, CERCA_DEDO = 36; // píxeles
-const MANDOS = {graf: ['graf-series', 'graf-leyenda'], 'res-linea': ['res-barras'], 'comp-linea': ['comp-lista'], 'part-linea': ['part-lista'], abanico: ['abanico-series']}; // sus botones y su leyenda
+const MANDOS = {graf: ['graf-series', 'graf-series-mas', 'graf-leyenda'], 'res-linea': ['res-barras'], 'comp-linea': ['comp-lista'], 'part-linea': ['part-lista'], abanico: ['abanico-series']}; // sus botones y su leyenda
 const _luces = {}, _conLuz = new WeakSet();
 const luz = (n) => _luces[n] || (_luces[n] = {fija: null, pasa: null, ve: null, raton: null, baja: null, v: null});
 const mandosDe = (n) => (MANDOS[n] || []).map((id) => document.getElementById(id)).filter(Boolean);
@@ -996,10 +996,11 @@ dash.draw('c-rango', (el) => {
 });
 
 // --- Gráfico histórico: series largas en euros, a base 100 al empezar el periodo elegido.
-const FAMILIAS = ['metales', 'dinero', 'precios', 'bolsa_mes', 'bolsa', 'deuda'];
+// En la lista de «Histórico», a la vista las más usadas; el resto, en «Más opciones».
+const FAMILIAS = {cerca: [['metales', ['oro', 'plata', 'cobre']], ['bolsa', ['bolsa_USA', 'bolsa_DEU', 'bolsa_ESP']], ['dinero', ['bund', 'liquidez']]], mas: [['indices', ['preciosos', 'basicos']], ['deuda', ['deuda_USA', 'deuda_DEU', 'deuda_ESP']], ['bolsa_mes', ['gem_alta', 'gem_desarrollo']], ['precios', ['ipc_de', 'ipca']]]};
 const GRAF_DESDE = 1950;
 // Empieza en 1973 porque la deuda alemana, una de las series iniciales, tiene su primer dato en dic 1972: así no sale nada más abrir el aviso de fecha común.
-const grafInicial = () => ({series: ['oro', 'bund', 'ipc_de', 'bolsa_USA', 'bolsa_DEU'], desde: 1973, hasta: null, base: true, propio: false, log: false, lee: 'valor', ocultas: [], abanico: false, elegida: null, rec: 'usa', curva: 'no'});
+const grafInicial = () => ({series: ['oro', 'bund', 'bolsa_USA'], desde: 1973, hasta: null, base: true, propio: false, log: false, lee: 'valor', ocultas: [], abanico: false, elegida: null, rec: 'usa', curva: 'no'});
 const MAX_GRAF = 8; // más líneas a la vez no se distinguen
 const LECTURAS = ['valor', 'veces', 'anual'];
 state.graf = grafInicial();
@@ -1184,9 +1185,9 @@ dash.draw('graf-series', (el) => {
   const firma = dash.idioma;
   if (el.dataset.firma !== firma) {
     el.dataset.firma = firma;
-    el.replaceChildren(...FAMILIAS.map((f) => {
+    el.replaceChildren(...FAMILIAS[el.dataset.que].map(([f, ids]) => {
       const d = pon('div', 'p27-ctl'), g = pon('div', 'p27-seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', T('familia.' + f));
-      g.append(...dibujables().filter((s) => s.familia === f).map((s) => { const b = pon('button', 'p27-segb', s.pais ? T('pais.' + s.pais) : nomSerie(s)); b.classList.add('p27-serie-b'); b.type = 'button'; b.dataset.serieB = s.id; b.prepend(muestraSerie(s, 22)); b.style.setProperty('--serie', colorSerie(s).color); return b; }));
+      g.append(...ids.map((id) => dibujables().find((s) => s.id === id)).filter(Boolean).map((s) => { const b = pon('button', 'p27-segb', s.pais ? T('pais.' + s.pais) : nomSerie(s)); b.classList.add('p27-serie-b'); b.type = 'button'; b.dataset.serieB = s.id; b.prepend(muestraSerie(s, 22)); b.style.setProperty('--serie', colorSerie(s).color); return b; }));
       d.append(pon('span', 'p27-k', T('familia.' + f)), g);
       return d;
     }));
@@ -1197,6 +1198,9 @@ dash.draw('graf-series', (el) => {
     dash.marca(b, si); b.classList.toggle('p27-oculta-b', oculta); b.disabled = !si && g.series.length >= MAX_GRAF;
     b.setAttribute('aria-label', nombre + (oculta ? ' (' + T('graf.oculta') + ')' : ''));
   });
+});
+dash.draw('graf-contexto', (el) => {
+  for (const b of el.querySelectorAll('[data-fondo]')) { const z = state.graf[b.dataset.fondo], si = z !== 'no'; b.textContent = T('graf.fondo.' + b.dataset.fondo + '.b', {zona: T('graf.fondo.' + (si ? z : 'usa'))}); dash.marca(b, si); }
 });
 dash.draw('graf-lleno', (el) => { el.textContent = state.graf.series.length >= MAX_GRAF ? T('graf.lleno', {n: MAX_GRAF}) : ''; });
 dash.draw('graf-anos', (el) => {
@@ -1254,7 +1258,7 @@ dash.draw('graf-conclusion', (el) => {
   if (!con.length) { el.textContent = ''; return; }
   const a = d3.max(con, (q) => q.primero.m), b = d3.min(con, (q) => q.ultimo.m); if (b <= a) { el.textContent = T('graf.conclusion.no'); return; }
   const en = (q, m) => q.vals.filter((p) => p.y != null && p.m <= m).at(-1).y, vs = con.map((q) => ({q: q.s, s: nomSerie(q.s), v: (100 * en(q, b)) / en(q, a)})).sort((x, y) => x.v - y.v), z = vs[vs.length - 1], que = {a: mesTxt(a), b: mesTxt(b), moneda: moneda()};
-  const m = [vs[0], z].filter((x) => esMedia(x.q, a) || esMedia(x.q, b)).map((x) => x.s); if (m.length) media.textContent = T('graf.conclusion.media', {s: [...new Set(m)].join(', ')}) + ' ';
+  const m = [vs[0], z].filter((x) => esMedia(x.q, a) || esMedia(x.q, b)).map((x) => x.s); media.textContent = T('graf.conclusion.moneda', que) + ' ' + (vs.length > 2 ? vs.slice(1, -1).map((x) => x.s + ', ' + F.eur(x.v)).join('; ') + '. ' : '') + (m.length ? T('graf.conclusion.media', {s: [...new Set(m)].join(', ')}) + ' ' : '');
   el.textContent = vs.length === 1 ? T('graf.conclusion.una', {...que, s: z.s, v: F.eur(z.v)}) : T('graf.conclusion', {...que, min: F.eur(vs[0].v), smin: vs[0].s, max: F.eur(z.v), smax: z.s});
 });
 const grafZoom = {
@@ -1331,7 +1335,7 @@ dash.draw('graf', (el) => {
   el.replaceChildren(); _grafVista = null;
   if (!con.length) { luz('graf').v = null; el.classList.remove('p27-resaltando'); el.textContent = T(!series.length ? 'graf.vacio' : series.some((q) => q.ultimo) ? 'graf.ocultas' : 'graf.fuera'); return; }
   el.classList.toggle('p27-cerca', !grafZoom.lleno());
-  const w = el.clientWidth, rec = recDatos(), curva = curvaDatos(), alto = curva ? (w < 600 ? 74 : 84) : 0, h = altoDe(el, (w < 600 ? 360 : 460) + alto), banda = curva && h < 340 ? 58 : alto, mr = 14; // en un móvil apaisado, a pantalla completa, la banda deja sitio al gráfico
+  const w = el.clientWidth, rec = recDatos(), curva = curvaDatos(), alto = curva ? (w < 600 ? 74 : 84) : 0, h = altoDe(el, (w < 600 ? 360 : 420) + alto), banda = curva && h < 340 ? 58 : alto, mr = 14; // en un móvil apaisado, a pantalla completa, la banda deja sitio al gráfico
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0)
     .attr('aria-label', T(enVeces() ? 'graf.aria.veces' : 'graf.aria', {moneda: moneda(), desde: anoDe(ini + 1), hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + grafLee(x, x.ultimo, F.int)).join('; ')}) + (rec ? ' ' + T('graf.fondo.aria.' + rec.zona, {n: rec.tramos.filter((r) => r.b > ini && r.a < fin).length}) : '') + (curva ? ' ' + T('graf.curva.aria.' + curva.zona) : ''));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
@@ -1344,11 +1348,11 @@ dash.draw('graf', (el) => {
   // Nombres de los episodios en filas, para que no se pisen.
   const eps = dash.data('episodios').data.map((e) => ({e: e, x: x(mesN(e.mes)), m: mesN(e.mes)})).filter((q) => q.m > ini && q.m <= fin), filas = [];
   eps.forEach((q) => {
-    const l = ancho(q.e.nombre); q.ini = Math.min(q.x + 3, w - mr - l);
+    const l = ancho(q.e.nombre); q.ini = Math.max(ml, Math.min(q.x - l / 2, w - mr - l));
     q.fila = filas.findIndex((f) => f + 8 < q.ini); if (q.fila < 0) q.fila = filas.push(0) - 1;
     filas[q.fila] = q.ini + l;
   });
-  const fechas = ejeFechas(ini, fin, x, ancho, w), pie = h - 12 - fechas.filas * 14, mb = h - pie + banda, mt = 10 + filas.length * 15; y.range([h - mb, mt]); med.remove();
+  const fechas = ejeFechas(ini, fin, x, ancho, w), pie = h - 12 - fechas.filas * 14, mb = h - pie + banda, mt = 10 + filas.length * 15; y.range([h - mb, mt]); med.remove(); svg.attr('data-base', h - mb);
   marcas.forEach((t) => {
     svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(rotulo(t));
@@ -1391,7 +1395,7 @@ dash.draw('graf', (el) => {
   }
   eps.forEach((q) => {
     const r = svg.append('g').attr('class', 'p27-episodio');
-    r.append('line').attr('x1', q.x).attr('x2', q.x).attr('y1', 8 + q.fila * 15).attr('y2', h - mb);
+    r.append('line').attr('x1', q.x).attr('x2', q.x).attr('y1', 17 + q.fila * 15).attr('y2', mt); // une el nombre con su fecha
     r.append('text').attr('x', q.ini).attr('y', 13 + q.fila * 15).text(q.e.nombre); r.append('title').text(q.e.que_paso);
   });
   if (enVeces() && y.domain()[0] <= 100 && y.domain()[1] >= 100 && marcas.every((t) => Math.abs(y(t) - y(100)) > 12)) svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(100)).attr('dy', '0.32em').attr('text-anchor', 'end').text(unoTxt()); // la referencia, con su rótulo si cabe
@@ -1405,6 +1409,16 @@ dash.draw('graf', (el) => {
     tramos.forEach((t) => { const l = r.append('path').attr('d', linea(t.ps)).style('fill', 'none').style('stroke', q.color).style('stroke-width', 2).style('stroke-dasharray', q.dash); if (t.media) l.attr('class', 'p27-media'); });
     if (q.s.anual) marcasDatos(r, q, q.vals.filter((p) => p.y != null), (p) => x(p.m), (p) => y(p.y), x(12) - x(0), (p) => esMedia(q.s, p.m));
   });
+  // El nombre de cada serie, junto a su última cifra; si se pisan, se apartan. En un móvil no caben y quedan la leyenda y las casillas.
+  if (w >= 600) {
+    const puntos = con.flatMap((q) => q.vals.filter((p) => p.y != null).flatMap((p, i, ps) => (q.s.anual && i ? [1, 2, 3, 4, 5, 6].map((k) => [x(ps[i - 1].m + (p.m - ps[i - 1].m) * k / 6), y(ps[i - 1].y + (p.y - ps[i - 1].y) * k / 6)]) : [[x(p.m), y(p.y)]]))), puestos = [];
+    con.forEach((q) => {
+      const t = svg.select('.p27-serie[data-serie="' + q.s.id + '"]').append('text').attr('class', 'p27-serie-n').attr('text-anchor', 'end').style('fill', q.color).text(nomSerie(q.s)), l = t.node().getComputedTextLength(), fx = Math.min(w - mr, x(q.ultimo.m) + 4), y0n = y(q.ultimo.y);
+      // De los sitios cercanos, el que menos líneas y nombres tapa.
+      const tapa = ([d, dx]) => { const b = y0n + d, fin = fx + dx; if (b < mt + 12 || b > h - mb - 20) return 1e6; return puntos.filter(([px, py]) => px > fin - l - 5 && px < fin + 5 && py > b - 14 && py < b + 6).length + 1000 * puestos.filter((o) => Math.abs(o.b - b) < 15 && o.a < fin + 3 && o.c > fin - l - 3).length + (Math.abs(d) - dx) / 60; };
+      const [d, dx] = d3.least([-10, 4, 18, -24, 32, -38, 46, -54, 62, -72, 80, -90, 98].flatMap((d) => [0, -14, -36, -60].map((dx) => [d, dx])), tapa), b = y0n + d; t.attr('x', fx + dx).attr('y', b); puestos.push({b: b, a: fx + dx - l, c: fx + dx});
+    });
+  }
   // El rótulo va encima de las líneas, para que no lo tachen.
   if (hayZona) svg.append('g').attr('class', 'p27-sindatos').append('text').attr('class', 'p27-tick').attr('x', w - mr - 4).attr('y', h - mb - 8).attr('text-anchor', 'end').text(T('graf.zona', {a: anoDe(corte)}));
   const regla = svg.append('line').attr('y1', mt).attr('y2', pie).style('stroke', 'var(--color-fg)').style('display', 'none');
@@ -1667,7 +1681,7 @@ dash.draw('cor-fuentes', (el) => {
   conEnlaces(el, T('cor.fuentes', {fecha: F.date(c.fecha)}) + c.fuentes.map((f, i) => (i ? ', ' : ' ') + '{' + (i + 1) + '}').join('') + '.', c.fuentes.map((f) => enlaceA(f.url, f.fuente)));
 });
 const COR = ['cor-vista', 'cor-nota', 'cor-desde', 'cor-tabla', 'cor-detalle'];
-const GRAF = ['graf-conclusion', 'graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-gem', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf-rec', 'graf-curva', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico'];
+const GRAF = ['graf-conclusion', 'graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-gem', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf-rec', 'graf-curva', 'graf-contexto', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico'];
 
 dash.draw('heat', (body) => {
   const g = dash.data('simulacion');
@@ -2992,7 +3006,7 @@ document.getElementById('t-cor').addEventListener('click', (e) => {
   dash.draw('cor-detalle'); recuerda();
 });
 const grafCambia = () => { GRAF.forEach((n) => dash.draw(n)); recuerda(); };
-document.getElementById('graf-series').addEventListener('click', (e) => {
+for (const id of ['graf-series', 'graf-series-mas']) document.getElementById(id).addEventListener('click', (e) => {
   const b = e.target.closest('[data-serie-b]'); if (!b) return;
   const id = b.dataset.serieB, g = state.graf;
   if (g.series.includes(id)) { g.series = g.series.filter((x) => x !== id); g.ocultas = g.ocultas.filter((x) => x !== id); }
@@ -3005,11 +3019,13 @@ document.getElementById('graf-ajustes').addEventListener('change', (e) => {
   state.graf[name] = checked; if (name === 'base') state.graf.propio = false; grafCambia();
 });
 document.getElementById('graf-lee').addEventListener('click', (e) => { const b = e.target.closest('[data-lee]'); if (!b) return; state.graf.lee = b.dataset.lee; grafCambia(); });
-for (const q of ['rec', 'curva']) document.getElementById('graf-' + q).addEventListener('click', (e) => {
-  const b = e.target.closest('[data-zona]'), g = state.graf; if (!b) return; g[q] = b.dataset.zona;
+const ponFondo = (q, zona) => {
+  const g = state.graf; g[q] = zona;
   const u = anoDe(finGraf()); g.desde = Math.min(g.desde, u); if (g.hasta >= u) g.hasta = null; // sin la curva, el eje puede acabar antes
   grafCambia();
-});
+};
+for (const q of ['rec', 'curva']) document.getElementById('graf-' + q).addEventListener('click', (e) => { const b = e.target.closest('[data-zona]'); if (b) ponFondo(q, b.dataset.zona); });
+document.getElementById('graf-contexto').addEventListener('click', (e) => { const b = e.target.closest('[data-fondo]'); if (b) ponFondo(b.dataset.fondo, state.graf[b.dataset.fondo] === 'no' ? 'usa' : 'no'); });
 document.querySelector('#graf-comun button').addEventListener('click', () => { const g = state.graf, junta = g.base && !g.propio; g.base = true; g.propio = junta; grafCambia(); });
 document.querySelector('#graf-sugiere button').addEventListener('click', () => { state.graf.log = true; grafCambia(); document.querySelector('#graf-ajustes [name="log"]').focus({preventScroll: true}); });
 // Ocultar, mostrar y aislar desde la leyenda.

@@ -486,39 +486,17 @@
 </section>
 
 <section class="p27-sec p27-panel" id="historico" data-panel="historico" role="tabpanel" aria-labelledby="tab-historico" hidden>
-  <h2 id="h-historico" data-i18n="graf.titulo"></h2>
-  <p class="p27-graf-dice" data-draw="graf-conclusion" role="status"></p>
-  <p class="p27-k"><span data-draw="graf-media"></span><span data-i18n="hist.no_predice"></span></p>
+  <h2 class="p27-oculto" id="h-historico" data-i18n="graf.titulo"></h2>
   <div class="p27-pantalla" id="graf-pantalla">
-  <div class="p27-card">
-    <div class="p27-graf-principal p27-via">
-    <p class="p27-llena-t"><strong data-i18n="graf.titulo"></strong> <span data-i18n="hist.no_predice"></span></p>
-    <div class="p27-graf-cab"><span class="p27-chip p27-moneda" data-draw="moneda"></span><div class="p27-seg" id="graf-tramo" data-draw="graf-tramo"></div><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
-    <div class="p27-warn p27-graf-aviso" id="graf-comun" data-draw="graf-comun" hidden><span role="status"></span><button type="button" class="p27-segb"></button></div>
-    <p class="p27-eje" data-draw="graf-eje"></p>
-    <p class="p27-k" data-draw="graf-eje-anual" data-i18n="graf.eje.anual" hidden></p>
-    <div class="p27-line p27-zoom p27-lienzo" id="graf" data-draw="graf">—</div>
-    <p class="p27-k p27-fondo-que" data-draw="graf-fondo-que" hidden></p>
-    <p class="p27-k" data-draw="graf-detalle" role="status"></p>
-    </div>
-    <div class="p27-graf-resto">
-    <div class="p27-warn p27-conclusion" data-draw="graf-aviso" hidden><strong data-i18n="graf.aviso.titulo"></strong><details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p data-i18n="graf.aviso"></p></details></div>
-    <div class="p27-warn p27-conclusion" data-draw="graf-gem" hidden><strong data-i18n="graf.gem.aviso.titulo"></strong><details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p data-i18n="graf.gem.aviso"></p></details></div>
-    <ul class="p27-leyenda p27-graf-leyenda" id="graf-leyenda" data-draw="graf-leyenda" data-i18n-aria="leyenda.aria"></ul>
-    <div class="p27-graf-cab"><p class="p27-k" data-i18n="graf.leyenda.ayuda"></p><button type="button" class="p27-segb" id="graf-todas" data-draw="graf-todas" hidden data-i18n="graf.todas"></button></div>
-    <div class="p27-warn p27-graf-aviso" id="graf-sugiere" data-draw="graf-sugiere" hidden><span role="status" data-i18n="graf.sugiere"></span><button type="button" class="p27-segb" data-i18n="graf.sugiere.log"></button></div>
-    <p class="p27-k" data-draw="graf-log-que" hidden data-i18n="graf.log.que"></p>
-    <p class="p27-k" data-draw="graf-lee-que"></p>
-    <details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p class="p27-note"><span data-draw="nota" data-nota="graf.nota"></span></p><p class="p27-k" data-draw="graf-ayuda"></p><p class="p27-note p27-graf-nota" data-draw="graf-depende"></p><p class="p27-k" data-i18n="graf.lectura"></p><p class="p27-k" data-i18n="luz.ayuda"></p></details>
-    </div>
-  </div>
   <aside class="p27-card" id="graf-lado" aria-labelledby="h-graf-lado">
   <h3 id="h-graf-lado" data-i18n="graf.series.titulo"></h3>
-  <div class="p27-controls p27-familias" id="graf-series" data-draw="graf-series"></div>
+  <div class="p27-controls p27-familias" id="graf-series" data-draw="graf-series" data-que="cerca"></div>
+  <div class="p27-ctl" id="graf-contexto" data-draw="graf-contexto"><span class="p27-k" data-i18n="graf.contexto"></span><button type="button" class="p27-segb p27-serie-b" data-fondo="rec"></button><button type="button" class="p27-segb p27-serie-b" data-fondo="curva"></button></div>
   <p class="p27-k" data-draw="graf-lleno" role="status"></p>
-    <label class="p27-casilla"><input type="checkbox" data-real data-draw="real"><span data-i18n="real"></span></label>
   <details class="p27-more" id="graf-opciones"><summary data-i18n="graf.opciones"></summary>
+  <div class="p27-controls p27-familias" id="graf-series-mas" data-draw="graf-series" data-que="mas"></div>
   <div class="p27-controls" id="graf-ajustes" data-draw="graf-ajustes">
+    <label class="p27-casilla"><input type="checkbox" data-real data-draw="real"><span data-i18n="real"></span></label>
     <label class="p27-ctl"><span class="p27-k" data-i18n="graf.desde"></span><select class="dash-select" id="graf-desde" data-que="desde" data-draw="graf-anos"></select></label>
     <label class="p27-ctl"><span class="p27-k" data-i18n="graf.hasta"></span><select class="dash-select" id="graf-hasta" data-que="hasta" data-draw="graf-anos"></select></label>
     <label class="p27-casilla"><input type="checkbox" name="base"><span data-i18n="graf.base"></span></label>
@@ -528,7 +506,34 @@
     <div class="p27-ctl"><span class="p27-k" id="k-graf-curva" data-i18n="graf.curva"></span><div class="p27-seg" id="graf-curva" data-draw="graf-curva" role="group" data-unica="si" aria-labelledby="k-graf-curva"><button type="button" class="p27-segb" data-zona="usa" data-i18n="graf.fondo.usa"></button><button type="button" class="p27-segb" data-zona="euro" data-i18n="graf.fondo.euro"></button><button type="button" class="p27-segb" data-zona="no" data-i18n="graf.fondo.no"></button></div></div>
   </div>
   </details>
+  <p class="p27-k" data-i18n="graf.opciones.que"></p>
   </aside>
+  <div class="p27-card">
+    <div class="p27-graf-principal p27-via">
+    <div class="p27-graf-cab"><div class="p27-graf-t"><p class="p27-graf-dice" data-draw="graf-conclusion" role="status"></p><p class="p27-k"><span data-draw="graf-media"></span><span data-i18n="hist.no_predice"></span></p></div><div class="p27-seg" id="graf-tramo" data-draw="graf-tramo"></div><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+    <div class="p27-warn p27-graf-aviso" id="graf-comun" data-draw="graf-comun" hidden><span role="status"></span><button type="button" class="p27-segb"></button></div>
+    <p class="p27-eje" data-draw="graf-eje"></p>
+    <p class="p27-k" data-draw="graf-eje-anual" data-i18n="graf.eje.anual" hidden></p>
+    <div class="p27-line p27-zoom p27-lienzo" id="graf" data-draw="graf">—</div>
+    <div class="p27-graf-pies">
+    <p class="p27-k p27-fondo-que" data-draw="graf-fondo-que" hidden></p>
+    <p class="p27-k p27-graf-pie"><span data-draw="graf-ayuda"></span> <span data-draw="graf-detalle" role="status"></span></p>
+    </div>
+    </div>
+    <div class="p27-graf-resto">
+    <div class="p27-warn p27-conclusion" data-draw="graf-aviso" hidden><strong data-i18n="graf.aviso.titulo"></strong><details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p data-i18n="graf.aviso"></p></details></div>
+    <div class="p27-warn p27-conclusion" data-draw="graf-gem" hidden><strong data-i18n="graf.gem.aviso.titulo"></strong><details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p data-i18n="graf.gem.aviso"></p></details></div>
+    <details class="p27-more" id="graf-valores"><summary data-i18n="graf.valores"></summary>
+    <ul class="p27-leyenda p27-graf-leyenda" id="graf-leyenda" data-draw="graf-leyenda" data-i18n-aria="leyenda.aria"></ul>
+    <div class="p27-graf-cab"><p class="p27-k" data-i18n="graf.leyenda.ayuda"></p><button type="button" class="p27-segb" id="graf-todas" data-draw="graf-todas" hidden data-i18n="graf.todas"></button></div>
+    </details>
+    <div class="p27-warn p27-graf-aviso" id="graf-sugiere" data-draw="graf-sugiere" hidden><span role="status" data-i18n="graf.sugiere"></span><button type="button" class="p27-segb" data-i18n="graf.sugiere.log"></button></div>
+    <p class="p27-k" data-draw="graf-log-que" hidden data-i18n="graf.log.que"></p>
+    <p class="p27-k" data-draw="graf-lee-que"></p>
+    <details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p class="p27-note"><span data-draw="nota" data-nota="graf.nota"></span></p><p class="p27-note p27-graf-nota" data-draw="graf-depende"></p><p class="p27-k" data-i18n="graf.lectura"></p><p class="p27-k" data-i18n="luz.ayuda"></p></details>
+    </div>
+  </div>
+  <div class="p27-card p27-igual p27-no-llena"><i aria-hidden="true">=</i><p><strong data-i18n="graf.igual"></strong><span class="p27-k" data-i18n="graf.igual.que"></span></p></div>
   </div>
   <div class="p27-card p27-pantalla" id="abanico" data-draw="abanico">
     <div class="p27-graf-cab"><h3 id="h-abanico"><span data-i18n="abanico.titulo"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3><label class="p27-casilla p27-no-llena"><input type="checkbox" id="abanico-ver"><span data-i18n="abanico.ver"></span></label></div>

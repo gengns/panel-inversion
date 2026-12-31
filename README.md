@@ -282,6 +282,10 @@ A la izquierda, la cartera en una sola tarjeta: una fila por activo con su peso,
 - «Otro», junto a los plazos de 1, 3, 5 y 10 años: cualquier plazo de 1 a 10.
 - Debajo de los botones: el camino año a año, el anillo por grupos, lo peor que ya ha pasado y qué significa cada escenario.
 
+## Disposición de «Histórico»
+
+A la izquierda, las series con casillas; a la derecha, el gráfico, con la frase que resume el tramo como título. A la vista están metales, bolsa, deuda y liquidez, y las recesiones y la curva de tipos. En «Más opciones» están las demás series (índices de metales, deuda por países, bolsa mensual e inflación), los años, la escala, la base 100 y la zona de las recesiones y de la curva. Debajo del gráfico se despliega el valor final de cada serie, con los botones para ocultarla o dejarla sola.
+
 ## Desde que creaste la cartera
 
 La píldora de «Mi cartera», y la última columna de la comparación, dicen cuánto habría cambiado desde el día en que se creó la parte de la cartera que se puede medir, y qué parte es: «▲ +1,0 % en el 60 % de tu cartera con seguimiento». De lo demás no dicen nada. Si la parte medida es menos de la mitad, la cifra va en texto normal, sin flecha ni color. Al pulsar la píldora sale la lista de activos en tres grupos (con dato, con sus fechas; los que esperan su primer dato; sin seguimiento) y se elige entre porcentaje y euros. Es un cálculo con índices de referencia, no el resultado de ningún producto real. La fecha y los pesos de partida se guardan solo en el navegador; si cambias los pesos, pregunta si la cuenta empieza de nuevo.
