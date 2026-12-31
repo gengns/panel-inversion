@@ -214,6 +214,8 @@ jobs:
         run: node scripts/selectores.mjs
       - name: Comprobar el filtro de titulares
         run: node scripts/filtro-prueba.mjs
+      - name: Comprobar que los datos de las lecturas no cambian la huella del código
+        run: node scripts/clave-prueba.mjs
       - name: Reunir los archivos de la página
         run: |
           mkdir _site
