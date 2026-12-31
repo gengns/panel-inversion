@@ -2869,15 +2869,12 @@ dash.draw('avisos-lista', (el) => {
   el.replaceChildren(...AVISOS.flatMap(([zona, grupos]) => [pon('h3', '', T(zona)), ...grupos.flatMap(([p, ks]) => { const ul = pon('ul', 'p27-avisos-l'); ul.append(...ks.flatMap(avisoDe)); return [pon('h4', '', T(p)), ul]; })]));
   ['real-aviso', 'graf-depende', 'hist-dura'].forEach((n) => dash.draw(n));
 });
-// La primera vez que alguien entra se abre solo, una vez. Si el navegador no deja guardar, no se abre: saldría siempre.
-const CLAVE_AVISOS = 'panel-inversion:avisos';
-function estrenaAvisos() { try { if (localStorage.getItem(CLAVE_AVISOS)) return; localStorage.setItem(CLAVE_AVISOS, 'vistos'); if (!localStorage.getItem(CLAVE_AVISOS)) return; } catch (e) { return; } abreAvisos(); }
+// Las advertencias completas se abren solo desde la línea del pie, nunca solas.
 function abreAvisos() { const ya = avisos.open; if (!ya) avisos.showModal(); if (!ya) dash.draw('avisos-lista'); avisos.scrollTop = 0; document.getElementById('h-avisos').focus({preventScroll: true}); }
-document.getElementById('avisos-abrir').addEventListener('click', abreAvisos);
 document.querySelectorAll('[data-avisos]').forEach((b) => { b.addEventListener('click', abreAvisos); });
 document.getElementById('avisos-cerrar').addEventListener('click', () => avisos.close());
 avisos.addEventListener('click', (e) => { if (e.target === avisos) avisos.close(); });
-// Explicaciones: una frase corta al pasar el ratón, al recibir el foco del teclado o al dejar pulsado. Nunca es el único sitio donde se dice: está también en «Avisos» o en la ayuda de su apartado.
+// Explicaciones: una frase corta al pasar el ratón, al recibir el foco del teclado o al dejar pulsado. Nunca es el único sitio donde se dice: está también en «Advertencias» o en la ayuda de su apartado.
 // La clave va en `data-expl` o, para las marcas que se repiten, en EXPL.
 const EXPL = [['.p27-sup', () => 'expl.supuesto'], ['.p27-pasado', () => 'expl.real_periodo'], ['.p27-moneda', () => (state.real ? 'expl.moneda.hoy' : 'expl.moneda.sin')]];
 const cajaExpl = document.getElementById('expl'); let _expl = null, _relojExpl = 0, _pulsado = false;
@@ -2906,7 +2903,7 @@ document.getElementById('restablecer').addEventListener('click', () => {
   restConfirma.showModal();
 });
 document.getElementById('restablece-no').addEventListener('click', () => restConfirma.close());
-document.getElementById('restablece-si').addEventListener('click', () => { restConfirma.close(); avisos.close(); restablece(); });
+document.getElementById('restablece-si').addEventListener('click', () => { restConfirma.close(); restablece(); });
 restConfirma.addEventListener('click', (e) => { if (e.target === restConfirma) restConfirma.close(); });
 function restablece() {
   try { localStorage.removeItem('panel-inversion:partidas'); } catch (e) { /* sin almacenamiento */ }
@@ -3504,7 +3501,7 @@ const _hash = location.hash.slice(1);
 if ((_mudada && _hash === 'cartera') || !abreEnlace(_hash, true)) abre(state.tab, true);
 juegoRellena();
 partidaGuarda(); // una partida que acabó y se quedó sin guardar
-estrenaAvisos();
+try { localStorage.removeItem('panel-inversion:avisos'); } catch (e) { /* sin almacenamiento */ } // marca de cuando se abrían solas
 window.addEventListener('popstate', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h) && h !== state.tab) abre(h, true); });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== state.tab) abreEnlace(h, true); }); // un enlace escrito a mano
 // Un gráfico de líneas plegado no conoce su ancho: se dibuja otra vez al abrirlo.

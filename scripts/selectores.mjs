@@ -103,7 +103,7 @@ if (process.argv.includes('--navegador')) {
   if (!chrome) { console.error('FALTA  un Chromium para probar la página: pon su ruta en CHROME'); process.exit(1); }
   const TIPOS = {html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml'};
   const carteras = ['Una', 'Dos'].map((n, i) => ({id: 'p' + i, nombre: n, plazo: 5, importe: 50000, ['w_liquidez']: 30 + 30 * i, ['w_bonos']: 70 - 30 * i}));
-  const pagina = html.replace('<head>', '<head><script>if (!sessionStorage.visto) { sessionStorage.visto = 1; localStorage.clear(); localStorage.setItem("panel-inversion:avisos", "vistos"); localStorage.setItem("panel-inversion:carteras", ' + JSON.stringify(JSON.stringify(carteras)) + '); }</script>').replace('</body>', '<script>(' + revisa + ')()</script></body>');
+  const pagina = html.replace('<head>', '<head><script>if (!sessionStorage.visto) { sessionStorage.visto = 1; localStorage.clear(); localStorage.setItem("panel-inversion:carteras", ' + JSON.stringify(JSON.stringify(carteras)) + '); }</script>').replace('</body>', '<script>(' + revisa + ')()</script></body>');
   const s = createServer(async (q, a) => {
     const f = normalize(decodeURIComponent(q.url.split('?')[0])).replace(/^(\.\.[/\\])+/, '');
     try { const d = f === '/' ? pagina : await readFile(join(raiz, f)); a.writeHead(200, {'content-type': TIPOS[f === '/' ? 'html' : f.split('.').pop()] || 'application/octet-stream'}); a.end(d); } catch { a.writeHead(404); a.end(); }

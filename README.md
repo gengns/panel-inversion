@@ -294,7 +294,7 @@ Los demás salen en «Sin seguimiento». No tienen serie la bolsa europea (el Ba
 | Explorar | Histórico, Cadenas, Qué se movió a la vez |
 | Actualidad | Hoy, A fondo, Alarmas, Fechas |
 
-El panel abre en «Mi cartera» o en la última pestaña usada, y «atrás» recorre las pestañas. Los enlaces directos (`#hoy`, `#cadenas`…) valen para cualquier pestaña o apartado. El plazo, el importe y «Descontar la inflación» solo salen en «Invertir». Al dejar pulsada una zona, una pestaña o una marca, al pasar el ratón o al llegar con el teclado, sale una frase que la explica. «Avisos», en la cabecera y al pie de cada pestaña, reúne todos los avisos por zona, y «Restablecer»; la primera vez que se entra se abre solo. En cada apartado, el detalle está en «Cómo leer esto».
+El panel abre en «Mi cartera» o en la última pestaña usada, y «atrás» recorre las pestañas. Los enlaces directos (`#hoy`, `#cadenas`…) valen para cualquier pestaña o apartado. El plazo, el importe y «Descontar la inflación» solo salen en «Invertir». Al dejar pulsada una zona, una pestaña o una marca, al pasar el ratón o al llegar con el teclado, sale una frase que la explica. Las advertencias están resumidas en una línea al pie de cada pestaña y completas, por zonas, a un clic («Ver todas las advertencias»); no se abren solas. Al lado está «Restablecer». En cada apartado, el detalle está en «Cómo leer esto».
 
 ## Partida
 
@@ -310,7 +310,7 @@ La cartera de la partida se ve en filas, como en «Mi cartera»: cada activo, co
 
 Las partidas terminadas se guardan solas en el navegador, hasta 20; con el cupo lleno, se elige cuál quitar. En «Comparar partidas», que se abre con su botón cuando hay al menos dos, se les puede cambiar el nombre, borrarlas una a una, repetirlas (misma cartera, plazo e importe, y un escenario o un periodo al azar) y superponer hasta cuatro, con un ◆ en cada cambio de reparto. Si empezaron con importes distintos, el gráfico va a base 100; la tabla va siempre en euros.
 
-Las cifras son las que se vieron al jugar. Si después cambian los supuestos de ese escenario o los datos de ese periodo, la partida lleva la marca «Supuestos anteriores» o «Datos anteriores». «Restablecer», dentro de «Avisos», borra las partidas guardadas, tras pedir confirmación; las carteras se quedan.
+Las cifras son las que se vieron al jugar. Si después cambian los supuestos de ese escenario o los datos de ese periodo, la partida lleva la marca «Supuestos anteriores» o «Datos anteriores». «Restablecer», al pie de cada pestaña, borra las partidas guardadas, tras pedir confirmación; las carteras se quedan.
 
 ## Histórico
 

@@ -14,7 +14,7 @@ const navega = async (o) => {
     for (const t of ts) {
       await o.pulsa('#tab-' + t); await o.en('se abre ' + t, t); const b = await barra(o); o.espera(t + ': su zona marcada y solo sus pestañas', b.zona === z && b.pestanas === ts.join(), b);
       o.espera(t + ': plazo e importe solo en «Invertir»', await ve(o, '#sim-importe') === (z === 'invertir' && t !== 'partida')); o.espera(t + ': inflación solo en «Invertir»', await ve(o, '#real') === (z === 'invertir'));
-      o.espera(t + ': el aviso resumido está al pie', await ve(o, '#pie-aviso [data-avisos]'));
+      o.espera(t + ': el aviso resumido y «Restablecer» están al pie', await ve(o, '#pie-aviso [data-avisos]') && await ve(o, '#pie-aviso #restablecer'));
     }
   }
   await o.pulsa('[data-z="invertir"]'); await o.en('la zona recuerda su última pestaña', 'partida');
@@ -34,11 +34,11 @@ const navega = async (o) => {
   await o.js(vieja('cartera', j)); await o.ve('#cartera'); await o.en('una partida a medias se retoma en su pestaña', 'partida'); o.espera('donde estaba', await o.js('state.juego.n === 2 && state.juego.esc === "pinchazo"') && await ve(o, '#juego-tablero'));
   await o.pulsa('#tab-cartera'); await o.pulsa('#juego-abrir'); await o.en('«Jugar» la retoma', 'partida'); o.espera('sin empezar otra', await o.js('state.juego.n === 2'));
   // Avisos y restablecer.
-  await o.pulsa('#avisos-abrir'); o.espera('«Avisos» enseña el aviso entero', await o.js('avisos.open && document.getElementById("aviso").textContent.includes(T("aviso.titulo"))') && await ve(o, '#aviso'));
-  await o.pulsa('#restablecer'); o.espera('restablecer pregunta antes', await o.js('restConfirma.open && !!document.getElementById("restablece-nota").textContent && state.juego.n === 2'));
+  await o.pulsa('#pie-aviso [data-avisos]'); o.espera('«Advertencias» enseña el aviso entero', await o.js('avisos.open && document.getElementById("aviso").textContent.includes(T("aviso.titulo"))') && await ve(o, '#aviso'));
+  await o.pulsa('#avisos-cerrar'); await o.pulsa('#restablecer'); o.espera('restablecer pregunta antes', await o.js('restConfirma.open && !!document.getElementById("restablece-nota").textContent && state.juego.n === 2'));
   await o.pulsa('#restablece-no'); o.espera('cancelar no cambia nada', await o.js('state.importe === 1234 && !!state.juego')); await o.pulsa('#restablecer'); await o.pulsa('#restablece-si'); await o.en('al restablecer vuelve a «Mi cartera»', 'cartera');
   o.espera('con lo del principio', await o.js('!avisos.open && state.importe === 50000 && state.plazo === 5 && state.real && !state.juego'));
-  await o.ve('#fechas'); await o.pulsa('#pie-aviso [data-avisos]'); o.espera('el pie también abre los avisos', await o.js('avisos.open')); await o.pulsa('#avisos-cerrar');
+  await o.ve('#fechas'); await o.pulsa('#pie-aviso [data-avisos]'); o.espera('el pie abre las advertencias', await o.js('avisos.open')); await o.pulsa('#avisos-cerrar');
 };
 // Las explicaciones: con ratón, con teclado y al dejar pulsado, que no elige nada.
 const explica = async (o) => {
