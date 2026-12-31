@@ -3109,7 +3109,7 @@ document.getElementById('desde-sigue').addEventListener('click', () => reinicia(
   ['al-ind', 'al-cond', 'al-nivel'].forEach((id) => $(id).addEventListener('input', calla)); // al cambiar algo, el aviso ya no vale
 }
 // --- Cadenas de dependencia (data/cadenas.json). Cada eslabón cuelga de uno o más de una capa anterior (`padres`), con su peso en el coste de ese y no en el del producto: no se multiplican.
-const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ojo', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-activos', 'cad-temas', 'cad-faltan', 'cad-fuentes'];
+const CAD = ['cad-cual', 'cad-nombre', 'cad-ficha', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ojo', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-activos', 'cad-temas', 'cad-faltan', 'cad-fuentes'];
 const CAD_PREGUNTAS = ['primero', 'sustituto', 'plazo'], CAD_CUOTA = 60, CAD_ANOS = 3; // los límites del método, que se explican en la página
 const CAD_VISTAS = ['coste', 'estrechez', 'fabrica'], CAD_MESES = 6; // una medida comercial sin revisar en más de estos meses «puede estar anticuada»
 // Las fuentes que cita algo, estén donde estén.
@@ -3174,18 +3174,24 @@ dash.draw('cad-nombre', (el) => { const c = cadena(); el.textContent = T('cad.fe
 // Una tarjeta por cadena, en el orden de data/cadenas.json: icono, eslabones y los que más respuestas «sí» tienen. Con empate salen todos hasta `CAD_EMPATE`, y después cuántos más hay.
 const CAD_EMPATE = 3;
 function cadEstrechos(c) { const ns = c.nodos.filter(cadPregunta).map((n) => ({n: n, v: cadNivel(n)})), tope = d3.max(ns, (x) => x.v.si); return {tope: tope, ns: tope ? ns.filter((x) => x.v.si === tope) : [], faltan: d3.sum(ns, (x) => x.v.faltan), total: ns.length * 3}; }
+// Cuántos eslabones tiene una cadena y cuáles son los más estrechos: en su tarjeta o, con la lista en columna, bajo el nombre de la elegida.
+function cadFicha(c) {
+  const e = cadEstrechos(c), nombres = e.ns.slice(0, CAD_EMPATE).map((x) => x.n[dash.idioma].nombre).join(', '), mas = e.ns.length - CAD_EMPATE;
+  return [pon('span', 'p27-cad-tar-n', T('cad.tar.eslabones', {n: c.nodos.filter((n) => n.capa).length})),
+    pon('span', 'p27-cad-tar-e', !e.tope ? T('cad.tar.nada') : T(e.ns.length > 1 ? 'cad.tar.estrechos' : 'cad.tar.estrecho', {nombres: nombres + (mas > 0 ? ' ' + T('cad.tar.mas', {n: mas}) : '')})),
+    ...(e.tope ? [pon('span', 'p27-cad-tar-n', T('cad.tar.si.' + (e.tope > 1 ? 'varios' : '1'), {si: e.tope}))] : [])];
+}
+dash.draw('cad-ficha', (el) => { el.replaceChildren(...cadFicha(cadena()).flatMap((x, i) => (i ? [' · ', x] : [x]))); });
 dash.draw('cad-cual', (el) => {
   const l = dash.idioma;
   el.replaceChildren(...cadenas().map((c) => {
-    const b = pon('button', 'p27-segb p27-cad-tarjeta'), e = cadEstrechos(c), tit = pon('span', 'p27-cad-tar-t'), nombres = e.ns.slice(0, CAD_EMPATE).map((x) => x.n[l].nombre).join(', '), mas = e.ns.length - CAD_EMPATE;
+    const b = pon('button', 'p27-segb p27-cad-tarjeta'), e = cadEstrechos(c), tit = pon('span', 'p27-cad-tar-t');
     b.type = 'button'; b.dataset.cadCual = c.id; dash.marca(b, c.id === state.cad.cadena);
     tit.append(icono(c), pon('b', '', c[l].nombre));
     // Cuántas respuestas tienen dato: siempre la cifra, y la barra solo la repite.
     const datos = pon('span', 'p27-cad-tar-d'), barra = pon('span', 'p27-cad-tar-b'), lleno = pon('span'); lleno.style.width = 100 * (e.total - e.faltan) / e.total + '%'; barra.setAttribute('aria-hidden', 'true'); barra.append(lleno);
     datos.append(pon('b', '', T('cad.tar.datos', {n: e.total - e.faltan, total: e.total})), barra);
-    b.append(tit, datos, pon('span', 'p27-cad-tar-n', T('cad.tar.eslabones', {n: c.nodos.filter((n) => n.capa).length})),
-      pon('span', 'p27-cad-tar-e', !e.tope ? T('cad.tar.nada') : T(e.ns.length > 1 ? 'cad.tar.estrechos' : 'cad.tar.estrecho', {nombres: nombres + (mas > 0 ? ' ' + T('cad.tar.mas', {n: mas}) : '')})),
-      ...(e.tope ? [pon('span', 'p27-cad-tar-n', T('cad.tar.si.' + (e.tope > 1 ? 'varios' : '1'), {si: e.tope}))] : []));
+    b.append(tit, datos, ...cadFicha(c));
     return b;
   }));
 });

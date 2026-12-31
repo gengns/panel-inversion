@@ -430,15 +430,14 @@
 </template>
 
 <section class="p27-sec p27-panel" id="plazo" data-panel="plazo" role="tabpanel" aria-labelledby="tab-plazo" hidden>
-  <h2 id="h-plazo" data-i18n="plazo.titulo"></h2>
+  <h2 class="p27-oculto" id="h-plazo" data-i18n="plazo.titulo"></h2>
+  <div class="p27-dos">
+  <div class="p27-card">
+  <h3 id="h-rango"><span data-i18n="rango.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
   <p class="p27-note" data-draw="hero-plazo">—</p>
-  <h3 id="h-rango" class="p27-h3"><span data-i18n="rango.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span> <span class="p27-chip p27-moneda" data-draw="moneda"></span></h3>
   <div class="p27-warn p27-conclusion" data-draw="hist-aviso" role="status"></div>
-  <details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary>
-    <p class="p27-k" data-draw="nota" data-nota="rango.nota"></p>
-    <p class="p27-note" id="ajuste" data-i18n="escnota.ajuste"><strong data-i18n="escnota.ajuste.titulo"></strong></p>
-    <p class="p27-k" data-draw="hist-nota">—</p>
-  </details>
+  </div>
+  <aside class="p27-card p27-dos-lado" aria-labelledby="h-plazo">
   <div class="p27-controls" id="rango-controles">
     <div class="p27-ctl"><span class="p27-k" id="k-orden" data-i18n="orden"></span><div class="p27-seg" id="orden" data-draw="orden" role="group" data-unica="si" aria-labelledby="k-orden"><button type="button" class="p27-segb" data-orden="peor" data-i18n="orden.peor"></button><button type="button" class="p27-segb" data-orden="mejor" data-i18n="orden.mejor"></button><button type="button" class="p27-segb" data-orden="amplitud" data-i18n="orden.amplitud"></button><button type="button" class="p27-segb" data-orden="grupo" data-i18n="orden.grupo"></button></div></div>
     <label class="p27-ctl"><span class="p27-k" data-i18n="marca.escenario"></span><select class="dash-select" id="marca-esc"><option value="" data-i18n="marca.ninguno"></option><option value="ia_sigue" data-i18n="esc.ia_sigue"></option><option value="aterrizaje" data-i18n="esc.aterrizaje"></option><option value="manada" data-i18n="esc.manada"></option><option value="estanflacion" data-i18n="esc.estanflacion"></option><option value="pinchazo" data-i18n="esc.pinchazo"></option></select></label>
@@ -452,8 +451,17 @@
     <li><i class="p27-l-tipico"></i><span data-i18n="leyenda.tipico"></span></li>
     <li><span data-i18n="leyenda.flechas"><b class="p27-ok">▲</b><b class="p27-bad">▼</b></span></li>
   </ul>
+  <details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary>
+    <p class="p27-k" data-draw="nota" data-nota="rango.nota"></p>
+    <p class="p27-note" id="ajuste" data-i18n="escnota.ajuste"><strong data-i18n="escnota.ajuste.titulo"></strong></p>
+    <p class="p27-k" data-draw="hist-nota">—</p>
+  </details>
+  </aside>
+  <div class="p27-dos-d">
   <p class="p27-tope" data-draw="tope" role="status"></p>
   <div class="p27-rejilla" id="c-rango" data-draw="c-rango">—</div>
+  </div>
+  </div>
   <details class="p27-more" id="hist-det">
     <summary data-i18n="hist.como"></summary>
     <p class="p27-note" data-i18n="hist.como.inflacion"></p>
@@ -585,15 +593,15 @@
 </section>
 
 <section class="p27-sec p27-panel" id="juntos" data-panel="juntos" role="tabpanel" aria-labelledby="tab-juntos" hidden>
-  <h2 id="h-cor" data-i18n="cor.titulo"></h2>
-  <p class="p27-note" data-i18n="cor.intro"></p>
-  <div class="p27-warn p27-conclusion"><strong data-i18n="cor.aviso"></strong></div>
+  <h2 class="p27-oculto" id="h-cor" data-i18n="cor.titulo"></h2>
+  <div class="p27-cor-rejilla">
+    <div class="p27-card">
   <div class="p27-seg" id="cor-vista" data-draw="cor-vista" role="group" data-unica="si" data-i18n-aria="cor.vista">
     <button type="button" class="p27-segb" data-vista="mensual" data-i18n="cor.vista.mensual"></button>
     <button type="button" class="p27-segb" data-vista="anual" data-i18n="cor.vista.anual"></button>
   </div>
-  <div class="p27-cor-rejilla">
-    <div class="p27-card">
+  <p class="p27-k" data-i18n="cor.intro"></p>
+  <div class="p27-warn p27-conclusion"><strong data-i18n="cor.aviso"></strong></div>
       <div class="p27-tablewrap"><table class="p27-table p27-cor-tabla" id="t-cor" data-unica="dato" data-draw="cor-tabla" aria-labelledby="h-cor"></table></div>
       <ul class="p27-leyenda"><li><i class="p27-cor-muestra" style="--cor:var(--cor-neg)"></i><span data-i18n="cor.leyenda.neg"></span></li><li><i class="p27-cor-muestra" style="--cor:var(--cor-pos)"></i><span data-i18n="cor.leyenda.pos"></span></li></ul>
       <details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary>
@@ -706,11 +714,12 @@
 </section>
 
 <section class="p27-sec p27-panel" id="cadenas" data-panel="cadenas" role="tabpanel" aria-labelledby="tab-cadenas" hidden>
-  <h2 id="h-cadenas" data-i18n="cad.titulo"></h2>
-  <p class="p27-note" data-i18n="cad.nota"></p>
+  <h2 class="p27-oculto" id="h-cadenas" data-i18n="cad.titulo"></h2>
   <div class="p27-card p27-pantalla" id="cad-pantalla">
     <div class="p27-seg" id="cad-cual" data-draw="cad-cual" role="group" data-unica="si" data-i18n-aria="cad.cual"></div>
+    <p class="p27-k p27-no-llena" id="cad-nota" data-i18n="cad.nota"></p>
     <div class="p27-graf-cab"><h3 data-draw="cad-nombre"></h3><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+    <p class="p27-k" id="cad-ficha" data-draw="cad-ficha"></p>
     <p class="p27-cad-resumen" data-draw="cad-resumen"></p>
     <div class="p27-cad-enlaces" data-draw="cad-enlaces"></div>
     <div class="p27-cad-activos p27-no-llena" data-draw="cad-activos"></div>
@@ -742,13 +751,13 @@
 </section>
 
 <section class="p27-sec p27-panel" id="fondo" data-panel="fondo" role="tabpanel" aria-labelledby="tab-fondo" hidden>
-  <h2 id="h-fondo" data-i18n="fondo.titulo"></h2>
+  <h2 class="p27-oculto" id="h-fondo" data-i18n="fondo.titulo"></h2>
   <div class="p27-fondo-cab">
   <div class="p27-card" id="cadena">
     <h3 data-i18n="cadena.titulo"></h3>
     <p class="p27-note" data-i18n="cadena.intro"><a href="#cadenas" id="cadena-ir" data-i18n="pestana.cadenas"></a></p>
   </div>
-  <p class="p27-note" id="posturas" data-draw="hero-expertos">—</p>
+  <div class="p27-card"><h3 data-i18n="fondo.posturas"></h3><p class="p27-note" id="posturas" data-draw="hero-expertos">—</p></div>
   </div>
   <div class="p27-rejilla">
   <details class="p27-acc p27-abre" id="cifrasia"><summary><span id="h-cifrasia" data-i18n="cifrasia.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="ano2026 cifrasia tablas:inversion"></span></summary><div class="p27-sec">
@@ -937,12 +946,14 @@
     <p class="p27-bad p27-unsaved" hidden data-i18n="alarma.error"></p>
     <p class="p27-bad" id="al-falta" role="alert" hidden data-i18n="alarma.falta"></p>
     <div class="p27-al-ya" id="al-ya" role="alert" hidden><p id="al-ya-que"></p><div class="p27-controls"><button type="button" class="p27-btn p27-btn-2" id="al-ya-cambia" data-i18n="alarma.ya.cambiar"></button><button type="button" class="p27-btn p27-btn-2" id="al-ya-si" data-i18n="alarma.ya.guardar"></button></div></div>
+  </div>
+  <div class="p27-card">
+    <h3 data-i18n="alarma.lista"></h3>
     <div class="p27-als" data-draw="alarmas" data-source="alarmas mercado">—</div>
   </div>
 </section>
 
 <section class="p27-sec p27-panel" id="fechas" data-panel="fechas" role="tabpanel" aria-labelledby="tab-fechas" hidden>
-  <p class="p27-lead" id="k-proxima"><b data-i18n="cal.proxima"></b> · <span data-draw="cal-prox">—</span></p>
     <div class="p27-card" id="calendario">
       <h3 id="h-cal" data-i18n="cal.titulo"></h3>
   <div class="p27-controls">
@@ -958,8 +969,11 @@
   </div>
   <div id="cal-card">
     <div class="p27-cal" data-draw="cal" data-source="calendario">—</div>
-    <p class="p27-k" data-i18n="cal.nota"></p>
   </div>
+    </div>
+    <div class="p27-card" id="cal-lado">
+      <p class="p27-lead" id="k-proxima"><b data-i18n="cal.proxima"></b><span data-draw="cal-prox">—</span></p>
+    <p class="p27-k" data-i18n="cal.nota"></p>
     </div>
 </section>
 

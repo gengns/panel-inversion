@@ -965,3 +965,25 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 .p27-inf{font-size:14px;gap:10px}.p27-inf-punto{gap:4px;padding-top:10px}
 .p27-inf-punto h4{font-family:var(--font-anthropic-serif);font-size:18px;font-weight:600;line-height:1.3}
 .p27-inf-mas>:not(summary){margin-top:8px}.p27-inf-lec{font-style:normal}
+/* Las demás pestañas, con la misma disposición: los mandos en una columna a la izquierda y el contenido en tarjetas. */
+.p27-dos{display:grid;gap:16px 20px;align-items:start}.p27-dos>*{min-width:0}
+.p27-dos-lado{gap:14px}.p27-dos-lado .p27-leyenda{flex-direction:column;align-items:flex-start;gap:6px;margin:0;padding-top:12px;border-top:1px solid var(--color-border-line)}
+@media (min-width:1000px){.p27-dos{grid-template-columns:260px minmax(0,1fr);grid-template-rows:auto 1fr}.p27-dos>.p27-dos-lado{grid-column:1;grid-row:1/-1}.p27-dos>:not(.p27-dos-lado){grid-column:2}
+ .p27-dos-lado :is(.p27-controls,.p27-seg,.p27-ctl){flex-direction:column;align-items:stretch}.p27-dos-lado .p27-segb{text-align:left}
+ .p27-dos-d .p27-rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cad-pantalla:not(.p27-llena){display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-rows:repeat(12,auto) 1fr;column-gap:24px}
+ #cad-pantalla:not(.p27-llena)>*{grid-column:2}#cad-pantalla:not(.p27-llena)>#cad-cual{grid-column:1;grid-row:1/-1;display:flex;flex-direction:column;gap:4px;align-self:start}
+ #cad-pantalla:not(.p27-llena)::before{content:"";grid-column:1;grid-row:1/-1;align-self:stretch;margin-right:-12px;border-right:1px solid var(--color-border-line)}
+ #cad-pantalla:not(.p27-llena) .p27-cad-tarjeta.p27-segb[aria-pressed="false"]{border-color:transparent;background:none}#cad-pantalla:not(.p27-llena) .p27-cad-tarjeta.p27-segb[aria-pressed="false"]:hover{border-color:var(--color-borde-control)}
+ #cad-pantalla:not(.p27-llena) .p27-cad-tarjeta>:not(.p27-cad-tar-t,.p27-cad-tar-d){display:none}
+ .p27-panel#alarmas:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+ .p27-panel#fechas:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}}
+@media (min-width:1600px){.p27-dos-d .p27-rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:999px){#cal-lado{order:-1}}
+#k-proxima{display:flex;flex-direction:column;gap:4px;margin:0}
+.p27-fondo-cab{align-items:stretch}
+.p27-conclusion strong{font-size:var(--cds-font-size-body)}
+@media (min-width:1000px){.p27-dos-lado #filtros{flex-direction:row;flex-wrap:wrap}
+ .p27-juego:has(>#juego-tablero[hidden]){display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto 1fr;gap:16px 20px;align-items:start}
+ .p27-juego:has(>#juego-tablero[hidden])>*{grid-column:2}.p27-juego:has(>#juego-tablero[hidden])>.p27-juego-cab{grid-column:1/-1}.p27-juego:has(>#juego-tablero[hidden])>#juego-inicio{grid-column:1;grid-row:2/-1}}
+#cad-ficha{display:none}@media (min-width:1000px){#cad-pantalla:not(.p27-llena)>#cad-ficha{display:block}}

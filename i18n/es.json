@@ -54,7 +54,7 @@
  "alarma.si": "Avísame si",
  "alarma.sube": "sube por encima de",
  "alarma.titulo": "Alarmas",
- "alarma.vacio": "No tienes alarmas. Añade la primera arriba.",
+ "alarma.vacio": "No tienes alarmas. Añade la primera.",
  "analisis.nota": "Noticias elegidas y comentadas a mano; no se actualizan solas.",
  "analisis.titulo": "Análisis",
  "ano.aria": "Variación en 2026 de bolsas, metales y sectores ligados a la IA",
@@ -1390,5 +1390,7 @@
  "informe.mas.lectura": "Más detalle y lectura propia",
  "informe.mas.opinion": "Quién lo dice y qué interés puede tener",
  "informe.mas.todo": "Más detalle, opiniones, lectura propia y de dónde sale cada cifra",
- "informe.fuentes": "Fuentes:"
+ "informe.fuentes": "Fuentes:",
+ "fondo.posturas": "Qué esperan los expertos",
+ "alarma.lista": "Tus alarmas"
 }

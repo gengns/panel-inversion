@@ -54,7 +54,7 @@
  "alarma.si": "Alert me if it",
  "alarma.sube": "rises above",
  "alarma.titulo": "Alerts",
- "alarma.vacio": "You have no alerts. Add the first one above.",
+ "alarma.vacio": "You have no alerts. Add the first one.",
  "analisis.nota": "News chosen and commented on by hand; it does not update itself.",
  "analisis.titulo": "Analysis",
  "ano.aria": "Change in 2026 of stock markets, metals and sectors linked to AI",
@@ -1390,5 +1390,7 @@
  "informe.mas.lectura": "More detail and our own reading",
  "informe.mas.opinion": "Who says it and what interest they may have",
  "informe.mas.todo": "More detail, opinions, our own reading and where each figure comes from",
- "informe.fuentes": "Sources:"
+ "informe.fuentes": "Sources:",
+ "fondo.posturas": "What the experts expect",
+ "alarma.lista": "Your alerts"
 }
