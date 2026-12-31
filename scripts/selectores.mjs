@@ -27,7 +27,9 @@ for (const [t] of html.matchAll(/<[a-z]+ [^>]*role="group"[^>]*>/g)) {
 for (const [t] of html.matchAll(/<button[^>]*aria-pressed="true"[^>]*>/g)) mal('index.html: opción elegida escrita a mano: ' + t.slice(0, 120));
 // 3. El aspecto está definido y tiene contraste en los dos temas.
 const regla = estilo.split('\n').find((l) => l.includes('[data-unica] .p27-segb[aria-pressed="true"]') && l.includes('background:var(--color-fg)')) || '';
-for (const x of ['.p27-tab[aria-selected="true"]', 'color:var(--color-bg)', '-webkit-text-stroke']) if (!regla.includes(x)) mal('estilo.css: al estado seleccionado le falta ' + x);
+for (const x of ['color:var(--color-bg)', '-webkit-text-stroke']) if (!regla.includes(x)) mal('estilo.css: al estado seleccionado le falta ' + x);
+const pestana = estilo.split('\n').find((l) => l.startsWith('.p27-tab[aria-selected="true"]{')) || ''; // la pestaña abierta no va rellena: subrayada y más gruesa
+for (const x of ['border-bottom-color:var(--color-fg)', '-webkit-text-stroke']) if (!pestana.includes(x)) mal('estilo.css: a la pestaña abierta le falta ' + x);
 const [claro, oscuro] = base.split(/:root\[data-tema="oscuro"\]/);
 const luz = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const contraste = (a, b) => { const [x, y] = [luz(a), luz(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
@@ -48,7 +50,8 @@ async function revisa() {
     const tipo = g.dataset.unica || 'si', bs = ops(g), n = bs.filter(si).length, fg = color('--color-fg'), bg = color('--color-bg'); if (!bs.length) return;
     if (n > 1 || (n < 1 && !['puede'].includes(tipo) && !(tipo === 'dato'))) mal.push(donde + ': ' + n + ' opciones elegidas');
     bs.forEach((b) => {
-      const s = getComputedStyle(b), lleno = s.backgroundColor === fg && s.color === bg, marco = s.boxShadow.includes('inset') && s.boxShadow.includes('3px'), grueso = parseFloat(s.webkitTextStrokeWidth) > 0;
+      const s = getComputedStyle(b); if (b.matches('.p27-tab')) { const raya = s.borderBottomColor === fg && parseFloat(s.borderBottomWidth) >= 3, gorda = parseFloat(s.webkitTextStrokeWidth) > 0; if (si(b) !== (raya && gorda)) mal.push(donde + ': la raya de «' + texto(b) + '» no cuadra con la pestaña abierta'); return; }
+      const lleno = s.backgroundColor === fg && s.color === bg, marco = s.boxShadow.includes('inset') && s.boxShadow.includes('3px'), grueso = parseFloat(s.webkitTextStrokeWidth) > 0;
       if (si(b) && !((lleno || (tipo === 'dato' && marco)) && grueso)) mal.push(donde + ': «' + texto(b) + '» está elegida y no se ve rellena');
       if (!si(b) && (lleno || marco)) mal.push(donde + ': «' + texto(b) + '» se ve elegida y no lo está');
     });
@@ -78,6 +81,7 @@ async function revisa() {
       }
       document.getElementById('tab-cartera').click(); await espera(100);
       // Al mover un deslizador, ninguna plantilla queda marcada y se dice.
+      const pb = document.getElementById('plantillas-b'); if (pb.getAttribute('aria-expanded') !== 'true') pb.click();
       const g = document.querySelector('[data-draw="plantillas"]'), cual = document.querySelector('[data-draw="plantilla-cual"]');
       g.querySelector('[data-plantilla="equilibrado"]').click(); await espera(50); if (ops(g).filter(si).length !== 1 || cual.classList.contains('p27-propia')) mal.push('plantillas: la aplicada no se marca');
       const r = document.querySelector('#constructor .p27-rng'); r.value = +r.value + 7; r.dispatchEvent(new Event('input', {bubbles: true})); await espera(50);

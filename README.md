@@ -273,6 +273,15 @@ Las dos tablas se comprueban con `node scripts/veces-prueba.mjs --navegador`.
 
 En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese navegador: un gráfico año a año en el escenario que elijas y una tabla con el peor, el típico (el del medio) y el mejor de los cinco escenarios. Todas usan el plazo y el importe de la página, aunque se guardaran con otros. Van en el orden en que se guardaron, no de mejor a peor. El apartado se abre con «Guardar y comparar carteras», y la comparación sale cuando hay al menos dos.
 
+## Disposición de «Mi cartera»
+
+A la izquierda, la cartera en una sola tarjeta: una fila por activo con su peso, sus euros, el deslizador y el peor y el mejor escenario. A la derecha, lo que quedaría al plazo elegido, los cinco escenarios y los botones para jugar una partida y para guardar y comparar. Lo que se usa menos está a un clic:
+
+- «⋯», en cada fila: bajar o subir de punto en punto, fijar el peso y quitar el activo.
+- «Plantillas», en la cabecera de la tarjeta.
+- «Otro», junto a los plazos de 1, 3, 5 y 10 años: cualquier plazo de 1 a 10.
+- Debajo de los botones: el camino año a año, el anillo por grupos, lo peor que ya ha pasado y qué significa cada escenario.
+
 ## Desde que creaste la cartera
 
 La píldora de «Mi cartera», y la última columna de la comparación, dicen cuánto habría cambiado desde el día en que se creó la parte de la cartera que se puede medir, y qué parte es: «▲ +1,0 % en el 60 % de tu cartera con seguimiento». De lo demás no dicen nada. Si la parte medida es menos de la mitad, la cifra va en texto normal, sin flecha ni color. Al pulsar la píldora sale la lista de activos en tres grupos (con dato, con sus fechas; los que esperan su primer dato; sin seguimiento) y se elige entre porcentaje y euros. Es un cálculo con índices de referencia, no el resultado de ningún producto real. La fecha y los pesos de partida se guardan solo en el navegador; si cambias los pesos, pregunta si la cuenta empieza de nuevo.

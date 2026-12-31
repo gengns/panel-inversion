@@ -692,8 +692,9 @@ dash.draw('activos', (el) => {
   el.replaceChildren(...porGrupo(lista).flatMap((x) => x.lista).map((a) => {
     const f = desdeMolde('molde-fila', a), g = f.querySelector('.p27-blk-g'), x = f.querySelector('.p27-blk-x');
     f.dataset.g = a.grupo; f.style.setProperty('--activo', colorActivo(a)); f.querySelector('output').dataset.b = x.dataset.b = a.id;
-    f.querySelector('.p27-blk-i').append(ilustracion(a)); ponNombre(f.querySelector('.p27-blk-n'), a, true); g.append(pon('span', 'p27-punto', T('grupo.' + a.grupo)));
-    if (veces.includes(a.id)) { const w = pon('a', '', T('veces.fila')); w.href = '#veces'; w.dataset.expl = 'expl.veces'; w.setAttribute('aria-label', T('veces.fila.aria', {activo: a.nombre})); g.append(' ', w); } // sin cifras: solo lleva a la tabla
+    f.querySelector('.p27-blk-i').append(icono(a)); ponNombre(f.querySelector('.p27-blk-n'), {...a, nombre: a.corto || a.nombre}, true); g.append(pon('span', '', T('grupo.' + a.grupo))); f.querySelector('.p27-blk-mas p').textContent = a.nombre + '. ' + a.que_es;
+    const suya = m === state && cadenas().find((c) => c.activos.includes(a.id)); if (suya) { const c = pon('a', '', T('fila.cadena')); c.href = '#cadenas'; c.dataset.cadA = suya.id + '/'; c.setAttribute('aria-label', T('fila.cadena') + ': ' + suya[dash.idioma].nombre); g.append(c); }
+    if (veces.includes(a.id)) { const w = pon('a', '', T('veces.fila')); w.href = '#veces'; w.dataset.expl = 'expl.veces'; w.setAttribute('aria-label', T('veces.fila.aria', {activo: a.nombre})); g.append(w); } // sin cifras: solo lleva a la tabla
     if (m !== state) { const s = pon('span', 'p27-blk-hoy'); s.dataset.draw = 'juego-fila'; s.dataset.b = a.id; f.querySelector('.p27-blk-t').append(s); }
     return f;
   }));
@@ -711,7 +712,7 @@ dash.draw('catalogo', (el) => {
     const rejilla = document.createElement('div'); rejilla.className = 'p27-catalogo';
     rejilla.append(...lista.map((a) => {
       const c = desdeMolde('molde-tarjeta', a), rs = finales.filter((r) => r.bloque_id === a.id).map((r) => real(r.indice, r.anos, r.escenario_id)), dentro = a.id in m.pesos;
-      ponNombre(c.querySelector('h4'), a);
+      c.style.setProperty('--activo', colorActivo(a)); c.querySelector('.p27-blk-i').append(ilustracion(a)); ponNombre(c.querySelector('h4'), a, true);
       c.querySelector('.p27-que').textContent = a.que_es;
       const sirve = !enReal || jugable(a.id); // con un periodo real solo valen los activos con histórico
       c.querySelector('.p27-activo-r').textContent = enReal ? T(sirve ? 'real.con' : 'real.no', {serie: sirve ? T('real.serie.' + a.id) : ''}) : T('activo.rango', {plazo: anosTxt(plazo), moneda: moneda(), importe: F.eur(suma), min: F.eur((d3.min(rs) * suma) / 100), max: F.eur((d3.max(rs) * suma) / 100)});
@@ -747,6 +748,9 @@ function caminos() {
 const anosTxt = (n) => T(n === 1 ? 'anos.uno' : 'anos.varios', {n: n});
 
 dash.draw('plazo-txt', (el) => { el.textContent = anosTxt(state.plazo); });
+// En pantalla ancha, los demás plazos están a un clic: el botón dice el elegido si no es uno de los cuatro.
+state.plazoVe = false;
+dash.draw('plazo-otro', (el) => { const suelto = ![1, 3, 5, 10].includes(state.plazo); el.textContent = suelto ? anosTxt(state.plazo) : T('plazo.otro'); el.classList.toggle('p27-puesto', suelto); el.setAttribute('aria-expanded', state.plazoVe); document.getElementById('plazo-caja').classList.toggle('p27-ve', state.plazoVe); });
 dash.draw('peso', (el) => {
   const m = mesaDe(el); if (!m) return;
   const w = m.pesos[el.dataset.b] || 0, t = d3.sum(Object.values(m.pesos));
@@ -768,8 +772,8 @@ dash.draw('res-hero', (el) => {
   const v = pon('span', 'p27-hero-v');
   v.append(frente(m[0], state.importe, F.eur(m[0])), pon('small', '', T('hero.y')), frente(m[1], state.importe, F.eur(m[1])));
   const k = pon('span', 'p27-hero-k', T('hero.cartera', {plazo: anosTxt(state.plazo), importe: F.eur(state.importe)}));
-  v.append(pon('span', 'p27-chip p27-moneda', moneda())); v.lastChild.tabIndex = 0; v.lastChild.setAttribute('role', 'note');
-  el.replaceChildren(k, v, pon('span', 'p27-k', T(state.real ? 'hero.escenario.hoy' : 'hero.escenario.sin')));
+  const n = pon('span', 'p27-k'), c = pon('span', 'p27-chip p27-moneda', moneda()); c.tabIndex = 0; c.setAttribute('role', 'note'); const [antes, luego] = T('hero.escenario').split('{1}'); n.append(antes, c, luego);
+  el.replaceChildren(k, v, n);
 });
 dash.draw('mini-rango', (el) => {
   const m = extremos(); if (!m) { el.textContent = ''; return; }
@@ -835,23 +839,23 @@ dash.draw('res-barras', {
       const ref = document.createElement('div'); ref.className = 'p27-ref'; ref.style.left = '50%';
       track.append(bar, ref);
       const val = document.createElement('div'); val.className = 'p27-val';
-      const v1 = document.createElement('div'), v2 = document.createElement('div'); val.append(v1, v2);
+      const v2 = document.createElement('div'); val.append(v2);
       row.append(lab, track, val); el.append(row);
       row.dataset.expl = 'expl.esc.' + e; row.dataset.serieB = e; row.tabIndex = 0; row.setAttribute('role', 'img'); // al señalarla, resalta este escenario en el gráfico año a año
-      return {id: e, row: row, bar: bar, ref: ref, v1: v1, v2: v2};
+      return {id: e, row: row, bar: bar, ref: ref, v2: v2};
     });
   },
   update: (el, filas) => {
     const c = caminos();
-    if (!c || !c.length) { filas.forEach((f) => { f.bar.style.width = '0%'; f.v1.textContent = '—'; f.v2.textContent = ''; }); return; }
+    if (!c || !c.length) { filas.forEach((f) => { f.bar.style.width = '0%'; f.v2.textContent = '—'; }); return; }
     const fin = {}; c.forEach((x) => { fin[x.id] = x.valores[x.valores.length - 1].y; });
     const max = d3.max(Object.values(fin), (v) => Math.abs(v - state.importe)) || 1; // la raya del centro es lo invertido
     filas.forEach((f) => {
       const v = fin[f.id];
       const w = (Math.abs(v - state.importe) / max) * 49; f.bar.style.width = w + '%'; f.bar.style.left = (v < state.importe ? 50 - w : 50) + '%';
-      f.bar.classList.toggle('p27-perdida', v < state.importe); f.bar.style.background = v < state.importe ? '' : 'var(--color-ok)';
+      f.bar.style.background = v < state.importe ? 'var(--color-bad)' : 'var(--color-ok)';
       f.row.setAttribute('aria-label', nomEsc(f.id) + ': ' + F.eur(v) + ' (' + moneda() + '), ' + F.spct((v / state.importe - 1) * 100));
-      f.v1.textContent = F.eur(v); f.v2.replaceChildren(frente(v, state.importe, F.spct((v / state.importe - 1) * 100)));
+      f.v2.replaceChildren(frente(v, state.importe, F.spct((v / state.importe - 1) * 100)));
     });
   },
 });
@@ -2368,9 +2372,9 @@ dash.draw('juego-mano', (el) => {
   if (el.dataset.firma !== firma) {
     el.dataset.firma = firma;
     el.replaceChildren(...tiene.map(({x}) => {
-      const c = pon('li', 'p27-blk p27-blk-mano'), i = pon('span', 'p27-blk-i'), t = pon('div', 'p27-blk-t'); i.append(ilustracion(x));
+      const c = pon('li', 'p27-blk p27-blk-mano'), i = pon('span', 'p27-blk-i'), t = pon('div', 'p27-blk-t'); i.append(icono(x));
       c.dataset.b = x.id; c.dataset.g = x.grupo; c.style.setProperty('--activo', colorActivo(x));
-      t.append(pon('span', 'p27-blk-n', nomActivo(x)), pon('span', 'p27-k')); c.append(i, t, pon('p', 'p27-mano-v'), pon('p', 'p27-mano-c')); return c;
+      t.append(pon('span', 'p27-blk-n', nomActivo({...x, nombre: x.corto || x.nombre})), pon('span', 'p27-k')); c.append(i, t, pon('p', 'p27-mano-v'), pon('p', 'p27-mano-c')); return c;
     }));
   }
   el.hidden = j.decision === 'cambiar' && j.n > 0 && !juegoAcabada(); // al cambiar el reparto, su sitio lo ocupan las mismas filas con mandos
@@ -2568,7 +2572,7 @@ dash.draw('part-tabla', (el) => {
 const PART = ['part-marca', 'part-guardada', 'part-llena', 'part-lista', 'part-estado', 'part-antes', 'part-res', 'part-base', 'part-linea', 'part-tabla'];
 // Acciones de «Mi cartera». La que no se puede usar se ve desactivada, sigue en el recorrido del teclado y dice qué falta.
 function accion(el, disponible, nota) {
-  el.querySelector('button').setAttribute('aria-disabled', disponible ? 'false' : 'true'); el.querySelector('p').textContent = nota;
+  el.querySelector('button').setAttribute('aria-disabled', disponible ? 'false' : 'true'); const p = el.querySelector('p'); p.textContent = nota; p.hidden = disponible;
 }
 dash.draw('accion-jugar', (el) => { const hay = Object.keys(state.pesos).length > 0 || guardadas('carteras').length > 0; accion(el, hay, T(hay ? 'juego.abrir.nota' : 'juego.sin_cartera')); });
 // «Comparar carteras» y «Comparar partidas» no salen hasta que se piden, y la comparación, hasta que hay dos.
@@ -2719,7 +2723,8 @@ function sincroniza() {
   document.querySelectorAll('.p27-blks .p27-blk').forEach((row) => {
     const m = mesaDe(row); if (!m) return;
     const fijo = m.candados.has(row.dataset.b);
-    row.querySelector('.p27-rng').value = m.pesos[row.dataset.b] || 0;
+    const r = row.querySelector('.p27-rng'); r.value = m.pesos[row.dataset.b] || 0; r.style.setProperty('--p', r.value + '%');
+    row.classList.toggle('p27-fijo', fijo); row.querySelector('[data-mas]').setAttribute('aria-label', T(fijo ? 'activo.aria.opciones.fijo' : 'activo.aria.opciones', {activo: activo(row.dataset.b).nombre}));
     dash.marca(row.querySelector('[data-candado]'), fijo);
     row.querySelectorAll('.p27-rng, [data-paso]').forEach((c) => { c.disabled = fijo; });
   });
@@ -2732,7 +2737,7 @@ function sincroniza() {
 function marcasConFoco() { document.querySelectorAll('.p27-sup, .p27-pasado, .p27-moneda').forEach((x) => { if (x.tabIndex < 0 && !x.closest('button, a, label, summary, .p27-solo-llena')) { x.tabIndex = 0; x.setAttribute('role', 'note'); } }); }
 function redibuja() {
   alDiaCreada();
-  ['real', 'moneda', 'nota', 'avisos-lista', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-dura', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'avisos-lista', 'plantillas', 'plantilla-cual', 'plantillas-b', 'creada', 'activos', 'catalogo', 'plazo-txt', 'plazo-otro', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-dura', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   marcasConFoco(); recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2804,17 +2809,22 @@ function plantillaPuesta() {
 dash.draw('plantillas', (el) => { const cual = plantillaPuesta(); el.querySelectorAll('[data-plantilla]').forEach((b) => dash.marca(b, b.dataset.plantilla === cual)); });
 dash.draw('plantilla-cual', (el) => {
   const cual = plantillaPuesta(), hay = Object.values(state.pesos).some((p) => p > 0);
-  const texto = !hay ? '' : cual ? T('plantilla.aplicada', {nombre: T(cual === '@iguales' ? 'plantilla.iguales' : 'perfil.' + cual)}) : T('plantilla.propia');
+  const texto = !hay ? '' : cual ? T(cual === '@iguales' ? 'plantilla.iguales' : 'perfil.' + cual) : T('plantilla.propia');
   if (el.textContent !== texto) el.textContent = texto; // se anuncia solo cuando cambia
   el.classList.toggle('p27-propia', hay && !cual);
 });
+state.plantillasVe = false;
+dash.draw('creada', (el) => { const hay = state.creada && Object.keys(state.pesos).length; el.textContent = hay ? ' · ' + T('cartera.creada', {fecha: F.date(state.creada.fecha)}) : ''; });
+// Las plantillas, a un clic; con la cartera vacía se ven sin pedirlas.
+dash.draw('plantillas-b', () => { const b = document.getElementById('plantillas-b'), vacia = !Object.keys(state.pesos).length, ve = vacia || state.plantillasVe; b.hidden = vacia; b.setAttribute('aria-expanded', ve); document.getElementById('plantillas-caja').hidden = !ve; });
+document.getElementById('plantillas-b').addEventListener('click', () => { state.plantillasVe = !state.plantillasVe; dash.draw('plantillas-b'); });
 // Dónde se está: pestaña › vista interior.
 const rutaDe = (...vistas) => T('migas', {ruta: [T('pestana.' + state.tab), ...vistas].join(' › ')});
 dash.draw('migas', (el) => { el.textContent = T('migas', {ruta: T('pestana.' + el.closest('[data-panel]').id) + (el.dataset.vista ? ' › ' + T(el.dataset.vista) : '')}); });
 document.querySelectorAll('[data-vuelve]').forEach((b) => { b.addEventListener('click', () => { const c = b.closest('#comparar, #partidas'); state.abierto[c.id] = false; redibuja(); if (c.id === 'partidas') juegoSale(); else { lleva('cartera'); } }); });
-// En el móvil, un solo botón pasa por los tres temas; pulsa por dentro los de la barra ancha.
+// Un solo botón pasa por los tres temas; pulsa por dentro los tres de su grupo, que no se ve.
 const TEMAS = ['claro', 'oscuro', 'auto'];
-dash.draw('tema-gira', (el) => { const t = window.tema.elegido(); el.setAttribute('aria-label', T('tema.' + t) + '. ' + T('tema.cambia')); el.replaceChildren(document.querySelector('[data-tema-b="' + t + '"] svg').cloneNode(true)); });
+dash.draw('tema-gira', (el) => { const t = window.tema.elegido(); el.setAttribute('aria-label', T('tema.' + t) + '. ' + T('tema.cambia')); el.replaceChildren(document.querySelector('[data-tema-b="' + t + '"] svg').cloneNode(true), pon('span', '', T('tema'))); });
 document.getElementById('tema-gira').addEventListener('click', () => { document.querySelector('[data-tema-b="' + TEMAS[(TEMAS.indexOf(window.tema.elegido()) + 1) % 3] + '"]').click(); dash.draw('tema-gira'); });
 // Zonas y pestañas. Cada cambio de pestaña deja una entrada en el historial, para que «atrás» funcione; al volver con «atrás» no se añade otra.
 const _ultima = {}; // la última pestaña vista de cada zona: pulsar la zona vuelve a ella
@@ -2824,7 +2834,7 @@ function abre(tab, sinHistoria) {
   document.querySelectorAll('[data-z]').forEach((b) => dash.marca(b, b.dataset.z === zona));
   document.querySelectorAll('.p27-tab').forEach((b) => { const si = b.dataset.tab === tab; dash.marca(b, si); b.tabIndex = si ? 0 : -1; b.hidden = !NAVEGA[zona].includes(b.dataset.tab); if (si) alCentro(b); });
   // Plazo, importe e inflación son de «Invertir»; la partida lleva los suyos y aquí solo deja la inflación.
-  document.getElementById('plazo-bar').hidden = zona !== 'invertir'; document.querySelectorAll('.p27-solo-plazo').forEach((x) => { x.hidden = tab === 'partida'; });
+  document.getElementById('plazo-bar').hidden = zona !== 'invertir'; document.getElementById('nota-explorar').hidden = zona !== 'explorar'; document.getElementById('nota-actualidad').hidden = zona !== 'actualidad'; document.querySelectorAll('.p27-solo-plazo').forEach((x) => { x.hidden = tab === 'partida'; });
   if (location.hash !== '#' + tab) try { history[sinHistoria ? 'replaceState' : 'pushState'](null, '', '#' + tab); } catch (e) { /* sin historial */ }
   redibuja();
 }
@@ -2915,6 +2925,7 @@ document.querySelectorAll('.p27-blks').forEach((lista) => {
   lista.addEventListener('input', (e) => { if (e.target.matches('.p27-rng')) mueveActivo(de(e), +e.target.value, mesaDe(lista)); });
   lista.addEventListener('click', (e) => {
     const btn = e.target.closest('button'); if (!btn) return;
+    if ('mas' in btn.dataset) { const c = btn.closest('.p27-blk').querySelector('.p27-blk-mas'); c.hidden = !c.hidden; btn.setAttribute('aria-expanded', !c.hidden); return; }
     const b = btn.closest('[data-b]').dataset.b, m = mesaDe(lista);
     if (btn.dataset.paso) mueveActivo(b, m.pesos[b] + +btn.dataset.paso, m);
     else if ('candado' in btn.dataset) {
@@ -2949,6 +2960,9 @@ document.getElementById('propio').addEventListener('submit', async (e) => {
 });
 document.querySelectorAll('[data-plantilla]').forEach((b) => { b.addEventListener('click', () => plantilla(b.dataset.plantilla)); });
 document.querySelectorAll('.p27-plz').forEach((b) => { b.addEventListener('click', () => { state.plazo = +b.dataset.plazo; sincroniza(); redibuja(); }); });
+document.getElementById('plazo-otro').addEventListener('click', () => { state.plazoVe = !state.plazoVe; dash.draw('plazo-otro'); });
+document.addEventListener('pointerdown', (e) => { if (state.plazoVe && !e.target.closest('.p27-plazo')) { state.plazoVe = false; dash.draw('plazo-otro'); } });
+document.querySelector('.p27-plazo').addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.plazoVe) { state.plazoVe = false; dash.draw('plazo-otro'); document.getElementById('plazo-otro').focus(); } });
 document.querySelectorAll('.p27-plz-r').forEach((r) => { r.addEventListener('input', () => { state.plazo = +r.value; sincroniza(); redibuja(); }); });
 document.querySelectorAll('.p27-esc').forEach((sel) => { sel.addEventListener('change', () => { state.esc = sel.value; dash.draw('c-bloques'); }); });
 document.querySelectorAll('#sim-importe').forEach((inp) => {
@@ -3323,7 +3337,7 @@ document.getElementById('cadena-ir').addEventListener('click', (e) => { e.preven
 document.getElementById('cad-cual').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-cual]'); if (!b || b.dataset.cadCual === state.cad.cadena) return; cadCambia(b.dataset.cadCual); CAD.forEach((n) => dash.draw(n)); document.querySelector('[data-cad-cual="' + state.cad.cadena + '"]').focus({preventScroll: true}); recuerda(); cadAcerca(); });
 function cadLleva(e) { const b = e.target.closest('[data-cad-a]'); if (!b) return; const [id, nodo] = b.dataset.cadA.split('/'); cadCambia(id); if (nodo) state.cad.nodo = nodo; CAD.forEach((n) => dash.draw(n)); recuerda(); document.querySelector('[data-cad-cual="' + id + '"]').focus({preventScroll: true}); document.querySelector('#cad-pantalla .p27-graf-cab').scrollIntoView({block: 'start'}); }
 // De la ficha de un activo a su cadena, y de la cadena a la ficha del activo, que se busca sin filtro para que esté a la vista.
-document.getElementById('c-rango').addEventListener('click', (e) => { if (!e.target.closest('[data-cad-a]')) return; abre('cadenas'); cadLleva(e); });
+['c-rango', 'constructor'].forEach((id) => { document.getElementById(id).addEventListener('click', (e) => { if (!e.target.closest('[data-cad-a]')) return; e.preventDefault(); abre('cadenas'); cadLleva(e); }); });
 document.querySelector('[data-draw="cad-activos"]').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-activo]'); if (!b) return; const id = b.dataset.cadActivo; state.filtro = ''; abre('plazo'); const f = document.querySelector('#c-rango [data-b="' + id + '"]'); f.querySelector('summary').focus({preventScroll: true}); f.scrollIntoView({block: 'center'}); });
 ['cad-pantalla', 'cad-relaciones'].forEach((id) => document.getElementById(id).addEventListener('click', cadLleva));
 document.getElementById('cad-vista').addEventListener('click', (e) => { const b = e.target.closest('[data-cad-vista]'); if (!b) return; state.cad.vista = b.dataset.cadVista; CAD.forEach((n) => dash.draw(n)); recuerda(); });

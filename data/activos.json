@@ -12,6 +12,7 @@
   "grupo": "seguro",
   "icono": "documento",
   "nombre": "Deuda pública europea a medio plazo",
+  "corto": "Deuda pública europea",
   "que_es": "Préstamos a Estados europeos a varios años: su precio sube si bajan los tipos y cae si suben.",
   "historico": "Bono del Estado alemán a 5 años, calculado a partir de su tipo; no recoge el riesgo de otros países, como España o Italia."
  },
@@ -36,6 +37,7 @@
   "grupo": "bolsa",
   "icono": "globo",
   "nombre": "Bolsa mundial, tipo FTSE All-World",
+  "corto": "Bolsa mundial",
   "que_es": "Miles de empresas de países desarrollados y emergentes en una sola inversión.",
   "historico": "Bolsas de países desarrollados, con dividendos; no incluye los emergentes."
  },
@@ -44,6 +46,7 @@
   "grupo": "bolsa",
   "icono": "edificio",
   "nombre": "Bolsa europea y sectores poco expuestos a la IA",
+  "corto": "Bolsa europea",
   "que_es": "Empresas europeas y sectores que dependen poco del gasto en IA.",
   "historico": "Bolsa europea en su conjunto, con dividendos; no separa los sectores poco expuestos a la IA."
  },
@@ -60,6 +63,7 @@
   "grupo": "apuestas",
   "icono": "chip",
   "nombre": "Infraestructura de IA: chips, energía y refrigeración",
+  "corto": "Infraestructura de IA",
   "que_es": "Empresas de chips, electricidad y refrigeración para centros de datos.",
   "historico": "No se ha encontrado una serie gratuita de 20 años que mida solo estas empresas."
  },

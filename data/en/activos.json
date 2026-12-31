@@ -12,6 +12,7 @@
   "grupo": "seguro",
   "icono": "documento",
   "nombre": "Medium-term European government bonds",
+  "corto": "European government bonds",
   "que_es": "Loans to European governments over several years: their price rises when rates fall and drops when rates rise.",
   "historico": "The 5-year German government bond, worked out from its yield; it does not reflect the risk of other countries, such as Spain or Italy."
  },
@@ -36,6 +37,7 @@
   "grupo": "bolsa",
   "icono": "globo",
   "nombre": "Global equities, FTSE All-World type",
+  "corto": "Global equities",
   "que_es": "Thousands of companies from developed and emerging countries in a single investment.",
   "historico": "Stock markets of developed countries, with dividends; emerging markets are not included."
  },
@@ -44,6 +46,7 @@
   "grupo": "bolsa",
   "icono": "edificio",
   "nombre": "European equities and sectors with little AI exposure",
+  "corto": "European equities",
   "que_es": "European companies and sectors that depend little on AI spending.",
   "historico": "The European stock market as a whole, with dividends; it does not single out sectors with little AI exposure."
  },
@@ -60,6 +63,7 @@
   "grupo": "apuestas",
   "icono": "chip",
   "nombre": "AI infrastructure: chips, energy and cooling",
+  "corto": "AI infrastructure",
   "que_es": "Chip, power and cooling companies that supply data centers.",
   "historico": "No free 20-year series was found that measures only these companies."
  },
