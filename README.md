@@ -259,7 +259,19 @@ Las dos tablas se comprueban con `node scripts/veces-prueba.mjs --navegador`.
 
 ## Comparar carteras
 
-En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese navegador: un gráfico año a año en el escenario que elijas y una tabla con el peor, el típico (el del medio) y el mejor de los cinco escenarios. Todas usan el plazo y el importe de la página, aunque se guardaran con otros. Van en el orden en que se guardaron, no de mejor a peor.
+En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese navegador: un gráfico año a año en el escenario que elijas y una tabla con el peor, el típico (el del medio) y el mejor de los cinco escenarios. Todas usan el plazo y el importe de la página, aunque se guardaran con otros. Van en el orden en que se guardaron, no de mejor a peor. El apartado se abre con «Guardar y comparar carteras», y la comparación sale cuando hay al menos dos.
+
+## Desde que creaste la cartera
+
+La píldora de «Mi cartera», y la última columna de la comparación, dicen cuánto habría cambiado la cartera desde el día en que se creó, en porcentaje o en euros. Es un cálculo con índices de referencia, no el resultado de ningún producto real. La fecha y los pesos de partida se guardan solo en el navegador; si cambias los pesos, pregunta si la cuenta empieza de nuevo.
+
+| Activo | Serie | Frecuencia |
+|---|---|---|
+| Liquidez | Índice compuesto del €STR, Banco Central Europeo | diaria |
+| Deuda pública a medio plazo | Curva de deuda AAA de la zona euro a 5 años, Banco Central Europeo; el rendimiento de tenerla es un cálculo propio | diaria |
+| Oro, plata y cobre | Banco Mundial, medias mensuales pasadas a euros | mensual: no se mueven hasta que sale la media del mes siguiente |
+
+Los demás cuentan como sin cambio, y la píldora dice cuántos son. No tienen serie las bolsas, la infraestructura de IA, la cuántica, la nuclear ni bitcoin: no se ha encontrado ninguna fuente al día con licencia clara y que permita la lectura automática. `data/seguimiento.json` lo escribe `scripts/mercado.mjs` con `scripts/seguimiento.mjs`, a base 100 y nunca como precios; `node scripts/seguimiento-prueba.mjs` comprueba los cálculos sin red.
 
 ## Zonas y pestañas
 
@@ -273,23 +285,23 @@ El panel abre en «Mi cartera» o en la última pestaña usada, y «atrás» rec
 
 ## Partida
 
-En la pestaña «Partida», o en «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con una copia de una cartera, sin saber cuál de los cinco escenarios ha tocado (o eligiéndolo a mano). En la lista de carteras guardadas, «Jugar» empieza al momento con esa cartera, su importe y su plazo, y un escenario al azar, sin cambiar la que está abierta. Tras cada año se puede seguir igual, cambiar el reparto o volver al inicial. Al final se descubre el escenario y se ve qué habría pasado sin tocar nada y el rango entre el peor y el mejor escenario. «Salir del modo partida», arriba, está siempre a la vista; con la partida a medias, pide confirmación.
+En la pestaña «Partida», o en «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con una copia de una cartera, sin saber cuál de los cinco escenarios ha tocado (o eligiéndolo a mano). En la lista de carteras guardadas, «Jugar» empieza al momento con esa cartera, su importe y su plazo, y un escenario al azar, sin cambiar la que está abierta. Cada año, un solo botón sigue igual y avanza; antes de pulsarlo se puede cambiar el reparto o volver al inicial. Al final se descubre el escenario y se ve qué habría pasado sin tocar nada y el rango entre el peor y el mejor escenario. «Salir del modo partida», arriba, está siempre a la vista; con la partida a medias, pide confirmación.
 
 Las cifras son los mismos supuestos inventados del resto de la página, sin azar: una partida no predice nada ni recomienda ningún reparto. Los cambios de reparto no cuentan comisiones ni impuestos. Los titulares de cada año están en `i18n/`, en las claves `juego.tit.*`.
 
 Al empezar se puede elegir «Un periodo real»: el panel saca al azar un tramo del histórico, no dice cuál y la cartera avanza con lo que ocurrió esos años, descontando (o no) la inflación que hubo. Al final se descubre el periodo, con los episodios de «Histórico» que caían dentro. Usa solo series ya publicadas en `data/series.json` y `data/jst.json`: la bolsa de EE. UU. hace de «mundial» y la alemana, de «europea», porque las de Kenneth French no se pueden redistribuir. Los activos sin serie (emergentes, IA, cuántica, nuclear, bitcoin y los propios) no pueden jugarse y el resto se reescala a 100. Los periodos van de 1973, cuando empieza el bono alemán, a 2015, hasta donde está comprobada la bolsa de EE. UU.: hay 39 de cinco años, y muchos comparten años.
 
-La cartera de la partida se ve como una mano: cada activo, con su parte, lo que vale y lo que ha cambiado ese año. La decisión va debajo y el aviso, al pie.
+La cartera de la partida se ve en filas, como en «Mi cartera»: cada activo, con su parte, lo que vale y lo que ha cambiado ese año. La decisión va debajo y el aviso, al pie.
 
 ### Comparar partidas
 
-Las partidas terminadas se guardan solas en el navegador, hasta 20; con el cupo lleno, se elige cuál quitar. En «Comparar partidas» se les puede cambiar el nombre, borrarlas una a una, repetirlas (misma cartera, plazo e importe, y un escenario o un periodo al azar) y superponer hasta cuatro, con un ◆ en cada cambio de reparto. Si empezaron con importes distintos, el gráfico va a base 100; la tabla va siempre en euros.
+Las partidas terminadas se guardan solas en el navegador, hasta 20; con el cupo lleno, se elige cuál quitar. En «Comparar partidas», que se abre con su botón cuando hay al menos dos, se les puede cambiar el nombre, borrarlas una a una, repetirlas (misma cartera, plazo e importe, y un escenario o un periodo al azar) y superponer hasta cuatro, con un ◆ en cada cambio de reparto. Si empezaron con importes distintos, el gráfico va a base 100; la tabla va siempre en euros.
 
 Las cifras son las que se vieron al jugar. Si después cambian los supuestos de ese escenario o los datos de ese periodo, la partida lleva la marca «Supuestos anteriores» o «Datos anteriores». «Restablecer», dentro de «Avisos», borra las partidas guardadas, tras pedir confirmación; las carteras se quedan.
 
 ## Histórico
 
-La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros.
+La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado del importe que hayas escrito en todos los periodos de esa duración desde 1991, en euros.
 
 El interruptor «Descontar la inflación» vale para la zona «Invertir» y para el gráfico «Histórico», donde está entre sus ajustes. Activado (así empieza la página), todo va en euros de hoy: a cada escenario se le descuenta su propia inflación (`data/escenarios.json`), que es un supuesto, y al histórico, la inflación que hubo. Desactivado, nada se descuenta. `historico.json` guarda las dos versiones, porque el peor periodo puede ser otro (campos `sin_`). Las correlaciones van siempre sin descontar.
 

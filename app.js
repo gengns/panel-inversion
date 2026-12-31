@@ -346,7 +346,7 @@ const MAX_ANOS = 10;
 // En qué euros está lo que se ve; va junto a las cifras.
 const moneda = () => T(state.real ? 'moneda.hoy' : 'moneda.sin');
 dash.draw('moneda', (el) => { el.textContent = el.closest('#juego') ? juegoMoneda() : moneda(); });
-dash.draw('nota', (el) => { el.textContent = T(el.dataset.nota + (state.real ? '.hoy' : '.sin'), {plazo: anosTxt(state.plazo)}); });
+dash.draw('nota', (el) => { el.textContent = T(el.dataset.nota + (state.real ? '.hoy' : '.sin'), {importe: F.eur(state.importe), plazo: anosTxt(state.plazo)}); });
 dash.draw('real', (el) => { el.checked = state.real; });
 const tasaDe = (fila, n) => (fila ? +(n <= 5 ? fila['a' + (2026 + n)] : fila.largo) || 0 : 0);
 // Con «Descontar la inflación», a cada escenario se le quita la suya, que es un supuesto (data/escenarios.json), y queda en euros de hoy.
@@ -649,8 +649,8 @@ function ilustracion(a) {
   s.setAttribute('viewBox', '0 0 120 72'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', i.trazo); s.append(p);
   return s;
 }
-function ponNombre(el, a) {
-  el.replaceChildren(icono(a), a.nombre);
+function ponNombre(el, a, solo) {
+  el.replaceChildren(...(solo ? [] : [icono(a)]), a.nombre);
   if (a.grupo === 'propio') { const m = document.createElement('span'); m.className = 'p27-chip p27-marca'; m.textContent = T('propio.marca'); el.append(' ', m); }
 }
 const porGrupo = (lista) => GRUPOS.map((g) => ({g: g, lista: lista.filter((a) => a.grupo === g)})).filter((x) => x.lista.length);
@@ -667,26 +667,19 @@ dash.draw('activos', (el) => {
     document.getElementById('resultado').classList.toggle('p27-sin', !lista.length);
     document.querySelectorAll('#cartera-guardar, [data-plantilla="@iguales"]').forEach((b) => { b.disabled = !lista.length; });
   }
-  const cerrados = new Set(Array.from(el.querySelectorAll('.p27-grupo:not([open])'), (d) => d.dataset.g));
-  el.replaceChildren(...porGrupo(lista).map(({g, lista: suyos}) => {
-    const d = document.createElement('details'); d.className = 'p27-grupo'; d.dataset.g = g; d.open = !cerrados.has(g);
-    const s = document.createElement('summary'), n = document.createElement('span'), o = document.createElement('output');
-    n.className = 'p27-punto'; n.textContent = T('grupo.' + g); o.dataset.draw = 'peso-grupo'; o.dataset.g = g;
-    s.append(n, ' ', o);
-    const filas = pon('div', 'p27-filas');
-    filas.append(...suyos.map((a) => {
-      const f = desdeMolde('molde-fila', a);
-      ponNombre(f.querySelector('.p27-blk-n'), a); f.style.setProperty('--activo', colorActivo(a)); f.querySelector('output').dataset.b = a.id;
-      return f;
-    }));
-    d.append(s, filas);
-    return d;
+  const veces = m === state ? dash.data('veces').data.activos.map((x) => x.id) : [];
+  el.replaceChildren(...porGrupo(lista).flatMap((x) => x.lista).map((a) => {
+    const f = desdeMolde('molde-fila', a), g = f.querySelector('.p27-blk-g'), x = f.querySelector('.p27-blk-x');
+    f.dataset.g = a.grupo; f.style.setProperty('--activo', colorActivo(a)); f.querySelector('output').dataset.b = x.dataset.b = a.id;
+    f.querySelector('.p27-blk-i').append(ilustracion(a)); ponNombre(f.querySelector('.p27-blk-n'), a, true); g.append(pon('span', 'p27-punto', T('grupo.' + a.grupo)));
+    if (veces.includes(a.id)) { const w = pon('a', '', T('veces.fila')); w.href = '#veces'; w.dataset.expl = 'expl.veces'; w.setAttribute('aria-label', T('veces.fila.aria', {activo: a.nombre})); g.append(' ', w); } // sin cifras: solo lleva a la tabla
+    return f;
   }));
-  sincroniza(); dash.draw('peso'); dash.draw('peso-grupo');
+  sincroniza(); dash.draw('peso'); dash.draw('fila-rango');
 });
 dash.draw('catalogo', (el) => {
   if (!document.getElementById('catalogo').open) return;
-  const m = mesaCatalogo(), plazo = m === state ? state.plazo : state.juego.plazo;
+  const m = mesaCatalogo(), plazo = m === state ? state.plazo : state.juego.plazo, suma = m === state ? state.importe : state.juego.importe;
   const finales = dash.data('indices').data.filter((r) => r.anos === plazo);
   const enReal = m !== state && !!state.juego.desde; ['propio', 'catalogo-sup', 'catalogo-nota'].forEach((id) => { document.getElementById(id).hidden = enReal; }); document.getElementById('catalogo-real').hidden = !enReal; // ahí no hay supuestos
   const foco = el.contains(document.activeElement) ? document.activeElement.closest('[data-b]') : null;
@@ -699,7 +692,7 @@ dash.draw('catalogo', (el) => {
       ponNombre(c.querySelector('h4'), a);
       c.querySelector('.p27-que').textContent = a.que_es;
       const sirve = !enReal || jugable(a.id); // con un periodo real solo valen los activos con histórico
-      c.querySelector('.p27-activo-r').textContent = enReal ? T(sirve ? 'real.con' : 'real.no', {serie: sirve ? T('real.serie.' + a.id) : ''}) : T('activo.rango', {plazo: anosTxt(plazo), moneda: moneda(), min: F.eur(d3.min(rs)), max: F.eur(d3.max(rs))});
+      c.querySelector('.p27-activo-r').textContent = enReal ? T(sirve ? 'real.con' : 'real.no', {serie: sirve ? T('real.serie.' + a.id) : ''}) : T('activo.rango', {plazo: anosTxt(plazo), moneda: moneda(), importe: F.eur(suma), min: F.eur((d3.min(rs) * suma) / 100), max: F.eur((d3.max(rs) * suma) / 100)});
       c.querySelector('[data-anade]').hidden = dentro || !sirve;
       c.querySelectorAll('[data-dentro], [data-quitar]').forEach((x) => { x.hidden = !dentro; });
       c.querySelector('[data-borra]').hidden = g !== 'propio' || m !== state; // en plena partida no se borra del catálogo
@@ -735,9 +728,15 @@ dash.draw('plazo-txt', (el) => { el.textContent = anosTxt(state.plazo); });
 dash.draw('peso', (el) => {
   const m = mesaDe(el); if (!m) return;
   const w = m.pesos[el.dataset.b] || 0, t = d3.sum(Object.values(m.pesos));
-  el.textContent = F.pct0(w) + ' · ' + F.eur(t ? ((m === state ? state.importe : juegoTotal()) * w) / t : 0);
+  el.replaceChildren(pon('b', '', F.pct0(w)), pon('span', '', F.eur(t ? ((m === state ? state.importe : juegoTotal()) * w) / t : 0)));
 });
-dash.draw('peso-grupo', (el) => { const m = mesaDe(el); if (m) el.textContent = F.pct0(d3.sum(catalogo().filter((a) => a.grupo === el.dataset.g), (a) => m.pesos[a.id] || 0)); });
+// El peor y el mejor escenario de lo que hay puesto en ese activo. En la partida no sale: delataría por dónde puede ir.
+dash.draw('fila-rango', (el) => {
+  const m = mesaDe(el); el.hidden = m !== state; if (el.hidden) return;
+  const euros = (state.importe * (state.pesos[el.dataset.b] || 0)) / 100, rs = dash.data('indices').data.filter((r) => r.anos === state.plazo && r.bloque_id === el.dataset.b).map((r) => real(r.indice, r.anos, r.escenario_id));
+  if (!euros || !rs.length) { el.replaceChildren(pon('span', 'p27-k', '—')); return; }
+  el.replaceChildren(...[d3.min(rs), d3.max(rs)].map((v, i) => { const x = frente(v, 100, F.eur((euros * v) / 100)); x.prepend(pon('span', 'p27-oculto', T(i ? 'fila.mejor' : 'fila.peor') + ' ')); return x; }));
+});
 const extremos = () => {
   const c = caminos(); if (!c || !c.length) return null;
   return d3.extent(c, (x) => x.valores[x.valores.length - 1].y);
@@ -809,9 +808,9 @@ dash.draw('res-barras', {
     return ESCS.map((e) => {
       const row = document.createElement('div'); row.className = 'p27-row';
       const lab = document.createElement('div'); lab.className = 'p27-lab'; lab.textContent = nomEsc(e);
-      const track = document.createElement('div'); track.className = 'p27-track';
+      const track = document.createElement('div'); track.className = 'p27-track p27-eje0';
       const bar = document.createElement('div'); bar.className = 'p27-bar'; bar.style.width = '0%';
-      const ref = document.createElement('div'); ref.className = 'p27-ref';
+      const ref = document.createElement('div'); ref.className = 'p27-ref'; ref.style.left = '50%';
       track.append(bar, ref);
       const val = document.createElement('div'); val.className = 'p27-val';
       const v1 = document.createElement('div'), v2 = document.createElement('div'); val.append(v1, v2);
@@ -824,13 +823,12 @@ dash.draw('res-barras', {
     const c = caminos();
     if (!c || !c.length) { filas.forEach((f) => { f.bar.style.width = '0%'; f.v1.textContent = '—'; f.v2.textContent = ''; }); return; }
     const fin = {}; c.forEach((x) => { fin[x.id] = x.valores[x.valores.length - 1].y; });
-    const max = Math.max(state.importe, d3.max(Object.values(fin))) * 1.02;
+    const max = d3.max(Object.values(fin), (v) => Math.abs(v - state.importe)) || 1; // la raya del centro es lo invertido
     filas.forEach((f) => {
       const v = fin[f.id];
-      f.bar.style.width = (v / max) * 100 + '%';
+      const w = (Math.abs(v - state.importe) / max) * 49; f.bar.style.width = w + '%'; f.bar.style.left = (v < state.importe ? 50 - w : 50) + '%';
       f.bar.classList.toggle('p27-perdida', v < state.importe); f.bar.style.background = v < state.importe ? '' : 'var(--color-ok)';
       f.row.setAttribute('aria-label', nomEsc(f.id) + ': ' + F.eur(v) + ' (' + moneda() + '), ' + F.spct((v / state.importe - 1) * 100));
-      f.ref.style.left = (state.importe / max) * 100 + '%';
       f.v1.textContent = F.eur(v); f.v2.replaceChildren(frente(v, state.importe, F.spct((v / state.importe - 1) * 100)));
     });
   },
@@ -842,7 +840,9 @@ dash.draw('res-linea', (el) => {
     {leyendaAbajo: true, fmt: F.eur, tick: F.eur, base: state.importe, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('resultado.linea.aria', {plazo: anosTxt(state.plazo)})});
 });
 
-// Peor y mejor resultado de 100 € en cada activo al plazo elegido.
+// Lo guardado va sobre 100: aquí pasa al importe escrito en la casilla.
+const EI = (v) => F.eur((v * state.importe) / 100);
+// Peor y mejor resultado de cada activo al plazo elegido, sobre 100.
 function rangos(plazo = state.plazo) {
   const rows = dash.data('indices').data.filter((r) => r.anos === plazo).map((r) => ({...r, indice: real(r.indice, r.anos, r.escenario_id)}));
   return catalogo().map((a) => { const rs = rows.filter((r) => r.bloque_id === a.id); return {a: a, min: d3.min(rs, (r) => r.indice), max: d3.max(rs, (r) => r.indice), rs: rs, h: historico(a.id, plazo)}; });
@@ -859,7 +859,7 @@ const entre = (p) => T('hist.anos', {de: ano(p.peor_de), a: ano(p.peor_a)});
 const suave = (r) => r.h && r.min > r.h.p.peor;
 // Avisos de una tarjeta: el supuesto se sale de lo ocurrido, el peor escenario se queda corto o lo típico cae fuera del rango.
 function avisosHist(r) {
-  const {p} = r.h, v = {v: F.eur(p.tipico)}, out = [];
+  const {p} = r.h, v = {v: EI(p.tipico)}, out = [];
   if (suave(r)) out.push([T('hist.aviso.suave'), true]);
   if (r.min < p.peor) out.push([T('hist.aviso.fuera_peor')]);
   if (r.max > p.mejor) out.push([T('hist.aviso.fuera_mejor')]);
@@ -894,7 +894,7 @@ dash.draw('lo-peor', (el) => {
     const f = pon('li'), h = historico(a.id), n = pon('span', 'p27-peor-n'); n.append(icono(a), nomActivo(a)); f.append(n);
     if (!h) { f.append(pon('span', 'p27-k p27-peor-t', sinHistorico(a))); return f; }
     const p = h.largo || h.p;
-    f.append(frente(p.peor, 100, F.eur(p.peor)), pon('span', 'p27-k p27-peor-t', T('peor.cuando', {anos: entre(p), desde: ano((h.largo || h.s).desde)})));
+    f.append(frente(p.peor, 100, EI(p.peor)), pon('span', 'p27-k p27-peor-t', T('peor.cuando', {anos: entre(p), desde: ano((h.largo || h.s).desde)})));
     return f;
   }));
 });
@@ -912,13 +912,13 @@ dash.draw('filtros', (el) => {
 });
 dash.draw('hero-plazo', (el) => {
   const rs = rangos(), corto = d3.least(rs, amplitud), largo = d3.greatest(rs, amplitud);
-  el.textContent = T('plazo.rangos', {moneda: moneda(), plazo: anosTxt(state.plazo), estrecho: nomActivo(corto.a), min1: F.eur(corto.min), max1: F.eur(corto.max), ancho: nomActivo(largo.a), min2: F.eur(largo.min), max2: F.eur(largo.max)});
+  el.textContent = T('plazo.rangos', {moneda: moneda(), plazo: anosTxt(state.plazo), estrecho: nomActivo(corto.a), min1: EI(corto.min), max1: EI(corto.max), ancho: nomActivo(largo.a), min2: EI(largo.min), max2: EI(largo.max)});
 });
 dash.draw('c-rango', (el) => {
   // La escala sale de todos los activos, para que no salte al filtrar.
   const todos = rangos(), items = todos.filter((r) => !state.filtro || r.a.grupo === state.filtro).sort(ORDENES[state.orden]);
   const tope = Math.max(110, d3.max(todos, (i) => Math.max(i.max, i.h ? i.h.p.mejor : 0))) * 1.03;
-  el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {moneda: moneda(), plazo: anosTxt(state.plazo)}));
+  el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('rango.aria', {importe: F.eur(state.importe), moneda: moneda(), plazo: anosTxt(state.plazo)}));
   // Se reutiliza cada ficha para que siga abierta al mover el plazo.
   const foco = el.contains(document.activeElement) ? document.activeElement : null; // al recolocar las fichas se perdería
   const fichas = new Map(Array.from(el.querySelectorAll('.p27-ficha'), (d) => [d.dataset.b, d]));
@@ -940,22 +940,22 @@ dash.draw('c-rango', (el) => {
     tramos(track, it.min, it.max, 'p27-gana'); track.append(cien());
     const elegido = it.rs.find((r) => r.escenario_id === state.marca);
     if (elegido) { const m = pon('div', 'p27-marca-esc'); m.style.left = (elegido.indice / tope) * 100 + '%'; track.append(m); }
-    v.append(frente(it.min, 100, T('rango.peor', {v: F.eur(it.min)})), frente(it.max, 100, T('rango.mejor', {v: F.eur(it.max)})));
+    v.append(frente(it.min, 100, T('rango.peor', {v: EI(it.min)})), frente(it.max, 100, T('rango.mejor', {v: EI(it.max)})));
     const n = pon('span', 'p27-ficha-n'); n.append(icono(it.a), nomActivo(it.a));
     s.append(n, pon('div', 'p27-ficha-k', T('rango.escenarios') + ' · ' + moneda()), track, v);
-    if (elegido) { const e = pon('div', 'p27-ficha-l', '◆ ' + nomEsc(state.marca) + ': '); e.append(frente(elegido.indice, 100, F.eur(elegido.indice))); s.append(e); }
+    if (elegido) { const e = pon('div', 'p27-ficha-l', '◆ ' + nomEsc(state.marca) + ': '); e.append(frente(elegido.indice, 100, EI(elegido.indice))); s.append(e); }
     const extra = [];
     if (it.h) {
       const {s: serie, p, largo} = it.h, th = pon('div', 'p27-track p27-track1'), vh = pon('div', 'p27-ficha-v');
       const m = pon('div', 'p27-tipico'); m.style.left = (p.tipico / tope) * 100 + '%';
       tramos(th, p.peor, p.mejor, 'p27-hist'); th.append(cien(), m);
-      vh.append(frente(p.peor, 100, T('rango.peor', {v: F.eur(p.peor)})), pon('span', '', T('hist.tipico', {v: F.eur(p.tipico)})), frente(p.mejor, 100, T('rango.mejor', {v: F.eur(p.mejor)})));
+      vh.append(frente(p.peor, 100, T('rango.peor', {v: EI(p.peor)})), pon('span', '', T('hist.tipico', {v: EI(p.tipico)})), frente(p.mejor, 100, T('rango.mejor', {v: EI(p.mejor)})));
       s.append(pon('div', 'p27-ficha-k', T('hist.titulo', {desde: ano(serie.desde), hasta: ano(serie.hasta)}) + ' · ' + moneda()), th, vh);
-      if (largo) s.append(pon('div', 'p27-ficha-l', largo.peor < p.peor ? T('hist.largo', {desde: ano(largo.desde), v: F.eur(largo.peor), anos: entre(largo)}) : T('hist.largo.igual', {desde: ano(largo.desde), anos: entre(largo)})));
+      if (largo) s.append(pon('div', 'p27-ficha-l', largo.peor < p.peor ? T('hist.largo', {desde: ano(largo.desde), v: EI(largo.peor), anos: entre(largo)}) : T('hist.largo.igual', {desde: ano(largo.desde), anos: entre(largo)})));
       avisosHist(it).forEach(([t, principal]) => s.append(pon('div', 'p27-ficha-a' + (principal ? ' p27-principal' : ''), '⚠ ' + t)));
       extra.push(pon('p', 'p27-k', T('hist.que_mide', {serie: it.a.historico, anos: entre(p)})));
     } else s.append(pon('div', 'p27-ficha-l', sinHistorico(it.a)));
-    d.replaceChildren(s, ...it.rs.slice().sort((x, y) => y.indice - x.indice).map((r) => { const f = pon('div', 'p27-ficha-d'); f.append(pon('span', '', nomEsc(r.escenario_id)), frente(r.indice, 100, F.eur(r.indice))); return f; }), ...extra);
+    d.replaceChildren(s, ...it.rs.slice().sort((x, y) => y.indice - x.indice).map((r) => { const f = pon('div', 'p27-ficha-d'); f.append(pon('span', '', nomEsc(r.escenario_id)), frente(r.indice, 100, EI(r.indice))); return f; }), ...extra);
     return f;
   }));
   if (foco && foco.isConnected) foco.focus({preventScroll: true});
@@ -1966,7 +1966,7 @@ dash.draw('carteras', (el) => {
       // La cartera lleva copia de sus activos propios: si se borraron del catálogo, vuelven.
       for (const p of r.propios || []) if (!activo(p.id)) await guarda('propios', p.id, p);
       if (!ponReparto(pesosDe(r))) return;
-      state.plazo = Math.min(10, Math.max(1, +r.plazo || 5)); state.importe = +r.importe || state.importe; state.cartera = r.id;
+      state.plazo = Math.min(10, Math.max(1, +r.plazo || 5)); state.importe = +r.importe || state.importe; state.cartera = r.id; state.creada = {fecha: desdeCuando(r), pesos: {...state.pesos}};
       document.querySelectorAll('.p27-nombre').forEach((i) => { i.value = r.nombre || ''; });
       ponImporte();
       sincroniza(); redibuja();
@@ -1979,6 +1979,42 @@ dash.draw('carteras', (el) => {
     chip.append(b, jugar, x); el.append(chip);
   });
 });
+// --- Cuánto ha cambiado una cartera desde que se creó, con índices de referencia públicos (data/seguimiento.json). No es el resultado de ningún producto.
+// Los activos sin serie cuentan como sin cambio y se dice cuántos son. La fecha y los pesos de creación solo están en este navegador.
+const desdeCuando = (r) => { const f = String(r.creada || r.creado || '').slice(0, 10), i = +String(r.id).slice(1); return /^\d{4}-\d\d-\d\d$/.test(f) ? f : i > 0 ? new Date(i).toISOString().slice(0, 10) : hoyISO(); };
+const mismoReparto = (a, b) => JSON.stringify(sinCeros(a)) === JSON.stringify(sinCeros(b));
+function cambioDesde(pesos, fecha) {
+  const ids = Object.keys(pesos).filter((b) => +pesos[b] > 0), total = d3.sum(ids, (b) => +pesos[b]), series = new Map(dash.data('seguimiento').data.map((r) => [r.id, r]));
+  const filas = ids.map((id) => {
+    const r = series.get(id); if (!r) return {id: id, x: 0};
+    // Con datos diarios se parte del último de ese día o anterior; con medias mensuales, de la del mes en que se creó, que se publica al mes siguiente.
+    const mensual = r.fecha.length === 7, f = mensual ? fecha.slice(0, 7) : fecha, ini = f < r.puntos[0][0] ? r.puntos[0] : mensual ? r.puntos.find((p) => p[0] === f) : r.puntos.filter((p) => p[0] <= f).at(-1), fin = r.puntos.at(-1);
+    return {id: id, r: r, ini: ini, fin: fin, x: ini ? fin[1] / ini[1] - 1 : 0};
+  });
+  return {filas: filas, x: total ? d3.sum(filas, (f) => (f.x * +pesos[f.id]) / total) : 0, sin: filas.filter((f) => !f.r).length};
+}
+const signo = (v, texto, d = 1) => (Math.abs(v) < 0.5 / 10 ** d ? pon('span', 'p27-igual', '= ' + texto) : frente(v, 0, texto)); // sin cambio no lleva flecha
+state.desdeEur = false;
+function desdePildora(c, importe) {
+  const b = pon('button', 'p27-pildora'), p = c.x * 100; b.type = 'button'; b.dataset.desde = '';
+  b.append(c.filas.length && c.sin === c.filas.length ? pon('span', 'p27-igual', T('desde.ninguno')) : state.desdeEur ? signo(c.x * importe, Math.abs(c.x * importe) < 0.5 ? F.eur(0) : seur(c.x * importe), 0) : signo(p, Math.abs(p) < 0.05 ? F.pct(0) : F.spct(p)));
+  return b;
+}
+dash.draw('desde', (el) => {
+  const c0 = state.creada; el.hidden = !c0 || !Object.keys(state.pesos).length; if (el.hidden) return;
+  const cambio = !mismoReparto(c0.pesos, state.pesos), c = cambioDesde(c0.pesos, c0.fecha), b = document.getElementById('desde-b'), det = document.getElementById('desde-det'), nom = (id) => { const a = activo(id); return a ? nomActivo(a) : id; };
+  b.replaceChildren(...desdePildora(c, state.importe).childNodes, ' ' + T(c0.fecha === hoyISO() ? 'desde.hoy' : 'desde.creaste'));
+  det.firstElementChild.textContent = c.sin ? T(c.sin === 1 ? 'desde.sin.uno' : 'desde.sin', {n: c.sin}) : T('desde.como');
+  document.getElementById('desde-que').textContent = T('desde.que') + ' ' + T('desde.detalle', {fecha: F.date(c0.fecha)});
+  det.lastElementChild.replaceChildren(...c.filas.map((f) => {
+    const li = pon('li'); li.append(pon('b', '', nom(f.id)), ' '); if (!f.r) { li.append(T('desde.fila.sin')); return li; }
+    const cuando = (p) => fechaCorta(p[0]); li.append(...(f.ini ? [signo(f.x * 100, Math.abs(f.x) < 0.0005 ? F.pct(0) : F.spct(f.x * 100)), ' ' + (f.ini === f.fin ? T('desde.fila.espera', {hasta: cuando(f.fin)}) : T('desde.fila', {desde: cuando(f.ini), hasta: cuando(f.fin)}))] : [T('desde.fila.mes', {hasta: cuando(f.fin)})]), ' ', T('desde.serie.' + f.id) + ' ', enlaceA(f.r.url, f.r.fuente)); return li;
+  }));
+  const p = document.getElementById('desde-pregunta'); p.hidden = !cambio; if (!cambio) return;
+  document.getElementById('desde-pregunta-t').textContent = T('desde.pregunta', {fecha: F.date(c0.fecha)}); document.getElementById('desde-sigue').textContent = T('desde.sigue', {fecha: F.date(c0.fecha)});
+});
+// El mismo día en que se creó no hay nada que perder: los pesos nuevos valen sin preguntar.
+function alDiaCreada() { if (Object.keys(state.pesos).length && (!state.creada || !Object.keys(state.creada.pesos).length || state.creada.fecha === hoyISO())) state.creada = {fecha: hoyISO(), pesos: {...state.pesos}}; }
 // --- Comparar carteras guardadas: hasta cuatro, en el orden en que se guardaron, nunca de mejor a peor.
 const MAX_COMP = 4;
 const compInicial = () => ({puestos: [], esc: 'ia_sigue'});
@@ -2035,8 +2071,9 @@ dash.draw('comp-tabla', (el) => {
   el.replaceChildren(...comparadas().map((c) => {
     const tr = pon('tr'), th = pon('th'), n = pon('span', 'p27-comp-n'); th.scope = 'row'; n.append(muestraCartera(c.puesto), c.nombre); th.append(n); tr.append(th);
     const fin = c.caminos.map((x) => ({id: x.id, y: x.valores[x.valores.length - 1].y})).sort((a, b) => a.y - b.y);
+    const d = desdePildora(cambioDesde(pesosDe(c.r), desdeCuando(c.r)), +c.r.importe || state.importe), u = pon('td', 'p27-r'); d.append(pon('small', '', T('desde.cuando', {fecha: F.date(desdeCuando(c.r))}))); u.append(d);
     [fin[0], fin[(fin.length - 1) / 2], fin[fin.length - 1]].forEach((f) => { const td = pon('td', 'p27-r'); td.append(frente(f.y, state.importe, F.eur(f.y)), pon('small', '', nomEsc(f.id))); tr.append(td); });
-    return tr;
+    tr.append(u); return tr;
   }));
 });
 const COMP = ['comp-lista', 'comp-estado', 'comp-esc', 'comp-res', 'comp-mismo', 'comp-linea', 'comp-tabla'];
@@ -2129,7 +2166,7 @@ function cuenta(el, a, fmt) {
 dash.draw('juego', (el) => {
   const j = state.juego;
   document.getElementById('juego-inicio').hidden = !!j; document.getElementById('juego-tablero').hidden = !j;
-  document.getElementById('juego-marca').hidden = !j; document.getElementById('juego-acciones').hidden = !!j; document.getElementById('partidas').hidden = !!j;
+  document.getElementById('juego-marca').hidden = !j; document.getElementById('juego-acciones').hidden = !!j; document.getElementById('partidas').hidden = !!j || !state.abierto.partidas || !partidasGuardadas().length;
   el.querySelectorAll('[data-de-modo]').forEach((x) => { x.hidden = x.dataset.deModo !== juegoModo(); });
 });
 // Pantalla de inicio: cartera, importe, plazo y escenario.
@@ -2203,15 +2240,16 @@ dash.draw('juego-mano', (el) => {
   if (el.dataset.firma !== firma) {
     el.dataset.firma = firma;
     el.replaceChildren(...tiene.map(({x}) => {
-      const c = pon('li', 'p27-carta'), i = pon('div', 'p27-carta-i'); i.append(ilustracion(x));
+      const c = pon('li', 'p27-blk p27-blk-mano'), i = pon('span', 'p27-blk-i'), t = pon('div', 'p27-blk-t'); i.append(ilustracion(x));
       c.dataset.b = x.id; c.dataset.g = x.grupo; c.style.setProperty('--activo', colorActivo(x));
-      c.append(i, pon('h4', '', nomActivo(x)), pon('p', 'p27-k'), pon('p', 'p27-mano-v'), pon('p', 'p27-mano-c')); return c;
+      t.append(pon('span', 'p27-blk-n', nomActivo(x)), pon('span', 'p27-k')); c.append(i, t, pon('p', 'p27-mano-v'), pon('p', 'p27-mano-c')); return c;
     }));
   }
+  el.hidden = j.decision === 'cambiar' && j.n > 0 && !juegoAcabada(); // al cambiar el reparto, su sitio lo ocupan las mismas filas con mandos
   tiene.forEach((t, i) => {
     const c = el.children[i]; c.querySelector('.p27-k').textContent = T('juego.mano.peso', {peso: t.peso}); cuenta(c.querySelector('.p27-mano-v'), t.v, F.eur);
     c.querySelector('.p27-mano-c').replaceChildren(...(j.n ? [pon('span', 'p27-k', T('juego.este_ano')), frente(t.d, 0, t.pct), ' ', pon('span', t.d >= 0 ? 'p27-ok' : 'p27-bad', t.eur)] : []));
-    if (_avanza) { c.classList.remove('p27-gira'); void c.offsetWidth; c.classList.add('p27-gira'); }
+    if (_avanza) { c.classList.remove('p27-voltea'); void c.offsetWidth; c.classList.add('p27-voltea'); }
   });
 });
 dash.draw('juego-decide', (el) => {
@@ -2219,11 +2257,13 @@ dash.draw('juego-decide', (el) => {
   el.querySelectorAll('[data-decide]').forEach((b) => { dash.marca(b, b.dataset.decide === j.decision); });
   document.getElementById('h-juego-decide').textContent = T('juego.mano.decide', {n: j.n + 1});
   document.getElementById('juego-editor').hidden = j.decision !== 'cambiar';
+  document.getElementById('juego-nota').hidden = j.decision === 'igual';
   const lista = catalogo().filter((a) => j.inicial[a.id] > 0).map((a) => nomActivo(a) + ' ' + F.pct0(j.inicial[a.id])).join(', ');
   document.getElementById('juego-nota').textContent = T('juego.nota.' + j.decision, {lista: lista});
 });
 dash.draw('juego-avanzar', (el) => {
   const j = state.juego, vacia = !!j && j.decision === 'cambiar' && !Object.keys(j.mesa.pesos).length;
+  if (j) el.textContent = T(!j.n ? 'juego.avanzar' : j.decision === 'igual' ? 'juego.avanza.igual' : 'juego.avanza.cambio');
   el.hidden = juegoAcabada(); el.disabled = vacia; document.getElementById('juego-vacia').hidden = !vacia;
 });
 dash.draw('juego-abandonar', (el) => { el.hidden = juegoAcabada(); });
@@ -2398,9 +2438,12 @@ function accion(el, disponible, nota) {
   el.querySelector('button').setAttribute('aria-disabled', disponible ? 'false' : 'true'); el.querySelector('p').textContent = nota;
 }
 dash.draw('accion-jugar', (el) => { const hay = Object.keys(state.pesos).length > 0 || guardadas('carteras').length > 0; accion(el, hay, T(hay ? 'juego.abrir.nota' : 'juego.sin_cartera')); });
-dash.draw('accion-carteras', (el) => { const n = guardadas('carteras').length; accion(el, n >= 2, n >= 2 ? T('accion.carteras.nota') : T('accion.carteras.faltan', {n: n})); });
-dash.draw('accion-partidas', (el) => { const n = partidasGuardadas().length; accion(el, n >= 2, n >= 2 ? T('accion.partidas.nota') : T('accion.partidas.faltan', {n: n})); });
-const JUEGO = ['accion-jugar', 'accion-carteras', 'accion-partidas', 'juego', 'juego-carteras', 'juego-modo', 'juego-plazo-txt', 'real-inicio', 'real-aviso', 'real-recorte', 'juego-ano', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-mano', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
+// «Comparar carteras» y «Comparar partidas» no salen hasta que se piden, y la comparación, hasta que hay dos.
+state.abierto = {comparar: false, partidas: false};
+dash.draw('accion-carteras', (el) => { const n = guardadas('carteras').length; accion(el, true, T(n >= 2 ? 'accion.carteras.nota' : 'accion.carteras.faltan', {n: n})); el.querySelector('button').setAttribute('aria-expanded', state.abierto.comparar ? 'true' : 'false'); });
+dash.draw('comparar', (el) => { el.hidden = !state.abierto.comparar; document.getElementById('comp-bloque').hidden = guardadas('carteras').length < 2; });
+dash.draw('accion-partidas', (el) => { const n = partidasGuardadas().length; accion(el, n > 0, T(n >= 2 ? 'accion.partidas.nota' : 'accion.partidas.faltan', {n: n})); el.querySelector('button').setAttribute('aria-expanded', state.abierto.partidas && n ? 'true' : 'false'); });
+const JUEGO = ['accion-jugar', 'accion-carteras', 'comparar', 'accion-partidas', 'juego', 'juego-carteras', 'juego-modo', 'juego-plazo-txt', 'real-inicio', 'real-aviso', 'real-recorte', 'juego-ano', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-mano', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
 
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
@@ -2525,7 +2568,7 @@ cajaDeshacer.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cons
 document.querySelectorAll('.p27-sw').forEach((sw) => { sw.style.background = C(+sw.dataset.sw || 0); });
 
 function sincroniza() {
-  document.querySelectorAll('.p27-blk').forEach((row) => {
+  document.querySelectorAll('.p27-blks .p27-blk').forEach((row) => {
     const m = mesaDe(row); if (!m) return;
     const fijo = m.candados.has(row.dataset.b);
     row.querySelector('.p27-rng').value = m.pesos[row.dataset.b] || 0;
@@ -2538,7 +2581,8 @@ function sincroniza() {
   dash.draw('orden'); document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  ['real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  alDiaCreada();
+  ['real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2546,7 +2590,7 @@ const CLAVE_SESION = 'panel-inversion:sesion';
 let _mudada = false, _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, cad: state.cad, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, creada: state.creada, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, cad: state.cad, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
   let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
@@ -2585,6 +2629,7 @@ function recupera() {
   else if (s.pesos && typeof s.pesos === 'object' && ponReparto(s.pesos, true)) {
     (Array.isArray(s.candados) ? s.candados : []).filter((b) => b in state.pesos).forEach((b) => state.candados.add(b));
     if (guardadas('carteras').some((r) => r.id === s.cartera)) state.cartera = s.cartera;
+    const k = s.creada; if (k && /^\d{4}-\d\d-\d\d$/.test(k.fecha) && k.fecha <= hoyISO() && k.pesos && typeof k.pesos === 'object' && !Array.isArray(k.pesos)) state.creada = {fecha: k.fecha, pesos: {...k.pesos}};
   }
 }
 const ponImporte = () => document.querySelectorAll('#sim-importe').forEach((i) => { i.value = state.importe; });
@@ -2616,7 +2661,7 @@ dash.draw('plantilla-cual', (el) => {
 // Dónde se está: pestaña › vista interior.
 const rutaDe = (...vistas) => T('migas', {ruta: [T('pestana.' + state.tab), ...vistas].join(' › ')});
 dash.draw('migas', (el) => { el.textContent = T('migas', {ruta: T('pestana.' + el.closest('[data-panel]').id) + (el.dataset.vista ? ' › ' + T(el.dataset.vista) : '')}); });
-document.querySelectorAll('[data-vuelve]').forEach((b) => { b.addEventListener('click', () => lleva('cartera')); });
+document.querySelectorAll('[data-vuelve]').forEach((b) => { b.addEventListener('click', () => { const c = b.closest('#comparar, #partidas'); state.abierto[c.id] = false; redibuja(); if (c.id === 'partidas') juegoSale(); else { lleva('cartera'); } }); });
 // En el móvil, un solo botón pasa por los tres temas; pulsa por dentro los de la barra ancha.
 const TEMAS = ['claro', 'oscuro', 'auto'];
 dash.draw('tema-gira', (el) => { const t = window.tema.elegido(); el.setAttribute('aria-label', T('tema.' + t) + '. ' + T('tema.cambia')); el.replaceChildren(document.querySelector('[data-tema-b="' + t + '"] svg').cloneNode(true)); });
@@ -2640,6 +2685,7 @@ function abreEnlace(h, sinHistoria) {
   if (PESTANAS.includes(h)) { abre(h, sinHistoria); return true; }
   const x = h && document.getElementById(h), p = x && x.closest('[data-panel]'); if (!p) return false;
   abre(p.id, true); for (let d = x; d; d = d.parentElement.closest('details')) if (d.matches('details')) d.open = true;
+  const c = x.closest('#comparar, #partidas'); if (c) { state.abierto[c.id] = true; redibuja(); }
   x.scrollIntoView({block: 'start'}); return true;
 }
 // Un clic con Ctrl, Mayús o el botón central abre otra pestaña del navegador, como en cualquier enlace.
@@ -2693,7 +2739,7 @@ restConfirma.addEventListener('click', (e) => { if (e.target === restConfirma) r
 function restablece() {
   try { localStorage.removeItem('panel-inversion:partidas'); } catch (e) { /* sin almacenamiento */ }
   state.part = partInicial(); _renombra = null; olvidaBorrada();
-  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoModo = 'escenario'; ponImporte(); plantilla('equilibrado'); abre('cartera'); juegoRellena();
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.creada = null; state.abierto = {comparar: false, partidas: false}; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoModo = 'escenario'; ponImporte(); plantilla('equilibrado'); abre('cartera'); juegoRellena();
 }
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
@@ -2822,9 +2868,14 @@ document.querySelectorAll('#cartera-guardar').forEach((btn) => {
     const row = {nombre: nombre || T('guardar.defecto'), plazo: state.plazo, importe: state.importe, creado: new Date().toISOString()};
     Object.keys(state.pesos).forEach((b) => { row['w_' + b] = state.pesos[b]; });
     row.propios = guardadas('propios').filter((p) => p.id in state.pesos);
-    state.cartera = id; guarda('carteras', id, row);
+    if (!mismoReparto(state.creada.pesos, state.pesos)) state.creada = {fecha: hoyISO(), pesos: {...state.pesos}}; // con otro reparto es otra cartera, y empieza hoy
+    row.creada = state.creada.fecha; state.cartera = id; guarda('carteras', id, row);
   });
 });
+document.addEventListener('click', (e) => { if (!e.target.closest('#desde-b, [data-desde]')) return; const f = document.activeElement, k = f && f.dataset.desde != null ? Array.from(document.querySelectorAll('[data-desde]')).indexOf(f) : -1; state.desdeEur = !state.desdeEur; dash.draw('desde'); dash.draw('comp-tabla'); if (k >= 0) document.querySelectorAll('[data-desde]')[k].focus(); });
+const reinicia = (fecha) => { state.creada = {fecha: fecha, pesos: {...state.pesos}}; dash.draw('desde'); recuerda(); document.getElementById('desde-b').focus({preventScroll: true}); };
+document.getElementById('desde-hoy').addEventListener('click', () => reinicia(hoyISO()));
+document.getElementById('desde-sigue').addEventListener('click', () => reinicia(state.creada.fecha));
 document.querySelectorAll('#al-add').forEach((btn) => {
   btn.addEventListener('click', () => {
     let ind = '', cond = '', nivel = NaN;
@@ -3194,7 +3245,7 @@ enJuego('avanzar').addEventListener('click', () => {
 });
 enJuego('decide').addEventListener('click', (e) => {
   const b = e.target.closest('[data-decide]'), j = state.juego; if (!b || !j) return;
-  j.decision = b.dataset.decide; tope(false);
+  j.decision = j.decision === b.dataset.decide ? 'igual' : b.dataset.decide; tope(false);
   if (j.decision === 'cambiar' && !j.mesa) j.mesa = {pesos: juegoSemilla(j), candados: new Set()};
   redibuja();
 });
@@ -3202,8 +3253,9 @@ enJuego('catalogo').addEventListener('click', () => abreCatalogo(true));
 const siSePuede = (fn) => (e) => { if (e.currentTarget.getAttribute('aria-disabled') !== 'true') fn(); };
 enJuego('abrir').addEventListener('click', siSePuede(() => { if (state.juego) { abre('partida'); document.getElementById('h-juego').focus(); } else juegoPrepara(); })); // una partida a medias se retoma
 const lleva = (id) => { document.getElementById('h-' + id).focus({preventScroll: true}); document.getElementById(id).scrollIntoView({block: 'start', behavior: ANIMA ? 'smooth' : 'auto'}); };
-document.getElementById('comp-abrir').addEventListener('click', siSePuede(() => lleva('comparar')));
-document.getElementById('part-abrir').addEventListener('click', siSePuede(() => lleva('partidas')));
+const pliega = (id) => () => { state.abierto[id] = !state.abierto[id]; redibuja(); if (state.abierto[id]) lleva(id); };
+document.getElementById('comp-abrir').addEventListener('click', siSePuede(pliega('comparar')));
+document.getElementById('part-abrir').addEventListener('click', siSePuede(pliega('partidas')));
 // Partidas guardadas.
 const partLista = document.getElementById('part-lista');
 const partCambia = () => { PART.forEach((n) => dash.draw(n)); recuerda(); };

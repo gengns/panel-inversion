@@ -1,4 +1,5 @@
 // Comprueba «Mi cartera» y el catálogo en un Chromium sin ventana: node scripts/cartera-prueba.mjs
+// Mira las filas, los importes reales, los escenarios desde lo invertido, comparar carteras, la píldora «desde que la creaste», el tamaño y las zonas de toque.
 import {recorre, acaba} from './navegador.mjs';
 
 const uso = async (o) => {
@@ -16,5 +17,51 @@ const uso = async (o) => {
   o.espera('el activo propio dice que es una estimación', await o.js('document.querySelector("#constructor .p27-blk[data-b=propio_1]").textContent.includes(T("propio.marca"))'));
   o.espera('con la cartera vacía no quedan filas', await o.js('(() => { state.pesos = {}; redibuja(); return !document.querySelector("#constructor .p27-blk") && !document.getElementById("cartera-vacia").hidden; })()'));
 };
-await Promise.all([recorre('uso', 1366, 'es', uso)]);
+// Los importes: en cada fila, sobre lo puesto en ese activo; en «Por plazo» y en el catálogo, sobre la casilla. En «Invertir» no se lee «100 €».
+const importes = async (o) => {
+  await o.ve('#cartera');
+  for (const [importe, real] of [[50000, true], [1200, false]]) {
+    const r = await o.js(`(() => { state.importe = ${importe}; state.real = ${real}; ponImporte(); redibuja(); const mal = [], num = (t) => t.replace(/[^0-9.,€▲▼]/g, '');
+      for (const f of document.querySelectorAll('#constructor .p27-blk')) { const b = f.dataset.b, eur = state.importe * state.pesos[b] / 100, r = rangos().find((x) => x.a.id === b), t = num(f.querySelector('.p27-blk-x').textContent); const debe = [r.min, r.max].map((v) => (v >= 100 ? '▲' : '▼') + num(F.eur(eur * v / 100))); if (!debe.every((d) => t.includes(d)) || num(f.querySelector('.p27-blk-v').textContent).indexOf(num(F.eur(eur))) < 0) mal.push(b + ' ' + t + ' / ' + debe); }
+      const suma = d3.sum(Object.keys(state.pesos), (b) => rangos().find((x) => x.a.id === b).rs.find((x) => x.escenario_id === 'pinchazo').indice * state.importe * state.pesos[b] / 1e4), fin = caminos().find((c) => c.id === 'pinchazo').valores.at(-1).y; if (Math.abs(suma - fin) > 1) mal.push('las filas no suman el total: ' + suma + ' y ' + fin);
+      const g = rangos().find((x) => x.a.id === 'oro'), ficha = document.querySelector('#c-rango [data-b=oro]').textContent; if (!ficha.includes(F.eur(g.min * state.importe / 100)) || !ficha.includes(F.eur(g.h.p.peor * state.importe / 100))) mal.push('Por plazo: ' + ficha.slice(0, 200));
+      document.getElementById('catalogo-abrir').click(); const c = document.querySelector('#catalogo [data-b=oro]').textContent; if (!c.includes(F.eur(g.max * state.importe / 100)) || !c.includes(F.eur(state.importe))) mal.push('catálogo: ' + c); dialogo.close();
+      const cien = [...document.querySelectorAll('#cartera, #plazo, #partida, #catalogo')].flatMap((p) => p.textContent.match(/.{30}([^0-9.]100 €|€100[^0-9,]).{10}/g) || []); if (cien.length) mal.push('dice 100 €: ' + cien[0]);
+      return mal; })()`);
+    o.espera('importes reales con ' + importe, !r.length, r);
+  }
+  // Escenarios: desde la raya del centro, pérdidas a la izquierda y ganancias a la derecha, con signo y flecha.
+  const b = await o.js(`Array.from(document.querySelectorAll('#res-barras .p27-row')).map((f) => { const t = f.querySelector('.p27-track').getBoundingClientRect(), x = f.querySelector('.p27-bar'), m = t.left + t.width / 2, v = f.querySelector('.p27-val').textContent; x.style.transition = 'none'; const r = x.getBoundingClientRect(); return {gana: /▲ \\+/.test(v), pierde: /▼ -/.test(v), bien: r.height > 8 && (/▲/.test(v) ? Math.abs(r.left - m) < 2 && r.right <= t.right + 1 : Math.abs(r.right - m) < 2 && r.left >= t.left - 1)}; })`);
+  o.espera('las barras salen de lo invertido', b.length === 5 && b.every((x) => x.bien && x.gana !== x.pierde), b);
+};
+const comparar = async (o) => {
+  const ve = (s) => o.js(`document.querySelector(${JSON.stringify(s)}).getClientRects().length > 0`);
+  await o.ve('#cartera'); o.espera('comparar no sale vacío', !await ve('#comparar') && !await ve('#comp-res'));
+  await o.pulsa('#comp-abrir'); o.espera('se abre al pulsar, para guardar', await ve('#cartera-guardar') && !await ve('#comp-bloque')); await o.pulsa('#cartera-guardar'); o.espera('con una no se compara', !await ve('#comp-bloque'));
+  await o.pulsa('[data-plantilla="defensivo"]'); await o.pulsa('#cartera-guardar'); await o.js('new Promise((r) => setTimeout(r, 100))'); o.espera('con dos, sí', await ve('#comp-bloque')); await o.pulsa('#comp-lista button'); o.espera('la tabla lleva «Desde que la creaste»', await ve('#t-comp [data-desde]'));
+  await o.pulsa('#comparar [data-vuelve]'); o.espera('y se cierra', !await ve('#comparar')); await o.ve('#comparar'); o.espera('el enlace directo la abre', await ve('#comparar'));
+  await o.ve('#partida'); o.espera('comparar partidas no sale vacío', !await ve('#partidas') && await o.js('document.getElementById("part-abrir").getAttribute("aria-disabled") === "true"'));
+  await o.ve('#cartera'); await o.pulsa('#constructor [data-b="oro"] .p27-blk-g a'); await o.js('new Promise((r) => setTimeout(r, 200))'); await o.js('0'); o.espera('«Qué hizo otras veces» lleva a su tabla', await o.js('state.tab === "historico" && document.getElementById("veces").getBoundingClientRect().top < innerHeight'));
+  await o.ve('#cartera'); o.espera('sale en los activos con datos y sin cifras', await o.js('plantilla("equilibrado"); anadeActivo("cobre"); anadeActivo("plata"); (() => { const con = [...document.querySelectorAll("#constructor .p27-blk")].filter((f) => f.querySelector(".p27-blk-g a")).map((f) => f.dataset.b).sort().join(); return con === dash.data("veces").data.activos.map((x) => x.id).sort().join() && !/[0-9]/.test(document.querySelector(".p27-blk-g a").textContent); })()'));
+};
+// La píldora: cuenta exacta con precios de prueba, activos sin serie, cambio de reparto y lo que se guarda.
+const desde = async (o) => {
+  await o.ve('#cartera'); const pone = (c) => o.js('(() => { const g = dash.data("seguimiento").data; g.splice(0, g.length, {id: "liquidez", fecha: "2026-12-30", fuente: "F", url: "https://example.org", puntos: [["2026-12-01", 100], ["2026-12-10", 101], ["2026-12-30", 102.01]]}, {id: "oro", fecha: "2026-12", fuente: "F", url: "https://example.org", puntos: [["2026-11", 100], ["2026-12", 90]]}); ' + c + ' redibuja(); return document.getElementById("desde-b").textContent; })()');
+  o.espera('sin cambio no lleva flecha', /^= 0,0/.test(await o.js('document.getElementById("desde-b").textContent')));
+  const t = await pone('state.importe = 1000; state.pesos = {liquidez: 50, oro: 30, ia: 20}; state.creada = {fecha: "2026-12-12", pesos: {...state.pesos}};'); o.espera('la diaria parte del último dato anterior; la del mes aún no cuenta; IA, sin cambio', t.startsWith('▲ +0,5'), t);
+  o.espera('dice cuántos no tienen seguimiento', await o.js('document.querySelector("#desde-det summary").textContent === T("desde.sin.uno")')); await o.pulsa('#desde-b'); const e = await o.js('document.getElementById("desde-b").textContent'); o.espera('al pulsar, en euros', /^▲ \+5/.test(e) && e.includes('€'), e); await o.pulsa('#desde-b');
+  const m = await pone('state.creada = {fecha: "2026-11-20", pesos: {liquidez: 50, oro: 50}}; state.pesos = {liquidez: 50, oro: 50};'); o.espera('con la media del mes de partida, sí', m.startsWith('▼ -4,0'), m);
+  await o.pulsa('#constructor [data-b="oro"] [data-paso="5"]'); o.espera('al cambiar los pesos pregunta', await o.js('!document.getElementById("desde-pregunta").hidden && state.creada.pesos.oro === 50'));
+  await o.pulsa('#desde-sigue'); o.espera('seguir conserva la fecha', await o.js('document.getElementById("desde-pregunta").hidden && state.creada.fecha === "2026-11-20" && state.creada.pesos.oro === 55'));
+  await o.pulsa('#constructor [data-b="oro"] [data-paso="5"]'); await o.pulsa('#desde-hoy'); o.espera('reiniciar cuenta desde hoy', await o.js('state.creada.fecha === hoyISO() && state.creada.pesos.oro === 60'));
+  await o.js('state.creada.fecha = "2026-12-05"; recuerda()'); await o.recarga(); o.espera('la fecha se recuerda en el navegador', await o.js('state.creada.fecha === "2026-12-05"')); o.espera('la explicación dice que no es un producto real', await o.js('document.getElementById("desde-que").textContent.includes(T("desde.que"))'));
+};
+const aspecto = async (o) => {
+  for (const tema of ['claro', 'oscuro']) { await o.ve('#cartera'); const r = await o.js(`(() => { window.tema.pon("${tema}"); ponReparto(Object.fromEntries(catalogo().map((a) => [a.id, 1]))); state.importe = 500000; ponImporte(); redibuja(); const fs = [...document.querySelectorAll('#constructor .p27-blk')];
+    return {ancho: innerWidth, n: fs.length, sale: document.documentElement.scrollWidth > innerWidth, corta: fs.filter((f) => f.scrollWidth > f.clientWidth + 1).map((f) => f.dataset.b), bajos: fs.flatMap((f) => [...f.querySelectorAll('button, input')]).filter((b) => { const x = b.getBoundingClientRect(); return x.height < 43.5 || x.width < 43.5; }).length, alto: Math.max(...fs.map((f) => f.getBoundingClientRect().height)), fijo: innerWidth < 900 || getComputedStyle(document.getElementById('resultado')).position === 'sticky'}; })()`);
+    const c = await o.js(`(() => { const x = (s) => document.querySelector('#plazo-bar ' + s).getBoundingClientRect(), a = x('.p27-plz-o'), b = x('.p27-input'), r = x('.p27-plz-r'); return {pisa: a.right > b.left + 1 && a.left < b.right && a.bottom > b.top && a.top < b.bottom, desliz: r.width, fuera: b.right > innerWidth}; })()`);
+    o.espera(tema + ': el plazo y el importe no se pisan', !c.pisa && c.desliz >= 60 && !c.fuera, c);
+    o.espera(tema + ': caben, con 44 px y sin salirse', r.n === 12 && !r.sale && !r.corta.length && !r.bajos && r.alto < 170 && r.fijo, r); }
+};
+await Promise.all([recorre('uso', 1366, 'es', uso), recorre('importes', 1366, 'es', importes), recorre('comparar', 1366, 'es', comparar), recorre('desde', 1366, 'es', desde), recorre('es, 375 px', 375, 'es', aspecto), recorre('en, 320 px', 320, 'en', aspecto), recorre('en, 1366 px', 1366, 'en', aspecto)]);
 acaba('Cartera');

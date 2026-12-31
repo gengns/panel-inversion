@@ -60,6 +60,7 @@ for (const z of await json('curva')) {
   if (!FECHA.test(v.fecha || '') || !v.hasta || v.casos.some((c) => mal(c.fuentes) || !c.hasta) || mal(v.activos) || v.activos.some((x) => !x.desde)) fallos.push('veces.json: falta la fecha, el periodo o la fuente de algún caso o activo');
   if (!FECHA.test(a.fecha || '') || mal(a.fuentes) || a.filas.some((f) => f.todo.concat(f.sin_covid).some((c) => !c.desde || !c.hasta))) fallos.push('adelantos.json: falta la fecha, el periodo o la fuente'); }
 for (const r of await json('termometro')) { if (!r.fuente || !/^https:\/\//.test(r.url) || !Number.isFinite(r.valor)) fallos.push('termometro.json, ' + r.id + ': falta el valor, la fuente o el enlace https'); edad('termometro.json, ' + r.id, r.fecha, r.fecha?.length > 7 ? DIAS : 75); }
+for (const r of await json('seguimiento')) { if (!r.fuente || !/^https:\/\//.test(r.url) || r.puntos.at(-1)?.[0] !== r.fecha) fallos.push('seguimiento.json, ' + r.id + ': falta la fuente, el enlace https o la fecha'); edad('seguimiento.json, ' + r.id, r.fecha, r.fecha?.length > 7 ? DIAS : 75); }
 
 if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));
 viejas.forEach((t) => console.log((process.env.GITHUB_ACTIONS ? '::warning::' : 'AVISO  ') + t));

@@ -6,8 +6,8 @@
 // Las series de Kenneth French se leen en memoria y no se guardan nunca: no permite redistribuirlas.
 import {cambia, cumplen, episodios, resumen, umbralAlto} from './veces.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
-import {inflateRawSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
+import {abreZip, cadenasDe, hoja} from './xlsx.mjs';
 
 const ruta = (n) => fileURLToPath(new URL('../data/' + n + '.json', import.meta.url)), SALIDA = ruta('historico');
 // Países del gráfico. Para añadir otro de JST: su código aquí (GBR, FRA, ITA, JPN…) y su nombre en `pais.` de i18n/.
@@ -38,20 +38,6 @@ async function baja(url) {
       return Buffer.from(await r.arrayBuffer());
     } catch (e) { if (intento === 3) throw new Error(url + ': ' + e.message); }
   }
-}
-// Archivos de un .zip o un .xlsx.
-function abreZip(b) {
-  let p = b.lastIndexOf(Buffer.from('PK\x05\x06', 'latin1'));
-  if (p < 0) throw new Error('no es un zip');
-  const n = b.readUInt16LE(p + 10), out = {};
-  p = b.readUInt32LE(p + 16);
-  for (let i = 0; i < n; i++) {
-    const metodo = b.readUInt16LE(p + 10), largo = b.readUInt32LE(p + 20), ln = b.readUInt16LE(p + 28), le = b.readUInt16LE(p + 30), lc = b.readUInt16LE(p + 32), o = b.readUInt32LE(p + 42);
-    const ini = o + 30 + b.readUInt16LE(o + 26) + b.readUInt16LE(o + 28), trozo = b.subarray(ini, ini + largo);
-    out[b.toString('utf8', p + 46, p + 46 + ln)] = () => (metodo ? inflateRawSync(trozo) : trozo).toString('utf8');
-    p += 46 + ln + le + lc;
-  }
-  return out;
 }
 
 // Bundesbank: líneas «1972-09,7.58,» o «1972-09-29,7.58,». Con datos diarios queda el último del mes.
@@ -91,16 +77,6 @@ async function french(archivo) {
   return s;
 }
 // Banco Mundial: precios mensuales en dólares. La dirección del archivo cambia cada año y se busca en su página.
-// Lee una hoja de un .xlsx: una lista de filas {columna: valor}.
-function hoja(zip, archivo, cadenas) {
-  return [...zip[archivo]().matchAll(/<row [\s\S]*?<\/row>/g)].map((fila) => {
-    const c = {};
-    for (const m of fila[0].matchAll(/<c r="([A-Z]+)\d+"([^>]*[^>\/])?>(?:(?!<\/c>)[\s\S])*?<v>([^<]*)<\/v>/g)) c[m[1]] = /t="s"/.test(m[2] || '') ? cadenas[+m[3]].trim() : m[3];
-    return c;
-  });
-}
-const textoPlano = (x) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-const cadenasDe = (zip) => [...zip['xl/sharedStrings.xml']().matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => textoPlano(m[1]));
 // JST (macrohistory.net): rentabilidad total anual de bolsa y deuda, en la moneda de cada país, y cambio con el dólar a fin de año.
 async function jst() {
   const zip = abreZip(await baja('https://www.macrohistory.net/app/download/9834512569/JSTdatasetR6.xlsx'));

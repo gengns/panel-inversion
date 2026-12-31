@@ -1,6 +1,6 @@
 // Actualiza los datos automáticos de data/mercado.json y data/en/mercado.json con fuentes oficiales.
 // Solo cambia valor, fecha y, en la Letra, url. Los datos con modo "manual" no se tocan.
-// También escribe data/tension.json, el indicador de tensión de los mercados del BCE (CISS), y data/termometro.json (termometro.mjs), y añade a data/curva.json los meses que terminan (curva.mjs).
+// También escribe data/tension.json, el indicador de tensión de los mercados del BCE (CISS), y data/termometro.json (termometro.mjs) y data/seguimiento.json (seguimiento.mjs), y añade a data/curva.json los meses que terminan (curva.mjs).
 // Cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00 de España
 // (`diaDeMercado`, en registro.mjs). Las que fallan se reintentan en la ejecución siguiente,
 // hasta INTENTOS veces al día. La cuenta se guarda en scripts/mercado-estado.json.
@@ -11,11 +11,12 @@ import {fileURLToPath} from 'node:url';
 import {diaDeMercado, diaEnMadrid, HORA_MERCADO, motivo, resumen} from './registro.mjs';
 import {alarga, textoCurva} from './curva.mjs';
 import {admite, FUENTES, ORDEN} from './termometro.mjs';
+import * as seguimiento from './seguimiento.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const ARCHIVOS = [DATOS + '/mercado.json', DATOS + '/en/mercado.json'];
 const TENSION = DATOS + '/tension.json';
-const TERMOMETRO = DATOS + '/termometro.json', CURVA = DATOS + '/curva.json';
+const TERMOMETRO = DATOS + '/termometro.json', SEGUIMIENTO = DATOS + '/seguimiento.json', CURVA = DATOS + '/curva.json';
 const ESTADO = process.argv[3] || fileURLToPath(new URL('mercado-estado.json', import.meta.url));
 const INTENTOS = 3; // al día
 const AVISO_BOE = 3; // días seguidos sin leer la Letra para preguntar si pasa a manual
@@ -38,10 +39,12 @@ const LIMITES = {
 };
 const CONFIRMA = 3; // un salto grande se acepta si la fuente lo mantiene estos días seguidos
 
-async function pide(url, cabeceras) {
+const pideArchivo = async (url) => Buffer.from(await (await trae(url)).arrayBuffer());
+const pide = async (url, cabeceras) => (await trae(url, cabeceras)).text();
+async function trae(url, cabeceras) {
   const r = await fetch(url, {signal: AbortSignal.timeout(ESPERA_MS), headers: {'User-Agent': 'Mozilla/5.0 (compatible; lector-datos/1.0)', ...cabeceras}});
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.text();
+  return r;
 }
 // Un hueco o un texto no es un cero.
 const numero = (t) => (/^-?\d+(\.\d+)?$/.test(String(t ?? '').trim()) ? Number(t) : NaN);
@@ -164,6 +167,20 @@ async function guardaTermometro() {
   console.log('termometro.json: guardado.');
 }
 
+// Seguimiento: igual que el termómetro, cada fuente da varios activos y se conserva lo que falle.
+const segTexto = await readFile(SEGUIMIENTO, 'utf8').catch(() => ''), seg = Object.fromEntries((segTexto ? JSON.parse(segTexto) : []).map(({id, ...r}) => [id, r]));
+async function leeSeguimiento(fuente) {
+  try {
+    const nuevas = Object.entries(await seguimiento.FUENTES[fuente](pide, pideArchivo, hoy, seg)).map(([id, r]) => [id, seguimiento.admite(id, r, seg[id], hoy)]);
+    const detalles = nuevas.map(([id, r]) => { if (r) seg[id] = r; return id + ', hasta ' + seg[id].fecha; });
+    return {detalle: detalles.join(' · ') || 'todavía no puede haber un mes nuevo', fallo: false};
+  } catch (e) { return {detalle: motivo(e) + '; se conserva lo anterior', fallo: true, motivo: motivo(e)}; }
+}
+async function guardaSeguimiento() {
+  const texto = seguimiento.textoSeguimiento(seg); if (texto === segTexto || !Object.keys(seg).length) return;
+  await writeFile(SEGUIMIENTO + '.tmp', texto); await rename(SEGUIMIENTO + '.tmp', SEGUIMIENTO); console.log('seguimiento.json: guardado.');
+}
+
 // La curva de «Histórico»: si un mes nuevo no encaja, se queda como estaba y `cifras.mjs` avisa cuando se haga antigua.
 async function guardaCurva() {
   for (const z of curvas) {
@@ -204,6 +221,7 @@ const LECTORES = [
   ['BOE', {letra12: boe}],
   ['BCE, tensión', null, leeTension], // va en su propio archivo
   ...Object.keys(FUENTES).map((f) => [f, null, () => leeTermometro(f)]), // y el termómetro, en el suyo
+  ...Object.keys(seguimiento.FUENTES).map((f) => [f, null, () => leeSeguimiento(f)]),
 ];
 const pendientes = LECTORES.filter(([fuente]) => !estado.leidas.includes(fuente));
 if (!pendientes.length || estado.intentos >= INTENTOS) {
@@ -235,7 +253,7 @@ const lineas = await Promise.all(pendientes.map(async ([fuente, datos, aparte]) 
   }));
   return {fuente, detalle: detalles.join(' · '), fallo, motivo: causa};
 }));
-await guardaTermometro(); await guardaCurva();
+await guardaTermometro(); await guardaSeguimiento(); await guardaCurva();
 const nuevos = tablas.map((t) => JSON.stringify(t, null, 1) + '\n');
 if (!pendientes.some(([, datos]) => datos)) { /* solo faltaban las que van en su propio archivo */ }
 else if (!bien) console.log('mercado.json: no ha servido ninguna fuente; se deja como estaba.');
