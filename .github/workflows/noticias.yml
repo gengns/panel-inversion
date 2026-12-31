@@ -111,7 +111,7 @@ jobs:
           git push origin HEAD:main
           echo "cambio=si" >> "$GITHUB_OUTPUT"
 
-  # Abre la página en un navegador y comprueba la portada, las cartas y la partida. Solo tras un push o al lanzarlo a mano: las lecturas programadas no cambian el código.
+  # Abre la página en un navegador y comprueba las tres zonas, la cartera y la partida. Solo tras un push o al lanzarlo a mano: las lecturas programadas no cambian el código.
   # Ejecuta un navegador de fuera, así que va sin ningún permiso y en máquinas aparte de la que publica.
   pruebas:
     if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
@@ -120,7 +120,7 @@ jobs:
     strategy:
       fail-fast: false # si falla una, se ven también las demás
       matrix:
-        prueba: [portada, cartas, partida]
+        prueba: [zonas, cartera, partida]
     env:
       # Chrome sin ventana, de «Chrome for Testing». Al cambiar la versión, cambia también su sha256.
       VERSION: 159.0.8154.112

@@ -72,7 +72,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/portada-prueba.mjs`, `cartas-prueba.mjs` y `partida-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban la portada, las cartas de activo y la partida con cartas; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
+| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs` y `partida-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera y la partida; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, exclusivas de agencia sin su «según», fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene las listas de agencias y de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
 | `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
@@ -261,33 +261,37 @@ Las dos tablas se comprueban con `node scripts/veces-prueba.mjs --navegador`.
 
 En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese navegador: un gráfico año a año en el escenario que elijas y una tabla con el peor, el típico (el del medio) y el mejor de los cinco escenarios. Todas usan el plazo y el importe de la página, aunque se guardaran con otros. Van en el orden en que se guardaron, no de mejor a peor.
 
-## Portada y cartas
+## Zonas y pestañas
 
-Al entrar sin elegir pestaña se abre una portada con cinco accesos: tu cartera, jugar una partida, qué está pasando, las cadenas y la historia. «Atrás» o el título devuelven a ella. Los enlaces directos (`#hoy`, `#cadenas`…) siguen abriendo su pestaña.
+| Zona | Pestañas |
+|---|---|
+| Invertir | Mi cartera, Por plazo, Partida |
+| Explorar | Histórico, Cadenas, Qué se movió a la vez |
+| Actualidad | Hoy, A fondo, Alarmas, Fechas |
 
-El selector «Cartas / Lista» cambia cómo se ven el catálogo, «Mi cartera» y el Modo partida: con «Cartas», cada activo es una carta con su dibujo; con «Lista», todo queda como antes. Las cifras y los mandos son los mismos en las dos vistas. Quien entra por primera vez ve «Cartas»; quien ya tenía algo guardado, «Lista»; después se respeta lo que elija cada uno. Los dibujos son propios y están en `data/ilustraciones.json`.
+El panel abre en «Mi cartera» o en la última pestaña usada, y «atrás» recorre las pestañas. Los enlaces directos (`#hoy`, `#cadenas`…) valen para cualquier pestaña o apartado. El plazo, el importe y «Descontar la inflación» solo salen en «Invertir». Al dejar pulsada una zona, una pestaña o una marca, al pasar el ratón o al llegar con el teclado, sale una frase que la explica. «Avisos», en la cabecera, reúne el aviso completo y «Restablecer».
 
-## Modo partida
+## Partida
 
-En «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con una copia de una cartera, sin saber cuál de los cinco escenarios ha tocado (o eligiéndolo a mano). En la lista de carteras guardadas, «Jugar» empieza al momento con esa cartera, su importe y su plazo, y un escenario al azar, sin cambiar la que está abierta. Tras cada año se puede seguir igual, cambiar el reparto o volver al inicial. Al final se descubre el escenario y se ve qué habría pasado sin tocar nada y el rango entre el peor y el mejor escenario. «Salir del modo partida», arriba, está siempre a la vista; con la partida a medias, pide confirmación.
+En la pestaña «Partida», o en «Mi cartera», el botón «Jugar una partida» deja avanzar año a año con una copia de una cartera, sin saber cuál de los cinco escenarios ha tocado (o eligiéndolo a mano). En la lista de carteras guardadas, «Jugar» empieza al momento con esa cartera, su importe y su plazo, y un escenario al azar, sin cambiar la que está abierta. Tras cada año se puede seguir igual, cambiar el reparto o volver al inicial. Al final se descubre el escenario y se ve qué habría pasado sin tocar nada y el rango entre el peor y el mejor escenario. «Salir del modo partida», arriba, está siempre a la vista; con la partida a medias, pide confirmación.
 
 Las cifras son los mismos supuestos inventados del resto de la página, sin azar: una partida no predice nada ni recomienda ningún reparto. Los cambios de reparto no cuentan comisiones ni impuestos. Los titulares de cada año están en `i18n/`, en las claves `juego.tit.*`.
 
 Al empezar se puede elegir «Un periodo real»: el panel saca al azar un tramo del histórico, no dice cuál y la cartera avanza con lo que ocurrió esos años, descontando (o no) la inflación que hubo. Al final se descubre el periodo, con los episodios de «Histórico» que caían dentro. Usa solo series ya publicadas en `data/series.json` y `data/jst.json`: la bolsa de EE. UU. hace de «mundial» y la alemana, de «europea», porque las de Kenneth French no se pueden redistribuir. Los activos sin serie (emergentes, IA, cuántica, nuclear, bitcoin y los propios) no pueden jugarse y el resto se reescala a 100. Los periodos van de 1973, cuando empieza el bono alemán, a 2015, hasta donde está comprobada la bolsa de EE. UU.: hay 39 de cinco años, y muchos comparten años.
 
-Con la vista «Cartas», la cartera de la partida es una mano: una carta por activo, con su parte de la mano, lo que vale y lo que ha cambiado ese año. La decisión va debajo y el aviso, al pie. Solo cambia la presentación: las reglas, los cálculos y las partidas guardadas son los mismos.
+La cartera de la partida se ve como una mano: cada activo, con su parte, lo que vale y lo que ha cambiado ese año. La decisión va debajo y el aviso, al pie.
 
 ### Comparar partidas
 
 Las partidas terminadas se guardan solas en el navegador, hasta 20; con el cupo lleno, se elige cuál quitar. En «Comparar partidas» se les puede cambiar el nombre, borrarlas una a una, repetirlas (misma cartera, plazo e importe, y un escenario o un periodo al azar) y superponer hasta cuatro, con un ◆ en cada cambio de reparto. Si empezaron con importes distintos, el gráfico va a base 100; la tabla va siempre en euros.
 
-Las cifras son las que se vieron al jugar. Si después cambian los supuestos de ese escenario o los datos de ese periodo, la partida lleva la marca «Supuestos anteriores» o «Datos anteriores». «Restablecer» borra las partidas guardadas, tras pedir confirmación; las carteras se quedan.
+Las cifras son las que se vieron al jugar. Si después cambian los supuestos de ese escenario o los datos de ese periodo, la partida lleva la marca «Supuestos anteriores» o «Datos anteriores». «Restablecer», dentro de «Avisos», borra las partidas guardadas, tras pedir confirmación; las carteras se quedan.
 
 ## Histórico
 
 La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, el típico (la mediana) y el mejor resultado de 100 € en todos los periodos de esa duración desde 1991, en euros.
 
-El interruptor «Descontar la inflación» de la cabecera vale para «Mi cartera», la pestaña del plazo y el gráfico «Histórico». Activado (así empieza la página), todo va en euros de hoy: a cada escenario se le descuenta su propia inflación (`data/escenarios.json`), que es un supuesto, y al histórico, la inflación que hubo. Desactivado, nada se descuenta. `historico.json` guarda las dos versiones, porque el peor periodo puede ser otro (campos `sin_`). Las correlaciones van siempre sin descontar.
+El interruptor «Descontar la inflación» vale para la zona «Invertir» y para el gráfico «Histórico», donde está entre sus ajustes. Activado (así empieza la página), todo va en euros de hoy: a cada escenario se le descuenta su propia inflación (`data/escenarios.json`), que es un supuesto, y al histórico, la inflación que hubo. Desactivado, nada se descuenta. `historico.json` guarda las dos versiones, porque el peor periodo puede ser otro (campos `sin_`). Las correlaciones van siempre sin descontar.
 
 Los escenarios se ajustaron el 28 de diciembre de 2026 mirando este histórico: compararlos con él ya no es una prueba independiente. Los cuatro activos sin histórico se ajustaron por analogía. La página lo avisa.
 
@@ -418,7 +422,7 @@ Para corregir un titular mal clasificado, cambia las listas, apunta el titular e
 
 En GitHub, `.github/workflows/noticias.yml` se ejecuta varias veces al día, cuando GitHub lo lanza: está pedido cada 30 minutos, pero GitHub retrasa o se salta la mayoría (4 de unas 60 entre el 27 y el 29 de diciembre de 2026). Guarda en `main` los titulares (y los datos de mercado, una vez al día, desde las 18:00) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 
-Tras un push o al lanzarlo a mano, antes de publicar pasan las pruebas de portada, cartas y partida en un navegador fijado por versión y sha256, que se guarda en caché. Si alguna falla, no se publica, la ejecución queda en rojo y el resumen dice qué comprobación ha fallado. Las lecturas programadas no las repiten: solo publican si ese mismo código ya las pasó (`scripts/clave.sh`, que mira el contenido de los archivos de la página y no el commit, sin contar los datos que guardan las propias lecturas). Si no consta, quedan en rojo y hay que corregir el fallo o lanzar el workflow a mano. Aunque se pasen solas, hay que pasarlas también en local antes de subir.
+Tras un push o al lanzarlo a mano, antes de publicar pasan las pruebas de zonas, cartera y partida en un navegador fijado por versión y sha256, que se guarda en caché. Si alguna falla, no se publica, la ejecución queda en rojo y el resumen dice qué comprobación ha fallado. Las lecturas programadas no las repiten: solo publican si ese mismo código ya las pasó (`scripts/clave.sh`, que mira el contenido de los archivos de la página y no el commit, sin contar los datos que guardan las propias lecturas). Si no consta, quedan en rojo y hay que corregir el fallo o lanzar el workflow a mano. Aunque se pasen solas, hay que pasarlas también en local antes de subir.
 
 ### Condiciones de uso de cada medio
 

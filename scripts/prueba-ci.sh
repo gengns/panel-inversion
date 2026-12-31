@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pasa una prueba de navegador en el workflow: bash scripts/prueba-ci.sh cartas
+# Pasa una prueba de navegador en el workflow: bash scripts/prueba-ci.sh cartera
 # Si falla, deja en el resumen de la ejecución el nombre de cada comprobación que ha fallado.
 set -uo pipefail
 cd "$(dirname "$0")/.."

@@ -1,5 +1,5 @@
-// Comprueba el Modo partida con cartas en un Chromium sin ventana: node scripts/partida-prueba.mjs
-// Mira que la mano y la lista den las mismas cifras, que la vista no cambie la partida ni lo que se guarda, que no se delate el escenario ni el periodo, los avisos, el tamaño y las zonas de toque.
+// Comprueba la partida en un Chromium sin ventana: node scripts/partida-prueba.mjs
+// Mira que las cifras de la mano sean las del cálculo, que no se delate el escenario ni el periodo, lo que se guarda, los avisos, el tamaño y las zonas de toque.
 import {recorre, espera, acaba} from './navegador.mjs';
 
 // Se ejecuta dentro de la página: todos los años de varias partidas, con y sin inflación y con un cambio de reparto por medio.
@@ -8,20 +8,19 @@ const cifras = `(() => { const mal = [], $ = (s) => Array.from(document.querySel
   const partidas = [...ESCS.map((e) => ({esc: e, desde: null})), ...periodos(5).filter((_, i) => i % 6 === 0).map((d) => ({esc: null, desde: d}))];
   for (const p of partidas) for (const cambios of [{}, {2: nuevo}]) for (const real of [true, false]) for (let a = 0; a <= 5; a++) {
     state.real = real; state.juego = {...base, ...p, cambios: a >= 2 ? cambios : {}, n: a}; const que = [p.esc || p.desde, real, a, Object.keys(cambios).length].join(' '), antes = JSON.stringify(state.juego), t = juegoTotal(); n++;
-    const lee = () => ({total: num(document.querySelector('[data-draw="juego-total"]').textContent), titular: document.getElementById('juego-titular').textContent});
-    state.vista = 'lista'; JUEGO.forEach((x) => dash.draw(x)); const l = lee(), filas = $('[data-draw="juego-activos"] > li').map((f) => { const [v, c] = f.querySelector('.p27-val').children; return [num(f.querySelector('.p27-juego-peso').textContent), num(v.textContent), num(c.textContent)].join(' / '); });
-    state.vista = 'cartas'; JUEGO.forEach((x) => dash.draw(x)); const c = lee(), mano = $('[data-draw="juego-mano"] > li').map((f) => [f.querySelector('.p27-k'), f.querySelector('.p27-mano-v'), f.querySelector('.p27-mano-c')].map((x) => num(x.textContent)).join(' / '));
-    if (JSON.stringify(l) !== JSON.stringify(c) || !filas.length || filas.join('|') !== mano.join('|')) mal.push(que + ': ' + filas.join('|') + ' frente a ' + mano.join('|'));
-    if (JSON.stringify(state.juego) !== antes || juegoTotal() !== t) mal.push(que + ': la vista cambia la partida');
+    JUEGO.forEach((x) => dash.draw(x)); const debe = juegoTiene(state.juego).map((x) => [num(x.peso), num(F.eur(x.v)), a ? num((x.d >= 0 ? '▲ ' : '▼ ') + x.pct + ' ' + x.eur) : ''].join(' / '));
+    const mano = $('[data-draw="juego-mano"] > li').map((f) => [f.querySelector('.p27-k'), f.querySelector('.p27-mano-v'), f.querySelector('.p27-mano-c')].map((x) => num(x.textContent)).join(' / '));
+    if (!debe.length || debe.join('|') !== mano.join('|') || num(document.querySelector('[data-draw="juego-total"] .p27-hero-v').textContent) !== num(F.eur(t))) mal.push(que + ': ' + debe.join('|') + ' frente a ' + mano.join('|'));
+    if (JSON.stringify(state.juego) !== antes || juegoTotal() !== t) mal.push(que + ': dibujar cambia la partida');
     const linea = document.querySelector('[data-draw="juego-ano"]').textContent, visible = document.getElementById('juego').innerText; // hasta el final no se dice cuál es
     if (linea.includes(juegoNombre(state.juego)) !== (a === 5)) mal.push(que + ': ' + linea);
     if (p.desde && a < 5 && /(19|20)\\d\\d/.test(document.getElementById('juego-tablero').innerText)) mal.push(que + ': sale un año');
-    if (!visible.includes(T(p.desde ? 'real.aviso.titulo' : 'juego.aviso.titulo')) || document.getElementById('juego-aviso').getClientRects().length) mal.push(que + ': el aviso no va al pie');
+    if (!visible.includes(T(p.desde ? 'real.aviso.titulo' : 'juego.aviso.titulo'))) mal.push(que + ': falta el aviso');
   }
   state.juego = null; state.real = true; redibuja(); return {n: n, mal: mal.slice(0, 5)}; })()`;
 const avanza = async (o) => { await o.pulsa('#juego-avanzar'); await espera(420); };
-const juega = async (o, vista, esc) => { // una partida entera, con un cambio de reparto; devuelve lo guardado
-  await o.js(`state.vista = "${vista}"; state.juego = null; juegoPrepara(); juegoEmpieza(${esc ? '"' + esc + '"' : 'null, true'})`); if (!esc) await o.js('state.juego.desde = 1990; redibuja()');
+const juega = async (o, esc) => { // una partida entera, con un cambio de reparto; devuelve lo guardado
+  await o.js(`state.juego = null; juegoPrepara(); juegoEmpieza(${esc ? '"' + esc + '"' : 'null, true'})`); if (!esc) await o.js('state.juego.desde = 1990; redibuja()');
   await avanza(o); await o.pulsa('[data-decide="cambiar"]'); await o.pulsa('#juego-editor [data-b="oro"] [data-paso="5"]'); for (let i = 0; i < 4; i++) await avanza(o);
   return o.js('(() => { const r = partidasGuardadas().at(-1).r; return JSON.stringify({pesos: r.inicial, cambios: r.cambios, total: r.total, intacta: r.intacta, esc: r.esc, desde: r.desde, todo: Object.keys(r).sort().join()}) + partidasGuardadas().length; })()');
 };
@@ -29,20 +28,19 @@ const juega = async (o, vista, esc) => { // una partida entera, con un cambio de
 const marca = `(() => { const $ = (s) => document.querySelector(s), ms = Array.from(document.querySelectorAll('.p27-juego-cab .p27-chip')).filter((x) => x.getClientRects().length), m = ms[0], real = !!state.juego.desde, caja = $('#juego'), y = ['start', 'end'].map((block) => { caja.scrollIntoView({block, behavior: 'instant'}); const r = m.getBoundingClientRect(), a = $('#juego-marca [data-draw="juego-ano"]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth && r.top >= a.top - 6 && r.bottom <= a.bottom + 6 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === m; });
   const c = document.createElement('span'); c.className = 'p27-chip ' + (real ? 'p27-pasado' : 'p27-sup'); c.textContent = T(real ? 'marca.real' : 'marca.supuesto'); $('#juego-mesa').append(c); const st = (e) => { const x = getComputedStyle(e); return [x.borderTopStyle, x.borderTopColor, x.backgroundColor, x.color, x.fontSize, x.fontWeight, getComputedStyle(e, '::before').content].join(); }, igual = st(c) === st(m) && c.textContent === m.textContent; c.remove();
   return {una: ms.length === 1, vista: y.every(Boolean), bajado: $('#juego-mesa').getBoundingClientRect().top < 0, igual, cabe: $('.p27-juego-cab').getBoundingClientRect().height <= parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop), alto: $('.p27-juego-cab').getBoundingClientRect().height}; })()`;
-const prepara = 'localStorage.clear(); state.vista = "cartas"; plantilla("equilibrado"); redibuja(); document.getElementById("juego-abrir").click()';
+const prepara = 'localStorage.clear(); plantilla("equilibrado"); redibuja(); document.getElementById("juego-abrir").click()';
 
-const cuentas = async (o) => { await o.ve('#cartera'); await o.js(prepara); await o.js('juegoEmpieza("pinchazo")'); const c = await o.js(cifras); o.espera('la mano y la lista dan las mismas cifras', !c.mal.length && c.n > 200, c); };
+const cuentas = async (o) => { await o.ve('#cartera'); await o.js(prepara); await o.js('juegoEmpieza("pinchazo")'); const c = await o.js(cifras); o.espera('la mano da las cifras del cálculo', !c.mal.length && c.n > 200, c); };
 const uso = async (o) => {
   await o.ve('#cartera'); await o.js(prepara); const ve = (s) => o.js(`document.querySelector(${JSON.stringify(s)}).getClientRects().length > 0`);
   await o.js('juegoEmpieza("pinchazo")'); o.espera('elegido a mano, la cabecera dice cuál es', await o.js('document.querySelector("[data-draw=juego-ano]").textContent.includes(nomEsc("pinchazo"))'));
-  await o.js('state.juego.mano = false; redibuja()'); o.espera('la miga y «Salir» están', await o.js('document.querySelector("#juego .p27-migas").textContent.length > 0') && await ve('#juego-salir'));
+  await o.js('state.juego.mano = false; redibuja()'); await o.en('se juega en su pestaña', 'partida'); o.espera('la miga y «Salir» están', await o.js('document.querySelector("#juego .p27-migas").textContent.length > 0') && await ve('#juego-salir'));
   await avanza(o); o.espera('la pregunta dice el año', await o.js('document.getElementById("h-juego-decide").textContent === T("juego.mano.decide", {n: 2})')); o.espera('las cartas giran al avanzar', await o.js('getComputedStyle(document.querySelector(".p27-mano > li")).animationName === "p27gira"'));
-  const antes = await o.js('JSON.stringify(state.juego)'); await o.pulsa('#juego-mesa [data-vista-b="lista"]'); o.espera('«Lista» enseña lo de siempre', await ve('[data-draw="juego-activos"]') && await ve('#juego-aviso') && !await ve('.p27-mano') && !await ve('#juego-pie') && await o.js('document.getElementById("h-juego-decide").textContent === T("juego.decide")'));
-  await o.pulsa('#juego-mesa [data-vista-b="cartas"]'); o.espera('cambiar de vista no toca la partida', await o.js('JSON.stringify(state.juego)') === antes && await ve('.p27-mano') && await ve('#juego-pie'));
-  await o.recarga(); o.espera('al recargar sigue la partida en cartas', await ve('.p27-mano') && await o.js('state.juego.n === 1'));
+  await o.recarga(); o.espera('al recargar sigue la partida', await ve('.p27-mano') && await o.js('state.juego.n === 1'));
   await o.pulsa('#juego-salir'); o.espera('salir a medias pide confirmación', await o.js('document.getElementById("juego-confirma").open')); await o.pulsa('#juego-abandona');
-  for (const esc of ['estanflacion', null]) { const c = await juega(o, 'cartas', esc), l = await juega(o, 'lista', esc); o.espera('se guarda la partida', c.includes('"total":{"hoy":[50000,') && c.includes('"cambios":{"1":'), c); o.espera('se guarda lo mismo en las dos vistas, ' + (esc || 'periodo real'), c.slice(0, -1) === l.slice(0, -1) && c.slice(-1) !== l.slice(-1), [c, l]); }
-  await o.pide('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]}); await o.ve('#cartera'); await o.js('state.juego = null; state.vista = "cartas"; juegoPrepara(); juegoEmpieza("manada")'); await o.pulsa('#juego-avanzar');
+  o.espera('al salir vuelve a «Mi cartera»', await o.js('state.tab === "cartera" && !state.juego'));
+  for (const esc of ['estanflacion', null]) { const c = await juega(o, esc); o.espera('se guarda la partida, ' + (esc || 'periodo real'), c.includes('"total":{"hoy":[50000,') && c.includes('"cambios":{"1":'), c); }
+  await o.pide('Emulation.setEmulatedMedia', {features: [{name: 'prefers-reduced-motion', value: 'reduce'}]}); await o.ve('#cartera'); await o.js('state.juego = null; juegoPrepara(); juegoEmpieza("manada")'); await o.pulsa('#juego-avanzar');
   o.espera('con menos movimiento, cambio instantáneo', await o.js('!ANIMA && getComputedStyle(document.querySelector(".p27-mano > li")).animationName === "none" && document.querySelector(".p27-mano-v").textContent === F.eur(juegoTiene(state.juego)[0].v)'));
 };
 const mira = async (o) => {
@@ -60,4 +58,4 @@ const mira = async (o) => {
   }
 };
 await Promise.all([recorre('cuentas', 1366, 'es', cuentas), recorre('uso', 1366, 'es', uso), recorre('es, 375 px', 375, 'es', mira, 667), recorre('en, 320 px', 320, 'en', mira, 568), recorre('en, 1366 px', 1366, 'en', mira)]);
-acaba('Partida con cartas');
+acaba('Partida');

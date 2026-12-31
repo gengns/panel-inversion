@@ -38,7 +38,7 @@ const pick = (rows, expr) => {
   return rows.find((r) => String(r[col]) === val) || null;
 };
 const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
-const state = {real: REAL_INICIAL, juegoModo: 'escenario', plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', entrado: false, vista: 'lista', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, juegoInicio: false, cad: {cadena: 'centro_datos', vista: 'coste', nodo: 'centro'}};
+const state = {real: REAL_INICIAL, juegoModo: 'escenario', plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, cad: {cadena: 'centro_datos', vista: 'coste', nodo: 'centro'}};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
 const C = (i) => dash.colors[i % dash.colors.length];
 const pon = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
@@ -310,8 +310,10 @@ dash.draw('c-pob', (el) => {
 
 
 
-const VISTAS = ['cartas', 'lista'];
-const PESTANAS = ['cartera', 'plazo', 'historico', 'hoy', 'cadenas', 'fondo'];
+// Las tres zonas y sus pestañas, en el orden de la barra.
+const NAVEGA = {invertir: ['cartera', 'plazo', 'partida'], explorar: ['historico', 'cadenas', 'juntos'], actualidad: ['hoy', 'fondo', 'alarmas', 'fechas']};
+const PESTANAS = Object.values(NAVEGA).flat();
+const zonaDe = (tab) => Object.keys(NAVEGA).find((z) => NAVEGA[z].includes(tab));
 const GRUPOS = ['seguro', 'bolsa', 'apuestas', 'propio'];
 // El catálogo sale de data/activos.json; los activos propios, del navegador de cada persona.
 const catalogo = () => dash.data('activos').data.concat(guardadas('propios').map((p) => ({id: p.id, grupo: 'propio', nombre: p.nombre, que_es: T('propio.que_es', {bien: F.pct(p.bien), normal: F.pct(p.normal), mal: F.pct(p.mal)})})));
@@ -640,37 +642,13 @@ function desdeMolde(molde, a) {
   e.querySelectorAll('[data-i18n-aria]').forEach((x) => { x.setAttribute('aria-label', T(x.dataset.i18nAria, {activo: a.nombre})); delete x.dataset.i18nAria; });
   return e;
 }
-// Ilustración de la carta (data/ilustraciones.json): la del activo o, si no tiene, la de su grupo.
+// Ilustración grande de un activo (data/ilustraciones.json): la del activo o, si no tiene, la de su grupo.
 function ilustracion(a) {
   const todas = dash.data('ilustraciones').data, i = todas.find((x) => x.id === a.id) || todas.find((x) => x.id === a.grupo);
   const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
   s.setAttribute('viewBox', '0 0 120 72'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', i.trazo); s.append(p);
   return s;
 }
-const conCartas = () => state.vista === 'cartas';
-// Carta de un activo: lo que no cambia con el plazo. Las cifras las pone `cifrasCarta`, para no rehacerla mientras se mueve un deslizador.
-function carta(a, conCadenas) {
-  const c = desdeMolde('molde-carta', a), de = (x) => c.querySelector('[data-c="' + x + '"]'), propio = a.grupo === 'propio';
-  c.dataset.g = a.grupo; c.style.setProperty('--activo', colorActivo(a));
-  de('grupo').textContent = T('grupo.' + a.grupo); de('dibujo').append(ilustracion(a)); de('nombre').textContent = a.nombre;
-  de('marca').classList.add('p27-sup'); de('marca').textContent = T(propio ? 'propio.marca' : 'marca.supuesto');
-  const suyas = conCadenas ? cadenas().filter((x) => x.activos.includes(a.id)) : []; de('cadenas').hidden = !suyas.length;
-  de('cadenas').append(...suyas.map((x) => { const b = cadBoton(x.id); b.className = 'p27-link'; b.textContent = T('carta.cadena', {cadena: b.textContent}); return b; }));
-  return c;
-}
-// Las mismas cifras que en «Lista»: salen de `rangos`.
-function cifrasCarta(c, r) {
-  const de = (x) => c.querySelector('[data-c="' + x + '"]');
-  de('peor').replaceChildren(frente(r.min, 100, F.eur(r.min))); de('mejor').replaceChildren(frente(r.max, 100, F.eur(r.max)));
-  de('historia').textContent = r.h ? T('carta.tipico', {desde: ano(r.h.s.desde), v: F.eur(r.h.p.tipico)}) : T(r.a.grupo === 'propio' ? 'hist.sin.propio' : 'carta.sin');
-}
-dash.draw('carta-base', (el) => {
-  const m = el.closest('dialog') ? mesaCatalogo() : state;
-  el.hidden = !conCartas() || (m === state ? !el.closest('dialog') && !Object.keys(state.pesos).length : !!state.juego.desde);
-  if (!el.hidden) el.textContent = T('carta.base', {plazo: anosTxt(m === state ? state.plazo : state.juego.plazo), moneda: moneda()});
-});
-// Esta línea se queda arriba en toda la pestaña; en el móvil no sale, porque ya lo dice la barra del plazo, que también es fija.
-dash.draw('carta-cartera', (el) => { el.parentElement.hidden = !conCartas() || !Object.keys(state.pesos).length || !!state.juego || !!state.juegoInicio; el.textContent = T('carta.cartera', {importe: F.eur(state.importe), plazo: anosTxt(state.plazo)}); });
 function ponNombre(el, a) {
   el.replaceChildren(icono(a), a.nombre);
   if (a.grupo === 'propio') { const m = document.createElement('span'); m.className = 'p27-chip p27-marca'; m.textContent = T('propio.marca'); el.append(' ', m); }
@@ -680,24 +658,14 @@ dash.draw('activos', (el) => {
   const m = mesaDe(el);
   if (!m) { el.replaceChildren(); delete el.dataset.firma; return; }
   const lista = catalogo().filter((a) => a.id in m.pesos);
-  const cartas = m === state && conCartas(), cifras = () => { const rs = rangos(); el.querySelectorAll('.p27-carta').forEach((c) => cifrasCarta(c, rs.find((r) => r.a.id === c.dataset.b))); };
-  const firma = JSON.stringify([dash.idioma, cartas, lista.map((a) => [a.id, a.nombre, a.grupo])]);
-  if (el.dataset.firma === firma) { if (cartas) cifras(); return; } // las filas solo se rehacen si cambian los activos: así no se corta un arrastre
+  const firma = JSON.stringify([dash.idioma, lista.map((a) => [a.id, a.nombre, a.grupo])]);
+  if (el.dataset.firma === firma) return; // las filas solo se rehacen si cambian los activos: así no se corta un arrastre
   el.dataset.firma = firma;
   if (m === state) {
     document.getElementById('cartera-vacia').hidden = lista.length > 0;
     document.getElementById('constructor').classList.toggle('p27-sin', !lista.length);
-    el.closest('.p27-cartera').classList.toggle('p27-con-cartas', cartas && lista.length > 0); el.classList.toggle('p27-cartas', cartas);
     document.getElementById('resultado').classList.toggle('p27-sin', !lista.length);
     document.querySelectorAll('#cartera-guardar, [data-plantilla="@iguales"]').forEach((b) => { b.disabled = !lista.length; });
-  }
-  if (cartas) {
-    // La fila de la lista (candado, −5, deslizador, +5, peso y quitar) va dentro de la carta: los mandos son los mismos.
-    el.replaceChildren(...porGrupo(lista).flatMap((x) => x.lista).map((a) => {
-      const c = carta(a, true), f = desdeMolde('molde-fila', a); f.querySelector('.p27-blk-n').remove(); f.querySelector('output').dataset.b = a.id;
-      c.querySelector('.p27-carta-b').replaceWith(f); return c;
-    }));
-    cifras(); sincroniza(); dash.draw('peso'); return;
   }
   const cerrados = new Set(Array.from(el.querySelectorAll('.p27-grupo:not([open])'), (d) => d.dataset.g));
   el.replaceChildren(...porGrupo(lista).map(({g, lista: suyos}) => {
@@ -722,21 +690,7 @@ dash.draw('catalogo', (el) => {
   const finales = dash.data('indices').data.filter((r) => r.anos === plazo);
   const enReal = m !== state && !!state.juego.desde; ['propio', 'catalogo-sup', 'catalogo-nota'].forEach((id) => { document.getElementById(id).hidden = enReal; }); document.getElementById('catalogo-real').hidden = !enReal; // ahí no hay supuestos
   const foco = el.contains(document.activeElement) ? document.activeElement.closest('[data-b]') : null;
-  el.classList.toggle('p27-cartas', conCartas());
-  if (conCartas()) {
-    const rs = rangos(plazo);
-    el.replaceChildren(...porGrupo(catalogo()).flatMap((x) => x.lista).map((a) => {
-      const c = carta(a, m === state), dentro = a.id in m.pesos, sirve = !enReal || jugable(a.id), anade = c.querySelector('[data-anade]');
-      if (enReal) { // con un periodo real no hay escenarios: dice con qué serie se juega
-        c.querySelector('.p27-carta-v').hidden = true; c.querySelector('[data-c="historia"]').textContent = T(sirve ? 'real.con' : 'real.no', {serie: sirve ? T('real.serie.' + a.id) : ''});
-        const k = c.querySelector('[data-c="marca"]'); k.className = 'p27-chip p27-pasado'; k.textContent = T('marca.real'); k.hidden = !sirve;
-      } else cifrasCarta(c, rs.find((r) => r.a.id === a.id));
-      anade.textContent = T(m === state ? 'ficha.anadir' : 'activo.anadir'); anade.hidden = dentro || !sirve; c.querySelector('[data-quitar]').hidden = !dentro;
-      c.querySelector('[data-borra]').hidden = a.grupo !== 'propio' || m !== state;
-      const que = c.querySelector('[data-c="que"]'); que.hidden = false; que.textContent = a.que_es; // solo aquí: en «Mi cartera» van los mandos
-      return c;
-    }));
-  } else el.replaceChildren(...porGrupo(catalogo()).map(({g, lista}) => {
+  el.replaceChildren(...porGrupo(catalogo()).map(({g, lista}) => {
     const s = document.createElement('section'); s.dataset.g = g;
     const h = document.createElement('h3'); h.className = 'p27-punto'; h.textContent = T('grupo.' + g);
     const rejilla = document.createElement('div'); rejilla.className = 'p27-catalogo';
@@ -862,7 +816,7 @@ dash.draw('res-barras', {
       const val = document.createElement('div'); val.className = 'p27-val';
       const v1 = document.createElement('div'), v2 = document.createElement('div'); val.append(v1, v2);
       row.append(lab, track, val); el.append(row);
-      row.dataset.serieB = e; row.tabIndex = 0; row.setAttribute('role', 'img'); // al señalarla, resalta este escenario en el gráfico año a año
+      row.dataset.expl = 'expl.esc.' + e; row.dataset.serieB = e; row.tabIndex = 0; row.setAttribute('role', 'img'); // al señalarla, resalta este escenario en el gráfico año a año
       return {id: e, row: row, bar: bar, ref: ref, v1: v1, v2: v2};
     });
   },
@@ -1217,7 +1171,7 @@ dash.draw('graf-anos', (el) => {
   el.replaceChildren(...d3.range(de, a + 1).map((x) => { const o = pon('option', '', x); o.value = x; return o; }));
   el.value = desde ? g.desde : g.hasta || ultimo;
 });
-dash.draw('graf-ajustes', (el) => { el.querySelectorAll('input').forEach((i) => { i.checked = state.graf[i.name]; }); });
+dash.draw('graf-ajustes', (el) => { el.querySelectorAll('input[name]').forEach((i) => { i.checked = state.graf[i.name]; }); });
 dash.draw('graf-lee', (el) => { el.querySelectorAll('[data-lee]').forEach((b) => dash.marca(b, b.dataset.lee === state.graf.lee)); });
 // Desde qué fecha se compara. Estos avisos no cambian mientras se mueve el tramo, para que el gráfico no salte.
 dash.draw('graf-comun', (el) => {
@@ -1659,7 +1613,7 @@ dash.draw('cor-fuentes', (el) => {
   conEnlaces(el, T('cor.fuentes', {fecha: F.date(c.fecha)}) + c.fuentes.map((f, i) => (i ? ', ' : ' ') + '{' + (i + 1) + '}').join('') + '.', c.fuentes.map((f) => enlaceA(f.url, f.fuente)));
 });
 const COR = ['cor-vista', 'cor-nota', 'cor-desde', 'cor-tabla', 'cor-detalle'];
-const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf-rec', 'graf-curva', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico', ...COR];
+const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf-rec', 'graf-curva', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico'];
 
 dash.draw('heat', (body) => {
   const g = dash.data('simulacion');
@@ -2171,14 +2125,11 @@ function cuenta(el, a, fmt) {
   const paso = (t) => { if (el._turno !== turno) return; const p = Math.min(1, Math.max(0, (t - t0) / 500)); el.textContent = fmt(p < 1 ? de + (a - de) * d3.easeCubicOut(p) : a); if (p < 1) requestAnimationFrame(paso); };
   requestAnimationFrame(paso);
 }
-// La partida ocupa el sitio del constructor, el resultado y la comparación; la barra del plazo se esconde porque no la cambia.
+// La partida tiene su pestaña: sin ninguna a medias, la pantalla de inicio y las guardadas; jugando, solo el tablero.
 dash.draw('juego', (el) => {
-  const j = state.juego, dentro = !!j || state.juegoInicio;
-  el.hidden = !dentro;
-  document.querySelectorAll('#h-cartera, #acciones, .p27-cartera, #comparar, #partidas').forEach((x) => { x.hidden = dentro; });
-  document.getElementById('plazo-bar').hidden = dentro && state.tab === 'cartera';
+  const j = state.juego;
   document.getElementById('juego-inicio').hidden = !!j; document.getElementById('juego-tablero').hidden = !j;
-  document.getElementById('juego-marca').hidden = !j; el.classList.toggle('p27-con-mano', conCartas()); // con «Cartas», la cartera es una mano y el aviso va al pie
+  document.getElementById('juego-marca').hidden = !j; document.getElementById('juego-acciones').hidden = !!j; document.getElementById('partidas').hidden = !!j;
   el.querySelectorAll('[data-de-modo]').forEach((x) => { x.hidden = x.dataset.deModo !== juegoModo(); });
 });
 // Pantalla de inicio: cartera, importe, plazo y escenario.
@@ -2213,12 +2164,11 @@ dash.draw('juego-plazo-txt', (el) => { el.textContent = anosTxt(+document.getEle
 // Tablero.
 // En la mano, la línea del año dice si el escenario o el periodo sigue oculto. Se sabe si se eligió a mano o al acabar.
 const juegoQue = (j) => (juegoAcabada() || j.mano ? T('juego.mano.visto.' + juegoModo(), {nombre: juegoNombre(j)}) : T('juego.mano.oculto.' + juegoModo()));
-dash.draw('juego-ano', (el) => { const j = state.juego; if (j) el.textContent = conCartas() ? T('juego.mano.ano', {n: j.n, plazo: j.plazo, que: juegoQue(j)}) : T(j.desde && !juegoAcabada() ? 'real.ano' : 'juego.ano', {n: j.n, plazo: j.plazo, ano: juegoEje(j) + j.n}); });
+dash.draw('juego-ano', (el) => { const j = state.juego; if (j) el.textContent = T('juego.mano.ano', {n: j.n, plazo: j.plazo, que: juegoQue(j)}); });
 // El año 0 del eje: 2026 o, en un periodo real, 0 mientras se juega y el año anterior al primero cuando ya se ha descubierto.
 const juegoEje = (j) => (!j.desde ? 2026 : juegoAcabada() ? j.desde - 1 : 0);
 const finDe = (j) => (x) => (j.desde && !juegoAcabada() ? T('real.fin_ano', {n: x}) : T('final_de', {ano: x}));
 dash.draw('real-recorte', (el) => { const j = state.juego, sin = j && j.desde ? j.fuera.map(activo).filter(Boolean) : []; el.hidden = !sin.length; el.textContent = sin.length ? T('real.recorte', {lista: sin.map(nomActivo).join(', ')}) : ''; });
-dash.draw('juego-esc', (el) => { const j = state.juego; el.hidden = !j || !j.mano; if (j && j.mano) el.textContent = T('juego.esc.mano', {escenario: nomEsc(j.esc)}); });
 dash.draw('juego-titular', (el) => {
   const j = state.juego; if (!j) return;
   el.textContent = j.n ? juegoTitular(j, j.n) : T('juego.inicio');
@@ -2230,7 +2180,7 @@ dash.draw('juego-total', (el) => {
   if (!el._cifra || !el.contains(el._cifra)) { el._cifra = pon('span', 'p27-hero-v'); el._cifra._v = null; }
   cuenta(el._cifra, v, F.eur);
   const linea = (clave, base) => { const p = pon('span', '', T(clave) + ': '); p.append(frente(fijo6(v - base), 0, F.spct(pctDe(v, base)) + ' · ' + seur(fijo6(v - base)))); return p; };
-  const k = pon('span', 'p27-hero-k', T(!j.n ? 'juego.empiezas' : conCartas() ? 'juego.mano.total' : 'juego.total') + ' '); k.append(pon('span', 'p27-chip p27-moneda', juegoMoneda()));
+  const k = pon('span', 'p27-hero-k', T(!j.n ? 'juego.empiezas' : 'juego.mano.total') + ' '); k.append(pon('span', 'p27-chip p27-moneda', juegoMoneda()));
   el.replaceChildren(k, el._cifra, ...(j.n ? [linea('juego.este_ano', juegoReal(a[j.n - 1].total, j.n - 1)), linea('juego.desde', j.importe)] : []));
 });
 dash.draw('juego-anuncio', (el) => {
@@ -2239,7 +2189,7 @@ dash.draw('juego-anuncio', (el) => {
   const a = juegoAnos(j), v = juegoReal(a[j.n].total, j.n);
   el.textContent = T('juego.anuncio', {n: j.n, plazo: j.plazo, titular: juegoTitular(j, j.n), total: F.eur(v), moneda: juegoMoneda(), cambio: F.spct(pctDe(v, juegoReal(a[j.n - 1].total, j.n - 1)))});
 });
-// Lo que vale hoy cada activo de la partida, su parte del total y lo que ha cambiado este año: lo mismo para la lista y para la mano.
+// Lo que vale hoy cada activo de la partida, su parte del total y lo que ha cambiado este año.
 function juegoTiene(j, a = juegoAnos(j)) {
   const hoy = a[j.n];
   return porGrupo(catalogo().filter((x) => x.id in hoy.valores)).flatMap((x) => x.lista).map((x) => {
@@ -2264,30 +2214,10 @@ dash.draw('juego-mano', (el) => {
     if (_avanza) { c.classList.remove('p27-gira'); void c.offsetWidth; c.classList.add('p27-gira'); }
   });
 });
-dash.draw('juego-activos', (el) => {
-  const j = state.juego; if (!j) return;
-  const a = juegoAnos(j), tiene = juegoTiene(j, a), lista = tiene.map((t) => t.x);
-  const max = d3.max(a, (x) => d3.max(Object.values(x.valores), (v) => juegoReal(v, x.n)));
-  const firma = JSON.stringify([dash.idioma, lista.map((x) => [x.id, x.nombre])]);
-  if (el.dataset.firma !== firma) { // las filas se conservan de un año a otro para que la barra se mueva
-    el.dataset.firma = firma;
-    el.replaceChildren(...lista.map((x) => {
-      const f = pon('li', 'p27-row'), lab = pon('div', 'p27-lab'), track = pon('div', 'p27-track'), bar = pon('div', 'p27-bar'), val = pon('div', 'p27-val');
-      f.dataset.g = x.grupo; f.style.setProperty('--activo', colorActivo(x)); lab.append(icono(x), nomActivo(x), pon('span', 'p27-juego-peso'));
-      bar.style.background = colorActivo(x); bar.style.width = '0%'; track.setAttribute('aria-hidden', 'true'); track.append(bar); val.append(pon('div'), pon('div')); f.append(lab, track, val);
-      return f;
-    }));
-  }
-  tiene.forEach((t, i) => {
-    const f = el.children[i]; f.querySelector('.p27-bar').style.width = (t.v / max) * 100 + '%'; f.querySelector('.p27-juego-peso').textContent = ' · ' + t.peso;
-    const [v1, v2] = f.querySelector('.p27-val').children;
-    cuenta(v1, t.v, F.eur); v2.replaceChildren(...(j.n ? [frente(t.d, 0, t.pct + ' · ' + t.eur)] : []));
-  });
-});
 dash.draw('juego-decide', (el) => {
   const j = state.juego; el.hidden = !j || !j.n || juegoAcabada(); if (!j) return;
   el.querySelectorAll('[data-decide]').forEach((b) => { dash.marca(b, b.dataset.decide === j.decision); });
-  document.getElementById('h-juego-decide').textContent = conCartas() ? T('juego.mano.decide', {n: j.n + 1}) : T('juego.decide');
+  document.getElementById('h-juego-decide').textContent = T('juego.mano.decide', {n: j.n + 1});
   document.getElementById('juego-editor').hidden = j.decision !== 'cambiar';
   const lista = catalogo().filter((a) => j.inicial[a.id] > 0).map((a) => nomActivo(a) + ' ' + F.pct0(j.inicial[a.id])).join(', ');
   document.getElementById('juego-nota').textContent = T('juego.nota.' + j.decision, {lista: lista});
@@ -2470,7 +2400,7 @@ function accion(el, disponible, nota) {
 dash.draw('accion-jugar', (el) => { const hay = Object.keys(state.pesos).length > 0 || guardadas('carteras').length > 0; accion(el, hay, T(hay ? 'juego.abrir.nota' : 'juego.sin_cartera')); });
 dash.draw('accion-carteras', (el) => { const n = guardadas('carteras').length; accion(el, n >= 2, n >= 2 ? T('accion.carteras.nota') : T('accion.carteras.faltan', {n: n})); });
 dash.draw('accion-partidas', (el) => { const n = partidasGuardadas().length; accion(el, n >= 2, n >= 2 ? T('accion.partidas.nota') : T('accion.partidas.faltan', {n: n})); });
-const JUEGO = ['accion-jugar', 'accion-carteras', 'accion-partidas', 'juego', 'juego-carteras', 'juego-modo', 'juego-plazo-txt', 'real-inicio', 'real-aviso', 'real-recorte', 'juego-ano', 'juego-esc', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-activos', 'juego-mano', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
+const JUEGO = ['accion-jugar', 'accion-carteras', 'accion-partidas', 'juego', 'juego-carteras', 'juego-modo', 'juego-plazo-txt', 'real-inicio', 'real-aviso', 'real-recorte', 'juego-ano', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-mano', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
 
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
@@ -2608,25 +2538,23 @@ function sincroniza() {
   dash.draw('orden'); document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  [...PORTADA, 'real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'carta-base', 'carta-cartera', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
 const CLAVE_SESION = 'panel-inversion:sesion';
-let _lista = false; // hasta recuperar lo guardado no se guarda nada
+let _mudada = false, _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
   if (!_lista) return;
-  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, vista: state.vista, tab: state.entrado ? state.tab : undefined, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, cad: state.cad, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, cad: state.cad, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
-  let s = null, hay = false; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); hay = Object.keys(localStorage).some((k) => k.startsWith('panel-inversion:')); } catch (e) { /* nada guardado */ }
-  // Quien entra sin nada guardado empieza con «Cartas»; quien ya usaba la página, con «Lista», como estaba. Después vale lo guardado.
-  state.vista = s && VISTAS.includes(s.vista) ? s.vista : hay ? 'lista' : 'cartas';
+  let s = null; try { s = JSON.parse(localStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada guardado */ }
   if (!s || typeof s !== 'object') return;
   if (typeof s.real === 'boolean') state.real = s.real;
   if (Number.isInteger(s.plazo) && s.plazo >= 1 && s.plazo <= MAX_ANOS) state.plazo = s.plazo;
   if (Number.isFinite(s.importe) && s.importe > 0) state.importe = s.importe;
-  if (PESTANAS.includes(s.tab)) { state.tab = s.tab; state.entrado = true; }
+  if (PESTANAS.includes(s.tab)) state.tab = s.tab;
   if (Object.hasOwn(ORDENES, s.orden)) state.orden = s.orden;
   if (GRUPOS.includes(s.filtro)) state.filtro = s.filtro;
   if (ESCS.includes(s.marca)) state.marca = s.marca;
@@ -2635,7 +2563,7 @@ function recupera() {
     if (Array.isArray(s.comp.puestos)) state.comp.puestos = s.comp.puestos.slice(0, MAX_COMP).map((id, i, todos) => (guardadas('carteras').some((r) => r.id === id) && todos.indexOf(id) === i ? id : null));
   }
   if (s.part && Array.isArray(s.part.puestos)) { const hay = partidasGuardadas(); state.part.puestos = s.part.puestos.slice(0, MAX_COMP).map((id, i, todos) => (hay.some((p) => p.r.id === id) && todos.indexOf(id) === i ? id : null)); }
-  state.juego = juegoLee(s.juego);
+  state.juego = juegoLee(s.juego); if (state.juego && 'vista' in s && s.tab === 'cartera') { state.tab = 'partida'; _mudada = true; } // hasta el 31 dic 2026 la partida se jugaba en «Mi cartera»
   if (s.cad && CAD_VISTAS.includes(s.cad.vista)) { if (cadenas().some((c) => c.id === s.cad.cadena)) cadCambia(s.cad.cadena); state.cad.vista = s.cad.vista; if (cadena().nodos.some((n) => n.id === s.cad.nodo)) state.cad.nodo = s.cad.nodo; }
   if (s.cor && ['mensual', 'anual'].includes(s.cor.vista)) {
     state.cor.vista = s.cor.vista;
@@ -2687,85 +2615,91 @@ dash.draw('plantilla-cual', (el) => {
 });
 // Dónde se está: pestaña › vista interior.
 const rutaDe = (...vistas) => T('migas', {ruta: [T('pestana.' + state.tab), ...vistas].join(' › ')});
-dash.draw('migas', (el) => { el.textContent = T('migas', {ruta: T('pestana.cartera') + ' › ' + T(el.dataset.vista)}); });
+dash.draw('migas', (el) => { el.textContent = T('migas', {ruta: T('pestana.' + el.closest('[data-panel]').id) + (el.dataset.vista ? ' › ' + T(el.dataset.vista) : '')}); });
 document.querySelectorAll('[data-vuelve]').forEach((b) => { b.addEventListener('click', () => lleva('cartera')); });
-// Portada: se abre sin pestaña en el enlace. Entrar o volver deja una entrada en el historial, para que «atrás» funcione; pasar de una pestaña a otra, no.
-const enPortada = () => document.documentElement.classList.contains('p27-en-portada');
-const sinPestana = () => location.pathname + location.search;
-function ponPortada() {
-  document.documentElement.classList.add('p27-en-portada');
-  if (location.hash) try { history.replaceState(null, '', sinPestana()); } catch (e) { /* sin historial */ }
+// En el móvil, un solo botón pasa por los tres temas; pulsa por dentro los de la barra ancha.
+const TEMAS = ['claro', 'oscuro', 'auto'];
+dash.draw('tema-gira', (el) => { const t = window.tema.elegido(); el.setAttribute('aria-label', T('tema.' + t) + '. ' + T('tema.cambia')); el.replaceChildren(document.querySelector('[data-tema-b="' + t + '"] svg').cloneNode(true)); });
+document.getElementById('tema-gira').addEventListener('click', () => { document.querySelector('[data-tema-b="' + TEMAS[(TEMAS.indexOf(window.tema.elegido()) + 1) % 3] + '"]').click(); dash.draw('tema-gira'); });
+// Zonas y pestañas. Cada cambio de pestaña deja una entrada en el historial, para que «atrás» funcione; al volver con «atrás» no se añade otra.
+const _ultima = {}; // la última pestaña vista de cada zona: pulsar la zona vuelve a ella
+function abre(tab, sinHistoria) {
+  state.tab = tab; const zona = zonaDe(tab); _ultima[zona] = tab;
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
+  document.querySelectorAll('[data-z]').forEach((b) => dash.marca(b, b.dataset.z === zona));
+  document.querySelectorAll('.p27-tab').forEach((b) => { const si = b.dataset.tab === tab; dash.marca(b, si); b.tabIndex = si ? 0 : -1; b.hidden = !NAVEGA[zona].includes(b.dataset.tab); if (si) alCentro(b); });
+  // Plazo, importe e inflación son de «Invertir»; la partida lleva los suyos y aquí solo deja la inflación.
+  document.getElementById('plazo-bar').hidden = zona !== 'invertir'; document.querySelectorAll('.p27-solo-plazo').forEach((x) => { x.hidden = tab === 'partida'; });
+  if (location.hash !== '#' + tab) try { history[sinHistoria ? 'replaceState' : 'pushState'](null, '', '#' + tab); } catch (e) { /* sin historial */ }
   redibuja();
 }
-function vuelvePortada() {
-  if (enPortada()) return;
-  try { history.pushState(null, '', sinPestana()); } catch (e) { /* sin historial */ }
-  ponPortada(); window.scrollTo(0, 0); document.getElementById('h-portada').focus({preventScroll: true});
-}
-function entra(tab) {
-  try { history.pushState(null, '', '#' + tab); } catch (e) { /* sin historial */ }
-  abre(tab); window.scrollTo(0, 0); document.getElementById('tab-' + tab).focus({preventScroll: true});
+// Si las pestañas no caben, la elegida se deja a la vista sin mover la página.
+function alCentro(b) { const c = b.parentElement; c.scrollLeft = b.offsetLeft - (c.clientWidth - b.offsetWidth) / 2; }
+// Un enlace antiguo o a un apartado (#termometro, #veces…) abre su pestaña y baja hasta él.
+function abreEnlace(h, sinHistoria) {
+  if (PESTANAS.includes(h)) { abre(h, sinHistoria); return true; }
+  const x = h && document.getElementById(h), p = x && x.closest('[data-panel]'); if (!p) return false;
+  abre(p.id, true); for (let d = x; d; d = d.parentElement.closest('details')) if (d.matches('details')) d.open = true;
+  x.scrollIntoView({block: 'start'}); return true;
 }
 // Un clic con Ctrl, Mayús o el botón central abre otra pestaña del navegador, como en cualquier enlace.
-const alPulsar = (id, fn) => document.getElementById(id).addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); fn(e); });
-alPulsar('a-portada', vuelvePortada);
-alPulsar('dejado', () => entra(state.tab));
-alPulsar('aviso-entero', () => { entra(state.tab); const a = document.getElementById('aviso'); a.scrollIntoView({block: 'center'}); a.focus({preventScroll: true}); });
-document.querySelectorAll('[data-entra]').forEach((a) => alPulsar(a.id, () => {
-  const jugar = a.dataset.entra === 'jugar'; entra(a.getAttribute('href').slice(1)); if (!jugar) return;
-  if (state.juego) { document.getElementById('h-juego').focus({preventScroll: true}); document.getElementById('juego').scrollIntoView({block: 'start'}); } // la partida a medias sigue donde estaba
-  else { document.getElementById('juego-abrir').click(); document.getElementById('h-' + (state.juegoInicio ? 'juego' : 'cartera')).scrollIntoView({block: 'start'}); } // sin ninguna cartera, el botón de «Mi cartera» dice qué falta
-}));
-dash.draw('dejado', (el) => { el.hidden = !state.entrado; el.href = '#' + state.tab; el.textContent = T('portada.dejado', {pestana: T('pestana.' + state.tab)}); });
-dash.draw('migas-portada', (el) => { el.textContent = T('migas', {ruta: T('portada')}); });
-// El año sale de las series que se pueden dibujar en «Histórico».
-dash.draw('portada-historia', (el) => { el.textContent = T('portada.historia.que', {ano: Math.max(GRAF_DESDE, d3.min(dibujables(), (s) => anoDe(s.pts.find((p) => p.v != null).m + 1)))}); });
-dash.draw('vista', (el) => { el.querySelectorAll('[data-vista-b]').forEach((b) => dash.marca(b, b.dataset.vistaB === state.vista)); });
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-vista-b]'); if (b) cambiaVista(b); });
-// Al cambiar de vista, el catálogo sigue en el activo que se estaba mirando y la página no se mueve bajo el botón pulsado.
-function cambiaVista(b) {
-  const d = b.closest('dialog'), alto = d && d.querySelector('.p27-dialogo-h').getBoundingClientRect().bottom, antes = b.getBoundingClientRect().top;
-  const visto = d && d.scrollTop > 0 ? Array.from(d.querySelectorAll('[data-draw="catalogo"] [data-b]')).find((x) => x.getBoundingClientRect().bottom > alto + 40) : null;
-  state.vista = b.dataset.vistaB; redibuja();
-  if (visto) d.scrollTop += d.querySelector('[data-draw="catalogo"] [data-b="' + visto.dataset.b + '"]').getBoundingClientRect().top - alto - 12;
-  else if (!d) window.scrollBy({top: b.getBoundingClientRect().top - antes, behavior: 'instant'});
-}
-const PORTADA = ['dejado', 'vista'];
-function abre(tab) {
-  state.tab = tab; state.entrado = true; document.documentElement.classList.remove('p27-en-portada');
-  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
-  document.querySelectorAll('.p27-tab').forEach((b) => { dash.marca(b, b.dataset.tab === tab); b.tabIndex = b.dataset.tab === tab ? 0 : -1; });
-  try { dash.setLink(tab); } catch (e) { /* sin enlace */ }
-  redibuja();
-}
-document.querySelectorAll('.p27-tab').forEach((b, i, todas) => {
+document.getElementById('a-inicio').addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); abre('cartera'); window.scrollTo(0, 0); });
+document.querySelectorAll('[data-z]').forEach((b) => { b.addEventListener('click', () => abre(_ultima[b.dataset.z] || NAVEGA[b.dataset.z][0])); });
+document.querySelectorAll('.p27-tab').forEach((b) => {
   b.addEventListener('click', () => abre(b.dataset.tab));
   b.addEventListener('keydown', (e) => {
-    const n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: todas.length - 1}[e.key]; if (n == null) return;
-    e.preventDefault(); const t = todas[(n + todas.length) % todas.length]; abre(t.dataset.tab); t.focus();
+    const todas = NAVEGA[zonaDe(b.dataset.tab)], i = todas.indexOf(b.dataset.tab), n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: todas.length - 1}[e.key]; if (n == null) return;
+    e.preventDefault(); const t = document.getElementById('tab-' + todas[(n + todas.length) % todas.length]); abre(t.dataset.tab); t.focus();
   });
 });
-// Restablecer borra las partidas guardadas: si hay alguna, pregunta antes. Las carteras se quedan.
+// «Avisos»: todos los textos de advertencia, a un clic desde cualquier sitio.
+const avisos = document.getElementById('avisos');
+function abreAvisos() { if (!avisos.open) avisos.showModal(); avisos.scrollTop = 0; document.getElementById('h-avisos').focus({preventScroll: true}); }
+document.getElementById('avisos-abrir').addEventListener('click', abreAvisos);
+document.querySelectorAll('[data-avisos]').forEach((b) => { b.addEventListener('click', abreAvisos); });
+document.getElementById('avisos-cerrar').addEventListener('click', () => avisos.close());
+avisos.addEventListener('click', (e) => { if (e.target === avisos) avisos.close(); });
+// Explicaciones: una frase corta al pasar el ratón, al recibir el foco del teclado o al dejar pulsado. Nunca es el único sitio donde se dice: está también en «Avisos» o en la ayuda de su apartado.
+// La clave va en `data-expl` o, para las marcas que se repiten, en EXPL.
+const EXPL = [['.p27-sup', () => 'expl.supuesto'], ['.p27-pasado', () => 'expl.real_periodo'], ['.p27-moneda', () => (state.real ? 'expl.moneda.hoy' : 'expl.moneda.sin')]];
+const cajaExpl = document.getElementById('expl'); let _expl = null, _relojExpl = 0, _pulsado = false;
+const explDe = (t) => { if (!(t instanceof Element)) return null; const x = t.closest('[data-expl],' + EXPL.map(([s]) => s).join()); return x && {x: x, clave: x.dataset.expl || EXPL.find(([s]) => x.matches(s))[1]()}; };
+function explica(q) {
+  calla(); if (!q || !q.x.isConnected) return;
+  _expl = q.x; cajaExpl.textContent = T(q.clave); (q.x.closest('dialog, .p27-llena') || document.querySelector('.p27')).append(cajaExpl); // dentro de un cuadro o a pantalla completa, la frase va dentro
+  cajaExpl.hidden = false; q.x.setAttribute('aria-describedby', 'expl');
+  const r = q.x.getBoundingClientRect(), w = cajaExpl.offsetWidth, h = cajaExpl.offsetHeight, abajo = r.bottom + 8 + h < innerHeight;
+  cajaExpl.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; cajaExpl.style.top = Math.max(8, abajo ? r.bottom + 8 : r.top - h - 8) + 'px';
+}
+function calla() { clearTimeout(_relojExpl); if (_expl) { _expl.removeAttribute('aria-describedby'); _expl = null; } cajaExpl.hidden = true; }
+document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const q = explDe(e.target); if (q && q.x === _expl) return; calla(); if (q) _relojExpl = setTimeout(() => explica(q), 350); });
+document.addEventListener('pointerdown', (e) => { calla(); _pulsado = false; if (e.pointerType === 'mouse') return; const q = explDe(e.target); if (q) _relojExpl = setTimeout(() => { _pulsado = true; explica(q); }, 450); });
+['pointerup', 'pointercancel'].forEach((n) => document.addEventListener(n, (e) => { if (e.pointerType !== 'mouse') { clearTimeout(_relojExpl); if (_pulsado) setTimeout(() => { _pulsado = false; }, 60); } }));
+document.addEventListener('click', (e) => { if (_pulsado) { _pulsado = false; e.preventDefault(); e.stopPropagation(); } }, true); // dejar pulsado explica, no elige
+document.addEventListener('contextmenu', (e) => { if (_pulsado) e.preventDefault(); });
+document.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { const q = explDe(e.target); if (q && q.x === e.target) explica(q); } });
+document.addEventListener('focusout', calla); window.addEventListener('scroll', calla, {passive: true, capture: true});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && _expl && !cajaExpl.closest('dialog')) calla(); });
+// Restablecer pregunta siempre antes y dice cuántas partidas se pierden. Las carteras se quedan.
 const restConfirma = document.getElementById('restablece-confirma');
 document.getElementById('restablecer').addEventListener('click', () => {
-  const n = partidasGuardadas().length; if (!n) { restablece(); return; }
-  document.getElementById('restablece-nota').textContent = n === 1 ? T('restablecer.nota.una') : T('restablecer.nota.varias', {n: n});
+  const n = partidasGuardadas().length;
+  document.getElementById('restablece-nota').textContent = !n ? T('restablecer.nota.ninguna') : n === 1 ? T('restablecer.nota.una') : T('restablecer.nota.varias', {n: n});
   restConfirma.showModal();
 });
 document.getElementById('restablece-no').addEventListener('click', () => restConfirma.close());
-document.getElementById('restablece-si').addEventListener('click', () => { restConfirma.close(); restablece(); });
+document.getElementById('restablece-si').addEventListener('click', () => { restConfirma.close(); avisos.close(); restablece(); });
 restConfirma.addEventListener('click', (e) => { if (e.target === restConfirma) restConfirma.close(); });
 function restablece() {
   try { localStorage.removeItem('panel-inversion:partidas'); } catch (e) { /* sin almacenamiento */ }
   state.part = partInicial(); _renombra = null; olvidaBorrada();
-  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoInicio = false; state.juegoModo = 'escenario'; ponImporte(); plantilla('equilibrado'); abre('cartera');
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoModo = 'escenario'; ponImporte(); plantilla('equilibrado'); abre('cartera'); juegoRellena();
 }
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
   lista.addEventListener('input', (e) => { if (e.target.matches('.p27-rng')) mueveActivo(de(e), +e.target.value, mesaDe(lista)); });
   lista.addEventListener('click', (e) => {
     const btn = e.target.closest('button'); if (!btn) return;
-    if ('cadA' in btn.dataset) { abre('cadenas'); cadLleva(e); return; }
     const b = btn.closest('[data-b]').dataset.b, m = mesaDe(lista);
     if (btn.dataset.paso) mueveActivo(b, m.pesos[b] + +btn.dataset.paso, m);
     else if ('candado' in btn.dataset) {
@@ -2778,13 +2712,12 @@ const dialogo = document.getElementById('catalogo');
 // El catálogo sirve a la cartera de la página o a la de la partida, según el botón que lo abre.
 let _catalogoJuego = false;
 function mesaCatalogo() { return (_catalogoJuego && state.juego && state.juego.mesa) || state; }
-function abreCatalogo(deJuego) { _catalogoJuego = deJuego; tope(false); dialogo.showModal(); dash.draw('catalogo'); dash.draw('carta-base'); dialogo.scrollTop = 0; }
+function abreCatalogo(deJuego) { _catalogoJuego = deJuego; tope(false); dialogo.showModal(); dash.draw('catalogo'); dialogo.scrollTop = 0; }
 document.getElementById('catalogo-abrir').addEventListener('click', () => abreCatalogo(false));
 document.getElementById('catalogo-cerrar').addEventListener('click', () => dialogo.close());
 dialogo.addEventListener('click', async (e) => {
   if (e.target === dialogo) { dialogo.close(); return; } // clic fuera del cuadro
   const btn = e.target.closest('[data-b] button'); if (!btn) return;
-  if ('cadA' in btn.dataset) { dialogo.close(); abre('cadenas'); cadLleva(e); return; }
   const b = btn.closest('[data-b]').dataset.b;
   if ('anade' in btn.dataset) anadeActivo(b, mesaCatalogo());
   else if (quitaActivo(b, mesaCatalogo()) && 'borra' in btn.dataset) await borra('propios', b);
@@ -2806,7 +2739,7 @@ document.querySelectorAll('.p27-esc').forEach((sel) => { sel.addEventListener('c
 document.querySelectorAll('#sim-importe').forEach((inp) => {
   inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (isFinite(v) && v > 0) { state.importe = v; redibuja(); } });
 });
-document.getElementById('real').addEventListener('change', (e) => { state.real = e.target.checked; redibuja(); });
+document.querySelectorAll('[data-draw="real"]').forEach((x) => { x.addEventListener('change', (e) => { state.real = e.target.checked; redibuja(); }); });
 const compCambia = () => { COMP.forEach((n) => dash.draw(n)); recuerda(); };
 document.getElementById('comp-lista').addEventListener('click', (e) => {
   const b = e.target.closest('[data-comp]'); if (!b) return;
@@ -3198,7 +3131,7 @@ function pantallaEntra(boton) {
   if (_atras) return;
   _sitio = {y: window.scrollY, boton: boton};
   const caja = boton.closest('.p27-pantalla'), inertes = [], gira = pon('p', 'p27-k p27-gira', T('pantalla.gira'));
-  const dentro = boton.closest('#juego, #comparar, #partidas'), donde = pon('p', 'p27-llena-cab', rutaDe(...(dentro ? [T({juego: 'juego.titulo', comparar: 'accion.carteras', partidas: 'accion.partidas'}[dentro.id])] : []), T('pantalla.entra')));
+  const dentro = boton.closest('#comparar, #partidas'), donde = pon('p', 'p27-llena-cab', rutaDe(...(dentro ? [T({comparar: 'accion.carteras', partidas: 'accion.partidas'}[dentro.id])] : []), T('pantalla.entra')));
   for (let x = caja; x !== document.body; x = x.parentElement) { x.parentElement.querySelectorAll(':scope > *').forEach((y) => { if (y !== x && !y.inert) { y.inert = true; inertes.push(y); } }); if (x !== caja) x.classList.add('p27-sube'); }
   _llena = {caja: caja, boton: boton, inertes: inertes, gira: gira, donde: donde, real: false};
   document.documentElement.classList.add('p27-hay-llena'); caja.classList.add('p27-llena'); caja.prepend(donde, gira); caja.scrollTop = 0;
@@ -3228,11 +3161,11 @@ function juegoRellena() { // al elegir una cartera guardada se proponen su impor
   enJuego('plazo').value = Math.min(MAX_ANOS, Math.max(1, (c && +c.r.plazo) || state.plazo)); ['juego-plazo-txt', 'real-inicio', 'real-aviso'].forEach((n) => dash.draw(n));
 }
 function juegoPrepara() {
-  state.juego = null; state.juegoInicio = true; redibuja();
+  state.juego = null; abre('partida');
   juegoRellena(); enJuego('mano').setAttribute('aria-expanded', 'false'); enJuego('elige').hidden = true;
   document.getElementById('h-juego').focus();
 }
-function juegoSale() { state.juego = null; state.juegoInicio = false; redibuja(); enJuego('abrir').focus(); }
+function juegoSale() { state.juego = null; abre('cartera'); enJuego('abrir').focus(); }
 function juegoEmpieza(esc, pasado) {
   const importe = enJuego('importe').valueAsNumber;
   if (!(importe > 0)) { enJuego('importe').focus(); return; }
@@ -3245,7 +3178,7 @@ async function juegoLanza(c, importe, plazo, esc, pasado) {
   const pesos = c ? c.pesos : state.pesos, todos = Object.keys(pesos).filter((b) => +pesos[b] > 0 && activo(b)), van = todos.filter((b) => !pasado || jugable(b)), azar = (xs) => xs[Math.floor(Math.random() * xs.length)];
   if (!van.length) return;
   state.juego = {esc: pasado ? null : esc || azar(ESCS), desde: pasado ? azar(periodos(plazo)) : null, fuera: todos.filter((b) => !van.includes(b)), mano: !!esc, importe: importe, plazo: plazo, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null, cartera: (c && c.nombre) || '', guardada: null};
-  state.juegoInicio = false; redibuja(); enJuego('avanzar').focus();
+  abre('partida'); enJuego('avanzar').focus();
 }
 let _ultimoAno = 0;
 enJuego('avanzar').addEventListener('click', () => {
@@ -3257,7 +3190,7 @@ enJuego('avanzar').addEventListener('click', () => {
   if (juegoAcabada()) { document.getElementById('h-juego-fin').focus(); partidaGuarda(); return; }
   // Con muchas cartas el botón queda lejos del titular: si no se ve, se sube hasta él para leer qué ha pasado.
   const t = enJuego('titular');
-  if (conCartas() && t.getBoundingClientRect().top < document.querySelector('.p27-juego-cab').getBoundingClientRect().bottom) { t.focus({preventScroll: true}); enJuego('mesa').scrollIntoView({block: 'start', behavior: ANIMA ? 'smooth' : 'auto'}); }
+  if (t.getBoundingClientRect().top < document.querySelector('.p27-juego-cab').getBoundingClientRect().bottom) { t.focus({preventScroll: true}); enJuego('mesa').scrollIntoView({block: 'start', behavior: ANIMA ? 'smooth' : 'auto'}); }
 });
 enJuego('decide').addEventListener('click', (e) => {
   const b = e.target.closest('[data-decide]'), j = state.juego; if (!b || !j) return;
@@ -3267,7 +3200,7 @@ enJuego('decide').addEventListener('click', (e) => {
 });
 enJuego('catalogo').addEventListener('click', () => abreCatalogo(true));
 const siSePuede = (fn) => (e) => { if (e.currentTarget.getAttribute('aria-disabled') !== 'true') fn(); };
-enJuego('abrir').addEventListener('click', siSePuede(juegoPrepara));
+enJuego('abrir').addEventListener('click', siSePuede(() => { if (state.juego) { abre('partida'); document.getElementById('h-juego').focus(); } else juegoPrepara(); })); // una partida a medias se retoma
 const lleva = (id) => { document.getElementById('h-' + id).focus({preventScroll: true}); document.getElementById(id).scrollIntoView({block: 'start', behavior: ANIMA ? 'smooth' : 'auto'}); };
 document.getElementById('comp-abrir').addEventListener('click', siSePuede(() => lleva('comparar')));
 document.getElementById('part-abrir').addEventListener('click', siSePuede(() => lleva('partidas')));
@@ -3321,7 +3254,7 @@ window.addEventListener('beforeprint', () => {
   if (_imp) return;
   _imp = {ocultos: Array.from(document.querySelectorAll('[data-panel][hidden]')), cerrados: Array.from(document.querySelectorAll('.p27 details:not([open])'))};
   _imp.ocultos.forEach((p) => { p.hidden = false; }); _imp.cerrados.forEach((d) => { d.open = true; });
-  redibuja(); GRAF.forEach((n) => dash.draw(n)); // los gráficos de líneas miden su ancho al dibujarse
+  redibuja(); [...GRAF, ...COR, ...CAD, 'tension'].forEach((n) => dash.draw(n)); // los gráficos de líneas miden su ancho al dibujarse
 });
 window.addEventListener('afterprint', () => {
   if (!_imp) return;
@@ -3329,12 +3262,13 @@ window.addEventListener('afterprint', () => {
 });
 plantilla('equilibrado');
 recupera(); _lista = true; ponImporte(); sincroniza();
-// El enlace manda sobre la pestaña recordada; sin pestaña en el enlace, la portada.
+// El enlace manda sobre la pestaña recordada. Sin enlace, la última usada o «Mi cartera».
 const _hash = location.hash.slice(1);
-if (PESTANAS.includes(_hash)) abre(_hash); else ponPortada();
+if ((_mudada && _hash === 'cartera') || !abreEnlace(_hash, true)) abre(state.tab, true);
+juegoRellena();
 partidaGuarda(); // una partida que acabó y se quedó sin guardar
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h) && (enPortada() || h !== state.tab)) abre(h); });
-window.addEventListener('popstate', () => { if (location.hash.length < 2 && !enPortada()) ponPortada(); }); // «atrás» hasta la portada
+window.addEventListener('popstate', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h) && h !== state.tab) abre(h, true); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== state.tab) abreEnlace(h, true); }); // un enlace escrito a mano
 // Un gráfico de líneas plegado no conoce su ancho: se dibuja otra vez al abrirlo.
 document.addEventListener('toggle', (e) => {
   if (e.target.open && e.target.matches('.p27-more')) e.target.querySelectorAll('.p27-line').forEach((x) => dash.draw(x.dataset.draw));

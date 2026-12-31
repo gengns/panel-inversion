@@ -1,4 +1,4 @@
-// Lo común de las pruebas que abren la página en un Chromium sin ventana (portada-prueba.mjs y cartas-prueba.mjs): un servidor, un navegador por recorrido y la cuenta de fallos.
+// Lo común de las pruebas que abren la página en un Chromium sin ventana (las que acaban en -prueba.mjs): un servidor, un navegador por recorrido y la cuenta de fallos.
 // El navegador se busca en CHROME, en el sistema y en la carpeta de Playwright. Necesita Node 22 o posterior.
 import {readFile, mkdtemp, rm} from 'node:fs/promises';
 import {existsSync, globSync} from 'node:fs';
@@ -31,7 +31,7 @@ export async function recorre(nombre, ancho, lang, pasos, alto = 850) {
     ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id) pend[m.id](m.result || m); else if (m.method === 'Runtime.exceptionThrown') errores.push(m.params.exceptionDetails.exception?.description); else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errores.push(m.params.args.map((x) => x.value || x.description).join(' ')); };
     const pide = (method, params = {}) => new Promise((r) => { pend[++id] = r; ws.send(JSON.stringify({id, method, params})); });
     const js = async (expression) => { const r = await pide('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true}); if (r.exceptionDetails) throw new Error(expression + ': ' + r.exceptionDetails.exception?.description); return r.result.value; };
-    const lista = async () => { for (let i = 0; i < 100; i++) { await espera(50); if (await js('typeof abre === "function" && _lista && document.querySelector("#portada").isConnected').catch(() => false)) { await espera(80); return; } } throw new Error('la página no carga'); };
+    const lista = async () => { for (let i = 0; i < 100; i++) { await espera(50); if (await js('typeof abre === "function" && _lista && document.querySelector("#zonas").isConnected').catch(() => false)) { await espera(80); return; } } throw new Error('la página no carga'); };
     await pide('Page.enable'); await pide('Runtime.enable'); await pide('Emulation.setDeviceMetricsOverride', {width: ancho, height: alto, deviceScaleFactor: 1, mobile: ancho < 700});
     const o = {
       js, pide, ve: async (enlace) => { await pide('Page.navigate', {url: 'about:blank'}); await pide('Page.navigate', {url: web + '?lang=' + lang + (enlace || '')}); await lista(); },
@@ -39,8 +39,8 @@ export async function recorre(nombre, ancho, lang, pasos, alto = 850) {
       atras: async () => { await js('history.back()'); await espera(150); }, pulsa: async (sel) => { await js(`document.querySelector(${JSON.stringify(sel)}).click()`); await espera(120); },
       espera: (que, bien, visto) => { hechas++; if (!bien) fallos.push(nombre + ': ' + que + (visto === undefined ? '' : ' (' + JSON.stringify(visto) + ')')); },
     };
-    o.donde = () => js('({portada: enPortada(), tab: state.tab, hash: location.hash, panel: Array.from(document.querySelectorAll("[data-panel]")).filter((x) => x.getClientRects().length).map((x) => x.id).join()})');
-    o.en = async (que, donde) => { const d = await o.donde(); o.espera(que, donde === 'portada' ? d.portada && !d.panel && !d.hash : !d.portada && d.panel === donde && d.hash === '#' + donde, d); };
+    o.donde = () => js('({tab: state.tab, hash: location.hash, panel: Array.from(document.querySelectorAll("[data-panel]")).filter((x) => x.getClientRects().length).map((x) => x.id).join()})');
+    o.en = async (que, donde) => { const d = await o.donde(); o.espera(que, d.panel === donde && d.tab === donde && d.hash === '#' + donde, d); };
     await pasos(o);
     o.espera('sin errores en la consola', !errores.length, errores);
   } catch (e) { fallos.push(nombre + ': se ha parado, ' + e.message); } finally { p.kill(); await espera(200); await rm(perfil, {recursive: true, force: true}).catch(() => {}); }

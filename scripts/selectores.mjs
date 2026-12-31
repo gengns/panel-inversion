@@ -83,12 +83,12 @@ async function revisa() {
       const r = document.querySelector('#constructor .p27-rng'); r.value = +r.value + 7; r.dispatchEvent(new Event('input', {bubbles: true})); await espera(50);
       if (ops(g).some(si) || !cual.classList.contains('p27-propia') || !cual.textContent) mal.push('plantillas: al mover un deslizador no sale «Reparto personalizado»');
       // La partida lleva su propio selector.
-      document.getElementById('juego-abrir').click(); await espera(60); await prueba(document.getElementById('juego-modo'), 'juego-modo (' + tema + ')'); document.querySelector('[data-modo="escenario"]').click(); await espera(60); document.querySelector('[data-empieza="azar"]').click(); await espera(500); document.getElementById('juego-avanzar').click(); await espera(500);
+      state.juego = null; document.getElementById('juego-abrir').click(); await espera(60); await prueba(document.getElementById('juego-modo'), 'juego-modo (' + tema + ')'); document.querySelector('[data-modo="escenario"]').click(); await espera(60); document.querySelector('[data-empieza="azar"]').click(); await espera(500); document.getElementById('juego-avanzar').click(); await espera(500);
       const d = document.querySelector('#juego-decide [data-unica]'); if (!d || !ve(d)) mal.push('partida: no sale el selector de cada año'); else await prueba(d, 'juego-decide (' + tema + ')');
       if (!document.querySelector('#juego .p27-migas').textContent) mal.push('partida: no dice dónde se está');
       document.getElementById('juego-abandona').click(); await espera(60);
       const llena = document.querySelector('#camino .p27-llena-b'); llena.click(); await espera(300); if (!document.querySelector('.p27-llena > .p27-llena-cab')?.textContent) mal.push('pantalla completa: no dice dónde se está'); llena.click(); await espera(300);
-      for (const s of $$('.p27-cab [data-unica], #plazo-bar [data-unica]').filter((x) => !x.matches('.p27-temas')).filter((x) => ops(x).length)) await prueba(s, nombre(s) + ' (' + tema + ')');
+      for (const s of $$('.p27-cab [data-unica], #plazo-bar [data-unica]').filter((x) => !x.matches('.p27-temas') && ve(x)).filter((x) => ops(x).length)) await prueba(s, nombre(s) + ' (' + tema + ')');
       mira(document.querySelector('.p27-temas'), 'tema (' + tema + ')'); vistos.add('tema (' + tema + ')');
     }
     // Todo botón con marca es de un selector conocido, y los de acción no llevan ninguna.

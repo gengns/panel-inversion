@@ -1,5 +1,4 @@
 .p27{display:flex;flex-direction:column;gap:var(--cds-gap-xl);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.45}
-.p27-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;line-height:1.2}
 .p27-lead{margin:var(--cds-gap-sm) 0 0;max-width:75ch}
 .p27-lead b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
 .p27-warn{border:1px solid var(--color-border-line);border-left:3px solid var(--color-warn);border-radius:var(--cds-radius);padding:var(--cds-pad-md);background:var(--color-panel);font-size:var(--cds-font-size-caption)}
@@ -77,12 +76,11 @@
 .p27-past{opacity:.5}
 @media print{.p27-controls,.p27-seg{display:none}}
 
-.p27-bar0{display:flex;flex-wrap:wrap;gap:var(--cds-gap-lg);align-items:flex-end;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md) var(--cds-pad-lg)}
+.p27-bar0{display:flex;flex-wrap:wrap;gap:8px var(--cds-gap-lg);align-items:center}
 .p27-plz-r{width:min(180px,40vw)}
 .p27-plz-o{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums;min-width:4.5em}
 .p27-seg{align-items:center}
-.p27-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:3px solid var(--color-fg)}
-.p27-tab{font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-borde-control);border-bottom:0;border-radius:8px 8px 0 0;padding:9px 14px;cursor:pointer}
+.p27-tab{font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-borde-control);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 14px;cursor:pointer}
 .p27-blks{display:flex;flex-direction:column;gap:10px}
 .p27-blk{display:grid;grid-template-columns:28px 1fr 28px auto;grid-template-areas:"n n c q" "m r p v";gap:4px 8px;align-items:center}
 .p27-blk-n{grid-area:n;font-size:var(--cds-font-size-caption)}
@@ -172,16 +170,66 @@
  @keyframes p27pulse{50%{opacity:.35}}
 }
 @media print{.p27-bar0,.p27-tabs,.p27-blk button,.p27-btn{display:none}}
-.p27-idioma{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;justify-content:flex-end;margin-bottom:var(--cds-gap-sm)}
 .p27-line .p27-tip{max-width:min(420px,100%);box-sizing:border-box}
 .p27 [hidden]{display:none!important}
 @media print{.p27 .p27-panel[hidden]{display:flex!important}}
 
 /* Maquetación a pantalla completa. */
 .p27{gap:var(--cds-gap-lg)}
-.p27-cab{display:grid;gap:var(--cds-gap-sm) var(--cds-gap-xl);align-items:start}
-.p27-cab .p27-idioma{grid-column:1/-1;margin:0}
-.p27-idioma #restablecer{margin-right:auto}
+/* Cabecera: nombre, tres zonas y, a la derecha, avisos, tema e idioma. Debajo, las pestañas de la zona y, en «Invertir», plazo, importe e inflación. */
+.p27-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.p27-nombre{margin:0;font-size:17px;font-weight:var(--cds-font-weight-medium);line-height:1.2}
+.p27-nombre a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.p27-nombre a:hover{text-decoration:underline;text-underline-offset:4px}
+.p27-zonas{display:flex;gap:8px}
+.p27-zona,.p27-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:var(--cds-font-size-body)}
+.p27-zona{padding-inline:16px}
+:is(.p27-zona,.p27-tab,.p27-avisos-b) svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p27-cab-d{display:flex;align-items:center;gap:8px 14px;margin-left:auto}
+.p27-cab-d .p27-seg{flex-wrap:nowrap;gap:4px}
+.p27-cab .p27-cab-d .p27-segb{min-width:44px;height:44px;min-height:44px}
+.p27-cab-d .p27-avisos-b{width:auto;gap:8px;font-weight:400}
+.p27-tema-gira{display:none}
+.p27-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;border-bottom:3px solid var(--color-fg);margin-top:calc(8px - var(--cds-gap-lg))}
+.p27-tabs{display:flex;gap:4px;align-self:flex-end;position:relative;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.p27-tab{flex:none;white-space:nowrap}
+.p27-tab[hidden],.p27-bar0[hidden],.p27-bar0 [hidden]{display:none}
+.p27 .p27-tabs .p27-tab:focus-visible{outline-offset:-4px}
+.p27-sub .p27-bar0{padding-bottom:8px}
+.p27-sub .p27-bar0 .p27-ctl{flex-direction:row;align-items:center;gap:8px}
+.p27-pie-aviso{margin:0;padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.p27-pie-aviso .p27-link{color:var(--color-fg);min-height:44px;padding:0 4px}
+.p27-avisos{width:min(760px,calc(100vw - 24px))}
+.p27-dialogo #h-avisos:focus-visible{outline:none}
+.p27-avisos .p27-abajo{align-self:flex-start;min-height:44px}
+.p27-expl{position:fixed;z-index:1200;box-sizing:border-box;width:max-content;max-width:min(300px,calc(100vw - 16px));padding:8px 12px;border:1px solid var(--cds-border);border-radius:var(--cds-radius);background:var(--cds-surface-popover);color:var(--color-fg);font-size:var(--cds-font-size-caption);font-weight:400;line-height:1.4;text-align:left;box-shadow:var(--cds-shadow-popover);pointer-events:none}
+.p27-expl[hidden]{display:none}
+[data-expl]{touch-action:manipulation;-webkit-touch-callout:none}
+button[data-expl],.p27-chip{-webkit-user-select:none;user-select:none}
+/* El enlace lleva el nombre del panel: sin esto, el navegador bajaría hasta él al abrir la página. */
+.p27-panel{scroll-margin-top:200vh}
+@media (max-width:999px){
+ .p27-cab{gap:8px}
+ .p27-nombre{flex:1 1 0;min-width:0}
+ .p27-zonas{order:1;flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .p27-zona{padding-inline:4px}
+}
+@media (max-width:699px){
+ .p27-avisos-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .p27-cab-d .p27-avisos-b{justify-content:center;width:44px;padding:0}
+ .p27-zona{gap:6px;font-size:14px}
+ .p27-cab-d{gap:6px}
+ .p27-sub{display:contents}
+ .p27-tabs{border-bottom:3px solid var(--color-fg);margin-top:calc(8px - var(--cds-gap-lg));align-self:stretch}
+ .p27-sub .p27-bar0{padding-bottom:8px;margin-top:-12px;background:var(--color-bg)}
+ /* La inflación va en la primera fila de la barra, que se esconde al bajar: se queda fijo lo que cambia. */
+ .p27-bar0 .p27-real1{order:-1;flex-basis:100%;min-height:36px}
+ .p27-sub .p27-bar0{top:-46px}
+ .p27-bar0:not(:has(.p27-solo-plazo:not([hidden]))){position:static;box-shadow:none}
+}
+/* En el móvil no caben los cinco botones: el tema es uno que va rotando y del idioma se ve solo el otro. */
+@media (max-width:499px){.p27-cab-d .p27-temas,.p27-cab-d [data-idioma][aria-pressed="true"]{display:none}.p27-tema-gira{display:grid;place-items:center;padding:0;border-radius:var(--cds-radius)}.p27-tema-gira svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
+@media (max-width:339px){.p27-nombre{font-size:15px}.p27-zona svg{display:none}}
 /* Tema: solo iconos; el nombre (aria-label) sale al pasar el cursor o al llegar con el teclado. */
 .p27-temas{flex-wrap:nowrap}
 .p27-temas .p27-segb{position:relative;display:grid;place-items:center;width:32px;height:32px;padding:0}
@@ -402,7 +450,6 @@
  .p27-ancha,.p27-abre[open]{grid-column:1/-1}
 }
 @media (min-width:1100px){
- .p27-cab{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
  .p27-rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}
  .p27-ancha{grid-column:span 2}
 }
@@ -426,11 +473,9 @@
  .p27-bar0 .p27-plz-o{min-width:4em}
  .p27-bar0 .p27-input{width:6.5em}
  .p27-mini-r{display:block;flex-basis:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
- .p27-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0}
- .p27-tab{border-bottom:1px solid var(--color-borde-control);border-radius:8px;padding:9px 8px}
  .p27-anillo{width:120px;height:120px}
 }
-@media print{#resultado{position:static;max-height:none;overflow:visible}.p27-bar0,.p27-idioma,.p27-anade{display:none}}
+@media print{#resultado{position:static;max-height:none;overflow:visible}.p27-bar0,.p27-cab-d,.p27-zonas,.p27-pie-aviso button,.p27-anade{display:none}}
 .p27 a{color:var(--color-fg)}
 .p27-icono{width:20px;height:20px;flex:none;vertical-align:-5px;margin-right:7px;fill:none;stroke:var(--activo,var(--grupo));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .p27-blk .p27-icono{stroke:var(--activo)}
@@ -463,7 +508,6 @@
 .p27-juego-cab{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 0;background:var(--color-bg)}
 .p27-salir{font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-borde-control);border-radius:var(--cds-radius);padding:6px 14px;cursor:pointer}
 .p27-salir:hover{border-color:var(--color-fg)}
-html:has(#juego:not([hidden])){scroll-padding-top:120px}
 @media print{.p27-juego-cab{position:static}.p27-salir{display:none}}
 .p27-juego [data-de-modo][hidden]{display:none!important}
 .p27-tension-hoy{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
@@ -706,40 +750,7 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 .p27-de{margin:4px 0 0;font-weight:400;overflow-wrap:anywhere}
 .p27-de a{color:inherit}
 
-/* Portada. Se ve mientras <html> lleva p27-en-portada; entonces se quita lo que es de las pestañas. Al imprimir salen las pestañas, como siempre. */
-.p27-portada,.p27-solo-portada{display:none}
-.p27-title a{color:inherit;text-decoration:none;display:inline-block;padding:4px 0}
-.p27-title a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-@media screen{
-.p27-en-portada .p27-portada{display:flex;flex-direction:column;gap:var(--cds-gap-sm);width:100%;max-width:1200px;margin-inline:auto}
-.p27-en-portada .p27-solo-portada{display:flex}
-.p27-en-portada .p27-solo-portada[hidden],.p27-en-portada :is(#restablecer,.p27-idioma .p27-real,#cabecera,#aviso,#plazo-bar,#pestanas,.p27-panel,#notas){display:none}
-.p27-en-portada .p27-cab{width:100%;max-width:1200px;margin-inline:auto}
-.p27-en-portada .p27-idioma .p27-segb{min-width:44px;min-height:44px}
-.p27-dejado{align-items:center;min-height:44px;margin-right:auto;color:var(--color-fg);font-size:var(--cds-font-size-body)}
-}
-.p27-portada .p27-lead{margin:0;max-width:62ch}
-.p27-accesos{list-style:none;margin:var(--cds-gap-md) 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md)}
-.p27-acceso{box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:6px;padding:var(--cds-pad-lg);color:var(--color-fg);text-decoration:none;background:var(--color-panel);border:2px solid var(--acceso);border-radius:14px}
-.p27-acceso svg{width:120px;height:72px;margin-bottom:4px;fill:none;stroke:var(--acceso);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.p27-acceso-t{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);line-height:1.25}
-.p27-acceso:hover .p27-acceso-t{text-decoration:underline;text-underline-offset:4px}
-.p27-acceso-q{color:var(--color-fg-muted)}
-.p27-portada-aviso{margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.p27-portada-aviso b{color:var(--color-fg)}
-.p27-portada-aviso a{color:var(--color-fg);display:inline-block;padding:13px 0;margin:-13px 0}
-@media (prefers-reduced-motion:no-preference){.p27-acceso{transition:transform .15s var(--cds-ease-out)}.p27-acceso:hover{transform:translateY(-2px)}}
-/* En el móvil, dos filas: dónde lo dejé e idioma; vista y tema. */
-@media screen and (max-width:599px){.p27-en-portada .p27-idioma{justify-content:space-between}.p27-en-portada .p27-dejado{flex:1 1 calc(100% - 114px);width:min-content;margin:0}.p27-en-portada .p27-idioma>:last-child{margin-left:auto}.p27-en-portada .p27-idioma>.p27-seg.p27-solo-portada{order:1}.p27-en-portada .p27-idioma>.p27-temas{order:2;margin-left:auto}.p27-en-portada .p27-dejado[hidden]~.p27-seg.p27-solo-portada{order:0}.p27-en-portada .p27-dejado[hidden]~.p27-seg:last-child{order:1}.p27-en-portada .p27-dejado[hidden]~.p27-solo-portada[hidden]~:last-child{margin-left:0}}
-@media (max-width:599px){.p27-acceso{display:grid;grid-template-columns:80px minmax(0,1fr);column-gap:14px;align-content:center}.p27-acceso svg{grid-row:1/3;width:80px;height:48px;margin:0;align-self:center;stroke-width:2.6}.p27-acceso-t{align-self:end}}
-@media (min-width:600px){.p27-accesos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.p27-accesos{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
-/* Cartas de activo: en el catálogo y en «Mi cartera», con la vista «Cartas». Todas tienen el mismo rango: solo cambian su color y sus datos. */
-.p27-vista-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
-.p27-vista .p27-segb{min-height:44px;padding-inline:16px}
-.p27-carta-base{margin:0;font-weight:var(--cds-font-weight-medium)}
-.p27-cartas-res{display:none;margin:0;padding:10px 0;background:var(--color-bg);font-variant-numeric:tabular-nums}
+/* La mano de la partida: todas las cartas tienen el mismo rango; solo cambian su color y sus datos. */
 .p27-cartas{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md)}
 .p27-carta{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--color-panel);border:2px solid var(--activo);border-radius:14px;font-size:var(--cds-font-size-caption)}
 .p27-carta :is(h3,p,dl,dd){margin:0}
@@ -768,20 +779,14 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 /* En el catálogo, todas las cartas miden lo mismo: la descripción guarda sus tres líneas. */
 .p27-carta-q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;line-height:1.4;min-height:4.2em;color:var(--color-fg-muted)}
 @media (max-width:359px){.p27-carta-q{font-size:12px}}
-#catalogo .p27-cartas{grid-auto-rows:1fr}
-/* Con cuatro cartas por fila, el resultado pasa debajo y su cifra acompaña en una línea fija arriba. */
-@media (min-width:900px){.p27-cartera.p27-con-cartas{grid-template-columns:minmax(0,1fr)}.p27-con-cartas #resultado{position:static;max-height:none}}
-@media (min-width:700px){.p27-cartas-res:not([hidden]){display:block;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--color-border-line)}html:has(#cartas-res:not([hidden])){scroll-padding-top:64px}}
-/* Partida con cartas: la cartera es una mano, la decisión va debajo y el aviso, al pie. Lo propio de cada vista lleva p27-solo-cartas o p27-solo-lista. */
-.p27-con-mano .p27-solo-lista,.p27-juego:not(.p27-con-mano) .p27-solo-cartas{display:none!important}
+/* Partida: la cartera es una mano, la decisión va debajo y el aviso, al pie. */
 /* En la cabecera fija, el año y su marca van juntos y siempre a la vista; la del título sobra mientras se juega. */
 .p27-juego-marca{display:flex;align-items:center;gap:8px;flex-basis:100%;margin:0;font-size:var(--cds-font-size-caption)}
 .p27-juego-marca[hidden]{display:none}
 .p27-juego-marca .p27-chip{flex:none}
-.p27-con-mano .p27-juego-cab:has(#juego-marca:not([hidden])) h2 .p27-chip{display:none}
-html:has(#juego.p27-con-mano:not([hidden])){scroll-padding-top:140px}
-.p27-con-mano #juego-mesa>.p27-vista-f{justify-content:flex-end}
-@media (max-width:599px){.p27-con-mano .p27-salir{font-size:var(--cds-font-size-caption);padding-inline:10px}}
+.p27-juego .p27-juego-cab:has(#juego-marca:not([hidden])) h2 .p27-chip{display:none}
+html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top:140px}
+.p27-juego #juego-mesa>@media (max-width:599px){.p27-juego .p27-salir{font-size:var(--cds-font-size-caption);padding-inline:10px}}
 .p27-mano{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .p27-mano .p27-carta{gap:4px;padding:10px}
 .p27-mano .p27-carta-i{padding:6px;margin-bottom:4px}
@@ -790,17 +795,17 @@ html:has(#juego.p27-con-mano:not([hidden])){scroll-padding-top:140px}
 .p27-mano-v{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
 .p27-mano-c{display:flex;flex-wrap:wrap;gap:0 8px;font-variant-numeric:tabular-nums}
 .p27-mano-c .p27-k{flex-basis:100%}
-.p27-con-mano :is(.p27-btn,.p27-segb,.p27-salir,.p27-llena-b,.p27-blk [data-quitar]),.p27-con-mano .p27-seg .p27-link{min-width:44px;min-height:44px}
-.p27-con-mano .p27-blk{grid-template-columns:44px minmax(0,1fr) 44px 9.5em}
-.p27-con-mano .p27-blk :is(.p27-mini,.p27-candado){width:44px;height:44px}
-.p27-con-mano .p27-blk .p27-rng{height:44px;margin:0}
-.p27-con-mano summary{min-height:44px;align-content:center}
-@media (max-width:599px){.p27-con-mano .p27-blk{grid-template-columns:44px minmax(0,1fr) minmax(44px,auto);grid-template-areas:"n n c" "m r p" "v v q"}.p27-con-mano .p27-blk :is(.p27-mini[data-paso="5"],.p27-candado){justify-self:end}.p27-con-mano .p27-blk-v{text-align:left}}
+.p27-juego :is(.p27-btn,.p27-segb,.p27-salir,.p27-llena-b,.p27-blk [data-quitar]),.p27-juego .p27-seg .p27-link{min-width:44px;min-height:44px}
+.p27-juego .p27-blk{grid-template-columns:44px minmax(0,1fr) 44px 9.5em}
+.p27-juego .p27-blk :is(.p27-mini,.p27-candado){width:44px;height:44px}
+.p27-juego .p27-blk .p27-rng{height:44px;margin:0}
+.p27-juego summary{min-height:44px;align-content:center}
+@media (max-width:599px){.p27-juego .p27-blk{grid-template-columns:44px minmax(0,1fr) minmax(44px,auto);grid-template-areas:"n n c" "m r p" "v v q"}.p27-juego .p27-blk :is(.p27-mini[data-paso="5"],.p27-candado){justify-self:end}.p27-juego .p27-blk-v{text-align:left}}
 #juego-pie p{margin:0}
-.p27-con-mano .p27-juego-dice{display:grid;gap:var(--cds-gap-sm) 32px;align-items:start}
+.p27-juego .p27-juego-dice{display:grid;gap:var(--cds-gap-sm) 32px;align-items:start}
 @media (min-width:600px){.p27-mano{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
-@media (min-width:800px){.p27-con-mano .p27-juego-dice{grid-template-columns:minmax(0,1fr) auto}.p27-con-mano .p27-juego-dice .p27-juego-titular{font-size:var(--cds-font-size-title)}}
-@media (min-width:1000px){.p27-con-mano .p27-juego-tablero{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:800px){.p27-juego .p27-juego-dice{grid-template-columns:minmax(0,1fr) auto}.p27-juego .p27-juego-dice .p27-juego-titular{font-size:var(--cds-font-size-title)}}
+@media (min-width:1000px){.p27-juego .p27-juego-tablero{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:no-preference){.p27-gira{animation:p27gira .35s var(--cds-ease-out,ease-out)}}
 @keyframes p27gira{from{transform:perspective(700px) rotateY(80deg);opacity:.3}}
-@media print{.p27-vista,.p27-carta-c{display:none}.p27-carta{break-inside:avoid}}
+@media print{
