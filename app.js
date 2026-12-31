@@ -3180,7 +3180,7 @@ async function juegoLanza(c, importe, plazo, esc, pasado) {
   state.juego = {esc: pasado ? null : esc || azar(ESCS), desde: pasado ? azar(periodos(plazo)) : null, fuera: todos.filter((b) => !van.includes(b)), mano: !!esc, importe: importe, plazo: plazo, inicial: proporcion(van, pesos, 100), cambios: {}, n: 0, decision: 'igual', mesa: null, cartera: (c && c.nombre) || '', guardada: null};
   abre('partida'); enJuego('avanzar').focus();
 }
-let _ultimoAno = 0;
+let _ultimoAno = -1e9;
 enJuego('avanzar').addEventListener('click', () => {
   const j = state.juego; if (!j || juegoAcabada() || performance.now() - _ultimoAno < 400) return; // un doble clic no avanza dos años
   _ultimoAno = performance.now();

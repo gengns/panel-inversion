@@ -786,7 +786,7 @@ button[data-expl],.p27-chip{-webkit-user-select:none;user-select:none}
 .p27-juego-marca .p27-chip{flex:none}
 .p27-juego .p27-juego-cab:has(#juego-marca:not([hidden])) h2 .p27-chip{display:none}
 html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top:140px}
-.p27-juego #juego-mesa>@media (max-width:599px){.p27-juego .p27-salir{font-size:var(--cds-font-size-caption);padding-inline:10px}}
+@media (max-width:599px){.p27-juego .p27-salir{font-size:var(--cds-font-size-caption);padding-inline:10px}}
 .p27-mano{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .p27-mano .p27-carta{gap:4px;padding:10px}
 .p27-mano .p27-carta-i{padding:6px;margin-bottom:4px}

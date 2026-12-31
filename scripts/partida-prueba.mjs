@@ -47,8 +47,8 @@ const mira = async (o) => {
   for (const tema of ['claro', 'oscuro']) for (const pasado of [false, true]) {
     await o.ve('#cartera'); await o.js(prepara); await o.js(`window.tema.pon("${tema}"); ponReparto(Object.fromEntries(catalogo().map((a) => [a.id, 1])), true); juegoEmpieza(${pasado ? 'null, true' : 'null'})`); const que = tema + (pasado ? ', real: ' : ', escenario: ');
     await o.js('document.getElementById("juego-avanzar").scrollIntoView({block: "end", behavior: "instant"})'); await avanza(o);
-    // Se espera a que acabe el desplazamiento, tarde lo que tarde la máquina.
-    await o.js('new Promise((r) => { let y = -1, n = 0, t = 0; const m = setInterval(() => { n = scrollY === y ? n + 1 : 0; y = scrollY; if (n >= 6 || ++t > 100) { clearInterval(m); r(); } }, 50); })');
+    // Se espera a que el titular esté a la vista y quieto, tarde lo que tarde la máquina en empezar a moverse; a los ocho segundos se mira como esté.
+    await o.js('new Promise((r) => { let y = -1, n = 0, t = 0; const h = document.getElementById("juego-titular"), m = setInterval(() => { const a = h.getBoundingClientRect(), b = document.querySelector(".p27-juego-cab").getBoundingClientRect().bottom; n = scrollY === y && a.top >= b - 1 && a.bottom <= innerHeight ? n + 1 : 0; y = scrollY; if (n >= 4 || ++t > 160) { clearInterval(m); r(); } }, 50); })');
     const t = await o.js('(() => { const r = document.getElementById("juego-titular").getBoundingClientRect(); return [r.top, r.bottom, document.querySelector(".p27-juego-cab").getBoundingClientRect().bottom, innerHeight]; })()'); o.espera(que + 'al avanzar se ve el titular', t[0] >= t[2] - 1 && t[1] <= t[3], t);
     for (const n of [0, 1, 5]) { const m = await o.js('state.juego.n = ' + n + '; state.juego.guardada = "x"; redibuja(); ' + marca); o.espera(que + 'año ' + n + ', la marca va junto al año y siempre a la vista', m.una && m.vista && m.bajado && m.igual && m.cabe, m); }
     await o.js('state.juego.n = 1; redibuja()'); await o.pulsa('[data-decide="cambiar"]');
