@@ -442,6 +442,16 @@ html:has(#juego:not([hidden])){scroll-padding-top:120px}
 .p27-juego [data-de-modo][hidden]{display:none!important}
 .p27-tension-hoy{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .p27-tension-hoy p{margin:0}
+/* Termómetro: cuatro lecturas en color neutro, sin colores de alarma. */
+.p27-termo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md) var(--cds-pad-lg)}
+@media (min-width:700px){.p27-termo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1600px){.p27-termo{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.p27-termo section{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:12px;border-top:1px solid var(--color-border-line)}
+.p27-termo h4,.p27-termo p{margin:0}
+.p27-termo-r{display:flex;flex-direction:column;gap:3px}
+.p27-termo-v{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.p27-termo-v b{font-weight:var(--cds-font-weight-medium);min-width:5.5em}
+.p27-termo .p27-chip{white-space:normal}
 .p27-real{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
 .p27-real h3,.p27-real p{margin:0}
 .p27-real-series{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}

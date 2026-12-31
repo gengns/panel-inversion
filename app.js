@@ -1652,6 +1652,49 @@ dash.draw('mercados', (el) => {
   }));
 });
 
+// Termómetro: cuatro lecturas del presente. Cada frase sale de los números de termometro.json: sin colores de alarma, sin predecir y sin conectarlo con la cartera.
+const TERMO = [['recesion', [['usa', 'curva_usa'], ['euro', 'curva_euro']]], ['liquidez', [['m1', 'm1'], ['m3', 'm3']]], ['tipos', [['bce', 'tipo_bce'], ['fed', 'tipo_fed']]], ['inflacion', [['euro', 'ipc_euro'], ['usa', 'ipc_usa']]]];
+const TERMO_QUIETO = 6, TERMO_MES = 75; // meses sin cambios para decir que un tipo está quieto; días desde el final de su mes para que un dato mensual sea antiguo
+const mesesEntre = (a, b) => { const x = new Date(a + 'T00:00Z'), y = new Date(b + 'T00:00Z'); return (y.getUTCFullYear() - x.getUTCFullYear()) * 12 + y.getUTCMonth() - x.getUTCMonth() - (y.getUTCDate() < x.getUTCDate() ? 1 : 0); };
+const haceTxt = (n) => (n < 1 ? T('termo.menos') : n === 1 ? T('termo.mes') : T('termo.meses', {n: n}));
+const segun = (v) => (v > 0 ? 'mas' : v < 0 ? 'menos' : 'igual');
+const fechaCorta = (f) => (f.length > 7 ? F.date(f) : T('graf.mes', {m: L().meses[f.slice(5) - 1], a: f.slice(0, 4)})), conSigno = (v) => (v > 0 ? '+' : '') + F.d2(v), finDeMes = (f) => (f.length > 7 ? Date.parse(f) : Date.UTC(+f.slice(0, 4), +f.slice(5), 0));
+const termoViejo = (r) => (Date.parse(hoyISO()) - finDeMes(r.fecha)) / 864e5 > (r.fecha.length > 7 ? DIAS_ANTIGUO : TERMO_MES);
+function termoValor(r) {
+  if (/^curva/.test(r.id)) return T('termo.puntos', {v: conSigno(r.valor)});
+  if (r.id === 'tipo_fed') return T('termo.banda', {a: F.d2(r.valor), b: F.pct2(r.alto)});
+  return r.id === 'tipo_bce' ? F.pct2(r.valor) : /^m/.test(r.id) ? F.spct(r.valor) : F.pct(r.valor);
+}
+function termoEstado(r) {
+  if (/^curva/.test(r.id)) {
+    const si = r.valor < 0, otro = si ? r.positiva : r.invertida;
+    return otro ? T(si ? 'termo.curva.si' : 'termo.curva.no', {fecha: F.date(otro), hace: haceTxt(mesesEntre(otro, r.fecha))}) : T(si ? 'termo.curva.siempre' : 'termo.curva.nunca');
+  }
+  if (/^m/.test(r.id)) return T('termo.dinero.' + segun(+r.valor.toFixed(1)), {nominal: F.spct(r.nominal), inflacion: F.spct(r.inflacion)});
+  if (/^ipc/.test(r.id)) return T('termo.ipc.' + r.id.slice(4) + '.' + segun(+(r.valor - 2).toFixed(1)));
+  const n = mesesEntre(r.desde, r.fecha), sube = r.sentido > 0;
+  const fin = r.sin_cambio ? ' ' + T('termo.tipo.reunion', {fecha: F.date(r.sin_cambio)}) : '';
+  if (n >= TERMO_QUIETO) return T(sube ? 'termo.tipo.quieto.subida' : 'termo.tipo.quieto.bajada', {hace: haceTxt(n), fecha: F.date(r.desde)}) + fin;
+  return (r.cambios === 1 ? T(sube ? 'termo.tipo.sube' : 'termo.tipo.baja', {fecha: F.date(r.desde)}) : T(sube ? 'termo.tipo.suben' : 'termo.tipo.bajan', {n: r.cambios <= 10 ? T('termo.n.' + r.cambios) : r.cambios, fecha: F.date(r.primero)})) + fin;
+}
+dash.draw('termometro', (el) => {
+  const d = listo(el, ['termometro']); if (!d) return;
+  el.replaceChildren(...TERMO.map(([grupo, filas]) => {
+    const s = pon('section'); s.append(pon('h4', '', T('termo.' + grupo)));
+    filas.forEach(([nombre, id]) => {
+      const caja = pon('div', 'p27-termo-r'), v = pon('div', 'p27-termo-v'), r = d[0].find((x) => x.id === id); caja.dataset.termo = id; v.append(pon('b', '', T('termo.' + nombre))); caja.append(v); s.append(caja);
+      if (!r) { v.append(pon('span', 'p27-k', T('sin_dato'))); return; }
+      const pie = pon('p', 'p27-k'), chip = (t, clase) => pie.append(' ', pon('span', 'p27-chip' + (clase || ''), t));
+      v.append(pon('span', 'p27-v', termoValor(r)), pon('span', 'p27-k', r.desde ? T('termo.vigente', {fecha: F.date(r.desde)}) : fechaCorta(r.fecha)));
+      pie.append(enlaceA(r.url, T('termo.fuente.' + r.fuente)));
+      if (r.calculo) chip(T('termo.calculo')); if (r.provisional) chip(T('termo.provisional')); if (termoViejo(r)) chip(T('mercado.antiguo'), ' p27-antiguo');
+      caja.append(pon('p', '', termoEstado(r)), pie);
+    });
+    s.append(pon('p', 'p27-k', T('termo.' + grupo + '.que'))); return s;
+  }));
+});
+dash.draw('termometro-pie', (el) => { const d = listo(el, ['termometro']), r = d && d[0].find((x) => x.id === 'ipc_usa'); if (!d) return; el.replaceChildren(); conEnlaces(el, T('termo.pie', {leido: r ? F.date(r.leido) : '—'}), [enlaceA('https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions', 'NBER')]); });
+
 // Tensión en los mercados financieros (CISS, del BCE), de 0 a 1. Describe lo que ya ha pasado: sin niveles de alarma, sin colores de pérdida o ganancia y sin conectarlo con la cartera.
 const tension = () => dash.data('tension').data[0];
 dash.draw('tension-hoy', (el) => {

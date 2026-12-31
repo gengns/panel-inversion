@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 const DIAS = 30, json = async (n) => JSON.parse(await readFile(new URL('../data/' + n + '.json', import.meta.url), 'utf8'));
 const FECHA = /^\d{4}-\d{2}(-\d{2})?$/, fallos = [], viejas = [], pendientes = [];
 const dias = (f) => Math.floor((Date.now() - Date.parse(f.length > 7 ? f : new Date(Date.UTC(+f.slice(0, 4), +f.slice(5), 0)).toISOString().slice(0, 10))) / 864e5);
-const edad = (donde, f) => { if (!FECHA.test(f || '')) fallos.push(donde + ': falta la fecha'); else if (dias(f) > DIAS) viejas.push(donde + ': la cifra es del ' + f + ' (' + dias(f) + ' días)'); };
+const edad = (donde, f, tope = DIAS) => { if (!FECHA.test(f || '')) fallos.push(donde + ': falta la fecha'); else if (dias(f) > tope) viejas.push(donde + ': la cifra es del ' + f + ' (' + dias(f) + ' días)'); };
 const refs = new Map((await json('referencias')).map((r) => [r.id, r])), usadas = new Set();
 for (const r of refs.values()) if (!r.es || !r.en || !/^https:\/\//.test(r.url) || !FECHA.test(r.fecha)) fallos.push('referencias.json, ' + r.id + ': falta el nombre, el enlace https o la fecha');
 // Quien solo recopila datos de otros no es la fuente: se dice junto al enlace.
@@ -45,6 +45,9 @@ for (const t of await json('tablas')) {
 }
 for (const r of await json('mercado')) edad('mercado.json, ' + r.id, r.fecha);
 for (const r of await json('tension')) { if (!r.fuente || !/^https:\/\//.test(r.url) || !FECHA.test(r.desde || '') || !FECHA.test(r.alto?.fecha || '')) fallos.push('tension.json, ' + r.id + ': falta la fuente, el enlace https o el periodo'); edad('tension.json, ' + r.id, r.fecha); }
+
+// Termómetro: los datos mensuales salen con uno o dos meses de retraso, así que avisan a los 75 días, como en la página.
+for (const r of await json('termometro')) { if (!r.fuente || !/^https:\/\//.test(r.url) || !Number.isFinite(r.valor)) fallos.push('termometro.json, ' + r.id + ': falta el valor, la fuente o el enlace https'); edad('termometro.json, ' + r.id, r.fecha, r.fecha?.length > 7 ? DIAS : 75); }
 
 if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));
 viejas.forEach((t) => console.log((process.env.GITHUB_ACTIONS ? '::warning::' : 'AVISO  ') + t));

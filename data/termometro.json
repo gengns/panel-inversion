@@ -1,0 +1,94 @@
+[
+ {
+  "id": "curva_usa",
+  "valor": 0.6,
+  "fecha": "2026-12-30",
+  "invertida": "2025-10-16",
+  "positiva": "2026-12-30",
+  "modo": "auto",
+  "calculo": true,
+  "fuente": "tesoro",
+  "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026"
+ },
+ {
+  "id": "curva_euro",
+  "valor": 0.52,
+  "fecha": "2026-12-29",
+  "invertida": "2025-01-09",
+  "positiva": "2026-12-29",
+  "modo": "auto",
+  "calculo": true,
+  "fuente": "bce",
+  "url": "https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y"
+ },
+ {
+  "id": "m1",
+  "valor": -1.64,
+  "fecha": "2026-11",
+  "nominal": 2.06,
+  "inflacion": 3.7,
+  "modo": "auto",
+  "calculo": true,
+  "fuente": "bce_eurostat",
+  "url": "https://data.ecb.europa.eu/data/datasets/BSI/BSI.M.U2.Y.V.M10.X.I.U2.2300.Z01.A"
+ },
+ {
+  "id": "m3",
+  "valor": -0.83,
+  "fecha": "2026-11",
+  "nominal": 2.87,
+  "inflacion": 3.7,
+  "modo": "auto",
+  "calculo": true,
+  "fuente": "bce_eurostat",
+  "url": "https://data.ecb.europa.eu/data/datasets/BSI/BSI.M.U2.Y.V.M30.X.I.U2.2300.Z01.A"
+ },
+ {
+  "id": "tipo_bce",
+  "valor": 2.75,
+  "fecha": "2026-12-31",
+  "desde": "2026-12-23",
+  "sentido": 1,
+  "cambios": 3,
+  "primero": "2026-06-17",
+  "sin_cambio": "2026-10-29",
+  "modo": "auto",
+  "fuente": "bce",
+  "url": "https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV"
+ },
+ {
+  "id": "tipo_fed",
+  "valor": 4,
+  "fecha": "2026-12-31",
+  "desde": "2026-12-10",
+  "sentido": 1,
+  "cambios": 2,
+  "primero": "2026-09-17",
+  "alto": 4.25,
+  "sin_cambio": "2026-10-28",
+  "modo": "auto",
+  "fuente": "fed",
+  "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+ },
+ {
+  "id": "ipc_euro",
+  "valor": 3.7,
+  "fecha": "2026-11",
+  "provisional": false,
+  "modo": "auto",
+  "fuente": "eurostat",
+  "url": "https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr"
+ },
+ {
+  "id": "ipc_usa",
+  "valor": 3.7,
+  "fecha": "2026-11",
+  "indice": 336.04,
+  "indice_antes": 324.122,
+  "leido": "2026-12-31",
+  "modo": "auto",
+  "calculo": true,
+  "fuente": "bls",
+  "url": "https://data.bls.gov/timeseries/CUUR0000SA0"
+ }
+]

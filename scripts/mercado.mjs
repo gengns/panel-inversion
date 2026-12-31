@@ -1,6 +1,6 @@
 // Actualiza los datos automáticos de data/mercado.json y data/en/mercado.json con fuentes oficiales.
 // Solo cambia valor, fecha y, en la Letra, url. Los datos con modo "manual" no se tocan.
-// También escribe data/tension.json, el indicador de tensión de los mercados del BCE (CISS).
+// También escribe data/tension.json, el indicador de tensión de los mercados del BCE (CISS), y data/termometro.json (termometro.mjs).
 // Cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00 de España
 // (`diaDeMercado`, en registro.mjs). Las que fallan se reintentan en la ejecución siguiente,
 // hasta INTENTOS veces al día. La cuenta se guarda en scripts/mercado-estado.json.
@@ -9,10 +9,12 @@
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {diaDeMercado, diaEnMadrid, HORA_MERCADO, motivo, resumen} from './registro.mjs';
+import {admite, FUENTES, ORDEN} from './termometro.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const ARCHIVOS = [DATOS + '/mercado.json', DATOS + '/en/mercado.json'];
 const TENSION = DATOS + '/tension.json';
+const TERMOMETRO = DATOS + '/termometro.json';
 const ESTADO = process.argv[3] || fileURLToPath(new URL('mercado-estado.json', import.meta.url));
 const INTENTOS = 3; // al día
 const AVISO_BOE = 3; // días seguidos sin leer la Letra para preguntar si pasa a manual
@@ -143,6 +145,23 @@ async function leeTension() {
   } catch (e) { return {detalle: 'tension, ' + motivo(e) + '; se conserva ' + antes, fallo: true, motivo: motivo(e)}; }
 }
 
+// Termómetro: cada fuente da una o varias lecturas. Si una falla, se conservan las suyas. El archivo se escribe al final, de una vez.
+const termoTexto = await readFile(TERMOMETRO, 'utf8').catch(() => ''), termo = Object.fromEntries((termoTexto ? JSON.parse(termoTexto) : []).map((r) => [r.id, r]));
+const cuenta = (r) => (r ? r.valor + ' (' + r.fecha + ')' : 'nada');
+async function leeTermometro(fuente) {
+  try {
+    const nuevas = Object.entries(await FUENTES[fuente](pide, hoy, termo)).map(([id, r]) => [id, admite(id, r, termo[id])]);
+    const detalles = nuevas.map(([id, r]) => { const antes = cuenta(termo[id]); if (r) termo[id] = {id, ...r}; return id + (cuenta(termo[id]) === antes ? ' sigue en ' + antes : ' pasa de ' + antes + ' a ' + cuenta(r)); });
+    return {detalle: detalles.join(' · '), fallo: false};
+  } catch (e) { return {detalle: motivo(e) + '; se conserva lo anterior', fallo: true, motivo: motivo(e)}; }
+}
+async function guardaTermometro() {
+  const texto = JSON.stringify(ORDEN.filter((id) => termo[id]).map((id) => termo[id]), null, 1) + '\n';
+  if (texto === termoTexto || !Object.keys(termo).length) return;
+  await writeFile(TERMOMETRO + '.tmp', texto); await rename(TERMOMETRO + '.tmp', TERMOMETRO);
+  console.log('termometro.json: guardado.');
+}
+
 const noFiable = (texto) => Object.assign(new Error(texto), {dato: true});
 // Devuelve la observación que hay que guardar, o null si no hay nada más reciente. Lanza un error si no es fiable.
 function elige(id, obs, guardado) {
@@ -172,7 +191,8 @@ const LECTORES = [
   ['Bundesbank', {bund10y: bundesbank}],
   ['EIA', {brent: eia}],
   ['BOE', {letra12: boe}],
-  ['BCE, tensión', null], // va en su propio archivo
+  ['BCE, tensión', null, leeTension], // va en su propio archivo
+  ...Object.keys(FUENTES).map((f) => [f, null, () => leeTermometro(f)]), // y el termómetro, en el suyo
 ];
 const pendientes = LECTORES.filter(([fuente]) => !estado.leidas.includes(fuente));
 if (!pendientes.length || estado.intentos >= INTENTOS) {
@@ -183,8 +203,8 @@ if (!pendientes.length || estado.intentos >= INTENTOS) {
 }
 estado.intentos++;
 let bien = 0;
-const lineas = await Promise.all(pendientes.map(async ([fuente, datos]) => {
-  if (!datos) return {fuente, ...await leeTension()};
+const lineas = await Promise.all(pendientes.map(async ([fuente, datos, aparte]) => {
+  if (!datos) return {fuente, ...await aparte()};
   let fallo = false, causa = '';
   const detalles = await Promise.all(Object.entries(datos).map(async ([id, lee]) => {
     const filas = tablas.map((t) => t.find((x) => x.id === id));
@@ -204,8 +224,9 @@ const lineas = await Promise.all(pendientes.map(async ([fuente, datos]) => {
   }));
   return {fuente, detalle: detalles.join(' · '), fallo, motivo: causa};
 }));
+await guardaTermometro();
 const nuevos = tablas.map((t) => JSON.stringify(t, null, 1) + '\n');
-if (!pendientes.some(([, datos]) => datos)) { /* solo faltaba la tensión, que va aparte */ }
+if (!pendientes.some(([, datos]) => datos)) { /* solo faltaban las que van en su propio archivo */ }
 else if (!bien) console.log('mercado.json: no ha servido ninguna fuente; se deja como estaba.');
 else if (nuevos.every((t, i) => t === textos[i])) console.log('mercado.json: sin cambios.');
 else {

@@ -168,6 +168,7 @@ Cada dato de `mercado.json` lleva `fuente`, `url`, `fecha` y `modo`. La página 
 | Brent | automático | EIA, precio al contado; se publica una vez por semana |
 | S&P 500, Nasdaq, oro y mediana de objetivos | manual | la que indique cada dato |
 | Tensión de los mercados (`tension.json`) | automático | BCE, CISS de la zona euro, diario |
+| Termómetro (`termometro.json`) | automático | Tesoro de EE. UU., BCE, Reserva Federal, Eurostat y BLS; ver «Termómetro» |
 
 `node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada vez que lee las noticias, programado o a mano, pero cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00, hora de España, porque el BCE y el Bundesbank publican por la tarde. Si GitHub no lanza ninguna entre las 18:00 y medianoche, lee la primera del día siguiente, y a las 18:00 empieza otra vez la cuenta. Las que fallan se reintentan en la ejecución siguiente, hasta tres intentos al día. La cuenta está en `scripts/mercado-estado.json`: para forzar otra lectura, borra ahí el contenido de `dia`. El resumen de la ejecución dice si el mercado se leyó, se saltó o falló, y por qué. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución con la causa. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
 
@@ -177,12 +178,50 @@ Para cambiar un dato manual, edita `valor`, `fecha` y, si hace falta, `fuente` y
 
 En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actual de ese dato: no copies cifras de mercado a mano.
 
+### Termómetro
+
+La tarjeta «Termómetro» de «Qué está pasando» enseña ocho lecturas en cuatro grupos. `scripts/termometro.mjs` las lee una vez al día, desde `mercado.mjs`, y guarda solo números en `data/termometro.json`; las frases las calcula la página (`termoEstado`, en `app.js`). Ninguna fuente pide clave.
+
+| Lectura | Fuente | Qué se hace |
+|---|---|---|
+| Curva de EE. UU. | Tesoro, curva diaria | 10 años menos 3 meses. Solo se piden dos meses: el último día invertida se guarda y se conserva (el primero, 16 oct 2025, se leyó en el Tesoro el 31 dic 2026) |
+| Curva de la zona euro | BCE, curva de la deuda con mejor nota (AAA) | 10 años menos 3 meses, con la serie entera desde 2004 |
+| M1 y M3 | BCE, crecimiento en 12 meses, y Eurostat | crecimiento menos inflación, del último mes que tienen los dos |
+| Tipo del BCE | BCE, facilidad de depósito | desde cuándo, cuántos cambios en el mismo sentido desde el último contrario y, de su lista de decisiones, la última reunión sin cambio (si no se puede leer, no se dice) |
+| Tipo de la Fed | Reserva Federal, tabla de cambios | lo mismo, con el extremo bajo de la banda y su calendario de reuniones |
+| Inflación de la zona euro | Eurostat, IPCA | tal cual |
+| Inflación de EE. UU. | BLS, índice sin desestacionalizar | variación en 12 meses. Octubre de 2025 no existe: no se rellena |
+
+`node scripts/termometro-prueba.mjs` comprueba los cálculos sin red, y con `--navegador`, las frases y la tarjeta.
+
+#### Reglas de «Qué hizo cada activo otras veces» (sin hacer todavía)
+
+Fijadas el 31 de diciembre de 2026, antes de calcular ningún resultado por activo. Se publican todos los casos, salgan como salgan, y no se cambian después de ver los resultados.
+
+| Caso | Regla, mes a mes | Datos |
+|---|---|---|
+| Curva invertida | media del mes por debajo de 0 | EE. UU., 10 años menos 3 meses: Reserva Federal (vía FRED) hasta 1989 y Tesoro desde 1990 |
+| Condiciones financieras estrechas | media del mes entre el 20 % más alto desde 1980 | CISS del BCE |
+| Tipos bajando y tipos subiendo, zona euro | 0,25 puntos o más, frente a seis meses antes | tipo de descuento del Bundesbank hasta 1998 y facilidad de depósito del BCE desde 1999; no se comparan entre sí, así que no hay dato en la primera mitad de 1999 |
+| Tipos bajando y tipos subiendo, EE. UU. | igual | tipo efectivo de los fondos federales, media del mes |
+| Inflación por encima del 3 % y del 4 % | variación en 12 meses | Alemania hasta 1995 y zona euro desde 1996, la serie que ya usa el panel |
+
+- **Episodio:** tres meses seguidos o más. Dos separados por menos de 12 meses cuentan como uno.
+- **Resultado:** los 12 meses que siguen al final del tercer mes. Si aún no han pasado, el episodio no cuenta.
+- **Por activo:** mediana, peor, mejor y número de episodios. Con menos de cinco se dice en la propia casilla.
+- **«Se cumple hoy»:** la regla se cumple con el último mes disponible. Es una descripción, sin más.
+
 ### Condiciones de uso de cada fuente
 
 | Fuente | Condiciones | Estado |
 |---|---|---|
 | BCE, tensión de los mercados (CISS) | [Aviso legal](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html): libre, citando la fuente; si se hacen cálculos, hay que decirlo | leído el 30 dic 2026 |
 | BCE y Bundesbank | [Reutilización de estadísticas del SEBC](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html): libre, citando la fuente y sin modificar los datos | leído el 27 dic 2026 |
+| Eurostat, en el termómetro | [Copyright](https://ec.europa.eu/eurostat/help/copyright-notice): libre, también con fines comerciales, citando la fuente | leído el 28 dic 2026 |
+| Reserva Federal (cambios de tipos) | [Aviso](https://www.federalreserve.gov/disclaimer.htm): dominio público, citando a la Junta. Se usa esta página y no la Fed de Nueva York, que obliga a incluir su propio texto legal | leído el 31 dic 2026 |
+| BLS (inflación de EE. UU.) | [Dominio público](https://www.bls.gov/bls/linksite.htm), citando la fuente; las [condiciones de su API](https://www.bls.gov/developers/termsOfService.htm) piden la fecha de lectura y una frase que va al pie de la tarjeta | leído el 31 dic 2026 |
+| Tipo de descuento del Bundesbank, 1948-1998 (para la tabla por activo) | [Página de la serie](https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/discount-rate-lombard-rate-and-base-rate-651504), `BBIN1.M.DE.BBK.BBKDIS.DEM.ME`; reutilización libre del SEBC, citando la fuente | leído el 31 dic 2026 |
+| Fondos federales ([`FEDFUNDS`](https://fred.stlouisfed.org/series/FEDFUNDS)), bono a 10 años ([`GS10`](https://fred.stlouisfed.org/series/GS10)) y letra a 3 meses ([`TB3MS`](https://fred.stlouisfed.org/series/TB3MS)) | Junta de la Reserva Federal, vía FRED: «Public Domain: Citation Requested». Se bajan a mano, una vez al año | leído el 31 dic 2026 |
 | BOE | [Aviso legal](https://www.boe.es/informacion/aviso_legal/index.php): permite reutilizar, también con fines comerciales | leído el 27 dic 2026 |
 | EIA | [Copyrights and reuse](https://www.eia.gov/about/copyrights_reuse.php): dominio público, citando la fuente y la fecha | leído el 27 dic 2026 |
 | Tesoro de EE. UU. | [Avisos del sitio](https://home.treasury.gov/subfooter/site-policies-and-notices): no dice nada expreso; es un dato del Gobierno federal | sin revisar |
