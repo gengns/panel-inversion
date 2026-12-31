@@ -1757,6 +1757,67 @@ dash.draw('termometro', (el) => {
 });
 dash.draw('termometro-pie', (el) => { const d = listo(el, ['termometro']), r = d && d[0].find((x) => x.id === 'ipc_usa'); if (!d) return; el.replaceChildren(); conEnlaces(el, T('termo.pie', {leido: r ? F.date(r.leido) : '—'}), [enlaceA('https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions', 'NBER')]); });
 
+// --- «Qué hizo cada activo otras veces» (data/veces.json) y la tabla de adelantos (data/adelantos.json). Reglas fijadas en el README antes de ver resultados. Sin colores, sin orden por resultado y sin conectarlo con la cartera.
+// Si la regla de cada caso se cumple hoy: true, false o null (dato antiguo o que falta).
+function vecesHoy(id) {
+  const t = (x) => { const r = dash.data('termometro').data.find((q) => q.id === x); return r && !termoViejo(r) ? r : null; };
+  if (id === 'ciss') { const r = tension(); return (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > DIAS_ANTIGUO ? null : d3.mean(r.semanas.slice(-4)) > dash.data('veces').data.umbral_ciss; }
+  if (id === 'curva') { const r = t('curva_usa'); return r && r.valor < 0; }
+  if (/^ipc/.test(id)) { const r = t('ipc_euro'); return r && r.valor > +id.slice(3); }
+  const r = t(id.startsWith('euro') ? 'tipo_bce' : 'tipo_fed'); if (!r || r.hace6 == null) return null;
+  return (id.endsWith('sube') ? 1 : -1) * (r.valor - r.hace6) >= 0.25 - 1e-9;
+}
+const conMas = (f, v, d) => (+v.toFixed(d) === 0 ? F[d ? 'pct' : 'pct0'](0) : F[f](v)); // el cero, sin signo
+dash.draw('veces', (el) => {
+  const d = listo(el, ['veces', 'activos', 'termometro', 'tension']); if (!d) return;
+  const v = d[0], modo = state.real ? 'hoy' : 'sin', cab = pon('tr'), thead = pon('thead'), cuerpo = pon('tbody');
+  const cabeza = (t, ...mas) => { const th = pon('th'); th.scope = 'col'; th.append(pon('span', 'p27-veces-t', t), ...mas); return th; };
+  cab.append(cabeza(T('veces.activo')), cabeza(T('veces.siempre'), pon('span', 'p27-veces-k', T('veces.siempre.que'))), ...v.casos.map((c) => {
+    const hoy = vecesHoy(c.id), th = cabeza(T('veces.caso.' + c.id)); th.dataset.caso = c.id;
+    if (hoy !== false) th.append(pon('span', 'p27-chip p27-veces-hoy', T(hoy ? 'veces.hoy' : 'veces.hoy.nose'))); return th;
+  }));
+  thead.append(cab);
+  const casilla = (r, caso) => {
+    const td = pon('td'); if (!r || !r.n) { td.append(pon('span', 'p27-veces-k', T('sin_dato'))); return td; }
+    if (r.lista) { // con menos de cinco, sin mediana: cada episodio, con el mes en que empezó
+      const ul = pon('ul', 'p27-veces-l'); r.lista.forEach((x) => ul.append(pon('li', '', T('veces.uno', {mes: mesTxt(mesN(x.de)), v: conMas('spct', x.v, 1)}))));
+      td.append(ul, pon('span', 'p27-veces-pocos', T(r.n === 1 ? 'veces.pocos.uno' : 'veces.pocos', {n: r.n}))); return td;
+    }
+    td.append(pon('b', 'p27-veces-m', conMas('spct', r.mediana, 1)), pon('span', 'p27-veces-k', T('veces.rango', {peor: conMas('spct0', r.peor, 0), mejor: conMas('spct0', r.mejor, 0)})));
+    if (caso) td.append(pon('span', 'p27-veces-k', T('veces.n', {n: r.n})));
+    return td;
+  };
+  d[1].forEach((a) => {
+    const x = v.activos.find((q) => q.id === a.id), tr = pon('tr'), th = pon('th'); th.scope = 'row'; th.append(pon('span', '', a.nombre));
+    if (x) th.append(pon('span', 'p27-veces-k', T('veces.desde', {mes: mesTxt(mesN(x.desde))})));
+    tr.append(th, casilla(x && x.siempre[modo]), ...v.casos.map((c) => casilla(x && c.activos[a.id][modo], true))); cuerpo.append(tr);
+  });
+  el.replaceChildren(thead, cuerpo);
+});
+dash.draw('veces-detalle', (el) => {
+  const v = dash.data('veces').data, enlaces = (li, fs) => { fs.forEach((f, i) => li.append(i ? '; ' : '', enlaceA(f.url, f.fuente))); li.append('.'); };
+  el.replaceChildren(...v.casos.map((c) => {
+    const li = pon('li'); li.append(pon('b', '', T('veces.caso.' + c.id) + ':'), ' ' + T('veces.regla.' + c.id, {umbral: F.d3(v.umbral_ciss)}) + ' ' + T('veces.episodios', {n: c.episodios.length, lista: c.episodios.map((e) => T(e.sigue ? 'veces.sigue' : 'veces.tramo', {a: mesTxt(mesN(e.de)), b: mesTxt(mesN(e.a))})).join('; ')}) + ' ' + T('veces.fuente') + ' ');
+    enlaces(li, c.fuentes); return li;
+  }), ...d3.groups(v.activos, (a) => a.fuente).map(([f, as]) => { const li = pon('li'); li.append(pon('b', '', as.map((a) => (activo(a.id) || {nombre: a.id}).nombre).join('; ') + ':'), ' '); enlaces(li, [{fuente: f, url: as[0].url}]); return li; }));
+});
+dash.draw('veces-fecha', (el) => { const v = dash.data('veces').data; el.textContent = T('veces.fecha', {fecha: F.date(v.fecha), hasta: mesTxt(mesN(v.hasta))}); });
+const trimTxt = (t) => T('graf.trimestre.ano', {n: t.at(-1), a: t.slice(0, 4)}), sinCero = (c) => c.lo > 0 || c.hi < 0;
+dash.draw('adelantos', (el) => {
+  const d = listo(el, ['adelantos']); if (!d) return;
+  const cab = pon('tr'), thead = pon('thead'), cuerpo = pon('tbody'), num = (v) => (v > 0 ? '+' : '') + F.d2(v), col = (t) => { const th = pon('th', '', t); th.scope = 'col'; return th; };
+  cab.append(col(T('adel.lectura')), col(T('adel.anos')), ...d[0].filas[0].todo.map((c) => col(T(c.a ? 'adel.antes' : 'adel.mismo', {n: c.a})))); thead.append(cab);
+  d[0].filas.forEach((f) => ['todo', 'sin_covid'].forEach((k) => {
+    const tr = pon('tr'), c0 = f[k][0];
+    if (k === 'todo') { const th = pon('th', '', T('adel.' + f.id)); th.scope = 'rowgroup'; th.rowSpan = 2; tr.append(th); }
+    const anos = pon('td'); anos.append(pon('span', 'p27-veces-k', T('adel.' + k, {desde: trimTxt(c0.desde), hasta: trimTxt(c0.hasta)}))); tr.append(anos, ...f[k].map((c) => { const td = pon('td'); td.append(pon(sinCero(c) ? 'b' : 'span', 'p27-veces-m', num(c.r)), pon('span', 'p27-veces-k', T('adel.margen', {lo: num(c.lo), hi: num(c.hi)})), pon('span', 'p27-veces-k', T('adel.n', {n: c.n}))); return td; }));
+    cuerpo.append(tr);
+  }));
+  el.replaceChildren(thead, cuerpo);
+});
+dash.draw('adelantos-frase', (el) => { const c = dash.data('adelantos').data.filas.flatMap((f) => f.todo.concat(f.sin_covid)); el.textContent = T('adel.cuenta', {n: c.filter(sinCero).length, total: c.length}); });
+dash.draw('adelantos-pie', (el) => { const a = dash.data('adelantos').data; el.replaceChildren(T('adel.fuentes', {fecha: F.date(a.fecha)}) + ' '); a.fuentes.forEach((f, i) => el.append(i ? '; ' : '', enlaceA(f.url, f.fuente))); el.append('.'); });
+
 // Tensión en los mercados financieros (CISS, del BCE), de 0 a 1. Describe lo que ya ha pasado: sin niveles de alarma, sin colores de pérdida o ganancia y sin conectarlo con la cartera.
 const tension = () => dash.data('tension').data[0];
 dash.draw('tension-hoy', (el) => {
@@ -2547,7 +2608,7 @@ function sincroniza() {
   dash.draw('orden'); document.getElementById('marca-esc').value = state.marca;
 }
 function redibuja() {
-  [...PORTADA, 'real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'carta-base', 'carta-cartera', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  [...PORTADA, 'real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'carta-base', 'carta-cartera', 'plazo-txt', 'peso', 'peso-grupo', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.

@@ -4,6 +4,7 @@
 // - data/jst.json: bolsa y deuda por países, anuales. Aparte porque lleva su propia licencia, CC BY-NC-SA 4.0 (uso no comercial).
 // Uso, a mano y una vez al año (pasos en el README): node scripts/historico.mjs
 // Las series de Kenneth French se leen en memoria y no se guardan nunca: no permite redistribuirlas.
+import {cambia, cumplen, episodios, resumen, umbralAlto} from './veces.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
 import {inflateRawSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
@@ -180,6 +181,40 @@ const ACTIVOS = [
   {id: 'cobre', fuente: 'mundial', largo: true, serie: enEuros(metal.basicos)},
 ];
 
+// --- «Qué hizo cada activo otras veces» (veces.mjs), con las reglas del README. Con --veces se escribe solo data/veces.json y se acaba aquí.
+if (process.argv.includes('--veces')) {
+  const curvas = JSON.parse(await readFile(ruta('curva'), 'utf8')), cu = curvas.find((z) => z.zona === 'usa'), c0 = mes(+cu.desde.slice(0, 4), +cu.desde.slice(5));
+  const fondos = new Map((await baja('https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS')).toString().trim().split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((f) => f[1] && f[1] !== '.').map((f) => [mes(+f[0].slice(0, 4), +f[0].slice(5, 7)), +f[1]]));
+  const descuento = new Map([...await bundesbank('BBIN1/M.DE.BBK.BBKDIS.DEM.ME')].filter(([m]) => m < mes(1999, 1))), actual = new Date(), esteMes = mes(actual.getUTCFullYear(), actual.getUTCMonth() + 1), bceMes = new Map();
+  for (let m = mes(1999, 1), v = null; m < esteMes; m++) { v = deposito.get(m) ?? v; if (v != null) bceMes.set(m, v); } // hasta el último mes completo, aunque los activos acaben antes
+  const cissDias = (await baja(BCE + 'CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX?format=csvdata&detail=dataonly')).toString().trim().split(/\r?\n/).map((l) => l.split(',')), kt = cissDias[0].indexOf('TIME_PERIOD'), kv = cissDias[0].indexOf('OBS_VALUE'), grupos = new Map();
+  for (const f of cissDias.slice(1)) { const m = mes(+f[kt].slice(0, 4), +f[kt].slice(5, 7)); if (!Number.isFinite(+f[kv])) continue; if (!grupos.has(m)) grupos.set(m, []); grupos.get(m).push(+f[kv]); }
+  const ciss = new Map([...grupos].filter(([m]) => m < esteMes).map(([m, v]) => [m, v.reduce((a, b) => a + b, 0) / v.length])), umbral = umbralAlto([...ciss.values()]);
+  const inflacion = new Map([...precios].filter(([m]) => precios.has(m - 12)).map(([m, v]) => [m, (v / precios.get(m - 12) - 1) * 100])), curva = new Map(cu.valores.map((v, i) => [c0 + i, v]));
+  const fed = {fuente: 'Board of Governors of the Federal Reserve System (US), via FRED (FEDFUNDS)', url: 'https://fred.stlouisfed.org/series/FEDFUNDS'}, oficial = [{fuente: 'Deutsche Bundesbank', url: 'https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/discount-rate-lombard-rate-and-base-rate-651504'}, {fuente: 'European Central Bank', url: 'https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV'}], ipcs = [FUENTES.bundesbank, {fuente: 'Eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr'}];
+  const CASOS = [
+    ['curva', [curva], (s) => cumplen(s, (v) => v < 0), cu.fuentes.map(({fuente, url}) => ({fuente, url}))],
+    ['ciss', [ciss], (s) => cumplen(s, (v) => v > umbral), [{fuente: 'European Central Bank', url: 'https://data.ecb.europa.eu/data/datasets/CISS/CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX'}]],
+    ['euro_baja', [descuento, bceMes], (s) => cambia(s, -1, 0.25), oficial], ['euro_sube', [descuento, bceMes], (s) => cambia(s, 1, 0.25), oficial],
+    ['usa_baja', [fondos], (s) => cambia(s, -1, 0.25), [fed]], ['usa_sube', [fondos], (s) => cambia(s, 1, 0.25), [fed]],
+    ['ipc3', [inflacion], (s) => cumplen(s, (v) => v > 3), ipcs], ['ipc4', [inflacion], (s) => cumplen(s, (v) => v > 4), ipcs],
+  ];
+  const LARGO = mes(1972, 10), CORTO = mes(DESDE, 1), desdeDe = (a) => (a.largo ? LARGO : CORTO), fecha = new Date().toISOString().slice(0, 10);
+  const conFechas = (r) => (r.lista ? {n: r.n, lista: r.lista.map((x) => ({de: texto(x.de), v: x.v}))} : r.n ? {...r, peor_de: texto(r.peor_de), mejor_de: texto(r.mejor_de)} : r), dosVeces = (a, ms, inicio) => ({hoy: conFechas(resumen(a.serie, precios, ms, false, inicio)), sin: conFechas(resumen(a.serie, precios, ms, true, inicio))});
+  const todos = (a) => { const l = []; for (let m = desdeDe(a); m + 12 <= fin; m++) l.push(m); return l; };
+  const veces = {
+    fecha, hasta: texto(fin), umbral_ciss: Math.round(umbral * 1000) / 1000,
+    activos: ACTIVOS.map((a) => ({id: a.id, desde: texto(desdeDe(a)), ...FUENTES[a.fuente], siempre: dosVeces(a, todos(a))})),
+    casos: CASOS.map(([id, ss, regla, fuentes]) => {
+      const eps = episodios(new Set(ss.flatMap(regla))), ultimo = Math.max(...ss.flatMap((s) => [...s.keys()])), cuentan = eps.filter((e) => e[0] + 2 >= LARGO);
+      return {id, hasta: texto(ultimo), fuentes, episodios: cuentan.map(([a, b]) => ({de: texto(a), a: texto(b), tercero: texto(a + 2), sigue: b === ultimo})), activos: Object.fromEntries(ACTIVOS.map((x) => [x.id, dosVeces(x, eps.map((e) => e[0] + 2).filter((m) => m >= desdeDe(x)), new Map(eps.map((e) => [e[0] + 2, e[0]])))]))};
+    }),
+  };
+  await writeFile(ruta('veces'), JSON.stringify(veces, null, 1).replace(/\{\s*("(?:n|de)"[^{}]*?)\s*\}/g, (_, x) => '{' + x.replace(/\s*\n\s*/g, ' ') + '}') + '\n');
+  console.log('veces.json, hasta ' + veces.hasta + '; CISS alto desde ' + veces.umbral_ciss);
+  for (const c of veces.casos) console.log(c.id.padEnd(10) + c.episodios.length + ': ' + c.episodios.map((e) => e.de + '/' + e.a + (e.sigue ? '…' : '')).join(' '));
+  process.exit();
+}
 const red = (v) => Math.round(v * 10) / 10;
 // Lo que quedaría de 100 € en cada periodo de n años que empieza en `ini` o después, descontada la inflación o sin descontar.
 function periodos(s, n, ini, sin) {

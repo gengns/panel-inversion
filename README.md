@@ -194,7 +194,9 @@ La tarjeta «Termómetro» de «Qué está pasando» enseña ocho lecturas en cu
 
 `node scripts/termometro-prueba.mjs` comprueba los cálculos sin red, y con `--navegador`, las frases y la tarjeta.
 
-#### Reglas de «Qué hizo cada activo otras veces» (sin hacer todavía)
+#### Reglas de «Qué hizo cada activo otras veces»
+
+La tabla está en «Histórico». Sus datos (`data/veces.json`) los escribe `node scripts/historico.mjs --veces`, a mano y una vez al año, después de `historico.mjs`; los cálculos están en `scripts/veces.mjs`. Solo guarda resultados, nunca las series de French. «Se cumple hoy» lo calcula la página (`vecesHoy`, en `app.js`).
 
 Fijadas el 31 de diciembre de 2026, antes de calcular ningún resultado por activo. Se publican todos los casos, salgan como salgan, y no se cambian después de ver los resultados.
 
@@ -209,7 +211,28 @@ Fijadas el 31 de diciembre de 2026, antes de calcular ningún resultado por acti
 - **Episodio:** tres meses seguidos o más. Dos separados por menos de 12 meses cuentan como uno.
 - **Resultado:** los 12 meses que siguen al final del tercer mes. Si aún no han pasado, el episodio no cuenta.
 - **Por activo:** mediana, peor, mejor y número de episodios. Con menos de cinco se dice en la propia casilla.
+- **Cambio de presentación, posterior a los resultados** (31 dic 2026, decidido por el propietario): con menos de cinco episodios la casilla no da mediana, peor ni mejor, sino cada episodio con el mes en que empezó y su resultado. Es más prudente y no cambia ni los casos ni las cuentas.
 - **«Se cumple hoy»:** la regla se cumple con el último mes disponible. Es una descripción, sin más.
+
+Precisiones, también escritas antes de calcular ningún resultado por activo:
+
+- **Desde cuándo:** cuentan los episodios cuyo tercer mes es de octubre de 1972 o posterior, cuando ya hay datos de todos los activos que no son bolsa; en las bolsas, de enero de 1991 o posterior. Es la base que ya usa el panel, y deja fuera los años en que el precio del oro estaba fijado.
+- **Activos:** los del catálogo que tienen serie en `historico.mjs`, en euros, con y sin inflación. «Cobre y metales industriales» usa el índice de metales básicos, como en el resto del panel. Los demás salen «sin dato».
+- **CISS:** el 20 % más alto se calcula con todas las medias mensuales desde 1980, también las posteriores a cada episodio.
+- **Tipos:** el oficial, a fin de mes; el de los fondos federales, la media del mes.
+- **Referencia:** junto a los casos va lo que hizo cada activo en cualquier periodo de 12 meses desde la misma fecha, para no leer como propio del caso lo que era lo habitual.
+- **«Se cumple hoy» en la página:** se calcula con las lecturas diarias. En los tipos, el oficial de hoy frente al de hace seis meses (en EE. UU., el extremo bajo de la banda); en el CISS, la media de las cuatro últimas semanas.
+
+#### ¿Va el dinero por delante del crecimiento?
+
+La tabla de adelantos, también en «Histórico», compara M3, M3 y M1 menos inflación y el CISS con el PIB de la zona euro, y M2 menos inflación con el de EE. UU. `node scripts/adelantos.mjs`, a mano y una vez al año, escribe `data/adelantos.json`.
+
+- **Cuenta:** correlación entre la media de tres meses de la lectura (0, 3, 6 y 12 meses antes) y el crecimiento interanual del PIB de cada trimestre, con todos los años y sin 2020 ni 2021.
+- **Margen del 95 %:** 2.000 repeticiones con bloques de 8 trimestres al azar, con semilla fija.
+- **Límites, dichos en la página:** tres recesiones en la zona euro, datos ya revisados y varias medidas probadas. Se publican también las que no encajan, y se dice cuál falta.
+- **Sin publicar:** el índice de condiciones financieras de la Fed de Chicago (NFCI) también se probó. FRED lo marca «Copyrighted: Citation Required» y el aviso legal de la Fed de Chicago prohíbe crear derivados sin permiso; queda fuera hasta que lo decida el propietario.
+
+Las dos tablas se comprueban con `node scripts/veces-prueba.mjs --navegador`.
 
 ### Condiciones de uso de cada fuente
 
@@ -353,7 +376,7 @@ La tabla de la misma pestaña dice qué activos se han movido a la vez y cuáles
 No es automático a propósito: un mes más apenas cambia el resultado y conviene revisarlo.
 
 1. Relee las condiciones de Kenneth French, del Banco Mundial y de JST (tabla de abajo). Si ya no permiten publicar cálculos, no sigas y quita esos activos de `data/historico.json`.
-2. Ejecuta `node scripts/historico.mjs` (Node 20 o posterior, sin instalar nada). Tarda unos segundos y enseña cada cifra al lado de la publicada. Si una fuente falla o un resultado es imposible, no guarda nada.
+2. Ejecuta `node scripts/historico.mjs` (Node 20 o posterior, sin instalar nada). Tarda unos segundos y enseña cada cifra al lado de la publicada. Si una fuente falla o un resultado es imposible, no guarda nada. Después, `node scripts/curva.mjs`, `node scripts/historico.mjs --veces` y `node scripts/adelantos.mjs`, en ese orden.
 3. Revisa las diferencias: lo peor y lo mejor solo deberían cambiar si el último año fue extremo o la fuente ha corregido datos antiguos.
 4. Ejecuta `node scripts/idiomas.mjs`, mira la página en local y sube `data/historico.json`, `data/series.json`, `data/jst.json` y `data/correlaciones.json`.
 

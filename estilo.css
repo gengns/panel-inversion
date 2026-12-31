@@ -333,6 +333,20 @@
 .p27-marcado rect{fill:var(--color-fg);fill-opacity:.12;stroke:var(--color-fg);stroke-width:1}
 .p27-episodio line{stroke:var(--color-fg-muted);stroke-dasharray:3 3}
 .p27-episodio text{font-size:11px;fill:var(--color-fg)}
+.p27-veces-tabla{min-width:1150px;border-collapse:separate;border-spacing:0}
+.p27-veces-tabla th,.p27-veces-tabla td{min-width:98px;padding:8px 10px 8px 0}
+.p27-veces-tabla thead th{color:var(--color-fg);vertical-align:top}
+.p27-veces-tabla tbody th{color:var(--color-fg);vertical-align:top}
+.p27-veces-tabla tr>:first-child:not(td){position:sticky;left:0;z-index:1;background:var(--color-panel);min-width:128px;width:150px;overflow-wrap:break-word}
+.p27-veces-t,.p27-veces-k,.p27-veces-pocos,.p27-veces-m{display:block}
+.p27-veces-k{font-weight:400;color:var(--color-fg-muted)}
+.p27-veces-m{font-size:15px;font-variant-numeric:tabular-nums}
+.p27-veces-pocos{color:var(--color-fg);font-weight:600;border-left:3px solid var(--color-fg-muted);padding-left:5px;margin-top:2px}
+.p27-veces-l{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}
+.p27-veces-l li{white-space:nowrap}
+#veces-aviso span{display:block;margin-top:4px}
+.p27-veces-hoy{display:inline-block;margin-top:4px}
+.p27-adel-tabla{min-width:760px}
 .p27-recesiones rect{fill:var(--color-fg);fill-opacity:.07;stroke:var(--color-fg-muted);stroke-opacity:.45}
 .p27-recesiones .p27-rec-b{fill:var(--color-fg-muted);fill-opacity:1;stroke:none}
 .p27-curva-l{fill:none;stroke:var(--color-fg);stroke-width:1.5}

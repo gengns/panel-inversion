@@ -1,6 +1,6 @@
 // Comprueba el termómetro. Sin red: node scripts/termometro-prueba.mjs mira los cálculos (termometro.mjs).
 // Con --navegador, abre la página y mira cada frase con datos de ejemplo, en los dos idiomas y a tres anchos.
-import {admite, cambiosFed, curva, dinero, interanual, reunionesBce, reunionesFed, sinCambio, tipo} from './termometro.mjs';
+import {admite, cambiosFed, curva, dinero, haceSeis, interanual, reunionesBce, reunionesFed, sinCambio, tipo} from './termometro.mjs';
 
 const fallos = []; let hechas = 0;
 const igual = (que, visto, debe) => { hechas++; if (JSON.stringify(visto) !== JSON.stringify(debe)) fallos.push(que + ': ' + JSON.stringify(visto) + ', y debe ser ' + JSON.stringify(debe)); };
@@ -16,6 +16,7 @@ falla('curva sin datos', () => curva([dia('2026-01-05', NaN, 4)]));
 igual('tres subidas sin bajadas entre medias', tipo([v('2025-06-11', 2), v('2025-01-01', 2.25), v('2026-06-17', 2.25), v('2026-07-01', 2.25), v('2026-09-16', 2.5), v('2026-12-23', 2.75), v('2026-12-31', 2.75)]), {valor: 2.75, fecha: '2026-12-31', desde: '2026-12-23', sentido: 1, cambios: 3, primero: '2026-06-17'});
 igual('una bajada tras una subida', tipo([v('2026-01-01', 2), v('2026-02-01', 3), v('2026-03-01', 2.5)]), {valor: 2.5, fecha: '2026-03-01', desde: '2026-03-01', sentido: -1, cambios: 1, primero: '2026-03-01'});
 const fed = [v('2025-12-11', 3.5), v('2026-09-17', 3.75), v('2026-12-10', 4)], actas = ['2026-07-29', '2026-09-16', '2026-10-28', '2026-12-09'];
+igual('el tipo de hace seis meses', [haceSeis([v('2026-06-17', 2.25), v('2026-06-01', 2), v('2026-09-16', 2.5)], '2026-12-31'), haceSeis([v('2026-02-01', 2), v('2026-03-01', 3)], '2026-08-31'), haceSeis([v('2026-10-01', 2)], '2026-12-31')], [2.25, 2, null]);
 igual('última reunión sin cambio, entre dos subidas', sinCambio(actas, fed, 2, '2026-12-31'), '2026-10-28');
 igual('una reunión futura no cuenta', sinCambio([...actas, '2027-01-27'], fed, 2, '2026-12-31'), '2026-10-28');
 igual('una reunión posterior sin cambio', sinCambio([...actas, '2027-01-27'], fed, 2, '2027-02-10'), '2027-01-27');

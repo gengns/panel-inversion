@@ -26,6 +26,11 @@ export function tipo(obs) {
   let n = 1; while (cambios.at(-1 - n)?.sentido === c.sentido) n++;
   return {valor: u.valor, fecha: u.fecha, desde: c.fecha, sentido: c.sentido, cambios: n, primero: cambios.at(-n).fecha};
 }
+// El tipo que estaba en vigor seis meses antes: con él, la página dice si hoy están «subiendo» o «bajando» según las reglas de la tabla por activo.
+export function haceSeis(obs, hoy) {
+  const d = new Date(hoy + 'T00:00:00Z'), dia = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - 6); d.setUTCDate(Math.min(dia, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
+  return ordena(obs).filter((x) => x.fecha <= d.toISOString().slice(0, 10)).at(-1)?.valor ?? null;
+}
 // Fecha de la última reunión que dejó el tipo como estaba. Un cambio entra en vigor pocos días después de decidirse (`plazo`).
 // Si la última reunión es tan reciente que el cambio podría no haber entrado aún, no se sabe: null.
 export function sinCambio(reuniones, obs, plazo, hoy) {
@@ -120,10 +125,10 @@ export const FUENTES = {
     return {
       curva_euro: {...curva(apunta(mensual, 'euro', c), antes.curva_euro), modo: 'auto', calculo: true, fuente: 'bce', url: FICHA + 'YC/' + SERIES.largo},
       m1: m('m1', m1), m3: m('m3', m3),
-      tipo_bce: {...tipo(tipos), sin_cambio: await ultimaSinCambio('el BCE', () => decisionesBce(pide, hoy), tipos, 7, hoy), modo: 'auto', fuente: 'bce', url: FICHA + 'FM/' + SERIES.tipo},
+      tipo_bce: {...tipo(tipos), hace6: haceSeis(tipos, hoy), sin_cambio: await ultimaSinCambio('el BCE', () => decisionesBce(pide, hoy), tipos, 7, hoy), modo: 'auto', fuente: 'bce', url: FICHA + 'FM/' + SERIES.tipo},
     };
   },
-  'Reserva Federal': async (pide, hoy) => { const url = 'https://www.federalreserve.gov/monetarypolicy/openmarket.htm'; const {obs, ...t} = cambiosFed(await pide(url), hoy); return {tipo_fed: {...t, sin_cambio: await ultimaSinCambio('la Fed', async () => reunionesFed(await pide('https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm')), obs, 2, hoy), modo: 'auto', fuente: 'fed', url: url}}; },
+  'Reserva Federal': async (pide, hoy) => { const url = 'https://www.federalreserve.gov/monetarypolicy/openmarket.htm'; const {obs, ...t} = cambiosFed(await pide(url), hoy); return {tipo_fed: {...t, hace6: haceSeis(obs, hoy), sin_cambio: await ultimaSinCambio('la Fed', async () => reunionesFed(await pide('https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm')), obs, 2, hoy), modo: 'auto', fuente: 'fed', url: url}}; },
   'Eurostat, inflación': async (pide) => { const u = ordena(await eurostat(pide)).at(-1); if (!u) throw mal('la fuente no trae ningún valor'); return {ipc_euro: {valor: u.valor, fecha: u.fecha, provisional: u.provisional, modo: 'auto', fuente: 'eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr'}}; },
   // Las condiciones del BLS piden decir qué día se leyó el dato: es el de la primera lectura de cada mes nuevo.
   'BLS, inflación': async (pide, hoy, antes) => { const i = interanual(await bls(pide)), a = antes.ipc_usa; return {ipc_usa: {...i, leido: a && a.fecha === i.fecha && a.indice === i.indice ? a.leido : hoy, modo: 'auto', calculo: true, fuente: 'bls', url: 'https://data.bls.gov/timeseries/CUUR0000SA0'}}; },

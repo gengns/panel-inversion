@@ -56,6 +56,9 @@ for (const z of await json('curva')) {
   edad('curva.json, ' + z.zona, z.hasta, 75);
   if (!z.leido || !z.fuentes?.length || z.fuentes.some((x) => !x.fuente || !/^https:\/\//.test(x.url) || !x.desde || !x.hasta)) fallos.push('curva.json, ' + z.zona + ': falta la fecha de lectura, la fuente o su periodo');
 }
+{ const mal = (f) => !f?.length || f.some((x) => !x.fuente || !/^https:\/\//.test(x.url)), v = await json('veces'), a = await json('adelantos');
+  if (!FECHA.test(v.fecha || '') || !v.hasta || v.casos.some((c) => mal(c.fuentes) || !c.hasta) || mal(v.activos) || v.activos.some((x) => !x.desde)) fallos.push('veces.json: falta la fecha, el periodo o la fuente de algún caso o activo');
+  if (!FECHA.test(a.fecha || '') || mal(a.fuentes) || a.filas.some((f) => f.todo.concat(f.sin_covid).some((c) => !c.desde || !c.hasta))) fallos.push('adelantos.json: falta la fecha, el periodo o la fuente'); }
 for (const r of await json('termometro')) { if (!r.fuente || !/^https:\/\//.test(r.url) || !Number.isFinite(r.valor)) fallos.push('termometro.json, ' + r.id + ': falta el valor, la fuente o el enlace https'); edad('termometro.json, ' + r.id, r.fecha, r.fecha?.length > 7 ? DIAS : 75); }
 
 if (pendientes.length) console.log('PENDIENTE de comprobar en el original: ' + pendientes.join('; '));
