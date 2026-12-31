@@ -59,7 +59,7 @@
   <button type="button" role="tab" class="p27-tab" id="tab-juntos" aria-controls="juntos" data-tab="juntos" data-expl="pestana.juntos.que" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-6 6-6 9 0s6 6 9 0M3 16c3-6 6-6 9 0s6 6 9 0"/></svg><span data-i18n="pestana.juntos"></span></button>
   <button type="button" role="tab" class="p27-tab" id="tab-hoy" aria-controls="hoy" data-tab="hoy" data-expl="pestana.hoy.que" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4l3 2"/></svg><span data-i18n="pestana.hoy"></span></button>
   <button type="button" role="tab" class="p27-tab" id="tab-fondo" aria-controls="fondo" data-tab="fondo" data-expl="pestana.fondo.que" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h9"/></svg><span data-i18n="pestana.fondo"></span></button>
-  <button type="button" role="tab" class="p27-tab" id="tab-alarmas" aria-controls="alarmas" data-tab="alarmas" data-expl="pestana.alarmas.que" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1.500H4zM10 21h4"/></svg><span data-i18n="pestana.alarmas"></span></button>
+  <button type="button" role="tab" class="p27-tab" id="tab-alarmas" aria-controls="alarmas" data-tab="alarmas" data-expl="pestana.alarmas.que" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1.500H4zM10 21h4"/></svg><span data-i18n="pestana.alarmas"></span><span class="p27-cuenta" data-draw="alarmas-cuenta" data-source="alarmas mercado" hidden></span></button>
   <button type="button" role="tab" class="p27-tab" id="tab-fechas" aria-controls="fechas" data-tab="fechas" data-expl="pestana.fechas.que" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 6h16v14H4zM4 10h16M9 15l2 2 4-4"/></svg><span data-i18n="pestana.fechas"></span></button>
 </div>
 <div class="p27-bar0" id="plazo-bar">
@@ -597,16 +597,23 @@
 
 <section class="p27-sec p27-panel" id="hoy" data-panel="hoy" role="tabpanel" aria-labelledby="tab-hoy" hidden>
   <h2 id="h-hoy" data-i18n="hoy.titulo"></h2>
-  <p class="p27-lead" id="resumen" data-i18n="resumen"><b data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp_mediana">—</b><b data-draw="num" data-fmt="spct" data-source="potencial">—</b><b data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=sp500">—</b><b data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</b></p>
-  <section class="p27-rejilla" id="mercados" data-i18n-aria="hoy.aria" data-draw="mercados"></section>
-  <p class="p27-k" data-i18n="mercado.nota"></p>
   <div class="p27-card" id="termometro">
     <h3 id="h-termometro" data-i18n="termo.titulo"></h3>
-    <p class="p27-note" data-i18n="termo.aviso"></p>
-    <div class="p27-termo" data-draw="termometro">—</div>
-    <p class="p27-k" data-draw="termometro-pie">—</p>
+    <p class="p27-note"><span data-i18n="termo.aviso"></span> <span data-i18n="termo.pulsa"></span></p>
+    <div class="p27-lecs" data-draw="lecturas" role="group" data-unica="puede" aria-labelledby="h-termometro">—</div>
+    <p class="p27-note" id="termo-ir" data-i18n="termo.ir"><a href="#veces" data-i18n="termo.ir.veces"></a><a href="#adelantos" data-i18n="termo.ir.adelantos"></a></p>
+    <details class="p27-more p27-leer"><summary data-i18n="leer.como"></summary><p class="p27-k" data-draw="termometro-pie">—</p></details>
   </div>
-  <div class="p27-card p27-pantalla" id="tension">
+  <div class="p27-card p27-pantalla" id="lectura" hidden>
+    <div class="p27-graf-cab"><h3 data-draw="lectura-titulo"></h3><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
+    <div class="p27-tension-hoy" data-draw="lectura-hoy">—</div>
+    <p class="p27-note" data-draw="lectura-que"></p>
+    <p class="p27-k p27-solo-llena" data-i18n="termo.aviso"></p>
+    <div class="p27-seg" id="lectura-tramo" data-draw="lectura-tramo"></div>
+    <div class="p27-line p27-lienzo p27-zoom" data-draw="lectura-graf">—</div>
+    <p class="p27-k" data-draw="lectura-pie">—</p>
+  </div>
+  <div class="p27-card p27-pantalla" id="tension" hidden>
     <div class="p27-graf-cab"><h3 id="h-tension" data-i18n="tension.titulo"></h3><button type="button" class="p27-llena-b" data-draw="pantalla"></button></div>
     <div class="p27-tension-hoy" data-draw="tension-hoy">—</div>
     <p class="p27-note" data-i18n="tension.que"></p>
@@ -614,8 +621,8 @@
     <div class="p27-line p27-lienzo p27-zoom" data-draw="tension">—</div>
     <p class="p27-k" data-draw="tension-pie">—</p>
   </div>
-  <div class="p27-rejilla">
-    <div class="p27-card p27-ancha" id="informe-card">
+  <div class="p27-hoy">
+    <div class="p27-card" id="informe-card">
       <h3 id="h-informe" data-i18n="informe.titulo"></h3>
       <div data-draw="informe">—</div>
       <details class="p27-more" id="informes-antes" hidden><summary data-i18n="informe.antes"></summary>
@@ -623,6 +630,13 @@
       <details class="p27-more" id="analisis"><summary data-i18n="analisis.titulo"></summary>
         <p class="p27-k" data-i18n="analisis.nota"></p>
         <div class="p27-news" data-draw="noticias" data-source="analisis">—</div></details>
+    </div>
+    <div class="p27-hoy-lado">
+    <div class="p27-card" id="mercados-card">
+      <h3 id="h-mercados" data-i18n="mercado.titulo"></h3>
+      <div id="mercados" data-draw="mercados"></div>
+      <p class="p27-note" id="resumen" data-i18n="resumen"><b data-draw="num" data-fmt="int" data-source="mercado" data-field="valor" data-where="id=sp_mediana">—</b><b data-draw="num" data-fmt="spct" data-source="potencial">—</b><b data-draw="num" data-fmt="d2" data-source="mercado" data-field="valor" data-where="id=sp500">—</b><b data-draw="num" data-fmt="pct2" data-source="mercado" data-field="valor" data-where="id=us10y">—</b></p>
+      <details class="p27-more" id="mercados-de"><summary data-i18n="mercado.fuentes"></summary><p class="p27-k" data-i18n="mercado.nota"></p><ul class="p27-cifras" data-draw="mercados-fuentes"></ul></details>
     </div>
     <div class="p27-card" id="titulares-card">
       <h3 id="h-noticias" data-i18n="noticias.titulo"></h3>
@@ -641,6 +655,7 @@
           </div>
         </div></details>
       <p class="p27-k" data-i18n="noticias.nota"><span data-draw="noticias-fecha" data-source="noticias">—</span></p>
+    </div>
     </div>
   </div>
   <details class="p27-acc" id="manada"><summary id="h-manada" data-i18n="manada.titulo"></summary><div class="p27-sec">
@@ -713,10 +728,10 @@
     <h3 data-i18n="cadena.titulo"></h3>
     <p class="p27-note" data-i18n="cadena.intro"><a href="#cadenas" id="cadena-ir" data-i18n="pestana.cadenas"></a></p>
   </div>
-  <div class="p27-hero" data-draw="hero-expertos">—</div>
+  <p class="p27-note" id="posturas" data-draw="hero-expertos">—</p>
   </div>
   <div class="p27-rejilla">
-  <details class="p27-acc p27-abre" id="cifrasia"><summary id="h-cifrasia" data-i18n="cifrasia.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="cifrasia"><summary><span id="h-cifrasia" data-i18n="cifrasia.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="ano2026 cifrasia tablas:inversion"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="ano2026 cifrasia tablas:inversion" hidden></div>
   <div class="p27-two">
     <div class="p27-card">
@@ -733,7 +748,7 @@
   </div>
   <div class="p27-card p27-tabla" id="tb-inversion"><div data-draw="tabla-fuente" data-id="inversion">—</div></div>
 </div></details>
-  <details class="p27-acc p27-abre" id="bancos"><summary id="h-bancos" data-i18n="bancos.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="bancos"><summary><span id="h-bancos" data-i18n="bancos.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="bancos"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="bancos" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-bancos-card" data-embeddable>
@@ -753,7 +768,7 @@
     </div>
   </div>
 </div></details>
-  <details class="p27-acc p27-abre" id="macro"><summary id="h-macro" data-i18n="macro.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="macro"><summary><span id="h-macro" data-i18n="macro.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="macro"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="macro" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-pib-card" data-embeddable>
@@ -771,7 +786,7 @@
     </div>
   </div>
 </div></details>
-  <details class="p27-acc p27-abre" id="expertos"><summary id="h-expertos" data-i18n="expertos.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="expertos"><summary><span id="h-expertos" data-i18n="expertos.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="expertos objetivos"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="expertos objetivos" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-objetivos-card" data-embeddable>
@@ -791,7 +806,7 @@
     </div>
   </div>
 </div></details>
-  <details class="p27-acc p27-abre" id="empleo"><summary id="h-empleo" data-i18n="empleo.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="empleo"><summary><span id="h-empleo" data-i18n="empleo.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="empleo tablas:plantillas"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="empleo tablas:plantillas" hidden></div>
   <div class="p27-grid">
     <div class="p27-card" id="k-ia2026" data-embeddable><span class="p27-k" data-i18n="empleo.ia"></span><span class="p27-v" data-draw="num" data-fmt="int" data-source="empleo" data-field="valor" data-where="id=ia_2026">—</span><span class="p27-k" data-i18n="empleo.ia.nota"><span data-draw="num" data-fmt="spct0" data-source="subida_ia">—</span></span></div>
@@ -807,7 +822,7 @@
   </div>
   <div class="p27-card p27-tabla" id="tb-plantillas"><div data-draw="tabla-fuente" data-id="plantillas">—</div></div>
 </div></details>
-  <details class="p27-acc p27-abre" id="sectores"><summary id="h-sectores" data-i18n="sectores.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="sectores"><summary><span id="h-sectores" data-i18n="sectores.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="sectores"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="sectores" hidden></div>
   <div class="p27-card" id="c-caidas-card" data-embeddable>
     <h3 id="h-caidas" data-i18n="sectores.caidas"></h3>
@@ -835,7 +850,7 @@
     </div>
   </div>
 </div></details>
-  <details class="p27-acc p27-abre" id="emergentes"><summary id="h-emergentes" data-i18n="emergentes.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="emergentes"><summary><span id="h-emergentes" data-i18n="emergentes.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="emergentes"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="emergentes" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-per-card" data-embeddable>
@@ -854,7 +869,7 @@
     </div>
   </div>
 </div></details>
-  <details class="p27-acc p27-abre" id="poblacion"><summary id="h-poblacion" data-i18n="poblacion.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="poblacion"><summary><span id="h-poblacion" data-i18n="poblacion.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="demografia"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="demografia" hidden></div>
   <div class="p27-two">
     <div class="p27-card" id="c-edad-card" data-embeddable>
@@ -871,7 +886,7 @@
     </div>
   </div>
 </div></details>
-  <details class="p27-acc p27-abre" id="tendencias"><summary id="h-tendencias" data-i18n="tendencias.titulo"></summary><div class="p27-sec">
+  <details class="p27-acc p27-abre" id="tendencias"><summary><span id="h-tendencias" data-i18n="tendencias.titulo"></span><span class="p27-acc-f" data-draw="fondo-fecha" data-source="tendencias"></span></summary><div class="p27-sec">
   <div data-draw="una-fuente" data-source="tendencias" hidden></div>
   <div class="p27-card" id="t-tendencias-card">
     <div class="p27-tablewrap">
@@ -900,12 +915,14 @@
       <button type="button" class="p27-btn" id="al-add" data-i18n="alarma.anadir"></button>
     </div>
     <p class="p27-bad p27-unsaved" hidden data-i18n="alarma.error"></p>
+    <p class="p27-bad" id="al-falta" role="alert" hidden data-i18n="alarma.falta"></p>
+    <div class="p27-al-ya" id="al-ya" role="alert" hidden><p id="al-ya-que"></p><div class="p27-controls"><button type="button" class="p27-btn p27-btn-2" id="al-ya-cambia" data-i18n="alarma.ya.cambiar"></button><button type="button" class="p27-btn p27-btn-2" id="al-ya-si" data-i18n="alarma.ya.guardar"></button></div></div>
     <div class="p27-als" data-draw="alarmas" data-source="alarmas mercado">—</div>
   </div>
 </section>
 
 <section class="p27-sec p27-panel" id="fechas" data-panel="fechas" role="tabpanel" aria-labelledby="tab-fechas" hidden>
-  <div class="p27-hero p27-prox" id="k-proxima"><span class="p27-hero-k" data-i18n="cal.proxima"></span><span class="p27-hero-v p27-hero-t" data-draw="cal-prox">—</span></div>
+  <p class="p27-lead" id="k-proxima"><b data-i18n="cal.proxima"></b> · <span data-draw="cal-prox">—</span></p>
     <div class="p27-card" id="calendario">
       <h3 id="h-cal" data-i18n="cal.titulo"></h3>
   <div class="p27-controls">

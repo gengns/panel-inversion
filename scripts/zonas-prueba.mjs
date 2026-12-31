@@ -26,7 +26,7 @@ const navega = async (o) => {
   for (const t of ['cartera', 'plazo', 'historico', 'hoy', 'cadenas', 'fondo']) { await o.ve('#' + t); await o.en('el enlace antiguo #' + t + ' sigue abriendo lo suyo', t); o.espera('#' + t + ' se ve desde arriba', await o.js('scrollY') === 0); }
   for (const [h, t] of [['termometro', 'hoy'], ['veces', 'historico'], ['calendario', 'fechas'], ['empleo', 'fondo']]) { await o.ve('#' + h); await o.en('el enlace al apartado #' + h + ' abre su pestaña', t); o.espera('#' + h + ' está a la vista', await o.js(`(() => { const e = document.getElementById("${h}"), r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && (!e.matches("details") || e.open); })()`)); }
   await o.js('location.hash = "#cadenas"'); await espera(150); await o.en('un enlace escrito a mano también', 'cadenas');
-  await o.ve('#hoy'); await o.js('document.querySelector("#tension .p27-llena-b").click()'); await espera(300); await o.atras(); await o.en('«atrás» a pantalla completa no sale de la pestaña', 'hoy');
+  await o.ve('#tension'); await o.js('document.querySelector("#tension .p27-llena-b").click()'); await espera(300); await o.atras(); await o.en('«atrás» a pantalla completa no sale de la pestaña', 'hoy');
   // Lo que ya estaba guardado antes de las tres zonas.
   const vieja = (tab, juego) => `localStorage.setItem("panel-inversion:sesion", JSON.stringify({real: false, plazo: 7, importe: 1234, vista: "cartas", tab: "${tab}", pesos: {oro: 40, global: 60}, candados: ["oro"], juego: ${juego}})); _lista = false`;
   const j = '{esc: "pinchazo", desde: null, fuera: [], mano: false, importe: 50000, plazo: 5, inicial: {oro: 40, global: 60}, cambios: {}, n: 2, decision: "igual", mesa: null, cartera: "", guardada: null}';

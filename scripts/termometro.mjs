@@ -1,6 +1,7 @@
 // Lee data/termometro.json: curva de tipos, dinero (M1 y M3), tipos oficiales e inflación, de EE. UU. y de la zona euro. Lo usa mercado.mjs.
 // Solo fuentes públicas y sin clave. Aquí no hay textos: la página calcula lo que dice cada lectura a partir de estos números.
 // Las funciones que calculan van aparte de las que piden, para probarlas sin red (termometro-prueba.mjs).
+import {anual, finDeMes, real} from './historia.mjs';
 export const mal = (texto) => Object.assign(new Error(texto), {dato: true});
 const num = (t) => (/^-?\d+(\.\d+)?(E-?\d+)?$/i.test(String(t ?? '').trim()) ? Number(t) : NaN);
 const red = (v, n = 2) => Number(v.toFixed(n)) + 0; // + 0: sin «-0»
@@ -116,11 +117,14 @@ async function bls(pide) {
 // De cada fuente, qué lecturas da: {id: datos}. `antes` son las guardadas, por id.
 // En `mensual.dias` deja los datos diarios de cada curva, para la de «Histórico» (curva.mjs); `mensual.hasta` es el último mes que tiene.
 const apunta = (mensual, zona, dias) => { mensual.dias[zona] = dias.map((d) => ({fecha: d.fecha, valor: d.largo - d.corto})); return dias; };
+// Lo mismo en `mensual.meses`, con el valor de cada mes, para data/termo-historia.json (historia.mjs).
+const meses = (mensual, series) => { if (mensual) mensual.meses = {...mensual.meses, ...series}; };
 export const FUENTES = {
   'Tesoro de EE. UU., curva': async (pide, hoy, antes, mensual = {hasta: {}, dias: {}}) => ({curva_usa: {...curva(apunta(mensual, 'usa', await tesoro(pide, hoy, mensual.hasta.usa)), antes.curva_usa), modo: 'auto', calculo: true, fuente: 'tesoro', url: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=' + hoy.slice(0, 4)}}),
   'BCE, termómetro': async (pide, hoy, antes, mensual = {hasta: {}, dias: {}}) => {
-    const [c, t, m1, m3, p] = await Promise.all([curvaEuro(pide), pideBce(pide, SERIES.tipo, ''), pideBce(pide, SERIES.m1, '&lastNObservations=12'), pideBce(pide, SERIES.m3, '&lastNObservations=12'), eurostat(pide)]);
+    const [c, t, m1, m3, p] = await Promise.all([curvaEuro(pide), pideBce(pide, SERIES.tipo, ''), pideBce(pide, SERIES.m1, '&startPeriod=1997-01'), pideBce(pide, SERIES.m3, '&startPeriod=1997-01'), eurostat(pide)]);
     const tipos = t.filter((x) => x.fecha <= hoy);
+    meses(mensual, {m1: real(m1, p), m3: real(m3, p), tipo_bce: finDeMes(tipos, hoy)});
     const m = (id, o) => ({...dinero(o, p), modo: 'auto', calculo: true, fuente: 'bce_eurostat', url: FICHA + 'BSI/' + SERIES[id]});
     return {
       curva_euro: {...curva(apunta(mensual, 'euro', c), antes.curva_euro), modo: 'auto', calculo: true, fuente: 'bce', url: FICHA + 'YC/' + SERIES.largo},
@@ -128,9 +132,9 @@ export const FUENTES = {
       tipo_bce: {...tipo(tipos), hace6: haceSeis(tipos, hoy), sin_cambio: await ultimaSinCambio('el BCE', () => decisionesBce(pide, hoy), tipos, 7, hoy), modo: 'auto', fuente: 'bce', url: FICHA + 'FM/' + SERIES.tipo},
     };
   },
-  'Reserva Federal': async (pide, hoy) => { const url = 'https://www.federalreserve.gov/monetarypolicy/openmarket.htm'; const {obs, ...t} = cambiosFed(await pide(url), hoy); return {tipo_fed: {...t, hace6: haceSeis(obs, hoy), sin_cambio: await ultimaSinCambio('la Fed', async () => reunionesFed(await pide('https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm')), obs, 2, hoy), modo: 'auto', fuente: 'fed', url: url}}; },
-  'Eurostat, inflación': async (pide) => { const u = ordena(await eurostat(pide)).at(-1); if (!u) throw mal('la fuente no trae ningún valor'); return {ipc_euro: {valor: u.valor, fecha: u.fecha, provisional: u.provisional, modo: 'auto', fuente: 'eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr'}}; },
+  'Reserva Federal': async (pide, hoy, antes, mensual) => { const url = 'https://www.federalreserve.gov/monetarypolicy/openmarket.htm'; const {obs, ...t} = cambiosFed(await pide(url), hoy); meses(mensual, {tipo_fed: finDeMes(obs, hoy)}); return {tipo_fed: {...t, hace6: haceSeis(obs, hoy), sin_cambio: await ultimaSinCambio('la Fed', async () => reunionesFed(await pide('https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm')), obs, 2, hoy), modo: 'auto', fuente: 'fed', url: url}}; },
+  'Eurostat, inflación': async (pide, hoy, antes, mensual) => { const o = ordena(await eurostat(pide)), u = o.at(-1); meses(mensual, {ipc_euro: o}); if (!u) throw mal('la fuente no trae ningún valor'); return {ipc_euro: {valor: u.valor, fecha: u.fecha, provisional: u.provisional, modo: 'auto', fuente: 'eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr'}}; },
   // Las condiciones del BLS piden decir qué día se leyó el dato: es el de la primera lectura de cada mes nuevo.
-  'BLS, inflación': async (pide, hoy, antes) => { const i = interanual(await bls(pide)), a = antes.ipc_usa; return {ipc_usa: {...i, leido: a && a.fecha === i.fecha && a.indice === i.indice ? a.leido : hoy, modo: 'auto', calculo: true, fuente: 'bls', url: 'https://data.bls.gov/timeseries/CUUR0000SA0'}}; },
+  'BLS, inflación': async (pide, hoy, antes, mensual) => { const o = await bls(pide); meses(mensual, {ipc_usa: anual(o)}); const i = interanual(o), a = antes.ipc_usa; return {ipc_usa: {...i, leido: a && a.fecha === i.fecha && a.indice === i.indice ? a.leido : hoy, modo: 'auto', calculo: true, fuente: 'bls', url: 'https://data.bls.gov/timeseries/CUUR0000SA0'}}; },
 };
 export const ORDEN = Object.keys(LIMITES);

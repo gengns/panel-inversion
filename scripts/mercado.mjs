@@ -10,13 +10,14 @@ import {readFile, writeFile, rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {diaDeMercado, diaEnMadrid, HORA_MERCADO, motivo, resumen} from './registro.mjs';
 import {alarga, textoCurva} from './curva.mjs';
+import {junta, SERIES as DE_HISTORIA, texto as textoHistoria} from './historia.mjs';
 import {admite, FUENTES, ORDEN} from './termometro.mjs';
 import * as seguimiento from './seguimiento.mjs';
 
 const DATOS = process.argv[2] || fileURLToPath(new URL('../data', import.meta.url));
 const ARCHIVOS = [DATOS + '/mercado.json', DATOS + '/en/mercado.json'];
 const TENSION = DATOS + '/tension.json';
-const TERMOMETRO = DATOS + '/termometro.json', SEGUIMIENTO = DATOS + '/seguimiento.json', CURVA = DATOS + '/curva.json';
+const TERMOMETRO = DATOS + '/termometro.json', SEGUIMIENTO = DATOS + '/seguimiento.json', CURVA = DATOS + '/curva.json', HISTORIA = DATOS + '/termo-historia.json';
 const ESTADO = process.argv[3] || fileURLToPath(new URL('mercado-estado.json', import.meta.url));
 const INTENTOS = 3; // al día
 const AVISO_BOE = 3; // días seguidos sin leer la Letra para preguntar si pasa a manual
@@ -190,6 +191,16 @@ async function guardaCurva() {
   const texto = curvas.length ? textoCurva(curvas) : ''; if (texto === curvaTexto) return;
   await writeFile(CURVA + '.tmp', texto); await rename(CURVA + '.tmp', CURVA);
 }
+// La historia de cada lectura del termómetro: igual, si una serie no encaja se queda como estaba.
+async function guardaHistoria() {
+  const viejo = await readFile(HISTORIA, 'utf8').catch(() => ''), h = Object.fromEntries((viejo ? JSON.parse(viejo) : []).map((r) => [r.id, r]));
+  for (const id of DE_HISTORIA) {
+    if (!mensual.meses?.[id]) continue; if (id === 'ipc_usa' && !h[id]) { console.log('termo-historia.json: falta ipc_usa; node scripts/historia.mjs'); continue; } // el BLS solo da los últimos años
+    try { h[id] = junta(id, h[id], mensual.meses[id], hoy); } catch (e) { console.log('termo-historia.json, ' + id + ': se queda como estaba (' + e.message + ')'); }
+  }
+  const texto = textoHistoria(h); if (texto === viejo || !Object.keys(h).length) return;
+  await writeFile(HISTORIA + '.tmp', texto); await rename(HISTORIA + '.tmp', HISTORIA); console.log('termo-historia.json: guardado.');
+}
 const noFiable = (texto) => Object.assign(new Error(texto), {dato: true});
 // Devuelve la observación que hay que guardar, o null si no hay nada más reciente. Lanza un error si no es fiable.
 function elige(id, obs, guardado) {
@@ -253,7 +264,7 @@ const lineas = await Promise.all(pendientes.map(async ([fuente, datos, aparte]) 
   }));
   return {fuente, detalle: detalles.join(' · '), fallo, motivo: causa};
 }));
-await guardaTermometro(); await guardaSeguimiento(); await guardaCurva();
+await guardaTermometro(); await guardaSeguimiento(); await guardaCurva(); await guardaHistoria();
 const nuevos = tablas.map((t) => JSON.stringify(t, null, 1) + '\n');
 if (!pendientes.some(([, datos]) => datos)) { /* solo faltaban las que van en su propio archivo */ }
 else if (!bien) console.log('mercado.json: no ha servido ninguna fuente; se deja como estaba.');

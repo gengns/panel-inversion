@@ -72,7 +72,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs` y `explorar-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, la partida, los avisos, los gráficos y la zona «Explorar»; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
+| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs` y `actualidad-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, la partida, los avisos, los gráficos y las zonas «Explorar» y «Actualidad»; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, exclusivas de agencia sin su «según», fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene las listas de agencias y de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
 | `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
@@ -168,6 +168,7 @@ Cada dato de `mercado.json` lleva `fuente`, `url`, `fecha` y `modo`. La página 
 | Brent | automático | EIA, precio al contado; se publica una vez por semana |
 | S&P 500, Nasdaq, oro y mediana de objetivos | manual | la que indique cada dato |
 | Tensión de los mercados (`tension.json`) | automático | BCE, CISS de la zona euro, diario |
+| Historia de cada lectura (`termo-historia.json`) | automático | Las mismas fuentes que el termómetro, mes a mes; el IPC de EE. UU. desde 1950, del BLS, leído en FRED |
 | Termómetro (`termometro.json`) | automático | Tesoro de EE. UU., BCE, Reserva Federal, Eurostat y BLS; ver «Termómetro» |
 
 `node scripts/mercado.mjs` lee las fuentes y cambia los dos `mercado.json` (español e inglés). El workflow lo ejecuta cada vez que lee las noticias, programado o a mano, pero cada fuente se lee bien una vez al día como mucho, en la primera ejecución a partir de las 18:00, hora de España, porque el BCE y el Bundesbank publican por la tarde. Si GitHub no lanza ninguna entre las 18:00 y medianoche, lee la primera del día siguiente, y a las 18:00 empieza otra vez la cuenta. Las que fallan se reintentan en la ejecución siguiente, hasta tres intentos al día. La cuenta está en `scripts/mercado-estado.json`: para forzar otra lectura, borra ahí el contenido de `dia`. El resumen de la ejecución dice si el mercado se leyó, se saltó o falló, y por qué. Si una fuente falla, llega vacía, da un valor imposible o un salto anómalo, se conserva el dato anterior y sale un aviso en la ejecución con la causa. Un salto grande se acepta si la fuente lo mantiene tres días seguidos. Los límites están al principio del script.
@@ -180,7 +181,17 @@ En los textos de `data/`, `{us10y}` o `{brent}` se sustituyen por el valor actua
 
 ### Termómetro
 
-La tarjeta «Termómetro» de «Qué está pasando» enseña ocho lecturas en cuatro grupos. `scripts/termometro.mjs` las lee una vez al día, desde `mercado.mjs`, y guarda solo números en `data/termometro.json`; las frases las calcula la página (`termoEstado`, en `app.js`). Ninguna fuente pide clave.
+«Hoy» empieza con nueve lecturas del presente: ocho del termómetro, en cuatro grupos, y la tensión en los mercados. Al pulsar una se abre su gráfico, qué mide y su fuente. `scripts/termometro.mjs` las lee una vez al día, desde `mercado.mjs`, y guarda solo números en `data/termometro.json`; las frases las calcula la página (`termoEstado`, en `app.js`). Ninguna fuente pide clave.
+
+`data/termo-historia.json` guarda el valor de cada mes terminado de seis lecturas, para su gráfico y para decir «más alta que el x % de los meses desde…». La historia de las dos curvas es `data/curva.json`. La rehace entera `node scripts/historia.mjs`; entre medias, la lectura diaria añade cada mes nuevo con los datos que ya pide y, si el pasado de una serie cambia mucho, no la toca y lo anota en el registro.
+
+| Lectura | Historia desde | Por qué ahí |
+|---|---|---|
+| Curva de EE. UU. y de la zona euro | 1953 y 2004 | donde empieza `curva.json` |
+| M1 y M3 menos inflación | 1997 | donde empieza la inflación de la zona euro |
+| Tipo del BCE | 1999 | nace el euro |
+| Tipo de la Fed | 2003 | donde empieza la página de la Fed; con banda, se usa el límite de abajo |
+| Inflación de la zona euro y de EE. UU. | 1997 y 1950 | la primera tasa a 12 meses y el inicio del «Histórico». En octubre de 2025 el BLS no publicó índice: faltan ese mes y el de un año después |
 
 | Lectura | Fuente | Qué se hace |
 |---|---|---|
@@ -434,7 +445,7 @@ Para corregir un titular mal clasificado, cambia las listas, apunta el titular e
 
 En GitHub, `.github/workflows/noticias.yml` se ejecuta varias veces al día, cuando GitHub lo lanza: está pedido cada 30 minutos, pero GitHub retrasa o se salta la mayoría (4 de unas 60 entre el 27 y el 29 de diciembre de 2026). Guarda en `main` los titulares (y los datos de mercado, una vez al día, desde las 18:00) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 
-Tras un push o al lanzarlo a mano, antes de publicar pasan las pruebas de zonas, cartera, partida, avisos, gráficos y «Explorar» en un navegador fijado por versión y sha256, que se guarda en caché. Si alguna falla, no se publica, la ejecución queda en rojo y el resumen dice qué comprobación ha fallado. Las lecturas programadas no las repiten: solo publican si ese mismo código ya las pasó (`scripts/clave.sh`, que mira el contenido de los archivos de la página y no el commit, sin contar los datos que guardan las propias lecturas). Si no consta, quedan en rojo y hay que corregir el fallo o lanzar el workflow a mano. Aunque se pasen solas, hay que pasarlas también en local antes de subir.
+Tras un push o al lanzarlo a mano, antes de publicar pasan las pruebas de zonas, cartera, partida, avisos, gráficos, «Explorar» y «Actualidad» en un navegador fijado por versión y sha256, que se guarda en caché. Si alguna falla, no se publica, la ejecución queda en rojo y el resumen dice qué comprobación ha fallado. Las lecturas programadas no las repiten: solo publican si ese mismo código ya las pasó (`scripts/clave.sh`, que mira el contenido de los archivos de la página y no el commit, sin contar los datos que guardan las propias lecturas). Si no consta, quedan en rojo y hay que corregir el fallo o lanzar el workflow a mano. Aunque se pasen solas, hay que pasarlas también en local antes de subir.
 
 ### Condiciones de uso de cada medio
 

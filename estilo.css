@@ -834,3 +834,23 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 @media (min-width:600px) and (max-width:999px){#graf-lado .p27-familias{display:grid;grid-template-columns:1fr 1fr}}
 @media (min-width:1000px){#graf-pantalla:not(.p27-llena){display:grid;grid-template-columns:minmax(0,1fr) 270px;align-items:start}}
 .p27-llena #graf-lado{border:0;padding:0}
+/* «Hoy»: la fila de lecturas, y debajo el informe con los mercados y los titulares al lado. */
+.p27-lecs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cds-gap-md)}
+.p27-lec-g{display:flex;flex-direction:column;gap:8px;min-width:0}.p27-lec-g h4{margin:0}
+.p27-lec-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1}
+.p27-lec.p27-segb{display:flex;flex-direction:column;gap:2px;min-width:0;min-height:44px;padding:8px 12px;text-align:left;line-height:1.35;border-radius:12px;white-space:normal;overflow-wrap:anywhere}
+.p27-lec-v{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.p27-lec-q{margin-top:auto;padding-top:4px}
+.p27-lec[aria-pressed="false"] .p27-lec-d{color:var(--color-fg-muted)}
+@media (min-width:700px) and (max-width:1099px){.p27-lecs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.p27-lecs{grid-template-columns:repeat(4,minmax(0,2fr)) minmax(0,1fr)}.p27-lec-g:last-child .p27-lec-f{grid-template-columns:minmax(0,1fr)}.p27-lec.p27-segb{padding:8px 10px}.p27-lec-g h4{min-height:3em;display:flex;align-items:flex-end}}
+.p27-hoy,.p27-hoy-lado{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
+@media (min-width:1000px){.p27-hoy{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.p27-merc th,.p27-merc td{vertical-align:top}.p27-merc tbody th{font-weight:400;text-align:left;text-transform:none;color:var(--color-fg)}
+.p27-merc td:last-child{white-space:nowrap}.p27-merc td .p27-chip{display:block;width:fit-content;margin-top:2px}
+.p27-inf-cifras ul{margin:4px 0;padding-left:20px}
+.p27-acc-f{display:block;font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted)}
+.p27-acc>summary>span:first-child{display:inline}
+.p27-cuenta{display:inline-grid;place-items:center;min-width:20px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:999px;font-size:12px;font-weight:700;color:var(--color-bg);background:var(--color-fg)}
+[aria-selected="true"]>.p27-cuenta{color:var(--color-fg);background:var(--color-bg)}.p27-cuenta[hidden]{display:none}
+.p27-al-ya{padding:12px 16px;border:1px solid var(--color-borde-control);border-left:5px solid var(--color-fg);border-radius:8px}.p27-al-ya p{margin:0 0 8px}.p27-al-ya[hidden]{display:none}

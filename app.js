@@ -1690,23 +1690,22 @@ dash.draw('c-bloques', (el) => {
   lineas(el, series, {fmt: F.eur, tick: F.int, base: 100, titulo: (a) => T('final_de', {ano: a}) + ' · ' + moneda(), aria: T('bloques.aria', {escenario: nomEsc(state.esc)})});
 });
 
+const DIAS_LETRA = 45; // la Letra sale de una subasta al mes
+const mercadoViejo = (r) => (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > (r.id === 'letra12' ? DIAS_LETRA : DIAS_ANTIGUO);
 dash.draw('mercados', (el) => {
   const d = listo(el, ['mercado']); if (!d) return;
-  el.replaceChildren(...d[0].map((r) => {
-    const card = pon('div', 'p27-card', '');
-    const valor = pon('span', 'p27-v', cifra(r));
-    if (r.unidad !== '%') valor.append(' ', pon('small', 'p27-k', r.unidad));
-    const enlace = pon(/^https:\/\//.test(r.url) ? 'a' : 'span', '', r.fuente);
-    if (enlace.tagName === 'A') { enlace.href = r.url; enlace.target = '_blank'; enlace.rel = 'noopener noreferrer'; }
-    const fuente = pon('span', 'p27-k', '');
-    fuente.append(...T('mercado.fuente', {fecha: F.date(r.fecha)}).split('{1}').flatMap((t, i) => (i ? [enlace, t] : [t])));
-    const chips = pon('span', 'p27-chips', '');
-    chips.append(pon('span', 'p27-chip', T('modo.' + r.modo)));
-    if (r.modo === 'manual' && (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > DIAS_ANTIGUO) chips.append(pon('span', 'p27-chip p27-antiguo', T('mercado.antiguo')));
-    const mas = pon('details', 'p27-det'); mas.append(pon('summary', '', T('mercado.detalle')), pon('p', 'p27-k', r.nota));
-    card.append(pon('span', 'p27-k', r.indicador), valor, chips, fuente, mas);
-    return card;
-  }));
+  const tb = pon('table', 'p27-table p27-merc'), cab = pon('tr'), cabeza = pon('thead'), cuerpo = pon('tbody');
+  cab.append(...['mercado.col.que', 'mercado.col.valor', 'comun.fecha'].map((k, i) => { const x = pon('th', i === 1 ? 'p27-r' : '', T(k)); x.scope = 'col'; return x; })); cabeza.append(cab);
+  d[0].forEach((r) => {
+    const tr = pon('tr'), th = pon('th', '', r.indicador), v = pon('td', 'p27-r'), f = pon('td', '', F.date(r.fecha)), viejo = mercadoViejo(r); th.scope = 'row';
+    v.append(pon('b', '', cifra(r))); if (r.unidad !== '%') v.append(' ', pon('small', 'p27-k', r.unidad));
+    f.append(pon('span', 'p27-chip' + (viejo ? ' p27-antiguo' : ''), T(viejo ? 'mercado.antiguo' : 'mercado.aldia'))); tr.append(th, v, f); cuerpo.append(tr);
+  });
+  tb.setAttribute('aria-labelledby', 'h-mercados'); tb.append(cabeza, cuerpo); el.replaceChildren(tb);
+});
+dash.draw('mercados-fuentes', (el) => {
+  const d = listo(el, ['mercado']); if (!d) return;
+  el.replaceChildren(...d[0].map((r) => { const li = pon('li'), p = pon('p', 'p27-k'); conEnlaces(p, T('mercado.fuente'), [enlaceA(r.url, r.fuente)]); p.append(' ', pon('span', 'p27-chip', T('modo.' + r.modo))); li.append(pon('b', '', r.indicador), p, pon('p', 'p27-k', r.nota)); return li; }));
 });
 
 // Termómetro: cuatro lecturas del presente. Cada frase sale de los números de termometro.json: sin colores de alarma, sin predecir y sin conectarlo con la cartera.
@@ -1734,21 +1733,56 @@ function termoEstado(r) {
   if (n >= TERMO_QUIETO) return T(sube ? 'termo.tipo.quieto.subida' : 'termo.tipo.quieto.bajada', {hace: haceTxt(n), fecha: F.date(r.desde)}) + fin;
   return (r.cambios === 1 ? T(sube ? 'termo.tipo.sube' : 'termo.tipo.baja', {fecha: F.date(r.desde)}) : T(sube ? 'termo.tipo.suben' : 'termo.tipo.bajan', {n: r.cambios <= 10 ? T('termo.n.' + r.cambios) : r.cambios, fecha: F.date(r.primero)})) + fin;
 }
-dash.draw('termometro', (el) => {
-  const d = listo(el, ['termometro']); if (!d) return;
-  el.replaceChildren(...TERMO.map(([grupo, filas]) => {
-    const s = pon('section'); s.append(pon('h4', '', T('termo.' + grupo)));
+// La historia de una lectura, mes a mes: la de las curvas está en curva.json y la del resto, en termo-historia.json.
+function termoHistoria(id) {
+  if (!/^curva/.test(id)) return dash.data('termo-historia').data.find((x) => x.id === id);
+  const z = dash.data('curva').data.find((x) => x.zona === id.slice(6)); return z && {...z, fuentes: z.fuentes};
+}
+function termoPuesto(r) {
+  const h = termoHistoria(r.id); if (!h) return '';
+  const vs = h.valores.filter((v) => v != null), menos = vs.filter((v) => v < r.valor).length, ano = h.desde.slice(0, 4);
+  return !menos ? T('termo.puesto.baja', {ano: ano}) : !vs.some((v) => v > r.valor) ? T('termo.puesto.alta', {ano: ano}) : T('termo.puesto', {pc: F.pct0(Math.max(1, Math.min(99, (100 * menos) / vs.length))), ano: ano}); // sin redondear a «ninguno» ni a «todos»
+}
+const tensionPuesto = (r) => T('tension.puesto', {pc: F.pct0(Math.max(1, Math.min(99, 100 * r.debajo))), ano: r.desde.slice(0, 4)}), tensionVieja = (r) => (Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > DIAS_ANTIGUO;
+const termoDe = (id) => dash.data('termometro').data.find((x) => x.id === id), termoGrupo = (id) => TERMO.find(([, filas]) => filas.some((f) => f[1] === id)), termoNombre = (id) => T('termo.' + termoGrupo(id)[1].find((f) => f[1] === id)[0]);
+const termoFecha = (r) => (r.desde ? T('termo.vigente', {fecha: F.date(r.desde)}) : fechaCorta(r.fecha));
+state.lectura = null; // la lectura abierta: el id de termometro.json, 'ciss' o ninguna
+dash.draw('lecturas', (el) => {
+  const d = listo(el, ['termometro', 'tension', 'curva', 'termo-historia']); if (!d) return;
+  const foco = el.contains(document.activeElement) ? document.activeElement.dataset.lectura : null;
+  el.replaceChildren(...TERMO.concat([['tension', [['ciss', 'ciss']]]]).map(([grupo, filas]) => {
+    const s = pon('section', 'p27-lec-g'), h = pon('h4', '', T('termo.' + grupo)), fila = pon('div', 'p27-lec-f'); s.append(h, fila);
     filas.forEach(([nombre, id]) => {
-      const caja = pon('div', 'p27-termo-r'), v = pon('div', 'p27-termo-v'), r = d[0].find((x) => x.id === id); caja.dataset.termo = id; v.append(pon('b', '', T('termo.' + nombre))); caja.append(v); s.append(caja);
-      if (!r) { v.append(pon('span', 'p27-k', T('sin_dato'))); return; }
-      const pie = pon('p', 'p27-k'), chip = (t, clase) => pie.append(' ', pon('span', 'p27-chip' + (clase || ''), t));
-      v.append(pon('span', 'p27-v', termoValor(r)), pon('span', 'p27-k', r.desde ? T('termo.vigente', {fecha: F.date(r.desde)}) : fechaCorta(r.fecha)));
-      pie.append(enlaceA(r.url, T('termo.fuente.' + r.fuente)));
-      if (r.calculo) chip(T('termo.calculo')); if (r.provisional) chip(T('termo.provisional')); if (termoViejo(r)) chip(T('mercado.antiguo'), ' p27-antiguo');
-      caja.append(pon('p', '', termoEstado(r)), pie);
+      const r = id === 'ciss' ? tension() : termoDe(id), b = pon('button', 'p27-segb p27-lec'); b.type = 'button'; b.dataset.lectura = id; b.append(pon('span', 'p27-lec-n', T('termo.' + nombre))); fila.append(b);
+      if (!r) { b.append(pon('span', '', T('sin_dato'))); b.disabled = true; dash.marca(b, false); return; }
+      b.append(pon('span', 'p27-lec-v', id === 'ciss' ? F.d3(r.valor) : termoValor(r)), pon('span', 'p27-lec-d', id === 'ciss' ? F.date(r.fecha) : termoFecha(r)), pon('span', 'p27-lec-q', id === 'ciss' ? tensionPuesto(r) : termoPuesto(r)));
+      if (id === 'ciss' ? tensionVieja(r) : termoViejo(r)) b.append(pon('span', 'p27-lec-d', T('mercado.antiguo')));
+      dash.marca(b, state.lectura === id); b.setAttribute('aria-controls', id === 'ciss' ? 'tension' : 'lectura');
     });
-    s.append(pon('p', 'p27-k', T('termo.' + grupo + '.que'))); return s;
+    return s;
   }));
+  if (foco) el.querySelector('[data-lectura="' + foco + '"]').focus({preventScroll: true});
+  document.getElementById('tension').hidden = state.lectura !== 'ciss'; document.getElementById('lectura').hidden = !state.lectura || state.lectura === 'ciss' || !termoDe(state.lectura);
+});
+const LECTURA = ['lecturas', 'lectura-titulo', 'lectura-hoy', 'lectura-que', 'lectura-tramo', 'lectura-graf', 'lectura-pie', 'tension-tramo', 'tension'];
+function lecturaAbre(id) { state.lectura = id; state.lecturaTramo = null; _simples['lectura-graf'] = null; LECTURA.forEach((n) => dash.draw(n)); }
+document.querySelector('[data-draw="lecturas"]').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lectura]'); if (!b) return; lecturaAbre(state.lectura === b.dataset.lectura ? null : b.dataset.lectura);
+  if (state.lectura) document.getElementById(state.lectura === 'ciss' ? 'tension' : 'lectura').scrollIntoView({block: 'nearest'});
+});
+const lecturaVe = () => (state.lectura && state.lectura !== 'ciss' && dash.data('termometro').status === 'ok' ? termoDe(state.lectura) : null);
+const lecturaTitulo = (r) => T('lectura.titulo', {grupo: T('termo.' + termoGrupo(r.id)[0]), nombre: termoNombre(r.id)});
+dash.draw('lectura-titulo', (el) => { const r = lecturaVe(); el.textContent = r ? lecturaTitulo(r) : ''; });
+dash.draw('lectura-que', (el) => { const r = lecturaVe(); el.textContent = r ? T('termo.' + termoGrupo(r.id)[0] + '.que') : ''; });
+dash.draw('lectura-hoy', (el) => {
+  const r = lecturaVe(); if (!r) return; const chips = pon('span', 'p27-chips'), chip = (t, clase) => chips.append(pon('span', 'p27-chip' + (clase || ''), t)), frase = pon('p', 'p27-note');
+  if (r.calculo) chip(T('termo.calculo')); if (r.provisional) chip(T('termo.provisional')); if (termoViejo(r)) chip(T('mercado.antiguo'), ' p27-antiguo');
+  frase.append(pon('b', '', termoPuesto(r)), ' ' + termoEstado(r)); el.dataset.termo = r.id; el.replaceChildren(pon('span', 'p27-v', termoValor(r)), pon('span', 'p27-k', termoFecha(r)), chips, frase);
+});
+dash.draw('lectura-pie', (el) => {
+  const r = lecturaVe(); if (!r) return; const h = termoHistoria(r.id), fs = h.fuentes || [h], lista = pon('span'); fs.forEach((f, i) => lista.append(i ? ' · ' : '', enlaceA(f.url, f.fuente)));
+  el.replaceChildren(); conEnlaces(el, T('termo.lee') + ' ' + T('lectura.pie', {desde: fechaCorta(h.desde), hasta: fechaCorta(h.hasta)}).replace('{1}', '{2}'), [enlaceA(r.url, T('termo.fuente.' + r.fuente)), lista]);
+  if (r.id === 'tipo_fed') el.append(' ' + T('lectura.pie.fed')); if (h.valores.includes(null)) el.append(' ' + T('lectura.pie.hueco'));
 });
 dash.draw('termometro-pie', (el) => { const d = listo(el, ['termometro']), r = d && d[0].find((x) => x.id === 'ipc_usa'); if (!d) return; el.replaceChildren(); conEnlaces(el, T('termo.pie', {leido: r ? F.date(r.leido) : '—'}), [enlaceA('https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions', 'NBER')]); });
 
@@ -1819,61 +1853,80 @@ dash.draw('tension-hoy', (el) => {
   const r = tension(), chips = pon('span', 'p27-chips'), frase = pon('p', 'p27-note');
   chips.append(pon('span', 'p27-chip', T('modo.' + r.modo)));
   if ((Date.parse(hoyISO()) - Date.parse(r.fecha)) / 864e5 > DIAS_ANTIGUO) chips.append(pon('span', 'p27-chip p27-antiguo', T('mercado.antiguo')));
-  const pc = 100 * r.debajo; // sin redondear a 0 ni a 100, que dirían «ninguno» o «todos»
-  frase.append(pon('b', '', T('tension.puesto', {pc: F.pct0(Math.max(1, Math.min(99, pc))), ano: r.desde.slice(0, 4)})), ' ' + T('tension.alto', {v: F.d3(r.alto.valor), fecha: F.date(r.alto.fecha)}));
+  frase.append(pon('b', '', tensionPuesto(r)), ' ' + T('tension.alto', {v: F.d3(r.alto.valor), fecha: F.date(r.alto.fecha)}));
   el.replaceChildren(pon('span', 'p27-v', F.d3(r.valor)), pon('span', 'p27-k', T('tension.escala', {fecha: F.date(r.fecha)})), chips, frase);
 });
 dash.draw('tension-pie', (el) => { const r = tension(); el.replaceChildren(); conEnlaces(el, T('tension.pie', {serie: r.serie, desde: F.date(r.desde), hasta: F.date(r.fecha)}), [enlaceA(r.url, T('tension.fuente'))]); });
-let _tensionK = null, _tensionV = null; // la semana que se está leyendo y el último dibujo
 const tensionLim = () => { const r = tension(); return [+r.desde.slice(0, 4), +r.fecha.slice(0, 4)]; };
 state.tension = null; // el tramo de años que se ve; sin elegir ninguno, todo
 const tensionZoom = {
-  min: 1, cierra: 1, limites: tensionLim, tramo: () => state.tension || tensionLim(), lleno: () => !state.tension, vista: () => _tensionV,
+  min: 1, cierra: 1, limites: tensionLim, tramo: () => state.tension || tensionLim(), lleno: () => !state.tension, vista: () => _simples.tension?.vista,
   pon: (a, b) => { state.tension = [a, b].join() === tensionLim().join() ? null : [a, b]; ['tension-tramo', 'tension'].forEach((n) => dash.draw(n)); },
 };
 dash.draw('tension-tramo', (el) => botonesTramo(el, tensionZoom));
-dash.draw('tension', (el) => {
-  if (!el.clientWidth) return; // pestaña oculta
-  const r = tension(), foco = el.contains(document.activeElement), lunes = Date.parse(r.lunes), color = 'var(--color-fg)';
-  // El eje cuenta meses y, como en «Histórico», el número de un mes es su último día.
-  const mes = (ms) => { const d = new Date(ms); return d.getUTCFullYear() * 12 + d.getUTCMonth() - 1 + d.getUTCDate() / new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); };
-  const dia = (i) => Math.min(lunes + i * 6048e5 + 4 * 864e5, Date.parse(r.fecha)), todas = r.semanas.map((v, i) => ({m: mes(dia(i)), v: v, i: i})), [ta, tb] = tensionZoom.tramo();
-  const w = el.clientWidth, h = altoDe(el, w < 600 ? 260 : 300), mr = 14, ini = Math.max(mesN(r.desde) - 1, ta * 12 - 1), fin = Math.min(mesN(r.fecha), tb * 12 + 11), ps = todas.filter((p) => p.m >= ini && p.m <= fin);
-  el.replaceChildren(); el.classList.toggle('p27-cerca', !tensionZoom.lleno());
-  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0).attr('aria-label', T('tension.aria', {desde: r.desde.slice(0, 4), v: F.d3(r.valor), fecha: F.date(r.fecha), alto: F.d3(r.alto.valor), cuando: F.date(r.alto.fecha)}));
+// Una sola serie en el tiempo, con los episodios: la tensión (por semanas) y cada lectura del termómetro (por meses).
+// q: {n: nombre del dibujo, id, zoom, todas: [{m, v, i}], lim: [primer mes, último], eje(ps): marcas, fmt: del eje, aria, cab(p): fecha del punto, dice(p): su valor, paso: puntos por flecha}. El eje cuenta meses y el número de un mes es su último día, como en «Histórico».
+const _simples = {}; // de cada dibujo, el punto que se lee y su vista
+function grafSimple(el, q) {
+  const foco = el.contains(document.activeElement), color = 'var(--color-fg)', guarda = _simples[q.n] || (_simples[q.n] = {k: null, vista: null}), [ta, tb] = q.zoom.tramo();
+  const w = el.clientWidth, h = altoDe(el, w < 600 ? 260 : 300), mr = 14, ini = Math.max(q.lim[0], ta * 12 - 1), fin = Math.min(q.lim[1], tb * 12 + 11), ps = q.todas.filter((p) => p.m >= ini && p.m <= fin);
+  el.replaceChildren(); el.classList.toggle('p27-cerca', !q.zoom.lleno());
+  const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0).attr('aria-label', q.aria);
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
-  const marcas = [0, 0.25, 0.5, 0.75, 1], ml = Math.ceil(d3.max(marcas, (t) => ancho(F.d2(t)))) + 10, x = d3.scaleLinear().domain([ini, fin]).range([ml, w - mr]);
-  const eps = dash.data('episodios').data.map((e) => ({e: e, x: x(mesN(e.mes) - 0.5), m: mesN(e.mes)})).filter((q) => q.m > ini && q.m <= fin), filas = [];
-  eps.forEach((q) => { const l = ancho(q.e.nombre); q.ini = Math.min(q.x + 3, w - mr - l); q.fila = filas.findIndex((f) => f + 8 < q.ini); if (q.fila < 0) q.fila = filas.push(0) - 1; filas[q.fila] = q.ini + l; });
-  const fechas = ejeFechas(ini, fin, x, ancho, w), mb = 12 + fechas.filas * 14, mt = 14 + filas.length * 15, y = d3.scaleLinear().domain([0, 1]).range([h - mb, mt]); med.remove();
+  const marcas = q.eje(ps), ml = Math.ceil(d3.max(marcas, (t) => ancho(q.fmt(t)))) + 10, x = d3.scaleLinear().domain([ini, fin]).range([ml, w - mr]);
+  const eps = dash.data('episodios').data.map((e) => ({e: e, x: x(mesN(e.mes) - 0.5), m: mesN(e.mes)})).filter((z) => z.m > ini && z.m <= fin), filas = [];
+  eps.forEach((z) => { const l = ancho(z.e.nombre); z.ini = Math.min(z.x + 3, w - mr - l); z.fila = filas.findIndex((f) => f + 8 < z.ini); if (z.fila < 0) z.fila = filas.push(0) - 1; filas[z.fila] = z.ini + l; });
+  const fechas = ejeFechas(ini, fin, x, ancho, w), mb = 12 + fechas.filas * 14, mt = 14 + filas.length * 15, y = d3.scaleLinear().domain(d3.extent(marcas)).range([h - mb, mt]); med.remove();
   marcas.forEach((t) => {
-    svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
-    svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(F.d2(t));
+    svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', t === 0 && marcas[0] < 0 ? 'var(--cds-chart-axis)' : 'var(--cds-chart-grid)');
+    svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(q.fmt(t));
   });
   fechas.rayas.forEach((f) => { svg.append('line').attr('x1', f.x).attr('x2', f.x).attr('y1', h - mb).attr('y2', h - mb + (f.larga ? 7 : 4)).style('stroke', 'var(--cds-chart-muted)'); });
   fechas.rot.forEach((f) => { svg.append('text').attr('class', 'p27-tick').attr('x', f.x).attr('y', h - mb + 19 + f.fila * 14).attr('text-anchor', 'middle').text(f.t); });
-  eps.forEach((q) => {
+  eps.forEach((z) => {
     const g = svg.append('g').attr('class', 'p27-episodio');
-    g.append('line').attr('x1', q.x).attr('x2', q.x).attr('y1', 8 + q.fila * 15).attr('y2', h - mb);
-    g.append('text').attr('x', q.ini).attr('y', 13 + q.fila * 15).text(q.e.nombre); g.append('title').text(q.e.que_paso);
+    g.append('line').attr('x1', z.x).attr('x2', z.x).attr('y1', 8 + z.fila * 15).attr('y2', h - mb);
+    g.append('text').attr('x', z.ini).attr('y', 13 + z.fila * 15).text(z.e.nombre); g.append('title').text(z.e.que_paso);
   });
-  svg.append('g').attr('class', 'p27-serie').attr('data-serie', 'ciss').append('path').attr('d', d3.line().defined((p) => p.v != null).x((p) => x(p.m)).y((p) => y(p.v))(ps)).style('fill', 'none').style('stroke', color).style('stroke-width', 1.5);
+  svg.append('g').attr('class', 'p27-serie').attr('data-serie', q.id).append('path').attr('d', d3.line().defined((p) => p.v != null).x((p) => x(p.m)).y((p) => y(p.v))(ps)).style('fill', 'none').style('stroke', color).style('stroke-width', 1.5);
   const regla = svg.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none'), tip = pon('div', 'p27-tip'); tip.hidden = true; el.append(tip);
-  let k = _tensionK == null ? ps.length - 1 : Math.max(0, Math.min(ps.length - 1, _tensionK - ps[0].i));
+  let k = guarda.k == null ? ps.length - 1 : Math.max(0, Math.min(ps.length - 1, guarda.k - ps[0].i));
   const muestra = (i) => {
-    k = Math.max(0, Math.min(ps.length - 1, i)); const p = ps[k]; _tensionK = p.i; const ep = eps.find((q) => q.m === Math.floor(p.m) + 1);
+    k = Math.max(0, Math.min(ps.length - 1, i)); const p = ps[k]; guarda.k = p.i; const ep = eps.find((z) => z.m === Math.ceil(p.m));
     regla.attr('x1', x(p.m)).attr('x2', x(p.m)).style('display', null);
-    tip.replaceChildren(pon('div', 'p27-tip-h', T('tension.semana', {fecha: F.date(new Date(dia(p.i)).toISOString().slice(0, 10))})), ...filasTip('tension', [{id: 'ciss', s: {color: color}, t: T('tension.nombre') + ': ' + (p.v == null ? T('sin_dato') : F.d3(p.v))}]), ...(ep ? [pon('div', '', ep.e.nombre)] : []));
-    tip.hidden = false; ponTip('tension', tip, x(p.m), {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
+    tip.replaceChildren(pon('div', 'p27-tip-h', q.cab(p)), ...filasTip(q.n, [{id: q.id, s: {color: color}, t: q.dice(p)}]), ...(ep ? [pon('div', '', ep.e.nombre)] : []));
+    tip.hidden = false; ponTip(q.n, tip, x(p.m), {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
   };
   const calla = () => { tip.hidden = true; regla.style('display', 'none'); }, lee = (px) => muestra(d3.leastIndex(ps, (p) => Math.abs(x(p.m) - px)));
-  ponVista('tension', {caja: el, svg: svg.node(), tip: tip, curvas: [{id: 'ciss', ps: ps.map((p) => (p.v == null ? null : [x(p.m), y(p.v)]))}], lee: lee, relee: () => muestra(k), calla: calla, orden: () => ['ciss']});
-  _tensionV = {svg: svg.node(), x: x, w: w, ml: ml, mr: mr, ano: (m) => (m + 1) / 12, anoLeido: () => (ps[k].m + 1) / 12, lee: lee, calla: calla, ...cajaMarca(svg, x, mt, h - mb, (a, b) => [Math.max(ini, a * 12 - 1), Math.min(fin, b * 12 + 11)], (a, b, px) => {
+  ponVista(q.n, {caja: el, svg: svg.node(), tip: tip, curvas: [{id: q.id, ps: ps.map((p) => (p.v == null ? null : [x(p.m), y(p.v)]))}], lee: lee, relee: () => muestra(k), calla: calla, orden: () => [q.id]});
+  guarda.vista = {svg: svg.node(), x: x, w: w, ml: ml, mr: mr, ano: (m) => (m + 1) / 12, anoLeido: () => (ps[k].m + 1) / 12, lee: lee, calla: calla, ...cajaMarca(svg, x, mt, h - mb, (a, b) => [Math.max(ini, a * 12 - 1), Math.min(fin, b * 12 + 11)], (a, b, px) => {
     regla.style('display', 'none'); tip.className = 'p27-tip'; tip.style.width = ''; tip.replaceChildren(pon('div', 'p27-tip-h', T('zoom.tramo', {desde: a, hasta: b})));
     tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = mt + 'px';
   })};
-  svg.on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s * (e.shiftKey ? 1 : 13)); }); // de trimestre en trimestre o, con Mayús, de semana en semana
+  svg.on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s * (e.shiftKey ? 1 : q.paso)); }); // con Mayús, de uno en uno
   if (foco) svg.node().focus({preventScroll: true});
+}
+dash.draw('tension', (el) => {
+  if (!el.clientWidth) return; // pestaña oculta o lectura cerrada
+  const r = tension(), lunes = Date.parse(r.lunes), mes = (ms) => { const d = new Date(ms); return d.getUTCFullYear() * 12 + d.getUTCMonth() - 1 + d.getUTCDate() / new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); };
+  const dia = (i) => Math.min(lunes + i * 6048e5 + 4 * 864e5, Date.parse(r.fecha));
+  grafSimple(el, {n: 'tension', id: 'ciss', zoom: tensionZoom, todas: r.semanas.map((v, i) => ({m: mes(dia(i)), v: v, i: i})), lim: [mesN(r.desde) - 1, mesN(r.fecha)], eje: () => [0, 0.25, 0.5, 0.75, 1], fmt: F.d2, paso: 13,
+    aria: T('tension.aria', {desde: r.desde.slice(0, 4), v: F.d3(r.valor), fecha: F.date(r.fecha), alto: F.d3(r.alto.valor), cuando: F.date(r.alto.fecha)}),
+    cab: (p) => T('tension.semana', {fecha: F.date(new Date(dia(p.i)).toISOString().slice(0, 10))}), dice: (p) => T('tension.nombre') + ': ' + (p.v == null ? T('sin_dato') : F.d3(p.v))});
+});
+state.lecturaTramo = null;
+const lecturaLim = () => { const r = lecturaVe(), h = r && termoHistoria(r.id); return h ? [+h.desde.slice(0, 4), +h.hasta.slice(0, 4)] : [0, 1]; };
+const lecturaZoom = {
+  min: 1, cierra: 1, limites: lecturaLim, tramo: () => state.lecturaTramo || lecturaLim(), lleno: () => !state.lecturaTramo, vista: () => _simples['lectura-graf']?.vista,
+  pon: (a, b) => { state.lecturaTramo = [a, b].join() === lecturaLim().join() ? null : [a, b]; ['lectura-tramo', 'lectura-graf'].forEach((n) => dash.draw(n)); },
+};
+dash.draw('lectura-tramo', (el) => { if (lecturaVe()) botonesTramo(el, lecturaZoom); });
+dash.draw('lectura-graf', (el) => {
+  const r = lecturaVe(); if (!r || !el.clientWidth) return;
+  const h = termoHistoria(r.id), m0 = mesN(h.desde), fmt = /^curva/.test(r.id) ? (v) => T('termo.puntos', {v: conSigno(v)}) : F.pct2, ult = h.valores.findLast((v) => v != null), titulo = lecturaTitulo(r);
+  grafSimple(el, {n: 'lectura-graf', id: r.id, zoom: lecturaZoom, todas: h.valores.map((v, i) => ({m: m0 + i, v: v, i: i})), lim: [m0, mesN(h.hasta)], paso: 3,
+    eje: (ps) => { const [a, b] = d3.extent(ps.filter((p) => p.v != null), (p) => p.v); return d3.scaleLinear().domain([Math.min(0, a), Math.max(0.5, b)]).nice(5).ticks(5); }, fmt: /^curva/.test(r.id) ? F.d1 : (v) => (v % 1 ? F.pct(v) : F.pct0(v)),
+    aria: T('lectura.aria', {titulo: titulo, desde: fechaCorta(h.desde), hasta: fechaCorta(h.hasta), v: fmt(ult)}), cab: (p) => mesTxt(p.m), dice: (p) => termoNombre(r.id) + ': ' + (p.v == null ? T('sin_dato') : fmt(p.v))});
 });
 
 dash.draw('noticias', (el) => {
@@ -1923,7 +1976,7 @@ function pintaInforme(r) {
     const solas = x.agencia ? [[x.agencia]] : d3.groups((x.cifras || []).filter((c) => c.agencia), (c) => c.agencia);
     solas.forEach(([agencia, cs]) => s.append(pon('p', 'p27-inf-aviso p27-inf-ojo', T(cs ? 'informe.una.cifras' : 'informe.una', {agencia: agencia, cifras: (cs || []).map((c) => T('informe.cita', {v: c[l]})).join(', ')}))));
     // De qué fuente sale cada cifra. El informe del 30 dic 2026 es anterior y no lo lleva.
-    if (x.cifras?.length) s.append(pon('p', 'p27-k', T('informe.cifras', {v: x.cifras.map((c) => T('informe.cifra', {cifra: c[l], fuentes: c.fuentes.map((n) => x.fuentes[n - 1][l]).join(', ')})).join(' · ')})));
+    if (x.cifras?.length) { const de = pon('details', 'p27-more p27-leer p27-inf-cifras'), ul = pon('ul'); ul.append(...x.cifras.map((c) => pon('li', '', T('informe.cifra', {cifra: c[l], fuentes: c.fuentes.map((n) => x.fuentes[n - 1][l]).join(', ')})))); de.append(pon('summary', '', T('informe.cifras')), ul); s.append(de); }
     x.opiniones.forEach((o) => {
       const p = parrafo('p27-inf-op', T('informe.opinion', {quien: o.quien, fecha: F.date(o.fecha)}), o[l].dice, [enlaceA(o.url, o[l].fuente)]);
       p.firstChild.after(' ', pon('span', 'p27-chip p27-inf-grupo', T('informe.grupo.' + o.grupo)));
@@ -2496,6 +2549,13 @@ dash.draw('comparar', (el) => { el.hidden = !state.abierto.comparar; document.ge
 dash.draw('accion-partidas', (el) => { const n = partidasGuardadas().length; accion(el, n > 0, T(n >= 2 ? 'accion.partidas.nota' : 'accion.partidas.faltan', {n: n})); el.querySelector('button').setAttribute('aria-expanded', state.abierto.partidas && n ? 'true' : 'false'); });
 const JUEGO = ['accion-jugar', 'accion-carteras', 'comparar', 'accion-partidas', 'juego', 'juego-carteras', 'juego-modo', 'juego-plazo-txt', 'real-inicio', 'real-aviso', 'real-recorte', 'juego-ano', 'juego-titular', 'juego-total', 'juego-anuncio', 'juego-mano', 'juego-decide', 'juego-avanzar', 'juego-abandonar', 'juego-linea', 'juego-l-rango', 'juego-l-cambio', 'juego-pasado', 'juego-historia', 'juego-fin'];
 
+const alarmaSalta = (r, ind) => !!ind && (r.condicion === 'sube' ? +ind.valor > +r.nivel : +ind.valor < +r.nivel);
+const indicador = (id) => { const m = dash.data('mercado'); return m.status === 'ok' ? m.data.find((x) => x.id === id) : null; };
+// En la pestaña, cuántas han saltado con el último dato.
+dash.draw('alarmas-cuenta', (el) => {
+  const n = guardadas('alarmas').filter((r) => alarmaSalta(r, indicador(r.indicador))).length; el.hidden = !n;
+  const v = pon('span', '', F.int(n)); v.setAttribute('aria-hidden', 'true'); el.replaceChildren(...(n ? [v, pon('span', 'p27-oculto', ' ' + T(n === 1 ? 'alarma.saltan.1' : 'alarma.saltan', {n: F.int(n)}))] : []));
+});
 dash.draw('alarmas', (el) => {
   const rows = guardadas('alarmas');
   const m = dash.data('mercado');
@@ -2503,7 +2563,7 @@ dash.draw('alarmas', (el) => {
   if (!rows.length) { el.textContent = T('alarma.vacio'); return; }
   rows.forEach((r) => {
     const ind = m.status === 'ok' ? m.data.find((x) => x.id === r.indicador) : null;
-    const salta = ind && (r.condicion === 'sube' ? +ind.valor > +r.nivel : +ind.valor < +r.nivel);
+    const salta = alarmaSalta(r, ind);
     const it = document.createElement('div'); it.className = 'p27-al'; if (salta) it.classList.add('p27-al-on');
     const chip = document.createElement('span'); chip.className = 'p27-chip ' + (salta ? 'p27-bad' : 'p27-ok'); chip.textContent = T(salta ? 'alarma.salta' : 'alarma.espera');
     const t = document.createElement('div');
@@ -2557,11 +2617,19 @@ dash.draw('cal-prox', (el) => {
   el.textContent = r ? r.cuando + ': ' + r.titulo : T('cal.fin');
 });
 
+// Las fechas de las fuentes de unos datos: las de sus referencias o, si las llevan dentro, las suyas.
+function fechasDe(nombres) {
+  const R = dash.data('referencias').data, filas = nombres.flatMap((n) => { const [a, id] = n.split(':'), d = dash.data(a).data; return id ? d.filter((x) => x.id === id) : d; });
+  const fs = filas.flatMap((r) => (r.ref || []).map((id) => R.find((x) => x.id === id)?.fecha).concat(r.publicado || (r.url ? r.fecha : []))).filter((f) => /^\d{4}-\d\d/.test(f || '')).sort(); return fs.length ? [fs[0], fs[fs.length - 1]] : null;
+}
+dash.draw('fondo-fecha', (el) => {
+  const ns = el.dataset.source.split(' '); if (!listo(el, [...ns.map((n) => n.split(':')[0]), 'referencias'])) return;
+  const f = fechasDe(ns); el.textContent = !f ? '' : f[0] === f[1] ? T('fondo.fecha', {a: anoDia(f[0])}) : T('fondo.fechas', {a: anoDia(f[0]), b: anoDia(f[1])});
+});
 dash.draw('hero-expertos', (el) => {
-  const d = listo(el, ['expertos']); if (!d) return;
-  const v = pon('span', 'p27-hero-v p27-hero-t');
-  Object.keys(CHIP).reverse().forEach((p) => { const n = d[0].filter((r) => r.postura === p).length; if (n) v.append(pon('span', 'p27-chip ' + CHIP[p], T('hero.expertos.uno', {postura: T('postura.' + p), n: n}))); });
-  el.replaceChildren(pon('span', 'p27-hero-k', T('hero.expertos', {n: d[0].length})), v);
+  const d = listo(el, ['expertos', 'referencias']); if (!d) return;
+  const [a, b] = fechasDe(['expertos']), lista = Object.keys(CHIP).reverse().map((p) => ({p: p, n: d[0].filter((r) => r.postura === p).length})).filter((x) => x.n).map((x) => T('hero.expertos.uno', {postura: T('postura.' + x.p).toLowerCase(), n: x.n})).join('; ');
+  el.textContent = T('hero.expertos', {n: d[0].length, lista: lista, a: anoDia(a), b: anoDia(b)});
 });
 
 
@@ -2737,6 +2805,7 @@ function alCentro(b) { const c = b.parentElement; c.scrollLeft = b.offsetLeft - 
 function abreEnlace(h, sinHistoria) {
   if (PESTANAS.includes(h)) { abre(h, sinHistoria); return true; }
   const x = h && document.getElementById(h), p = x && x.closest('[data-panel]'); if (!p) return false;
+  if (h === 'tension') lecturaAbre('ciss');
   abre(p.id, true); for (let d = x; d; d = d.parentElement.closest('details')) if (d.matches('details')) d.open = true;
   const c = x.closest('#comparar, #partidas'); if (c) { state.abierto[c.id] = true; redibuja(); }
   x.scrollIntoView({block: 'start'}); return true;
@@ -2914,7 +2983,7 @@ document.getElementById('graf-leyenda').addEventListener('click', (e) => {
 });
 document.getElementById('graf-todas').addEventListener('click', () => { state.graf.ocultas = []; grafCambia(); const b = document.querySelector('#graf-leyenda [data-oculta]'); if (b) b.focus({preventScroll: true}); });
 conZoom(document.getElementById('graf'), grafZoom);
-conZoom(document.querySelector('[data-draw="tension"]'), tensionZoom); document.getElementById('tension-tramo').addEventListener('click', pulsaTramo(tensionZoom));
+conZoom(document.querySelector('[data-draw="lectura-graf"]'), lecturaZoom); document.getElementById('lectura-tramo').addEventListener('click', pulsaTramo(lecturaZoom)); conZoom(document.querySelector('[data-draw="tension"]'), tensionZoom); document.getElementById('tension-tramo').addEventListener('click', pulsaTramo(tensionZoom));
 document.getElementById('abanico-ver').addEventListener('change', (e) => { state.graf.abanico = e.target.checked; dash.draw('abanico'); recuerda(); });
 document.getElementById('abanico-series').addEventListener('click', (e) => { const b = e.target.closest('[data-abanico]'); if (b) { state.graf.elegida = b.dataset.abanico; dash.draw('abanico'); recuerda(); } });
 document.getElementById('graf-tramo').addEventListener('click', pulsaTramo(grafZoom));
@@ -2951,16 +3020,19 @@ document.addEventListener('click', (e) => { if (!e.target.closest('#desde-b, [da
 const reinicia = (fecha) => { state.creada = {fecha: fecha, pesos: {...state.pesos}}; dash.draw('desde'); recuerda(); document.getElementById('desde-b').focus({preventScroll: true}); };
 document.getElementById('desde-hoy').addEventListener('click', () => reinicia(hoyISO()));
 document.getElementById('desde-sigue').addEventListener('click', () => reinicia(state.creada.fecha));
-document.querySelectorAll('#al-add').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    let ind = '', cond = '', nivel = NaN;
-    document.querySelectorAll('#al-ind').forEach((s) => { ind = s.value; });
-    document.querySelectorAll('#al-cond').forEach((s) => { cond = s.value; });
-    document.querySelectorAll('#al-nivel').forEach((s) => { nivel = parseFloat(s.value); });
-    if (!ind || !isFinite(nivel)) { aviso(false); return; }
-    guarda('alarmas', 'a' + Date.now(), {indicador: ind, condicion: cond === 'baja' ? 'baja' : 'sube', nivel: nivel, creado: new Date().toISOString()});
+// Una alarma que ya se cumple con el último dato no se guarda sin avisar antes.
+{
+  const $ = (id) => document.getElementById(id), ya = $('al-ya'), lee = () => ({indicador: $('al-ind').value, condicion: $('al-cond').value === 'baja' ? 'baja' : 'sube', nivel: $('al-nivel').valueAsNumber});
+  const calla = () => { ya.hidden = true; $('al-falta').hidden = true; }, mete = (r) => { calla(); return guarda('alarmas', 'a' + Date.now(), {...r, creado: new Date().toISOString()}); };
+  $('al-add').addEventListener('click', () => {
+    const r = lee(), ind = indicador(r.indicador); calla(); if (!r.indicador || !isFinite(r.nivel)) { $('al-falta').hidden = false; $('al-nivel').focus(); return; }
+    if (!alarmaSalta(r, ind)) { mete(r); return; }
+    $('al-ya-que').textContent = T(r.condicion === 'sube' ? 'alarma.ya.encima' : 'alarma.ya.debajo', {indicador: ind.indicador, valor: f2(+ind.valor), fecha: F.date(ind.fecha)}); ya.hidden = false; $('al-ya-cambia').focus();
   });
-});
+  $('al-ya-si').addEventListener('click', () => { const r = lee(); mete(r); $('al-add').focus(); });
+  $('al-ya-cambia').addEventListener('click', () => { calla(); $('al-nivel').focus(); $('al-nivel').select(); });
+  ['al-ind', 'al-cond', 'al-nivel'].forEach((id) => $(id).addEventListener('input', calla)); // al cambiar algo, el aviso ya no vale
+}
 // --- Cadenas de dependencia (data/cadenas.json). Cada eslabón cuelga de uno o más de una capa anterior (`padres`), con su peso en el coste de ese y no en el del producto: no se multiplican.
 const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ojo', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-activos', 'cad-temas', 'cad-faltan', 'cad-fuentes'];
 const CAD_PREGUNTAS = ['primero', 'sustituto', 'plazo'], CAD_CUOTA = 60, CAD_ANOS = 3; // los límites del método, que se explican en la página
@@ -3140,7 +3212,7 @@ dash.draw('c-2026', (el) => {
   const d = listo(el, ['ano2026']); if (!d) return;
   barras(el, deMas(d[0]).map((r) => ({label: r.activo, values: [{v: r.cambio, color: r.cambio < 0 ? 'var(--cds-chart-status-critical)' : C(0), name: T('ano.variacion')}], note: anoPeriodo(r) + ' · ' + r.moneda})), {fmt: F.spct, aria: T('ano.aria')});
 });
-dash.draw('ano-fuentes', (el) => { const d = listo(el, ['ano2026']); if (d) el.replaceChildren(...deMas(d[0]).map((r) => { const li = conCifra(r, r.activo + ': ' + F.spct(r.cambio), anoPeriodo(r) + '. ' + r.moneda + '.', r.mide + '.'); li.append(calculoDe(r.id)); return li; })); });
+dash.draw('ano-fuentes', (el) => { const d = listo(el, ['ano2026']); if (d) el.replaceChildren(...deMas(d[0]).map((r) => { const li = pon('li'), de = pon('details', 'p27-more p27-leer'); de.append(pon('summary', '', T('ano.detalle')), pon('p', '', anoPeriodo(r) + '. ' + r.moneda + '.'), pon('p', '', r.mide + '.'), conFuente(r, r.fuente), calculoDe(r.id)); li.append(pon('b', '', r.activo + ': ' + F.spct(r.cambio)), de); return li; })); });
 dash.draw('cifrasia', (el) => { const d = listo(el, ['cifrasia']); if (d) el.replaceChildren(...d[0].map((r) => conCifra(r, r.eslabon, r.dato))); });
 // Las fichas de un eslabón: quién lo fabrica, qué medidas comerciales le afectan y qué se sabe de su precio.
 const cadDatos = (xs) => xs.flatMap((x) => [pon('p', '', x[dash.idioma]), ...[].concat(x.fuente).map((f) => cadFuente(f, x.calculado))]);
@@ -3390,7 +3462,7 @@ window.addEventListener('beforeprint', () => {
   if (_imp) return;
   _imp = {ocultos: Array.from(document.querySelectorAll('[data-panel][hidden]')), cerrados: Array.from(document.querySelectorAll('.p27 details:not([open])'))};
   _imp.ocultos.forEach((p) => { p.hidden = false; }); _imp.cerrados.forEach((d) => { d.open = true; });
-  redibuja(); [...GRAF, ...COR, ...CAD, 'tension'].forEach((n) => dash.draw(n)); // los gráficos de líneas miden su ancho al dibujarse
+  redibuja(); [...GRAF, ...COR, ...CAD, 'tension', 'lectura-graf'].forEach((n) => dash.draw(n)); // los gráficos de líneas miden su ancho al dibujarse
 });
 window.addEventListener('afterprint', () => {
   if (!_imp) return;

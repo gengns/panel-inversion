@@ -65,7 +65,7 @@ async function revisa() {
     const b = ops(g).find((x) => !x.disabled); if (b) { b.focus({focusVisible: true, preventScroll: true}); const s = getComputedStyle(b); if (s.outlineStyle === 'none' || s.outlineColor !== color('--color-foco')) mal.push(donde + ': el foco del teclado no se distingue'); b.blur(); }
   };
   try {
-    for (let i = 0; i < 100 && !document.querySelector('#mercados .p27-card'); i++) await espera(100);
+    for (let i = 0; i < 100 && !document.querySelector('#mercados tbody tr'); i++) await espera(100);
     for (const tema of ['claro', 'oscuro']) {
       window.tema.pon(tema); document.querySelector('[data-tema-b="' + tema + '"]').click();
       for (const id of $$('.p27-tab').map((t) => t.id)) {

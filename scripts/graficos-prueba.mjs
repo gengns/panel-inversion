@@ -8,7 +8,7 @@ const juega = `(() => { state.juego = null; abre('partida'); juegoPrepara(); jue
 const GRAFICOS = [
   ['el camino de la cartera', '#cartera', '0', '[data-draw="res-linea"]', 5], ['cada activo año a año', '#plazo', 'document.getElementById("bloques-det").open = true', '[data-draw="c-bloques"]', 5],
   ['comparar carteras', '#cartera', guarda, '[data-draw="comp-linea"]', 1], ['la partida', '#partida', juega, '[data-draw="juego-linea"]', 1],
-  ['la tensión', '#hoy', '0', '[data-draw="tension"]', 1], ['las correlaciones', '#juntos', '0', '#cor-detalle .p27-line', 1], ['el histórico', '#historico', '0', '#graf', 4],
+  ['la tensión', '#tension', '0', '[data-draw="tension"]', 1], ['una lectura del termómetro', '#hoy', 'lecturaAbre("m3")', '[data-draw="lectura-graf"]', 1], ['las correlaciones', '#juntos', '0', '#cor-detalle .p27-line', 1], ['el histórico', '#historico', '0', '#graf', 4],
 ];
 const mira = (lista) => async (o) => {
   for (const [nombre, enlace, antes, sel, lineas] of lista) {
@@ -36,7 +36,7 @@ const mira = (lista) => async (o) => {
   }
 };
 const dedos = async (o) => {
-  for (const [enlace, sel] of [['#cartera', '[data-draw="res-linea"]'], ['#hoy', '[data-draw="tension"]']]) {
+  for (const [enlace, sel] of [['#cartera', '[data-draw="res-linea"]'], ['#tension', '[data-draw="tension"]']]) {
     await o.pide('Emulation.setTouchEmulationEnabled', {enabled: true, maxTouchPoints: 5}); await o.ve(enlace); const q = JSON.stringify(sel); await o.js(`document.querySelector(${q}).scrollIntoView({block: 'center', behavior: 'instant'})`); await espera(500);
     const eje = () => o.js(`document.querySelector(${q}).querySelector('.p27-serie path').getAttribute('d').length + '|' + document.querySelector(${q}).classList.contains('p27-cerca')`), r = await o.js(`(() => { const b = document.querySelector(${q}).querySelector('svg[role=img]').getBoundingClientRect(); return {x: b.left, y: b.top, w: b.width, h: b.height}; })()`);
     const p = (a, b) => [{x: r.x + r.w * a, y: r.y + r.h / 2, id: 1}, {x: r.x + r.w * b, y: r.y + r.h / 2, id: 2}], toca = (type, touchPoints) => o.pide('Input.dispatchTouchEvent', {type, touchPoints});

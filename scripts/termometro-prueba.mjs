@@ -1,6 +1,7 @@
 // Comprueba el termómetro. Sin red: node scripts/termometro-prueba.mjs mira los cálculos (termometro.mjs).
 // Con --navegador, abre la página y mira cada frase con datos de ejemplo, en los dos idiomas y a tres anchos.
 import {admite, cambiosFed, curva, dinero, haceSeis, interanual, reunionesBce, reunionesFed, sinCambio, tipo} from './termometro.mjs';
+import {anual, finDeMes, junta, real} from './historia.mjs';
 
 const fallos = []; let hechas = 0;
 const igual = (que, visto, debe) => { hechas++; if (JSON.stringify(visto) !== JSON.stringify(debe)) fallos.push(que + ': ' + JSON.stringify(visto) + ', y debe ser ' + JSON.stringify(debe)); };
@@ -35,6 +36,15 @@ const {obs: _, ...pagina} = cambiosFed('<h4>2026</h4><table>' + fila('December 1
 igual('página de la Fed', pagina, {valor: 4, fecha: '2026-12-31', desde: '2026-12-10', sentido: 1, cambios: 4, primero: '2025-06-19', alto: 4.25});
 falla('página de la Fed con otro formato', () => cambiosFed('<h4>2026</h4><p>December 10: 4.00-4.25</p>', '2026-12-31'));
 
+// La historia de cada mes (historia.mjs).
+igual('el tipo de un mes es el de su último día, sin el mes en curso', finDeMes([v('2026-09-16', 2.5), v('2026-06-17', 2.25), v('2026-06-01', 2)], '2026-10-05'), [v('2026-06', 2.25), v('2026-07', 2.25), v('2026-08', 2.25), v('2026-09', 2.5)]);
+igual('dinero menos precios, solo con los dos', real([v('2026-10', 3), v('2026-11', 2.06)], [v('2026-11', 3.7)]), [v('2026-11', -1.64)]);
+igual('inflación de cada mes que se puede calcular', anual([v('2024-10', 100), v('2025-10', NaN), v('2025-11', 324.122), v('2026-10', 330), v('2026-11', 336.04)]), [v('2026-11', 3.7)]);
+const guardada = {desde: '2026-08', valores: [2, null, 3]}, larga = {desde: '2025-01', valores: Array.from({length: 20}, () => 2)};
+igual('un mes nuevo se añade, el hueco sigue vacío y el mes en curso no entra', (({desde, hasta, valores}) => ({desde, hasta, valores}))(junta('ipc_usa', guardada, [v('2026-10', 3.1), v('2026-11', 3.7), v('2026-12', 9)], '2026-12-31')), {desde: '2026-08', hasta: '2026-11', valores: [2, null, 3.1, 3.7]});
+falla('un valor mensual imposible', () => junta('ipc_usa', guardada, [v('2026-11', 60)], '2026-12-31'));
+falla('si cambia el pasado, no se guarda', () => junta('ipc_usa', larga, larga.valores.map((x, i) => v('2025-' + String(i + 1).padStart(2, '0'), 5)).slice(0, 12), '2026-12-31'));
+
 if (!process.argv.includes('--navegador') || fallos.length) {
   fallos.forEach((t) => console.error('FALLO  ' + t));
   console.log(fallos.length ? fallos.length + ' fallos.' : 'Termómetro, cálculos: ' + hechas + ' casos correctos.');
@@ -52,11 +62,19 @@ const FRASES = {
 const mira = (lang) => async (o) => {
   await o.ve('#hoy'); const llano = (t) => t.replace(/[\u00a0\u202f]/g, ' ');
   for (const [r, debe] of FRASES[lang]) { const t = llano(await o.js('termoEstado(' + JSON.stringify(r) + ')')); o.espera(r.id + ' ' + r.valor, t === debe, t); }
-  o.espera('nunca dice «seguidas»', !/seguid|in a row/.test(await o.js('document.getElementById("termometro").textContent')));
+  o.espera('nunca dice «seguidas»', !/seguid|in a row/.test(await o.js('TERMO.flatMap(([, f]) => f.map(([, id]) => termoEstado(termoDe(id)))).join()')));
   o.espera('un dato diario es antiguo a los 8 días; uno mensual, no', await o.js('(() => { const f = (n) => new Date(Date.parse(hoyISO()) - n * 864e5).toISOString(); return termoViejo({fecha: f(8).slice(0, 10)}) && !termoViejo({fecha: f(6).slice(0, 10)}) && !termoViejo({fecha: f(40).slice(0, 7)}) && termoViejo({fecha: f(140).slice(0, 7)}); })()'));
-  const c = await o.js(`(() => { const t = document.getElementById('termometro'), f = [...t.querySelectorAll('[data-termo]')], b = t.getBoundingClientRect(); return {filas: f.length, enlaces: f.filter((x) => x.querySelector('a[href^="https://"]')).length, grupos: t.querySelectorAll('section').length, que: [...t.querySelectorAll('section > .p27-k')].filter((x) => x.getClientRects().length).length, fuera: [...t.querySelectorAll('*')].filter((x) => x.getBoundingClientRect().right > b.right + 1).length, ancho: document.documentElement.scrollWidth - innerWidth, alarma: t.querySelectorAll('.p27-bad,.p27-ok,.p27-mid,.p27-sube,.p27-baja').length, aviso: t.querySelector('[data-i18n="termo.aviso"]').getClientRects().length, junto: t.nextElementSibling.id}; })()`);
-  o.espera('ocho lecturas, cada una con su enlace', c.filas === 8 && c.enlaces === 8, c); o.espera('cuatro grupos con su «qué mide» a la vista', c.grupos === 4 && c.que === 4, c);
-  o.espera('nada se sale', !c.fuera && c.ancho <= 0, c); o.espera('sin colores de alarma', !c.alarma); o.espera('el aviso se ve', c.aviso === 1); o.espera('junto a la tensión', c.junto === 'tension', c.junto);
+  const c = await o.js(`(() => { const t = document.getElementById('termometro'), f = [...t.querySelectorAll('[data-lectura]')], b = t.getBoundingClientRect(); return {n: f.length, grupos: t.querySelectorAll('section').length, fuera: [...t.querySelectorAll('*')].filter((x) => !x.closest('details') && x.getBoundingClientRect().right > b.right + 1).length, ancho: document.documentElement.scrollWidth - innerWidth, alarma: !!t.querySelector('.p27-bad, .p27-ok, .p27-up, .p27-down'), aviso: t.textContent.includes(T('termo.aviso')) && t.querySelector('[data-i18n="termo.aviso"]').checkVisibility(), sin: f.filter((x) => !/\\d/.test(x.querySelector('.p27-lec-v').textContent) || !/(19|20)\\d\\d/.test(x.querySelector('.p27-lec-d').textContent) || !/\\d\\s?%|(Ningún|No) m/.test(x.querySelector('.p27-lec-q').textContent)).map((x) => x.textContent), bajas: f.filter((x) => x.getBoundingClientRect().height < 44).length, abierta: ['lectura', 'tension'].filter((x) => document.getElementById(x).checkVisibility())}; })()`);
+  o.espera('nueve lecturas en cinco grupos, cada una con valor, fecha y comparación', c.n === 9 && c.grupos === 5 && !c.sin.length, c); o.espera('ninguna abierta al entrar', !c.abierta.length, c.abierta);
+  o.espera('nada se sale y se pulsan bien', !c.fuera && c.ancho <= 0 && !c.bajas, c); o.espera('sin colores de alarma', !c.alarma); o.espera('el aviso se ve', c.aviso);
+  // Cada lectura abre su gráfico, qué mide y su fuente. La comparación se cuenta aquí otra vez, con el archivo.
+  for (const id of ['curva_usa', 'curva_euro', 'm1', 'm3', 'tipo_bce', 'tipo_fed', 'ipc_euro', 'ipc_usa']) {
+    const x = await o.js(`(() => { document.querySelector('[data-lectura="${id}"]').click(); const t = document.getElementById('lectura'), h = termoHistoria('${id}'), r = termoDe('${id}'), vs = h.valores.filter((v) => v != null), pc = Math.round(100 * vs.filter((v) => v < r.valor).length / vs.length); return {ve: t.checkVisibility(), linea: (t.querySelector('.p27-serie path')?.getAttribute('d') || '').length, que: t.textContent.includes(T('termo.' + termoGrupo('${id}')[0] + '.que')), enlaces: t.querySelectorAll('[data-draw="lectura-pie"] a[href^="https://"]').length, marca: document.querySelectorAll('[data-lectura][aria-pressed="true"]').length, texto: t.textContent, pc, cumple: pc <= 0 || pc >= 100 || termoPuesto(r).includes(String(pc)), raro: /[{}]|undefined|NaN/.test(t.textContent), ancho: document.documentElement.scrollWidth <= innerWidth}; })()`);
+    o.espera(id + ': abre su gráfico, qué mide y su fuente', x.ve && x.linea > 200 && x.que && x.enlaces >= 2 && x.marca === 1 && !x.raro && x.ancho, x); o.espera(id + ': la comparación con su historia', x.cumple, x.pc);
+  }
+  await o.js("document.querySelector('[data-lectura=\"ciss\"]').click()"); o.espera('la tensión abre la suya, con su aviso, y cierra la otra', await o.js("(() => { const t = document.getElementById('tension'); return t.checkVisibility() && !document.getElementById('lectura').checkVisibility() && !!t.querySelector('.p27-serie path') && t.querySelector('[data-i18n=\"tension.que\"]').checkVisibility(); })()"));
+  await o.js("document.querySelector('[data-lectura=\"ciss\"]').click()"); o.espera('pulsar otra vez la cierra', await o.js("!document.getElementById('tension').checkVisibility() && !document.querySelector('[data-lectura][aria-pressed=\"true\"]')"));
+  await o.ve('#tension'); o.espera('el enlace antiguo #tension la abre', await o.js("document.getElementById('tension').checkVisibility()"));
 };
 await Promise.all([recorre('es 380 px', 380, 'es', mira('es')), recorre('en 1366 px', 1366, 'en', mira('en')), recorre('es 1920 px', 1920, 'es', mira('es'))]);
 acaba('Termómetro en la página');

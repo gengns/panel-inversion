@@ -56,6 +56,10 @@ for (const z of await json('curva')) {
   edad('curva.json, ' + z.zona, z.hasta, 75);
   if (!z.leido || !z.fuentes?.length || z.fuentes.some((x) => !x.fuente || !/^https:\/\//.test(x.url) || !x.desde || !x.hasta)) fallos.push('curva.json, ' + z.zona + ': falta la fecha de lectura, la fuente o su periodo');
 }
+for (const z of await json('termo-historia')) {
+  const n = (t) => +t.slice(0, 4) * 12 + +t.slice(5); if (z.valores.length !== n(z.hasta) - n(z.desde) + 1 || z.valores.some((v) => v !== null && !(Number.isFinite(v) && Math.abs(v) < 40)) || z.valores.at(-1) === null) fallos.push('termo-historia.json, ' + z.id + ': los meses no cuadran o hay un valor imposible');
+  if (!z.fuente || !/^https:\/\//.test(z.url)) fallos.push('termo-historia.json, ' + z.id + ': falta la fuente o el enlace https'); edad('termo-historia.json, ' + z.id, z.hasta, 75);
+}
 { const mal = (f) => !f?.length || f.some((x) => !x.fuente || !/^https:\/\//.test(x.url)), v = await json('veces'), a = await json('adelantos');
   if (!FECHA.test(v.fecha || '') || !v.hasta || v.casos.some((c) => mal(c.fuentes) || !c.hasta) || mal(v.activos) || v.activos.some((x) => !x.desde)) fallos.push('veces.json: falta la fecha, el periodo o la fuente de algún caso o activo');
   if (!FECHA.test(a.fecha || '') || mal(a.fuentes) || a.filas.some((f) => f.todo.concat(f.sin_covid).some((c) => !c.desde || !c.hasta))) fallos.push('adelantos.json: falta la fecha, el periodo o la fuente'); }
