@@ -448,12 +448,12 @@
  "escnota.manada.titulo": "Herd effect.",
  "escnota.pinchazo": "{1} Spending is cut in 2027, AI stocks sink for two years, the way dot-coms did from 2000, and drag stock markets down. The recovery is slow: ten years later, stocks have still not made up their losses after inflation. Bonds and gold hold up. It is inspired by how Rosenberg reads things; the figures are made-up assumptions.",
  "escnota.pinchazo.titulo": "AI bust.",
- "expertos.aria": "S&P 500 targets for the end of 2027 by analyst firm",
+ "expertos.aria": "Distance from the last close of each S&P 500 target for the end of 2027, by analyst firm",
  "expertos.cuando": "When",
  "expertos.frente": "Against the last close: {v}",
  "expertos.objetivo": "2027 target",
  "expertos.objetivos": "S&P 500 targets for the end of 2027",
- "expertos.objetivos.nota": "The dashed line marks the last close, {1}. 13 of the 15 firms in the median are shown. Targets as of December 15, 2026; UBS Global Wealth, as of December 25.",
+ "expertos.objetivos.nota": "Next to each firm, its target. The bar is the distance to the last close, {1}: to the right if above it and to the left if below. 13 of the 15 firms in the median are shown. Targets as of December 15, 2026; UBS Global Wealth, as of December 25.",
  "expertos.postura": "Stance",
  "expertos.quien": "Who",
  "expertos.tabla": "What each one says",
@@ -1297,5 +1297,8 @@
  "avisos.periodo": "Real period: {1}",
  "avisos.hoy": "Today’s euros: {1}",
  "avisos.sin": "Unadjusted euros: {1}",
- "avisos.real": "Adjust for inflation: {1}"
+ "avisos.real": "Adjust for inflation: {1}",
+ "zoom.ayuda.lineas": "To zoom in: drag with the mouse to choose a range, use the wheel or pinch. Once zoomed in, drag to move along. With the keyboard: + and − to zoom in and out, and 0 to see everything.",
+ "expertos.distancia": "{pct} · {puntos} points",
+ "expertos.casa": "{casa} · {v}"
 }

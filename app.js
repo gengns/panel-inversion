@@ -197,7 +197,8 @@ function barras(el, items, o) {
   el.replaceChildren();
   el.setAttribute('role', 'group');
   el.setAttribute('aria-label', o.aria || '');
-  const max = o.max || d3.max(items, (d) => d3.max(d.values, (x) => (x.v == null ? 0 : Math.abs(x.v)))) || 1;
+  // Con algún valor negativo, las barras salen de un eje en el cero: negativas a la izquierda y positivas a la derecha.
+  const vs = items.flatMap((d) => d.values.map((x) => x.v || 0)), bajo = Math.min(0, d3.min(vs)), eje = bajo < 0, max = o.max || Math.max(0, d3.max(vs)) - bajo || 1, cero = (-bajo / max) * 100;
   const tip = document.createElement('div');
   tip.className = 'p27-tip'; tip.hidden = true;
   items.forEach((d) => {
@@ -209,13 +210,14 @@ function barras(el, items, o) {
     d.values.forEach((x) => {
       const b = document.createElement('div'); b.className = 'p27-bar';
       if (x.v == null) { b.classList.add('p27-bar-none'); b.style.width = '1px'; }
-      else { const ancho = (Math.abs(x.v) / max) * 100 + '%'; b.style.background = x.color; if (el.dataset.visto || !ANIMA) b.style.width = ancho; else { b.style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = ancho; })); } }
+      else { const ancho = (Math.abs(x.v) / max) * 100 + '%'; b.style.background = x.color; if (eje) b.style.marginLeft = (x.v < 0 ? cero + (x.v / max) * 100 : cero) + '%'; if (eje || el.dataset.visto || !ANIMA) b.style.width = ancho; else { b.style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.width = ancho; })); } }
       track.append(b);
       const s = document.createElement('div');
-      s.textContent = x.v == null ? T('sin_dato.corto') : o.fmt(x.v);
+      s.textContent = x.v == null ? T('sin_dato.corto') : x.t || o.fmt(x.v);
       val.append(s);
-      lines.push((x.name ? x.name + ': ' : '') + (x.v == null ? T('sin_dato') : o.fmt(x.v)));
+      lines.push((x.name ? x.name + ': ' : '') + (x.v == null ? T('sin_dato') : x.t || o.fmt(x.v)));
     });
+    if (eje) { const c = pon('div', 'p27-cero'); c.style.left = cero + '%'; track.append(c); }
     if (o.ref != null) {
       const r = document.createElement('div'); r.className = 'p27-ref';
       r.style.left = Math.min(100, (o.ref / max) * 100) + '%';
@@ -269,8 +271,8 @@ dash.draw('c-objetivos', (el) => {
   const d = listo(el, ['objetivos', 'mercado']); if (!d) return;
   const cierre = d[1].find((r) => r.id === 'sp500');
   const rows = d[0].slice().sort((a, b) => a.objetivo - b.objetivo);
-  barras(el, rows.map((r) => ({label: r.casa, values: [{v: r.objetivo, color: C(0), name: T('expertos.objetivo')}], note: cierre ? T('expertos.frente', {v: F.spct((r.objetivo / cierre.valor - 1) * 100)}) : ''})),
-    {fmt: F.int, ref: cierre ? cierre.valor : null, aria: T('expertos.aria')});
+  if (!cierre) { el.textContent = T('sin_dato'); return; } // sin el último cierre no hay distancia que enseñar
+  barras(el, rows.map((r) => { const d = r.objetivo - cierre.valor, p = (d / cierre.valor) * 100; return {label: T('expertos.casa', {casa: r.casa, v: F.int(r.objetivo)}), values: [{v: p, t: T('expertos.distancia', {pct: F.spct(p), puntos: (d > 0 ? '+' : '') + F.int(d)}), color: p < 0 ? 'var(--cds-chart-status-critical)' : C(0), name: T('expertos.frente').replace(/:? *\{v\}/, '')}], note: F.date(r.fecha)}; }), {fmt: F.spct, aria: T('expertos.aria')});
 });
 
 dash.draw('c-despidos', (el) => {
@@ -507,11 +509,25 @@ function ponTip(n, tip, px, m) { // m: {w, ml, mr, y0, y1}, el sitio que hay den
 }
 const HABIA = (el) => { const a = document.activeElement; return a instanceof SVGElement && el.contains(a); }; // el foco estaba en el dibujo que se va a rehacer
 const _leidos = {}; // el punto que se estaba leyendo en cada gráfico, para no perderlo al redibujar
-function lineas(el, series, o) {
-  const habia = HABIA(el), nombre = el.dataset.draw;
+const _zooms = new WeakMap(); // por caja: su tramo de años (`tramo`; null, todo), lo último que se dibujó y su `z` de conZoom()
+function zoomLineas(el) {
+  let q = _zooms.get(el); if (q) return q;
+  q = {tramo: null, todos: null, vista: null, pinta: null}; _zooms.set(el, q);
+  q.z = {
+    cierra: 0, limites: () => [q.todos[0], q.todos[q.todos.length - 1]], tramo: () => q.tramo || q.z.limites(), vista: () => q.vista, lleno: () => !q.tramo,
+    pon: (a, b) => { const [l0, l1] = q.z.limites(); q.tramo = a === l0 && b === l1 ? null : [a, b]; q.pinta(); },
+  };
+  el.classList.add('p27-zoom'); conZoom(el, q.z); return q;
+}
+function lineas(el, todas, o) {
+  const habia = HABIA(el), nombre = el.dataset.draw, zoom = zoomLineas(el), antes = zoom.todos;
+  zoom.todos = o.xs || todas[0].values.map((v) => v.x); zoom.pinta = () => lineas(el, todas, o);
+  if (zoom.tramo && (antes.join() !== zoom.todos.join())) zoom.tramo = null; // otro plazo u otra partida: se ve entera
+  const [desde, hasta] = zoom.z.tramo(), dentro = (v) => v.x >= desde && v.x <= hasta, series = todas.map((s) => ({...s, values: s.values.filter(dentro)}));
+  el.classList.toggle('p27-cerca', !zoom.z.lleno());
   el.replaceChildren();
   const leg = document.createElement('div'); leg.className = 'p27-leg2';
-  series.forEach((s) => {
+  todas.forEach((s) => {
     const sp = document.createElement('span'); if (s.on) sp.className = 'p27-on'; if (s.id) sp.dataset.serie = s.id;
     sp.append(trazo(s));
     const ult = s.values[s.values.length - 1];
@@ -522,7 +538,7 @@ function lineas(el, series, o) {
   el.append(leg);
   const w = Math.max(240, el.clientWidth || 320), h = altoDe(el, 250, leg.offsetHeight + 8), mt = 10, mb = 24, mr = 12;
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', o.aria || '');
-  const banda = o.banda || [], ys = series.flatMap((s) => s.values.map((v) => v.y)).concat(o.base != null ? [o.base] : [], banda.flatMap((b) => [b.min, b.max]));
+  const banda = (o.banda || []).filter(dentro), ys = series.flatMap((s) => s.values.map((v) => v.y)).concat(o.base != null ? [o.base] : [], banda.flatMap((b) => [b.min, b.max]));
   const ext = d3.extent(ys), pad = (ext[1] - ext[0]) * 0.08 || Math.abs(ext[1]) * 0.1 || 1;
   const y = d3.scaleLinear().domain([ext[0] - pad, ext[1] + pad]).nice(5).range([h - mb, mt]);
   const ticks = y.ticks(5);
@@ -531,8 +547,8 @@ function lineas(el, series, o) {
   ticks.forEach((t) => { med.text(o.tick(t)); ml = Math.max(ml, med.node().getComputedTextLength()); });
   med.remove();
   ml = Math.ceil(ml) + 8;
-  const xs = o.xs || series[0].values.map((v) => v.x);
-  const x = d3.scalePoint().domain(xs).range([ml + 6, w - mr - 6]);
+  const xs = zoom.todos.filter((v) => v >= desde && v <= hasta);
+  const x = d3.scaleLinear().domain([desde, hasta]).range([ml + 6, w - mr - 6]);
   const g = svg.append('g');
   ticks.forEach((t) => {
     g.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
@@ -553,14 +569,14 @@ function lineas(el, series, o) {
     s.values.forEach((v) => { gs.append('circle').attr('cx', x(v.x)).attr('cy', y(v.y)).attr('r', s.on ? 3.5 : 2.5).style('fill', s.color); });
   });
   // Marcas sobre la línea: los años en que se cambió el reparto. Al comparar partidas, del color de cada una.
-  (o.marcas || []).forEach((m) => { g.append('path').attr('class', 'p27-hito p27-serie').attr('data-serie', m.serie || series[0].id).attr('d', d3.symbol(d3.symbolDiamond, 110)()).style('fill', m.color || null).attr('transform', 'translate(' + x(m.x) + ',' + y(m.y) + ')'); });
+  (o.marcas || []).filter(dentro).forEach((m) => { g.append('path').attr('class', 'p27-hito p27-serie').attr('data-serie', m.serie || series[0].id).attr('d', d3.symbol(d3.symbolDiamond, 110)()).style('fill', m.color || null).attr('transform', 'translate(' + x(m.x) + ',' + y(m.y) + ')'); });
   if (o.leyendaAbajo) el.append(leg);
   const regla = g.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
   const tip = document.createElement('div'); tip.className = 'p27-tip'; tip.hidden = true; el.append(tip);
-  const lee = (px) => muestra(d3.leastIndex(xs, (v) => Math.abs(x(v) - px)), px), mueve = (e) => lee(e.clientX - svg.node().getBoundingClientRect().left);
-  let k = Math.max(0, Math.min(xs.length - 1, _leidos[nombre] || 0));
+  const lee = (px) => muestra(d3.leastIndex(xs, (v) => Math.abs(x(v) - px)), px);
+  let k = Math.max(0, xs.indexOf(_leidos[nombre]));
   const muestra = (nuevo, px) => {
-    k = _leidos[nombre] = nuevo;
+    k = nuevo; _leidos[nombre] = xs[k];
     regla.attr('x1', x(xs[k])).attr('x2', x(xs[k])).style('display', null);
     tip.replaceChildren();
     const hd = document.createElement('div'); hd.className = 'p27-tip-h'; hd.textContent = o.titulo ? o.titulo(xs[k]) : xs[k]; tip.append(hd);
@@ -571,7 +587,12 @@ function lineas(el, series, o) {
     ponTip(nombre, tip, px, {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
   };
   const calla = () => { tip.hidden = true; regla.style('display', 'none'); };
-  svg.on('pointermove', mueve).on('pointerdown', mueve).on('pointerleave', calla);
+  const mk = cajaMarca(svg, x, mt, h - mb, (a, b) => [a, b], (a, b, px) => {
+    regla.style('display', 'none'); tip.className = 'p27-tip'; tip.style.width = ''; tip.replaceChildren(pon('div', 'p27-tip-h', T('zoom.tramo', {desde: a, hasta: b})));
+    tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = mt + 'px';
+  });
+  zoom.vista = {svg: svg.node(), x: x, w: w, ml: ml, mr: mr, ano: (v) => v, anoLeido: () => xs[k], lee: lee, calla: calla, ...mk}; // el ratón, los dedos y la rueda los lleva conZoom()
+  if (!zoom.z.lleno()) { const b = pon('button', 'p27-ver-todo', T('zoom.todo')); b.type = 'button'; b.addEventListener('click', () => { tramoTodo(zoom.z); zoom.vista.svg.focus({preventScroll: true}); }); el.append(b); }
   // Con el teclado: flechas para pasar de un año a otro.
   svg.attr('tabindex', 0).on('focus', () => muestra(k, x(xs[k]))).on('blur', calla).on('keydown', (e) => {
     const paso = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!paso) return;
@@ -1784,15 +1805,22 @@ dash.draw('tension-hoy', (el) => {
   el.replaceChildren(pon('span', 'p27-v', F.d3(r.valor)), pon('span', 'p27-k', T('tension.escala', {fecha: F.date(r.fecha)})), chips, frase);
 });
 dash.draw('tension-pie', (el) => { const r = tension(); el.replaceChildren(); conEnlaces(el, T('tension.pie', {serie: r.serie, desde: F.date(r.desde), hasta: F.date(r.fecha)}), [enlaceA(r.url, T('tension.fuente'))]); });
-let _tensionK = null; // la semana que se está leyendo
+let _tensionK = null, _tensionV = null; // la semana que se está leyendo y el último dibujo
+const tensionLim = () => { const r = tension(); return [+r.desde.slice(0, 4), +r.fecha.slice(0, 4)]; };
+state.tension = null; // el tramo de años que se ve; sin elegir ninguno, todo
+const tensionZoom = {
+  min: 1, cierra: 1, limites: tensionLim, tramo: () => state.tension || tensionLim(), lleno: () => !state.tension, vista: () => _tensionV,
+  pon: (a, b) => { state.tension = [a, b].join() === tensionLim().join() ? null : [a, b]; ['tension-tramo', 'tension'].forEach((n) => dash.draw(n)); },
+};
+dash.draw('tension-tramo', (el) => botonesTramo(el, tensionZoom));
 dash.draw('tension', (el) => {
   if (!el.clientWidth) return; // pestaña oculta
   const r = tension(), foco = el.contains(document.activeElement), lunes = Date.parse(r.lunes), color = 'var(--color-fg)';
   // El eje cuenta meses y, como en «Histórico», el número de un mes es su último día.
   const mes = (ms) => { const d = new Date(ms); return d.getUTCFullYear() * 12 + d.getUTCMonth() - 1 + d.getUTCDate() / new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); };
-  const dia = (i) => Math.min(lunes + i * 6048e5 + 4 * 864e5, Date.parse(r.fecha)), ps = r.semanas.map((v, i) => ({m: mes(dia(i)), v: v, i: i}));
-  const w = el.clientWidth, h = altoDe(el, w < 600 ? 260 : 300), mr = 14, ini = mesN(r.desde) - 1, fin = mesN(r.fecha);
-  el.replaceChildren();
+  const dia = (i) => Math.min(lunes + i * 6048e5 + 4 * 864e5, Date.parse(r.fecha)), todas = r.semanas.map((v, i) => ({m: mes(dia(i)), v: v, i: i})), [ta, tb] = tensionZoom.tramo();
+  const w = el.clientWidth, h = altoDe(el, w < 600 ? 260 : 300), mr = 14, ini = Math.max(mesN(r.desde) - 1, ta * 12 - 1), fin = Math.min(mesN(r.fecha), tb * 12 + 11), ps = todas.filter((p) => p.m >= ini && p.m <= fin);
+  el.replaceChildren(); el.classList.toggle('p27-cerca', !tensionZoom.lleno());
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0).attr('aria-label', T('tension.aria', {desde: r.desde.slice(0, 4), v: F.d3(r.valor), fecha: F.date(r.fecha), alto: F.d3(r.alto.valor), cuando: F.date(r.alto.fecha)}));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
   const marcas = [0, 0.25, 0.5, 0.75, 1], ml = Math.ceil(d3.max(marcas, (t) => ancho(F.d2(t)))) + 10, x = d3.scaleLinear().domain([ini, fin]).range([ml, w - mr]);
@@ -1812,17 +1840,20 @@ dash.draw('tension', (el) => {
   });
   svg.append('g').attr('class', 'p27-serie').attr('data-serie', 'ciss').append('path').attr('d', d3.line().defined((p) => p.v != null).x((p) => x(p.m)).y((p) => y(p.v))(ps)).style('fill', 'none').style('stroke', color).style('stroke-width', 1.5);
   const regla = svg.append('line').attr('y1', mt).attr('y2', h - mb).style('stroke', 'var(--cds-chart-axis)').style('display', 'none'), tip = pon('div', 'p27-tip'); tip.hidden = true; el.append(tip);
-  let k = _tensionK == null ? ps.length - 1 : Math.min(ps.length - 1, _tensionK);
+  let k = _tensionK == null ? ps.length - 1 : Math.max(0, Math.min(ps.length - 1, _tensionK - ps[0].i));
   const muestra = (i) => {
-    k = _tensionK = Math.max(0, Math.min(ps.length - 1, i)); const p = ps[k], ep = eps.find((q) => q.m === Math.floor(p.m) + 1);
+    k = Math.max(0, Math.min(ps.length - 1, i)); const p = ps[k]; _tensionK = p.i; const ep = eps.find((q) => q.m === Math.floor(p.m) + 1);
     regla.attr('x1', x(p.m)).attr('x2', x(p.m)).style('display', null);
-    tip.replaceChildren(pon('div', 'p27-tip-h', T('tension.semana', {fecha: F.date(new Date(dia(k)).toISOString().slice(0, 10))})), ...filasTip('tension', [{id: 'ciss', s: {color: color}, t: T('tension.nombre') + ': ' + (p.v == null ? T('sin_dato') : F.d3(p.v))}]), ...(ep ? [pon('div', '', ep.e.nombre)] : []));
+    tip.replaceChildren(pon('div', 'p27-tip-h', T('tension.semana', {fecha: F.date(new Date(dia(p.i)).toISOString().slice(0, 10))})), ...filasTip('tension', [{id: 'ciss', s: {color: color}, t: T('tension.nombre') + ': ' + (p.v == null ? T('sin_dato') : F.d3(p.v))}]), ...(ep ? [pon('div', '', ep.e.nombre)] : []));
     tip.hidden = false; ponTip('tension', tip, x(p.m), {w: w, ml: ml, mr: mr, y0: mt, y1: h - mb});
   };
   const calla = () => { tip.hidden = true; regla.style('display', 'none'); }, lee = (px) => muestra(d3.leastIndex(ps, (p) => Math.abs(x(p.m) - px)));
   ponVista('tension', {caja: el, svg: svg.node(), tip: tip, curvas: [{id: 'ciss', ps: ps.map((p) => (p.v == null ? null : [x(p.m), y(p.v)]))}], lee: lee, relee: () => muestra(k), calla: calla, orden: () => ['ciss']});
-  svg.on('pointerdown pointermove', (e) => lee(e.clientX - svg.node().getBoundingClientRect().left)).on('pointerleave', (e) => { if (e.pointerType !== 'touch') calla(); })
-    .on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s * (e.shiftKey ? 1 : 13)); }); // de trimestre en trimestre o, con Mayús, de semana en semana
+  _tensionV = {svg: svg.node(), x: x, w: w, ml: ml, mr: mr, ano: (m) => (m + 1) / 12, anoLeido: () => (ps[k].m + 1) / 12, lee: lee, calla: calla, ...cajaMarca(svg, x, mt, h - mb, (a, b) => [Math.max(ini, a * 12 - 1), Math.min(fin, b * 12 + 11)], (a, b, px) => {
+    regla.style('display', 'none'); tip.className = 'p27-tip'; tip.style.width = ''; tip.replaceChildren(pon('div', 'p27-tip-h', T('zoom.tramo', {desde: a, hasta: b})));
+    tip.hidden = false; tip.style.left = Math.max(0, Math.min(w - tip.offsetWidth, px + 10)) + 'px'; tip.style.top = mt + 'px';
+  })};
+  svg.on('focus', () => muestra(k)).on('blur', calla).on('keydown', (e) => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!s) return; e.preventDefault(); muestra(k + s * (e.shiftKey ? 1 : 13)); }); // de trimestre en trimestre o, con Mayús, de semana en semana
   if (foco) svg.node().focus({preventScroll: true});
 });
 
@@ -2864,6 +2895,7 @@ document.getElementById('graf-leyenda').addEventListener('click', (e) => {
 });
 document.getElementById('graf-todas').addEventListener('click', () => { state.graf.ocultas = []; grafCambia(); const b = document.querySelector('#graf-leyenda [data-oculta]'); if (b) b.focus({preventScroll: true}); });
 conZoom(document.getElementById('graf'), grafZoom);
+conZoom(document.querySelector('[data-draw="tension"]'), tensionZoom); document.getElementById('tension-tramo').addEventListener('click', pulsaTramo(tensionZoom));
 document.getElementById('abanico-ver').addEventListener('change', (e) => { state.graf.abanico = e.target.checked; dash.draw('abanico'); recuerda(); });
 document.getElementById('abanico-series').addEventListener('click', (e) => { const b = e.target.closest('[data-abanico]'); if (b) { state.graf.elegida = b.dataset.abanico; dash.draw('abanico'); recuerda(); } });
 document.getElementById('graf-tramo').addEventListener('click', pulsaTramo(grafZoom));

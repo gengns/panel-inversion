@@ -448,12 +448,12 @@
  "escnota.manada.titulo": "Efecto manada.",
  "escnota.pinchazo": "{1} El gasto se recorta en 2027, los valores de IA se hunden dos años, como las puntocom desde 2000, y arrastran a la bolsa. La recuperación es lenta: diez años después, la bolsa aún no ha recuperado lo perdido, descontada la inflación. La deuda y el oro aguantan. Se inspira en la lectura de Rosenberg; las cifras son supuestos inventados.",
  "escnota.pinchazo.titulo": "Pinchazo de la IA.",
- "expertos.aria": "Objetivos del S&P 500 para finales de 2027 por casa de análisis",
+ "expertos.aria": "Distancia de cada objetivo del S&P 500 para finales de 2027 al último cierre, por casa de análisis",
  "expertos.cuando": "Cuándo",
  "expertos.frente": "Frente al último cierre: {v}",
  "expertos.objetivo": "Objetivo 2027",
  "expertos.objetivos": "Objetivos del S&P 500 para finales de 2027",
- "expertos.objetivos.nota": "La línea discontinua marca el último cierre, {1}. Se muestran 13 de las 15 casas de la mediana. Objetivos a 15 de diciembre de 2026; el de UBS Global Wealth, a 25 de diciembre.",
+ "expertos.objetivos.nota": "Junto a cada casa, su objetivo. La barra es la distancia al último cierre, {1}: a la derecha si está por encima y a la izquierda si está por debajo. Se muestran 13 de las 15 casas de la mediana. Objetivos a 15 de diciembre de 2026; el de UBS Global Wealth, a 25 de diciembre.",
  "expertos.postura": "Postura",
  "expertos.quien": "Quién",
  "expertos.tabla": "Qué dice cada uno",
@@ -1297,5 +1297,8 @@
  "avisos.periodo": "Periodo real: {1}",
  "avisos.hoy": "Euros de hoy: {1}",
  "avisos.sin": "Euros sin descontar: {1}",
- "avisos.real": "Descontar la inflación: {1}"
+ "avisos.real": "Descontar la inflación: {1}",
+ "zoom.ayuda.lineas": "Para acercar: arrastra con el ratón y elige un tramo, usa la rueda o pellizca. Ya cerca, arrastra para desplazarte. Con el teclado: + y − para acercar y alejar, y 0 para verlo todo.",
+ "expertos.distancia": "{pct} · {puntos} puntos",
+ "expertos.casa": "{casa} · {v}"
 }
