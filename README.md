@@ -275,16 +275,16 @@ En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese nave
 
 ## Desde que creaste la cartera
 
-La píldora de «Mi cartera», y la última columna de la comparación, dicen cuánto habría cambiado la cartera desde el día en que se creó, en porcentaje o en euros. Es un cálculo con índices de referencia, no el resultado de ningún producto real. La fecha y los pesos de partida se guardan solo en el navegador; si cambias los pesos, pregunta si la cuenta empieza de nuevo.
+La píldora de «Mi cartera», y la última columna de la comparación, dicen cuánto habría cambiado desde el día en que se creó la parte de la cartera que se puede medir, y qué parte es: «▲ +1,0 % en el 60 % de tu cartera con seguimiento». De lo demás no dicen nada. Si la parte medida es menos de la mitad, la cifra va en texto normal, sin flecha ni color. Al pulsar la píldora sale la lista de activos en tres grupos (con dato, con sus fechas; los que esperan su primer dato; sin seguimiento) y se elige entre porcentaje y euros. Es un cálculo con índices de referencia, no el resultado de ningún producto real. La fecha y los pesos de partida se guardan solo en el navegador; si cambias los pesos, pregunta si la cuenta empieza de nuevo.
 
 | Activo | Serie | Frecuencia |
 |---|---|---|
 | Liquidez | Índice compuesto del €STR, Banco Central Europeo | diaria |
 | Deuda pública a medio plazo | Curva de deuda AAA de la zona euro a 5 años, Banco Central Europeo; el rendimiento de tenerla es un cálculo propio | diaria |
 | Oro, plata y cobre | Banco Mundial, medias mensuales pasadas a euros | mensual: no se mueven hasta que sale la media del mes siguiente |
-| Bolsa mundial y mercados emergentes | Banco Mundial (GEM), bolsa de los países de renta alta y de los países en desarrollo, en euros. Son índices de referencia, no las bolsas que dice el nombre del activo | mensual, con unos cuatro meses de retraso: hasta que sale el mes en que se creó la cartera cuentan como sin cambio, y la píldora dice cuántos esperan |
+| Bolsa mundial y mercados emergentes | Banco Mundial (GEM), bolsa de los países de renta alta y de los países en desarrollo, en euros. Son índices de referencia, no las bolsas que dice el nombre del activo | mensual, con unos cuatro meses de retraso: hasta que sale un mes posterior al de la creación de la cartera, salen en «Esperan su primer dato» |
 
-Los demás cuentan como sin cambio, y la píldora dice cuántos son. No tienen serie la bolsa europea (el Banco Mundial solo da países sueltos y no se compone aquí un índice con ellos), la infraestructura de IA, la cuántica, la nuclear ni bitcoin: no se ha encontrado ninguna fuente al día con licencia clara y que permita la lectura automática. `data/seguimiento.json` lo escribe `scripts/mercado.mjs` con `scripts/seguimiento.mjs`, a base 100 y nunca como precios; `node scripts/seguimiento-prueba.mjs` comprueba los cálculos sin red.
+Los demás salen en «Sin seguimiento». No tienen serie la bolsa europea (el Banco Mundial solo da países sueltos y no se compone aquí un índice con ellos), la infraestructura de IA, la cuántica, la nuclear ni bitcoin: no se ha encontrado ninguna fuente al día con licencia clara y que permita la lectura automática. `data/seguimiento.json` lo escribe `scripts/mercado.mjs` con `scripts/seguimiento.mjs`, a base 100 y nunca como precios; `node scripts/seguimiento-prueba.mjs` comprueba los cálculos sin red.
 
 ## Zonas y pestañas
 
@@ -319,6 +319,8 @@ La pestaña del plazo compara los escenarios con lo que ya ha pasado: el peor, e
 El interruptor «Descontar la inflación» vale para la zona «Invertir» y para el gráfico «Histórico», donde está entre sus ajustes. Activado (así empieza la página), todo va en euros de hoy: a cada escenario se le descuenta su propia inflación (`data/escenarios.json`), que es un supuesto, y al histórico, la inflación que hubo. Desactivado, nada se descuenta. `historico.json` guarda las dos versiones, porque el peor periodo puede ser otro (campos `sin_`). Las correlaciones van siempre sin descontar.
 
 Los escenarios se ajustaron el 28 de diciembre de 2026 mirando este histórico: compararlos con él ya no es una prueba independiente. Los cuatro activos sin histórico se ajustaron por analogía. La página lo avisa.
+
+**Regla de los años 6 a 10 (31 de diciembre de 2026).** En «Deuda e inflación» y «Pinchazo de la IA», del año 6 al 10 la rentabilidad real de cada activo es la menor de dos: cero, o la que el escenario ya tenía. Es decir, `largo` nunca pasa de la inflación de ese escenario en `escenarios.json`. Los otros tres escenarios y los cinco primeros años no cambian. Sale de comparar el peor escenario con lo peor del histórico desde 1991: a 7 y 10 años, varios activos se recuperaban demasiado pronto. Al ser la menor de dos, la regla no puede mejorar ningún resultado: la liquidez, que ya rendía menos que la inflación, se queda como estaba. `node scripts/escenarios-prueba.mjs` compara cada activo, escenario y plazo con los supuestos de antes (`scripts/escenarios-antes.json`) y falla si alguno sale mejor. Los activos propios conservan la rentabilidad que puso cada persona. Un activo nuevo del catálogo también debe cumplirla.
 
 Para la liquidez, la deuda y los metales se añade lo peor de toda la serie. El pasado no predice el futuro, y la página lo dice.
 

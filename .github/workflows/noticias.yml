@@ -220,6 +220,8 @@ jobs:
         run: node scripts/termometro-prueba.mjs
       - name: Comprobar los cálculos del seguimiento de precios
         run: node scripts/seguimiento-prueba.mjs && node scripts/bolsa-prueba.mjs
+      - name: Comprobar que la regla de los escenarios no mejora ningún resultado
+        run: node scripts/escenarios-prueba.mjs
       - name: Reunir los archivos de la página
         run: |
           mkdir _site

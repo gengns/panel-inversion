@@ -892,9 +892,16 @@ function avisosHist(r) {
 const sinHistorico = (a) => (a.grupo === 'propio' ? T('hist.sin.propio') : T('hist.sin', {motivo: a.historico}));
 dash.draw('hist-aviso', (el) => {
   const con = rangos().filter((r) => r.h), n = con.filter(suave).length;
-  el.hidden = !n; if (!n) return;
-  el.replaceChildren(pon('strong', '', T('hist.principal', {n: n, total: con.length})), pon('span', '', T('hist.principal.detalle', {plazo: anosTxt(state.plazo)})));
+  el.replaceChildren(...(n ? [pon('strong', '', T('hist.principal', {n: n, total: con.length})), pon('span', '', T('hist.principal.detalle', {plazo: anosTxt(state.plazo)}) + ' ')] : []), pon('span', '', duraTxt()));
 });
+// En cuántos activos lo peor ocurrido es peor que el peor escenario, a cada plazo: sale siempre de los supuestos y del histórico de ese momento.
+const PLAZOS_DURA = [1, 3, 5, 7, 10];
+function duraTxt() {
+  const s = dash.data('historico').data[0]; if (!s) return '';
+  const v = PLAZOS_DURA.map((n) => { const con = rangos(n).filter((r) => r.h); return {plazo: anosTxt(n), n: con.filter(suave).length, total: con.length}; });
+  return T('hist.dura', {desde: ano(s.desde), lista: v.map((x, i) => T(i ? 'hist.dura.plazo.mas' : 'hist.dura.plazo', x)).join('; ')});
+}
+dash.draw('hist-dura', (el) => { el.textContent = duraTxt(); });
 dash.draw('hist-nota', (el) => {
   const s = dash.data('historico').data[0]; if (!s) { el.textContent = ''; return; }
   const p = s.plazos.find((x) => x.anos === state.plazo);
@@ -2100,26 +2107,36 @@ function cambioDesde(pesos, fecha) {
     const r = series.get(id); if (!r) return {id: id, x: 0};
     // Con datos diarios se parte del último de ese día o anterior; con medias mensuales, de la del mes en que se creó, que se publica al mes siguiente.
     const mensual = r.fecha.length === 7, f = mensual ? fecha.slice(0, 7) : fecha, ini = f < r.puntos[0][0] ? r.puntos[0] : mensual ? r.puntos.find((p) => p[0] === f) : r.puntos.filter((p) => p[0] <= f).at(-1), fin = r.puntos.at(-1);
-    return {id: id, r: r, ini: ini, fin: fin, x: ini ? fin[1] / ini[1] - 1 : 0};
+    return {id: id, r: r, ini: ini, fin: fin, dato: !!ini && ini !== fin, x: ini ? fin[1] / ini[1] - 1 : 0};
   });
-  return {filas: filas, x: total ? d3.sum(filas, (f) => (f.x * +pesos[f.id]) / total) : 0, sin: filas.filter((f) => !f.r).length, espera: filas.filter((f) => f.r && !f.ini).length};
+  const peso = (que) => d3.sum(filas.filter(que), (f) => +pesos[f.id]), con = peso((f) => f.dato);
+  // `x` es el cambio de la parte con dato y `parte`, cuánto pesa en la cartera: de lo demás no se dice nada.
+  return {filas: filas, x: con ? d3.sum(filas.filter((f) => f.dato), (f) => (f.x * +pesos[f.id]) / con) : 0, parte: total ? con / total : 0, espera: total ? peso((f) => f.r && !f.dato) / total : 0, sin: total ? peso((f) => !f.r) / total : 0};
 }
 const signo = (v, texto, d = 1) => (Math.abs(v) < 0.5 / 10 ** d ? pon('span', 'p27-igual', '= ' + texto) : frente(v, 0, texto)); // sin cambio no lleva flecha
 state.desdeEur = false;
-function desdePildora(c, importe) {
-  const b = pon('button', 'p27-pildora'), p = c.x * 100; b.type = 'button'; b.dataset.desde = '';
-  b.append(c.filas.length && c.sin === c.filas.length ? pon('span', 'p27-igual', T('desde.ninguno')) : c.filas.length && c.sin + c.espera === c.filas.length ? pon('span', 'p27-igual', T('desde.aun')) : state.desdeEur ? signo(c.x * importe, Math.abs(c.x * importe) < 0.5 ? F.eur(0) : seur(c.x * importe), 0) : signo(p, Math.abs(p) < 0.05 ? F.pct(0) : F.spct(p)));
-  return b;
+const MITAD = 0.5; // con menos de media cartera medida, la cifra va en texto normal, sin flecha ni color
+function desdeCifra(c, importe) {
+  if (!c.parte) return pon('span', 'p27-igual', T(c.sin === 1 ? 'desde.ninguno' : 'desde.aun'));
+  const e = c.x * importe * c.parte, p = c.x * 100, nulo = state.desdeEur ? Math.abs(e) < 0.5 : Math.abs(p) < 0.05, texto = state.desdeEur ? (nulo ? F.eur(0) : seur(e)) : nulo ? F.pct(0) : F.spct(p);
+  return c.parte < MITAD ? pon('span', 'p27-igual p27-poco', texto) : signo(state.desdeEur ? e : p, texto, state.desdeEur ? 0 : 1);
 }
+const desdeParte = (c, clave) => (c.parte ? ' ' + T(clave, {parte: F.pct0(c.parte * 100)}) : '');
+state.desdeVe = false;
 dash.draw('desde', (el) => {
   const c0 = state.creada; el.hidden = !c0 || !Object.keys(state.pesos).length; if (el.hidden) return;
   const cambio = !mismoReparto(c0.pesos, state.pesos), c = cambioDesde(c0.pesos, c0.fecha), b = document.getElementById('desde-b'), det = document.getElementById('desde-det'), nom = (id) => { const a = activo(id); return a ? nomActivo(a) : id; };
-  b.replaceChildren(...desdePildora(c, state.importe).childNodes, ' ' + T(c0.fecha === hoyISO() ? 'desde.hoy' : 'desde.creaste'));
-  const faltan = [c.sin && T(c.sin === 1 ? 'desde.sin.uno' : 'desde.sin', {n: c.sin}), c.espera && T(c.espera === 1 ? 'desde.espera.uno' : 'desde.espera', {n: c.espera})].filter(Boolean); det.firstElementChild.textContent = faltan.join(' · ') || T('desde.como');
-  document.getElementById('desde-que').textContent = T('desde.que') + ' ' + T('desde.detalle', {fecha: F.date(c0.fecha)});
-  det.lastElementChild.replaceChildren(...c.filas.map((f) => {
-    const li = pon('li'); li.append(pon('b', '', nom(f.id)), ' '); if (!f.r) { li.append(T('desde.fila.sin')); return li; }
-    const cuando = (p) => fechaCorta(p[0]); li.append(...(f.ini ? [signo(f.x * 100, Math.abs(f.x) < 0.0005 ? F.pct(0) : F.spct(f.x * 100)), ' ' + (f.ini === f.fin ? T('desde.fila.espera', {hasta: cuando(f.fin)}) : T('desde.fila', {desde: cuando(f.ini), hasta: cuando(f.fin)}))] : [T('desde.fila.mes', {hasta: cuando(f.fin)})]), ' ', T('desde.serie.' + f.id) + ' ', enlaceA(f.r.url, f.r.fuente)); return li;
+  b.replaceChildren(desdeCifra(c, state.importe), desdeParte(c, 'desde.parte') + ' ', pon('small', '', T(c0.fecha === hoyISO() ? 'desde.hoy' : 'desde.creaste')));
+  b.setAttribute('aria-expanded', state.desdeVe); det.hidden = !state.desdeVe; document.querySelectorAll('[data-desde-en]').forEach((x) => dash.marca(x, (x.dataset.desdeEn === 'eur') === state.desdeEur));
+  document.getElementById('desde-que').textContent = [T('desde.detalle', {fecha: F.date(c0.fecha)}), T('desde.que'), T('desde.bolsas')].join(' ');
+  // Tres grupos: con dato, los que esperan el primero y los que no tienen seguimiento.
+  const cuando = (p) => fechaCorta(p[0]), dice = (f) => (!f.r ? T('desde.fila.sin') : f.dato ? T('desde.fila', {desde: cuando(f.ini), hasta: cuando(f.fin)}) : T(f.ini ? 'desde.fila.espera' : 'desde.fila.mes', {hasta: cuando(f.fin)}));
+  const eur = (f) => (f.x * state.importe * +c0.pesos[f.id]) / d3.sum(c.filas, (y) => +c0.pesos[y.id]), cifra = (f) => (state.desdeEur ? signo(eur(f), Math.abs(eur(f)) < 0.5 ? F.eur(0) : seur(eur(f)), 0) : signo(f.x * 100, Math.abs(f.x) < 0.0005 ? F.pct(0) : F.spct(f.x * 100)));
+  document.getElementById('desde-lista').replaceChildren(...[['dato', c.parte, (f) => f.dato], ['espera', c.espera, (f) => f.r && !f.dato], ['sin', c.sin, (f) => !f.r]].flatMap(([g, parte, es]) => {
+    const fs = c.filas.filter(es); if (!fs.length) return [];
+    const ul = pon('ul', 'p27-desde-l'); ul.dataset.grupo = g;
+    ul.append(...fs.map((f) => { const li = pon('li'); li.append(pon('b', '', nom(f.id) + ':'), ' ', ...(f.dato ? [cifra(f), ' '] : []), dice(f)); if (f.r) li.append(' ', T('desde.serie.' + f.id) + ' ', enlaceA(f.r.url, f.r.fuente)); return li; }));
+    return [pon('h3', 'p27-desde-h', T('desde.g.' + g, {parte: F.pct0(parte * 100)})), ul];
   }));
   const p = document.getElementById('desde-pregunta'); p.hidden = !cambio; if (!cambio) return;
   document.getElementById('desde-pregunta-t').textContent = T('desde.pregunta', {fecha: F.date(c0.fecha)}); document.getElementById('desde-sigue').textContent = T('desde.sigue', {fecha: F.date(c0.fecha)});
@@ -2182,7 +2199,7 @@ dash.draw('comp-tabla', (el) => {
   el.replaceChildren(...comparadas().map((c) => {
     const tr = pon('tr'), th = pon('th'), n = pon('span', 'p27-comp-n'); th.scope = 'row'; n.append(muestraCartera(c.puesto), c.nombre); th.append(n); tr.append(th);
     const fin = c.caminos.map((x) => ({id: x.id, y: x.valores[x.valores.length - 1].y})).sort((a, b) => a.y - b.y);
-    const d = desdePildora(cambioDesde(pesosDe(c.r), desdeCuando(c.r)), +c.r.importe || state.importe), u = pon('td', 'p27-r'); d.append(pon('small', '', T('desde.cuando', {fecha: F.date(desdeCuando(c.r))}))); u.append(d);
+    const k = cambioDesde(pesosDe(c.r), desdeCuando(c.r)), d = pon('button', 'p27-pildora'), u = pon('td', 'p27-r'); d.type = 'button'; d.dataset.desde = ''; d.append(desdeCifra(k, +c.r.importe || state.importe), pon('small', '', (desdeParte(k, 'desde.parte.corta') + ' ' + T('desde.cuando', {fecha: F.date(desdeCuando(c.r))})).trim())); u.append(d);
     [fin[0], fin[(fin.length - 1) / 2], fin[fin.length - 1]].forEach((f) => { const td = pon('td', 'p27-r'); td.append(frente(f.y, state.importe, F.eur(f.y)), pon('small', '', nomEsc(f.id))); tr.append(td); });
     tr.append(u); return tr;
   }));
@@ -2715,7 +2732,7 @@ function sincroniza() {
 function marcasConFoco() { document.querySelectorAll('.p27-sup, .p27-pasado, .p27-moneda').forEach((x) => { if (x.tabIndex < 0 && !x.closest('button, a, label, summary, .p27-solo-llena')) { x.tabIndex = 0; x.setAttribute('role', 'note'); } }); }
 function redibuja() {
   alDiaCreada();
-  ['real', 'moneda', 'nota', 'avisos-lista', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  ['real', 'moneda', 'nota', 'avisos-lista', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-dura', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   marcasConFoco(); recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2837,7 +2854,7 @@ const avisos = document.getElementById('avisos');
 // Todos, agrupados por zona y pestaña. Los que dependen de los datos los escribe su mismo dibujo.
 const AVISOS = [
   ['avisos.general', [['avisos.marcas', ['avisos.supuesto', 'avisos.periodo', 'avisos.hoy', 'avisos.sin', 'avisos.real']]]],
-  ['zona.invertir', [['pestana.cartera', ['escnota.limites', 'escnota.ajuste', 'desde.que', 'peor.no_sumes']], ['pestana.plazo', ['hist.no_predice', 'hist.aviso.suave']], ['pestana.partida', ['juego.aviso', '#real-aviso']]]],
+  ['zona.invertir', [['pestana.cartera', ['escnota.limites', '#hist-dura', 'escnota.ajuste', 'desde.que', 'desde.bolsas', 'peor.no_sumes']], ['pestana.plazo', ['hist.no_predice', 'hist.aviso.suave']], ['pestana.partida', ['juego.aviso', '#real-aviso']]]],
   ['zona.explorar', [['pestana.historico', ['graf.aviso', 'graf.gem.aviso', 'graf.fondo.aviso', '#graf-depende', 'abanico.aviso', 'abanico.cambia', 'abanico.calculo', 'veces.aviso', 'veces.aviso.mas', 'veces.aviso.azar', 'veces.aviso.tarde', 'adel.aviso', 'adel.limites']], ['pestana.cadenas', ['cad.aviso.coste', 'cad.aviso.inversion', 'cad.aviso.cifras', 'cad.aviso.fabrica', 'cad.aviso.venta', 'cad.temas.aviso', '#cadenas']], ['pestana.juntos', ['cor.aviso']]]],
   ['zona.actualidad', [['pestana.hoy', ['termo.aviso', 'termo.recesion.que', 'termo.liquidez.que', 'termo.tipos.que', 'termo.inflacion.que', 'tension.que', 'informe.aviso.si', 'informe.aviso.no', 'archivo.aviso', 'mercado.nota', 'analisis.nota']], ['pestana.alarmas', ['alarma.nota']]]],
 ];
@@ -2850,7 +2867,7 @@ function avisoDe(k) {
 dash.draw('avisos-lista', (el) => {
   if (!avisos.open) return;
   el.replaceChildren(...AVISOS.flatMap(([zona, grupos]) => [pon('h3', '', T(zona)), ...grupos.flatMap(([p, ks]) => { const ul = pon('ul', 'p27-avisos-l'); ul.append(...ks.flatMap(avisoDe)); return [pon('h4', '', T(p)), ul]; })]));
-  ['real-aviso', 'graf-depende'].forEach((n) => dash.draw(n));
+  ['real-aviso', 'graf-depende', 'hist-dura'].forEach((n) => dash.draw(n));
 });
 // La primera vez que alguien entra se abre solo, una vez. Si el navegador no deja guardar, no se abre: saldría siempre.
 const CLAVE_AVISOS = 'panel-inversion:avisos';
@@ -3028,7 +3045,7 @@ document.querySelectorAll('#cartera-guardar').forEach((btn) => {
     row.creada = state.creada.fecha; state.cartera = id; guarda('carteras', id, row);
   });
 });
-document.addEventListener('click', (e) => { if (!e.target.closest('#desde-b, [data-desde]')) return; const f = document.activeElement, k = f && f.dataset.desde != null ? Array.from(document.querySelectorAll('[data-desde]')).indexOf(f) : -1; state.desdeEur = !state.desdeEur; dash.draw('desde'); dash.draw('comp-tabla'); if (k >= 0) document.querySelectorAll('[data-desde]')[k].focus(); });
+document.addEventListener('click', (e) => { if (e.target.closest('#desde-b')) { state.desdeVe = !state.desdeVe; dash.draw('desde'); return; } const en = e.target.closest('[data-desde-en]'); if (en && (en.dataset.desdeEn === 'eur') === state.desdeEur) return; if (!en && !e.target.closest('[data-desde]')) return; const f = document.activeElement, k = f && f.dataset.desde != null ? Array.from(document.querySelectorAll('[data-desde]')).indexOf(f) : -1; state.desdeEur = !state.desdeEur; dash.draw('desde'); dash.draw('comp-tabla'); if (k >= 0) document.querySelectorAll('[data-desde]')[k].focus(); });
 const reinicia = (fecha) => { state.creada = {fecha: fecha, pesos: {...state.pesos}}; dash.draw('desde'); recuerda(); document.getElementById('desde-b').focus({preventScroll: true}); };
 document.getElementById('desde-hoy').addEventListener('click', () => reinicia(hoyISO()));
 document.getElementById('desde-sigue').addEventListener('click', () => reinicia(state.creada.fecha));

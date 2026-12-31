@@ -415,7 +415,7 @@
   "a2029": 2,
   "a2030": 4,
   "a2031": 4,
-  "largo": 4
+  "largo": 3
  },
  {
   "id": "estanflacion-global",
@@ -426,7 +426,7 @@
   "a2029": 2,
   "a2030": 6,
   "a2031": 7,
-  "largo": 7
+  "largo": 3
  },
  {
   "id": "estanflacion-ia",
@@ -437,7 +437,7 @@
   "a2029": 4,
   "a2030": 8,
   "a2031": 8,
-  "largo": 8
+  "largo": 3
  },
  {
   "id": "estanflacion-emergentes",
@@ -448,7 +448,7 @@
   "a2029": 4,
   "a2030": 7,
   "a2031": 7,
-  "largo": 7
+  "largo": 3
  },
  {
   "id": "estanflacion-oro",
@@ -459,7 +459,7 @@
   "a2029": 12,
   "a2030": 8,
   "a2031": 6,
-  "largo": 6
+  "largo": 3
  },
  {
   "id": "estanflacion-europa",
@@ -470,7 +470,7 @@
   "a2029": 3,
   "a2030": 6,
   "a2031": 6,
-  "largo": 6
+  "largo": 3
  },
  {
   "id": "estanflacion-plata",
@@ -481,7 +481,7 @@
   "a2029": 10,
   "a2030": 6,
   "a2031": 5,
-  "largo": 5
+  "largo": 3
  },
  {
   "id": "estanflacion-bitcoin",
@@ -492,7 +492,7 @@
   "a2029": 8,
   "a2030": 10,
   "a2031": 8,
-  "largo": 8
+  "largo": 3
  },
  {
   "id": "estanflacion-cobre",
@@ -503,7 +503,7 @@
   "a2029": 3,
   "a2030": 4,
   "a2031": 4,
-  "largo": 4
+  "largo": 3
  },
  {
   "id": "estanflacion-cuantica",
@@ -514,7 +514,7 @@
   "a2029": 5,
   "a2030": 8,
   "a2031": 8,
-  "largo": 8
+  "largo": 3
  },
  {
   "id": "estanflacion-nuclear",
@@ -525,7 +525,7 @@
   "a2029": 6,
   "a2030": 7,
   "a2031": 7,
-  "largo": 7
+  "largo": 3
  },
  {
   "id": "pinchazo-liquidez",
@@ -547,7 +547,7 @@
   "a2029": 4,
   "a2030": 3.5,
   "a2031": 3.5,
-  "largo": 3.5
+  "largo": 2
  },
  {
   "id": "pinchazo-global",
@@ -558,7 +558,7 @@
   "a2029": 3,
   "a2030": 6,
   "a2031": 6,
-  "largo": 6
+  "largo": 2
  },
  {
   "id": "pinchazo-ia",
@@ -569,7 +569,7 @@
   "a2029": 10,
   "a2030": 12,
   "a2031": 10,
-  "largo": 8
+  "largo": 2
  },
  {
   "id": "pinchazo-emergentes",
@@ -580,7 +580,7 @@
   "a2029": 8,
   "a2030": 10,
   "a2031": 8,
-  "largo": 8
+  "largo": 2
  },
  {
   "id": "pinchazo-oro",
@@ -591,7 +591,7 @@
   "a2029": 4,
   "a2030": 3,
   "a2031": 3,
-  "largo": 3
+  "largo": 2
  },
  {
   "id": "pinchazo-europa",
@@ -602,7 +602,7 @@
   "a2029": 5,
   "a2030": 7,
   "a2031": 6,
-  "largo": 6
+  "largo": 2
  },
  {
   "id": "pinchazo-plata",
@@ -613,7 +613,7 @@
   "a2029": -5,
   "a2030": 3,
   "a2031": 4,
-  "largo": 4
+  "largo": 2
  },
  {
   "id": "pinchazo-bitcoin",
@@ -624,7 +624,7 @@
   "a2029": 25,
   "a2030": 15,
   "a2031": 10,
-  "largo": 8
+  "largo": 2
  },
  {
   "id": "pinchazo-cobre",
@@ -635,7 +635,7 @@
   "a2029": 8,
   "a2030": 8,
   "a2031": 5,
-  "largo": 3
+  "largo": 2
  },
  {
   "id": "pinchazo-cuantica",
@@ -646,7 +646,7 @@
   "a2029": 15,
   "a2030": 15,
   "a2031": 10,
-  "largo": 8
+  "largo": 2
  },
  {
   "id": "pinchazo-nuclear",
@@ -657,6 +657,6 @@
   "a2029": 10,
   "a2030": 10,
   "a2031": 8,
-  "largo": 7
+  "largo": 2
  }
 ]

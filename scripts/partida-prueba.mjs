@@ -30,7 +30,13 @@ const marca = `(() => { const $ = (s) => document.querySelector(s), ms = Array.f
   return {una: ms.length === 1, vista: y.every(Boolean), bajado: $('#juego-mesa').getBoundingClientRect().top < 0, igual, cabe: $('.p27-juego-cab').getBoundingClientRect().height <= parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop), alto: $('.p27-juego-cab').getBoundingClientRect().height}; })()`;
 const prepara = 'localStorage.clear(); plantilla("equilibrado"); redibuja(); document.getElementById("juego-abrir").click()';
 
-const cuentas = async (o) => { await o.ve('#cartera'); await o.js(prepara); await o.js('juegoEmpieza("pinchazo")'); const c = await o.js(cifras); o.espera('la mano da las cifras del cálculo', !c.mal.length && c.n > 200, c); };
+// Los años 6 a 10 de los escenarios de crisis: las partidas guardadas con los supuestos de antes llevan su marca, y los titulares dicen la verdad.
+const regla = `(() => { const pone = (esc, plazo) => { state.juego = null; juegoPrepara(); juegoEmpieza(esc); const j = {...state.juego, plazo, cambios: {}, importe: 50000}; state.juego = null; return j; };
+  const filas = dash.data('tasas').data, con = (esc, plazo, viejo) => { const j = pone(esc, plazo), suyas = filas.filter((f) => f.escenario_id === esc), l = suyas.map((f) => f.largo); if (viejo) suyas.forEach((f) => { f.largo += 3; }); const t = partidaTotales(j); suyas.forEach((f, i) => { f.largo = l[i]; }); return partidaAntigua({...j, ...t}); };
+  const sube = ['estanflacion', 'pinchazo'].map((esc) => { const f = filas.find((x) => x.escenario_id === esc && x.bloque_id === 'global'); return [f.largo === inflacionDe(esc).largo, d3.range(1, 6).reduce((v, n) => (v * (1 + tasaDe(f, n) / 100)) / (1 + tasaDe(inflacionDe(esc), n) / 100), 1)]; });
+  return {larga: con('pinchazo', 7, true), corta: con('pinchazo', 5, true), igual: con('estanflacion', 10, false), sube}; })()`;
+const cuentas = async (o) => { await o.ve('#cartera'); await o.js(prepara); await o.js('juegoEmpieza("pinchazo")'); const c = await o.js(cifras); o.espera('la mano da las cifras del cálculo', !c.mal.length && c.n > 200, c);
+  const r = await o.js(regla); o.espera('una partida larga de antes de la regla lleva «Supuestos anteriores»; una de cinco años, no, porque nada le cambia', r.larga && !r.corta && !r.igual, r); o.espera('los titulares del año 6 en adelante son ciertos', r.sube.every((x) => x[0]) && r.sube[1][1] < 0.7, r); };
 const uso = async (o) => {
   await o.ve('#cartera'); await o.js(prepara); const ve = (s) => o.js(`document.querySelector(${JSON.stringify(s)}).getClientRects().length > 0`);
   await o.js('juegoEmpieza("pinchazo")'); o.espera('elegido a mano, la cabecera dice cuál es', await o.js('document.querySelector("[data-draw=juego-ano]").textContent.includes(nomEsc("pinchazo"))'));
