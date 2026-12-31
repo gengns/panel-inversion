@@ -13,6 +13,16 @@
   "en": {
    "nombre": "AI data center"
   },
+  "resumen": {
+   "es": "Lo que más pesa al construirlo son los servidores: el 56 %, según el modelo público de Epoch AI. La mayor estrechez conocida está mucho más atrás, en la litografía EUV: solo ASML fabrica esas máquinas y no hay otra que las sustituya.",
+   "en": "The largest share of the cost to build it is the servers: 56%, according to Epoch AI’s public model. The tightest known link is much further back, in EUV lithography: only ASML makes those machines and there is no other to replace them.",
+   "coste": [
+    "servidores"
+   ],
+   "estrechez": [
+    "euv"
+   ]
+  },
   "fuentes": {
    "epoch_cd": {
     "es": "Epoch AI, hoja de cálculo del modelo",

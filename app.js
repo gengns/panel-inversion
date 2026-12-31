@@ -175,7 +175,7 @@ function tablaDe(id, nivel) {
   t.buscador.forEach((x) => { const p = pon('p', '', x[l] + ' '); p.append(pon('span', 'p27-chip p27-cad-ojo', T('tablas.buscador'))); s.push(p); });
   s.push(...t.notas.map((x) => pon('p', 'p27-k', x[l])));
   const f = pon('p', 'p27-k p27-cad-f'), dia = t.publicado.length > 7, cuando = new Date(t.publicado + (dia ? '' : '-15') + 'T12:00Z').toLocaleDateString(l === 'es' ? 'es-ES' : 'en-US', {...(dia && {day: 'numeric'}), month: 'long', year: 'numeric'});
-  conEnlaces(f, T(dia ? 'tablas.publicado.dia' : 'tablas.publicado', {cuando: cuando}), [enlaceA(t.url, t.nombre[l])]); f.append(' ', pon('span', 'p27-chip' + (t.estado === 'publica' ? '' : ' p27-cad-ojo'), T('cad.estado.' + t.estado)));
+  conEnlaces(f, T(dia ? 'tablas.publicado.dia' : 'tablas.publicado', {cuando: cuando}), [enlaceA(t.url, t.nombre[l])]); f.append(' ', cadEstado(t.estado));
   if (t.calculado) f.append(' ', pon('span', 'p27-chip', T('cad.calculado')));
   return [...s, f, unaFuente([t.casa])];
 }
@@ -1219,7 +1219,7 @@ dash.draw('graf-depende', (el) => {
   const de = (a) => { const p = s.pts.find((x) => x.m === a * 12 - 1), x = (u.v / p.v) * inf(p.m, u.m); return {v: F.eur(100 * x), x: F.por(x), r: anualTxt(anualDe(x, u.m - p.m))}; }, p = de(a1), q = de(a2);
   el.textContent = T(state.real ? 'graf.depende.hoy' : 'graf.depende.sin', {pais: T('pais.' + s.pais), a1: a1, a2: a2, fin: anoDe(u.m), v1: p.v, x1: p.x, r1: p.r, v2: q.v, x2: q.x, r2: q.r, comprobado: s.comprobado[0]});
 });
-const TRAMO = ['graf-anos', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-leyenda', 'graf-episodios']; // lo que cambia al mover el tramo
+const TRAMO = ['graf-conclusion', 'graf-anos', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-leyenda', 'graf-episodios']; // lo que cambia al mover el tramo
 let _grafVista = null, _grafMes = null; // el último dibujo y el mes que se estaba leyendo
 // Los datos no dan para acercar más de un año: la nota de debajo del gráfico lo dice durante unos segundos.
 let _tope = 0;
@@ -1228,10 +1228,27 @@ function grafTope() {
   dash.draw('graf-detalle');
 }
 dash.draw('graf-detalle', (el) => { const t = T(_tope ? 'graf.tope' : 'graf.detalle'); el.classList.toggle('p27-detalle-fin', !!_tope); if (el.textContent !== t) el.textContent = t; });
+// Los años que hay que enseñar: donde empiezan y acaban las series elegidas.
+function grafLimites() {
+  const g = state.graf, con = dibujables().filter((s) => g.series.includes(s.id) && !(state.real && s.familia === 'precios')).map((s) => s.pts.filter((p) => p.v != null)).filter((p) => p.length > 1);
+  if (!con.length) return [GRAF_DESDE, anoDe(finGraf())];
+  const a = con.map((p) => p[0].m), b = con.map((p) => p[p.length - 1].m), l1 = anoDe(curvaDatos() ? finGraf() : d3.max(b));
+  return [Math.min(l1, Math.max(GRAF_DESDE, anoDe((g.base && !g.propio ? d3.max(a) : d3.min(a)) + 1))), l1];
+}
+// Lo que dice el tramo, con las cifras: 100 € en cada serie que se ve, entre la primera y la última fecha que comparten todas. Los precios no son una inversión y no entran.
+dash.draw('graf-conclusion', (el) => {
+  if (_grafBase != null) return;
+  const con = vistas(trazadas()).filter((q) => q.s.familia !== 'precios'); const media = document.querySelector('[data-draw="graf-media"]'); media.textContent = '';
+  if (!con.length) { el.textContent = ''; return; }
+  const a = d3.max(con, (q) => q.primero.m), b = d3.min(con, (q) => q.ultimo.m); if (b <= a) { el.textContent = T('graf.conclusion.no'); return; }
+  const en = (q, m) => q.vals.filter((p) => p.y != null && p.m <= m).at(-1).y, vs = con.map((q) => ({q: q.s, s: nomSerie(q.s), v: (100 * en(q, b)) / en(q, a)})).sort((x, y) => x.v - y.v), z = vs[vs.length - 1], que = {a: mesTxt(a), b: mesTxt(b), moneda: moneda()};
+  const m = [vs[0], z].filter((x) => esMedia(x.q, a) || esMedia(x.q, b)).map((x) => x.s); if (m.length) media.textContent = T('graf.conclusion.media', {s: [...new Set(m)].join(', ')}) + ' ';
+  el.textContent = vs.length === 1 ? T('graf.conclusion.una', {...que, s: z.s, v: F.eur(z.v)}) : T('graf.conclusion', {...que, min: F.eur(vs[0].v), smin: vs[0].s, max: F.eur(z.v), smax: z.s});
+});
 const grafZoom = {
-  min: 1, tope: grafTope, cierra: 1, limites: () => [GRAF_DESDE, anoDe(finGraf())], tramo: () => [state.graf.desde, state.graf.hasta || anoDe(finGraf())],
-  pon: (a, b) => { state.graf.desde = a; state.graf.hasta = b === anoDe(finGraf()) ? null : b; TRAMO.forEach((n) => dash.draw(n)); if (_grafBase == null) dash.draw('abanico'); recuerda(); },
-  lleno: () => state.graf.desde <= grafInicial().desde && !state.graf.hasta, vista: () => _grafVista,
+  min: 1, tope: grafTope, cierra: 1, limites: grafLimites, tramo: () => { const [l0, l1] = grafLimites(), b = Math.max(l0, Math.min(l1, state.graf.hasta || l1)); return [Math.min(b, Math.max(l0, state.graf.desde)), b]; },
+  pon: (a, b) => { state.graf.desde = a; state.graf.hasta = b === grafLimites()[1] ? null : b; TRAMO.forEach((n) => dash.draw(n)); if (_grafBase == null) dash.draw('abanico'); recuerda(); },
+  lleno: () => { const [l0, l1] = grafLimites(), [a, b] = grafZoom.tramo(); return a <= Math.max(l0, grafInicial().desde) && b === l1; }, vista: () => _grafVista,
   empieza: () => { if (_grafBase == null) { const t = trazadas(); _grafBase = t.comun ?? t.ini; } },
   acaba: () => { if (_grafBase == null) return; _grafBase = null; TRAMO.forEach((n) => dash.draw(n)); dash.draw('abanico'); },
 };
@@ -1296,13 +1313,15 @@ dash.draw('graf-recesiones', (el) => {
 });
 dash.draw('graf', (el) => {
   if (!el.clientWidth) return; // pestaña oculta: no se conoce el ancho
-  const datos = trazadas(), {ini, fin, comun, series} = datos, con = vistas(datos), g = state.graf, foco = !!_grafVista && document.activeElement === _grafVista.svg;
+  const datos = trazadas(), {comun, series} = datos, con = vistas(datos), g = state.graf, foco = !!_grafVista && document.activeElement === _grafVista.svg;
+  // El dibujo empieza donde empiezan las series elegidas y acaba donde acaban (o, con la curva de tipos, donde acaba ella): sin tercios vacíos.
+  const ini = con.length ? Math.max(datos.ini, d3.min(con, (q) => q.primero.m)) : datos.ini, fin = con.length && !curvaDatos() ? Math.min(datos.fin, d3.max(con, (q) => q.ultimo.m)) : datos.fin;
   el.replaceChildren(); _grafVista = null;
   if (!con.length) { luz('graf').v = null; el.classList.remove('p27-resaltando'); el.textContent = T(!series.length ? 'graf.vacio' : series.some((q) => q.ultimo) ? 'graf.ocultas' : 'graf.fuera'); return; }
   el.classList.toggle('p27-cerca', !grafZoom.lleno());
   const w = el.clientWidth, rec = recDatos(), curva = curvaDatos(), alto = curva ? (w < 600 ? 74 : 84) : 0, h = altoDe(el, (w < 600 ? 360 : 460) + alto), banda = curva && h < 340 ? 58 : alto, mr = 14; // en un móvil apaisado, a pantalla completa, la banda deja sitio al gráfico
   const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('tabindex', 0)
-    .attr('aria-label', T(enVeces() ? 'graf.aria.veces' : 'graf.aria', {moneda: moneda(), desde: g.desde, hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + grafLee(x, x.ultimo, F.int)).join('; ')}) + (rec ? ' ' + T('graf.fondo.aria.' + rec.zona, {n: rec.tramos.filter((r) => r.b > ini && r.a < fin).length}) : '') + (curva ? ' ' + T('graf.curva.aria.' + curva.zona) : ''));
+    .attr('aria-label', T(enVeces() ? 'graf.aria.veces' : 'graf.aria', {moneda: moneda(), desde: anoDe(ini + 1), hasta: anoDe(fin), lista: con.map((x) => nomSerie(x.s) + ', ' + grafLee(x, x.ultimo, F.int)).join('; ')}) + (rec ? ' ' + T('graf.fondo.aria.' + rec.zona, {n: rec.tramos.filter((r) => r.b > ini && r.a < fin).length}) : '') + (curva ? ' ' + T('graf.curva.aria.' + curva.zona) : ''));
   const med = svg.append('text').attr('class', 'p27-tick'), ancho = (t) => { med.text(t); return med.node().getComputedTextLength(); };
   const ys = con.flatMap((x) => x.vals.filter((p) => p.y != null).map((p) => p.y)), [y0, y1] = d3.extent(g.base && _grafBase == null ? ys.concat(100) : ys), aire = (y1 - y0 || 1) * 0.05;
   let y = g.log ? d3.scaleLog().domain([y0 * 0.92, y1 * 1.08]) : d3.scaleLinear().domain([Math.max(0, y0 - aire), y1 + aire]);
@@ -1322,7 +1341,7 @@ dash.draw('graf', (el) => {
     svg.append('line').attr('x1', ml).attr('x2', w - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)');
     svg.append('text').attr('class', 'p27-tick').attr('x', ml - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(rotulo(t));
   });
-  const total = anoDe(fin) - g.desde + 1;
+  const total = anoDe(fin) - anoDe(ini + 1) + 1;
   fechas.rayas.forEach((r) => { svg.append('line').attr('x1', r.x).attr('x2', r.x).attr('y1', pie).attr('y2', pie + (r.larga ? 7 : 4)).style('stroke', 'var(--cds-chart-muted)'); });
   fechas.rot.forEach((r) => { svg.append('text').attr('class', 'p27-tick').attr('data-fecha', r.fila).attr('x', r.x).attr('y', pie + 19 + r.fila * 14).attr('text-anchor', 'middle').text(r.t); });
   if (rec) {
@@ -1635,7 +1654,7 @@ dash.draw('cor-fuentes', (el) => {
   conEnlaces(el, T('cor.fuentes', {fecha: F.date(c.fecha)}) + c.fuentes.map((f, i) => (i ? ', ' : ' ') + '{' + (i + 1) + '}').join('') + '.', c.fuentes.map((f) => enlaceA(f.url, f.fuente)));
 });
 const COR = ['cor-vista', 'cor-nota', 'cor-desde', 'cor-tabla', 'cor-detalle'];
-const GRAF = ['graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf-rec', 'graf-curva', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico'];
+const GRAF = ['graf-conclusion', 'graf-series', 'graf-lleno', 'graf-anos', 'graf-ajustes', 'graf-lee', 'graf-aviso', 'graf-tramo', 'graf-ayuda', 'graf-comun', 'graf-eje', 'graf-eje-anual', 'graf-rec', 'graf-curva', 'graf', 'graf-fondo-que', 'graf-sugiere', 'graf-log-que', 'graf-todas', 'graf-lee-que', 'graf-depende', 'graf-leyenda', 'graf-episodios', 'abanico'];
 
 dash.draw('heat', (body) => {
   const g = dash.data('simulacion');
@@ -2970,7 +2989,12 @@ function cadResuelve(todas) {
 dash.calc('cad_todas', {inputs: ['cadenas'], fn: cadResuelve});
 const cadenas = () => dash.data('cad_todas').data;
 const cadena = () => cadenas().find((c) => c.id === state.cad.cadena);
-function cadCambia(id) { state.cad.cadena = id; state.cad.nodo = cadena().nodos[0].id; }
+// Cada cadena se abre en la vista donde tiene más datos, contados sobre sus propios eslabones; con empate, la primera.
+function cadMejorVista(c) {
+  const ns = c.nodos.filter((n) => n.capa > 0), qs = ns.filter(cadPregunta), parte = {coste: d3.mean(ns, (n) => +n.padres.some((p) => p.peso)), estrechez: d3.mean(qs, (n) => (3 - cadNivel(n).faltan) / 3), fabrica: d3.mean(qs, (n) => +!!cadPais(n))};
+  return CAD_VISTAS.reduce((a, b) => ((parte[b] || 0) > (parte[a] || 0) ? b : a));
+}
+function cadCambia(id) { state.cad.cadena = id; state.cad.nodo = cadena().nodos[0].id; state.cad.vista = cadMejorVista(cadena()); }
 // Las tres respuestas de un eslabón: true, false, null si no hay dato, o 'depende' si dos fuentes fiables (`primero.medidas`) la dejan a un lado y a otro del límite: se enseñan las dos y no suma.
 // «Más del 50 %» (`masde`) no aclara si pasa del 60 %: cuenta como sin dato.
 const cadSupera = (m) => (m.valor > CAD_CUOTA ? true : m.masde ? null : false);
@@ -2991,7 +3015,7 @@ function cadPaisTxt(n, largo) { // solo con la nacionalidad de las empresas (`or
 }
 const cadGravado = (n) => (n.comercio || []).some((x) => x.efecto === 'vigente');
 const cadViejo = (f) => { const d = new Date(f); d.setUTCMonth(d.getUTCMonth() + CAD_MESES); return Date.now() > d; };
-const cadSello = () => { const s = pon('span', 'p27-cad-sello', '§'); s.setAttribute('aria-hidden', 'true'); return s; };
+const cadSello = () => { const s = pon('span', 'p27-cad-sello'); s.dataset.expl = 'expl.cad.medida'; s.setAttribute('aria-hidden', 'true'); d3.select(s).append('svg').attr('viewBox', '0 0 24 24').append('path').attr('d', 'M5 21V5M19 21V5M2 8h20v6H2zM9 8l-3 6M15 8l-3 6M21 8l-3 6'); return s; }; // una barrera de aduana
 const cadMedio = (p) => p.valor ?? (p.max == null ? p.min : (p.min + p.max) / 2); // para el grosor
 const cadRango = (p, largo) => (p.max == null ? T('cad.peso.masde', {v: cadPct(p.min)}) : T(largo ? 'cad.peso.entre' : 'cad.peso.rango', {min: largo ? cadPct(p.min) : F.int(p.min), max: cadPct(p.max)}));
 const cadPeso = (p) => (p.valor == null ? cadRango(p) : cadPct(p.valor));
@@ -3057,7 +3081,7 @@ dash.draw('cad-leyenda', (el) => {
   const li = (muestra, texto) => { const x = pon('li'); x.append(muestra, texto); return x; }, vista = state.cad.vista, paises = [...new Set(cadena().nodos.map((n) => cadPais(n)?.pais).filter(Boolean))];
   el.replaceChildren(...(vista === 'estrechez' ? [li(cadMarca(true), T('cad.ley.si')), li(cadMarca(false), T('cad.ley.no')), li(cadMarca(null), T('cad.ley.nada')), ...(cadena().nodos.some((n) => cadNivel(n).dep) ? [li(cadMarca('depende'), T('cad.ley.depende'))] : []), ...[0, 1, 2, 3, 'nada'].map((k) => li(pon('span', 'p27-cad-c p27-cad-n-' + k), T('cad.nivel.' + k)))] : []),
     ...(vista === 'fabrica' ? [...paises.map((p) => li(pon('span', 'p27-cad-c p27-cad-p-' + p), T('cad.pais.' + p))), li(pon('span', 'p27-cad-c p27-cad-p-nada'), T('cad.ley.gris'))] : []),
-    li(cadSello(), T('cad.com.marca')), pon('li', 'p27-k', T('cad.com.marca.no')));
+    conFoco(li(cadSello(), T('cad.com.marca')), 'expl.cad.medida'), pon('li', 'p27-k', T('cad.com.marca.no')));
 });
 dash.draw('cad', (el) => {
   const w = el.clientWidth; if (!w) return;
@@ -3099,10 +3123,13 @@ dash.draw('cad', (el) => {
   if (foco) el.querySelector('[data-cad-nodo="' + foco + '"]')?.focus({preventScroll: true});
 });
 // Una cifra con su fuente, su fecha y cómo de comprobable es.
+const conFoco = (x, clave) => { x.dataset.expl = clave; x.tabIndex = 0; if (x.tagName !== 'LI') x.setAttribute('role', 'note'); return x; };
+const cadEstado = (e) => conFoco(pon('span', 'p27-chip' + (e === 'publica' || e === 'modelo' ? '' : ' p27-cad-ojo'), T('cad.estado.' + e)), 'expl.estado.' + e);
+dash.draw('cad-estados', (el) => { el.replaceChildren(...['publica', 'modelo', 'empresa', 'copia', 'privada', 'prensa', 'privada_prensa', 'proyeccion', 'registro', 'orientativa', 'mck_estimacion', 'mck_proyeccion', 'mck_encuesta'].map((e) => pon('li', '', T('cad.estados.una', {marca: T('cad.estado.' + e), que: T('expl.estado.' + e)})))); });
 const cadFuente = (id, calculado) => { const f = cadena().fuentes[id]; return conFuente(f, f[dash.idioma], calculado); };
 function conFuente(f, nombre, calculado) {
   const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T(f.consulta ? 'cad.fuente.consulta' : 'cad.fuente', {fecha: F.date(f.fecha)}), [enlaceA(f.url, nombre)]);
-  p.append(' ', pon('span', 'p27-chip' + (f.estado === 'publica' || f.estado === 'modelo' ? '' : ' p27-cad-ojo'), T('cad.estado.' + f.estado))); if (calculado) p.append(' ', pon('span', 'p27-chip', T('cad.calculado')));
+  p.append(' ', cadEstado(f.estado)); if (calculado) p.append(' ', pon('span', 'p27-chip', T('cad.calculado')));
   return p;
 }
 // «La cadena de la IA en cifras» (A fondo): lo que hizo cada activo, con su periodo y su moneda, y las cifras de cada eslabón, con su fuente.
