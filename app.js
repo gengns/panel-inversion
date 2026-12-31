@@ -746,7 +746,7 @@ dash.draw('res-hero', (el) => {
   const v = pon('span', 'p27-hero-v');
   v.append(frente(m[0], state.importe, F.eur(m[0])), pon('small', '', T('hero.y')), frente(m[1], state.importe, F.eur(m[1])));
   const k = pon('span', 'p27-hero-k', T('hero.cartera', {plazo: anosTxt(state.plazo), importe: F.eur(state.importe)}));
-  v.append(pon('span', 'p27-chip p27-moneda', moneda()));
+  v.append(pon('span', 'p27-chip p27-moneda', moneda())); v.lastChild.tabIndex = 0; v.lastChild.setAttribute('role', 'note');
   el.replaceChildren(k, v, pon('span', 'p27-k', T(state.real ? 'hero.escenario.hoy' : 'hero.escenario.sin')));
 });
 dash.draw('mini-rango', (el) => {
@@ -871,7 +871,7 @@ const sinHistorico = (a) => (a.grupo === 'propio' ? T('hist.sin.propio') : T('hi
 dash.draw('hist-aviso', (el) => {
   const con = rangos().filter((r) => r.h), n = con.filter(suave).length;
   el.hidden = !n; if (!n) return;
-  el.replaceChildren(pon('strong', '', T('hist.principal')), pon('span', '', T('hist.principal.detalle', {n: n, total: con.length, plazo: anosTxt(state.plazo)})));
+  el.replaceChildren(pon('strong', '', T('hist.principal', {n: n, total: con.length})), pon('span', '', T('hist.principal.detalle', {plazo: anosTxt(state.plazo)})));
 });
 dash.draw('hist-nota', (el) => {
   const s = dash.data('historico').data[0]; if (!s) { el.textContent = ''; return; }
@@ -942,7 +942,7 @@ dash.draw('c-rango', (el) => {
     if (elegido) { const m = pon('div', 'p27-marca-esc'); m.style.left = (elegido.indice / tope) * 100 + '%'; track.append(m); }
     v.append(frente(it.min, 100, T('rango.peor', {v: EI(it.min)})), frente(it.max, 100, T('rango.mejor', {v: EI(it.max)})));
     const n = pon('span', 'p27-ficha-n'); n.append(icono(it.a), nomActivo(it.a));
-    s.append(n, pon('div', 'p27-ficha-k', T('rango.escenarios') + ' · ' + moneda()), track, v);
+    s.append(n, pon('div', 'p27-ficha-k', T('rango.escenarios')), track, v);
     if (elegido) { const e = pon('div', 'p27-ficha-l', '◆ ' + nomEsc(state.marca) + ': '); e.append(frente(elegido.indice, 100, EI(elegido.indice))); s.append(e); }
     const extra = [];
     if (it.h) {
@@ -950,9 +950,10 @@ dash.draw('c-rango', (el) => {
       const m = pon('div', 'p27-tipico'); m.style.left = (p.tipico / tope) * 100 + '%';
       tramos(th, p.peor, p.mejor, 'p27-hist'); th.append(cien(), m);
       vh.append(frente(p.peor, 100, T('rango.peor', {v: EI(p.peor)})), pon('span', '', T('hist.tipico', {v: EI(p.tipico)})), frente(p.mejor, 100, T('rango.mejor', {v: EI(p.mejor)})));
-      s.append(pon('div', 'p27-ficha-k', T('hist.titulo', {desde: ano(serie.desde), hasta: ano(serie.hasta)}) + ' · ' + moneda()), th, vh);
+      s.append(pon('div', 'p27-ficha-k', T('hist.titulo', {desde: ano(serie.desde), hasta: ano(serie.hasta)})), th, vh);
       if (largo) s.append(pon('div', 'p27-ficha-l', largo.peor < p.peor ? T('hist.largo', {desde: ano(largo.desde), v: EI(largo.peor), anos: entre(largo)}) : T('hist.largo.igual', {desde: ano(largo.desde), anos: entre(largo)})));
-      avisosHist(it).forEach(([t, principal]) => s.append(pon('div', 'p27-ficha-a' + (principal ? ' p27-principal' : ''), '⚠ ' + t)));
+      const ojos = avisosHist(it); if (ojos.length) { const o = pon('span', 'p27-ojo', '⚠'); o.dataset.expl = 'hist.ojo'; o.setAttribute('role', 'img'); o.setAttribute('aria-label', ojos.map(([t]) => t).join(' ')); n.append(o); }
+      ojos.forEach(([t, principal]) => extra.push(pon('p', 'p27-ficha-a' + (principal ? ' p27-principal' : ''), '⚠ ' + t)));
       extra.push(pon('p', 'p27-k', T('hist.que_mide', {serie: it.a.historico, anos: entre(p)})));
     } else s.append(pon('div', 'p27-ficha-l', sinHistorico(it.a)));
     d.replaceChildren(s, ...it.rs.slice().sort((x, y) => y.indice - x.indice).map((r) => { const f = pon('div', 'p27-ficha-d'); f.append(pon('span', '', nomEsc(r.escenario_id)), frente(r.indice, 100, EI(r.indice))); return f; }), ...extra);
@@ -2580,10 +2581,12 @@ function sincroniza() {
   document.querySelectorAll('.p27-esc').forEach((sel) => { sel.value = state.esc; });
   dash.draw('orden'); document.getElementById('marca-esc').value = state.marca;
 }
+// Las marcas con explicación se alcanzan también con el teclado, salvo dentro de algo que ya se pulsa.
+function marcasConFoco() { document.querySelectorAll('.p27-sup, .p27-pasado, .p27-moneda').forEach((x) => { if (x.tabIndex < 0 && !x.closest('button, a, label, summary, .p27-solo-llena')) { x.tabIndex = 0; x.setAttribute('role', 'note'); } }); }
 function redibuja() {
   alDiaCreada();
-  ['real', 'moneda', 'nota', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
-  recuerda();
+  ['real', 'moneda', 'nota', 'avisos-lista', 'plantillas', 'plantilla-cual', 'activos', 'catalogo', 'plazo-txt', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  marcasConFoco(); recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
 const CLAVE_SESION = 'panel-inversion:sesion';
@@ -2700,7 +2703,28 @@ document.querySelectorAll('.p27-tab').forEach((b) => {
 });
 // «Avisos»: todos los textos de advertencia, a un clic desde cualquier sitio.
 const avisos = document.getElementById('avisos');
-function abreAvisos() { if (!avisos.open) avisos.showModal(); avisos.scrollTop = 0; document.getElementById('h-avisos').focus({preventScroll: true}); }
+// Todos, agrupados por zona y pestaña. Los que dependen de los datos los escribe su mismo dibujo.
+const AVISOS = [
+  ['avisos.general', [['avisos.marcas', ['avisos.supuesto', 'avisos.periodo', 'avisos.hoy', 'avisos.sin', 'avisos.real']]]],
+  ['zona.invertir', [['pestana.cartera', ['escnota.limites', 'escnota.ajuste', 'desde.que', 'peor.no_sumes']], ['pestana.plazo', ['hist.no_predice', 'hist.aviso.suave']], ['pestana.partida', ['juego.aviso', '#real-aviso']]]],
+  ['zona.explorar', [['pestana.historico', ['graf.aviso', 'graf.fondo.aviso', '#graf-depende', 'abanico.aviso', 'abanico.cambia', 'abanico.calculo', 'veces.aviso', 'veces.aviso.mas', 'veces.aviso.azar', 'veces.aviso.tarde', 'adel.aviso', 'adel.limites']], ['pestana.cadenas', ['cad.aviso.coste', 'cad.aviso.inversion', 'cad.aviso.cifras', 'cad.aviso.fabrica', 'cad.aviso.venta', 'cad.temas.aviso', '#cadenas']], ['pestana.juntos', ['cor.aviso']]]],
+  ['zona.actualidad', [['pestana.hoy', ['termo.aviso', 'termo.recesion.que', 'termo.liquidez.que', 'termo.tipos.que', 'termo.inflacion.que', 'tension.que', 'informe.aviso.si', 'informe.aviso.no', 'archivo.aviso', 'mercado.nota', 'analisis.nota']], ['pestana.alarmas', ['alarma.nota']]]],
+];
+const CON_TITULO = {'escnota.ajuste': 'escnota.ajuste.titulo', 'juego.aviso': 'juego.aviso.titulo', 'avisos.supuesto': 'leyenda.supuesto', 'avisos.periodo': 'expl.real_periodo', 'avisos.hoy': 'expl.moneda.hoy', 'avisos.sin': 'expl.moneda.sin', 'avisos.real': 'expl.real'};
+function avisoDe(k) {
+  if (k === '#cadenas') return ((dash.data('cadenas') || {}).data || []).filter((c) => c.aviso_coste).map((c) => pon('li', '', c[dash.idioma].nombre + ': ' + c.aviso_coste[dash.idioma]));
+  if (k[0] === '#') { const li = pon('li'); li.dataset.draw = k.slice(1); return [li]; }
+  return [pon('li', '', (k === 'graf.aviso' ? T('graf.aviso.titulo') + ' ' : '') + T(k, CON_TITULO[k] ? {1: T(CON_TITULO[k])} : {}))];
+}
+dash.draw('avisos-lista', (el) => {
+  if (!avisos.open) return;
+  el.replaceChildren(...AVISOS.flatMap(([zona, grupos]) => [pon('h3', '', T(zona)), ...grupos.flatMap(([p, ks]) => { const ul = pon('ul', 'p27-avisos-l'); ul.append(...ks.flatMap(avisoDe)); return [pon('h4', '', T(p)), ul]; })]));
+  ['real-aviso', 'graf-depende'].forEach((n) => dash.draw(n));
+});
+// La primera vez que alguien entra se abre solo, una vez. Si el navegador no deja guardar, no se abre: saldría siempre.
+const CLAVE_AVISOS = 'panel-inversion:avisos';
+function estrenaAvisos() { try { if (localStorage.getItem(CLAVE_AVISOS)) return; localStorage.setItem(CLAVE_AVISOS, 'vistos'); if (!localStorage.getItem(CLAVE_AVISOS)) return; } catch (e) { return; } abreAvisos(); }
+function abreAvisos() { const ya = avisos.open; if (!ya) avisos.showModal(); if (!ya) dash.draw('avisos-lista'); avisos.scrollTop = 0; document.getElementById('h-avisos').focus({preventScroll: true}); }
 document.getElementById('avisos-abrir').addEventListener('click', abreAvisos);
 document.querySelectorAll('[data-avisos]').forEach((b) => { b.addEventListener('click', abreAvisos); });
 document.getElementById('avisos-cerrar').addEventListener('click', () => avisos.close());
@@ -2887,7 +2911,7 @@ document.querySelectorAll('#al-add').forEach((btn) => {
   });
 });
 // --- Cadenas de dependencia (data/cadenas.json). Cada eslabón cuelga de uno o más de una capa anterior (`padres`), con su peso en el coste de ese y no en el del producto: no se multiplican.
-const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-activos', 'cad-temas', 'cad-faltan', 'cad-fuentes'];
+const CAD = ['cad-cual', 'cad-nombre', 'cad-resumen', 'cad-enlaces', 'cad-vista', 'cad-ojo', 'cad-ayuda', 'cad-leyenda', 'cad', 'cad-det', 'cad-activos', 'cad-temas', 'cad-faltan', 'cad-fuentes'];
 const CAD_PREGUNTAS = ['primero', 'sustituto', 'plazo'], CAD_CUOTA = 60, CAD_ANOS = 3; // los límites del método, que se explican en la página
 const CAD_VISTAS = ['coste', 'estrechez', 'fabrica'], CAD_MESES = 6; // una medida comercial sin revisar en más de estos meses «puede estar anticuada»
 // Las fuentes que cita algo, estén donde estén.
@@ -2995,7 +3019,8 @@ dash.draw('cad-activos', (el) => {
   el.replaceChildren(...(suyos.length ? [pon('b', '', T('cad.activos')), ...suyos.map((a) => { const b = pon('button', 'p27-segb'); b.type = 'button'; b.dataset.cadActivo = a.id; b.append(icono(a), a.nombre); return b; }), pon('span', 'p27-k', T('cad.activos.nota'))] : [pon('span', 'p27-k', T('cad.activos.no'))]));
 });
 dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => dash.marca(b, b.dataset.cadVista === state.cad.vista)); });
-dash.draw('cad-ayuda', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.replaceChildren(...(a ? [pon('b', 'p27-cad-ojo', a[dash.idioma]), ' '] : []), T('cad.ayuda.' + state.cad.vista)); });
+dash.draw('cad-ayuda', (el) => { el.textContent = T('cad.ayuda.' + state.cad.vista); });
+dash.draw('cad-ojo', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.hidden = !a; el.textContent = a ? a[dash.idioma] : ''; });
 dash.draw('cad-leyenda', (el) => {
   const li = (muestra, texto) => { const x = pon('li'); x.append(muestra, texto); return x; }, vista = state.cad.vista, paises = [...new Set(cadena().nodos.map((n) => cadPais(n)?.pais).filter(Boolean))];
   el.replaceChildren(...(vista === 'estrechez' ? [li(cadMarca(true), T('cad.ley.si')), li(cadMarca(false), T('cad.ley.no')), li(cadMarca(null), T('cad.ley.nada')), ...(cadena().nodos.some((n) => cadNivel(n).dep) ? [li(cadMarca('depende'), T('cad.ley.depende'))] : []), ...[0, 1, 2, 3, 'nada'].map((k) => li(pon('span', 'p27-cad-c p27-cad-n-' + k), T('cad.nivel.' + k)))] : []),
@@ -3319,6 +3344,7 @@ const _hash = location.hash.slice(1);
 if ((_mudada && _hash === 'cartera') || !abreEnlace(_hash, true)) abre(state.tab, true);
 juegoRellena();
 partidaGuarda(); // una partida que acabó y se quedó sin guardar
+estrenaAvisos();
 window.addEventListener('popstate', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h) && h !== state.tab) abre(h, true); });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== state.tab) abreEnlace(h, true); }); // un enlace escrito a mano
 // Un gráfico de líneas plegado no conoce su ancho: se dibuja otra vez al abrirlo.

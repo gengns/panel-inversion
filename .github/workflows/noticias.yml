@@ -120,7 +120,7 @@ jobs:
     strategy:
       fail-fast: false # si falla una, se ven también las demás
       matrix:
-        prueba: [zonas, cartera, partida]
+        prueba: [zonas, cartera, partida, avisos]
     env:
       # Chrome sin ventana, de «Chrome for Testing». Al cambiar la versión, cambia también su sha256.
       VERSION: 159.0.8154.112

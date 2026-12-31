@@ -72,7 +72,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs` y `partida-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera y la partida; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
+| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `partida-prueba.mjs` y `avisos-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, la partida y los avisos; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, exclusivas de agencia sin su «según», fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene las listas de agencias y de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
 | `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
@@ -281,7 +281,7 @@ Los demás cuentan como sin cambio, y la píldora dice cuántos son. No tienen s
 | Explorar | Histórico, Cadenas, Qué se movió a la vez |
 | Actualidad | Hoy, A fondo, Alarmas, Fechas |
 
-El panel abre en «Mi cartera» o en la última pestaña usada, y «atrás» recorre las pestañas. Los enlaces directos (`#hoy`, `#cadenas`…) valen para cualquier pestaña o apartado. El plazo, el importe y «Descontar la inflación» solo salen en «Invertir». Al dejar pulsada una zona, una pestaña o una marca, al pasar el ratón o al llegar con el teclado, sale una frase que la explica. «Avisos», en la cabecera, reúne el aviso completo y «Restablecer».
+El panel abre en «Mi cartera» o en la última pestaña usada, y «atrás» recorre las pestañas. Los enlaces directos (`#hoy`, `#cadenas`…) valen para cualquier pestaña o apartado. El plazo, el importe y «Descontar la inflación» solo salen en «Invertir». Al dejar pulsada una zona, una pestaña o una marca, al pasar el ratón o al llegar con el teclado, sale una frase que la explica. «Avisos», en la cabecera y al pie de cada pestaña, reúne todos los avisos por zona, y «Restablecer»; la primera vez que se entra se abre solo. En cada apartado, el detalle está en «Cómo leer esto».
 
 ## Partida
 
@@ -434,7 +434,7 @@ Para corregir un titular mal clasificado, cambia las listas, apunta el titular e
 
 En GitHub, `.github/workflows/noticias.yml` se ejecuta varias veces al día, cuando GitHub lo lanza: está pedido cada 30 minutos, pero GitHub retrasa o se salta la mayoría (4 de unas 60 entre el 27 y el 29 de diciembre de 2026). Guarda en `main` los titulares (y los datos de mercado, una vez al día, desde las 18:00) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 
-Tras un push o al lanzarlo a mano, antes de publicar pasan las pruebas de zonas, cartera y partida en un navegador fijado por versión y sha256, que se guarda en caché. Si alguna falla, no se publica, la ejecución queda en rojo y el resumen dice qué comprobación ha fallado. Las lecturas programadas no las repiten: solo publican si ese mismo código ya las pasó (`scripts/clave.sh`, que mira el contenido de los archivos de la página y no el commit, sin contar los datos que guardan las propias lecturas). Si no consta, quedan en rojo y hay que corregir el fallo o lanzar el workflow a mano. Aunque se pasen solas, hay que pasarlas también en local antes de subir.
+Tras un push o al lanzarlo a mano, antes de publicar pasan las pruebas de zonas, cartera, partida y avisos en un navegador fijado por versión y sha256, que se guarda en caché. Si alguna falla, no se publica, la ejecución queda en rojo y el resumen dice qué comprobación ha fallado. Las lecturas programadas no las repiten: solo publican si ese mismo código ya las pasó (`scripts/clave.sh`, que mira el contenido de los archivos de la página y no el commit, sin contar los datos que guardan las propias lecturas). Si no consta, quedan en rojo y hay que corregir el fallo o lanzar el workflow a mano. Aunque se pasen solas, hay que pasarlas también en local antes de subir.
 
 ### Condiciones de uso de cada medio
 
