@@ -277,7 +277,7 @@ En «Mi cartera» se pueden comparar hasta cuatro carteras guardadas en ese nave
 
 A la izquierda, la cartera en una sola tarjeta: una fila por activo con su peso, sus euros, el deslizador y el peor y el mejor escenario. A la derecha, lo que quedaría al plazo elegido, los cinco escenarios y los botones para jugar una partida y para guardar y comparar. Lo que se usa menos está a un clic:
 
-- «⋯», en cada fila: bajar o subir de punto en punto, fijar el peso y quitar el activo.
+- «⋯», en cada fila: bajar o subir de 5 en 5 puntos, fijar el peso y quitar el activo. Un peso fijado enseña su candado en la fila; al pulsarlo se suelta.
 - «Plantillas», en la cabecera de la tarjeta.
 - «Otro», junto a los plazos de 1, 3, 5 y 10 años: cualquier plazo de 1 a 10.
 - Debajo de los botones: el camino año a año, el anillo por grupos, lo peor que ya ha pasado y qué significa cada escenario.

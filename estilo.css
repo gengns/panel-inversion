@@ -89,7 +89,8 @@
 .p27-blk-g .p27-punto::before{width:8px;height:8px;margin-right:5px}
 .p27-blk :is(.p27-mini,.p27-candado,.p27-x){width:44px;height:44px;font-size:18px;display:grid;place-items:center;padding:0}
 .p27-blk .p27-mini{border:7px solid transparent;background:var(--color-panel) padding-box;box-shadow:inset 0 0 0 1px var(--color-borde-control)}
-.p27-blk-v{grid-area:v;font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}
+.p27-blk-w{grid-area:v;display:flex;align-items:center;gap:2px}
+.p27-blk-v{font-variant-numeric:tabular-nums;text-align:right;line-height:1.2}
 .p27-eje0{height:14px}
 .p27-eje0 .p27-bar{position:absolute;top:0}
 /* Cuánto ha cambiado la cartera desde que se creó. */
@@ -879,11 +880,13 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 .p27-blk-o{grid-area:o;width:44px;height:44px;display:grid;place-items:center;padding:0;color:var(--color-fg-muted);background:none;border:0;border-radius:10px;cursor:pointer}
 .p27-blk-o:hover,.p27-blk-o[aria-expanded="true"]{color:var(--color-fg);background:var(--color-bg)}
 .p27-blk-o svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.p27-tres{stroke-width:3.4}
-.p27-cierre,.p27-fijo .p27-tres{display:none}.p27-fijo .p27-cierre{display:block}
+.p27-suelta{flex:none;width:44px;height:44px;margin-block:-4px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--color-bg);cursor:pointer}.p27-suelta[hidden]{display:none}
+.p27-suelta svg{box-sizing:content-box;padding:6px;border-radius:50%;background:var(--color-fg);fill:none;stroke:currentColor;stroke-width:1.5}.p27-suelta:hover svg{outline:2px solid var(--color-borde-control)}
 .p27-blk-mas{grid-area:s;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:4px}
 .p27-blk-mas p{flex:1 1 220px;max-width:60ch}
-@container (max-width:340px){.p27-blk-n{font-size:14px;line-height:1.2}.p27-blk-v b{font-size:21px}.p27-blk-hoy{line-height:1.25}}
-@container (min-width:700px){.p27-blk-t{display:block}.p27-blk-g{gap:0}.p27-blk-g>*+*{margin-left:5px}.p27-blk-g>*+*::before{content:"· " / "";display:inline-block;white-space:pre;color:var(--color-fg-muted)}.p27-blk{gap:0 16px;padding:8px 0;grid-template-columns:44px minmax(0,1fr) 92px minmax(290px,46%) 44px;grid-template-areas:"i t v l o" "s s s s s"}.p27-blk-i{width:44px;height:44px}.p27-blk-v{text-align:left}.p27-blk-v b{font-size:26px}.p27-blk-x{width:172px}}
+/* En una fila estrecha, el candado va debajo del peso: al lado, partiría el nombre. */
+@container (max-width:340px){.p27-blk:has(>.p27-blk-w>.p27-suelta:not([hidden])){grid-template-areas:"i n v o" "g g w ." "l l l l" "s s s s"}.p27-blk-w{display:contents}.p27-suelta{grid-area:w;justify-self:end;margin:-2px -8px -14px 0}.p27-blk:has(>.p27-blk-w>.p27-suelta:not([hidden]))>.p27-blk-t>.p27-blk-g{line-height:1.2}.p27-blk:has(>.p27-blk-w>.p27-suelta:not([hidden]))>.p27-blk-t>.p27-blk-g>a{padding:0;line-height:1.2}.p27-blk-n{font-size:14px;line-height:1.2}.p27-blk-v b{font-size:21px}.p27-blk-hoy{line-height:1.25}}
+@container (min-width:700px){.p27-blk-t{display:block}.p27-blk-g{gap:0}.p27-blk-g>*+*{margin-left:5px}.p27-blk-g>*+*::before{content:"· " / "";display:inline-block;white-space:pre;color:var(--color-fg-muted)}.p27-blk{gap:0 16px;padding:8px 0;grid-template-columns:44px minmax(0,1fr) 114px minmax(280px,44%) 44px;grid-template-areas:"i t v l o" "s s s s s"}.p27-blk-i{width:44px;height:44px}.p27-blk-v{text-align:left}.p27-blk-v b{font-size:26px}.p27-blk-x{width:172px}}
 .p27-activo .p27-blk-i{width:72px;height:46px}.p27-activo .p27-blk-i svg{width:60px;height:36px;stroke-width:2.6}
 /* La píldora «desde que la creaste», en la cabecera de la cartera; lo que abre, debajo y a todo el ancho. */
 .p27-desde{display:contents}

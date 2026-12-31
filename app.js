@@ -2757,7 +2757,7 @@ function sincroniza() {
     const m = mesaDe(row); if (!m) return;
     const fijo = m.candados.has(row.dataset.b);
     const r = row.querySelector('.p27-rng'); r.value = m.pesos[row.dataset.b] || 0; r.style.setProperty('--p', r.value + '%');
-    row.classList.toggle('p27-fijo', fijo); row.querySelector('[data-mas]').setAttribute('aria-label', T(fijo ? 'activo.aria.opciones.fijo' : 'activo.aria.opciones', {activo: activo(row.dataset.b).nombre}));
+    row.querySelector('[data-suelta]').hidden = !fijo; // el candado puesto se ve siempre en la fila; pulsarlo lo quita
     dash.marca(row.querySelector('[data-candado]'), fijo);
     row.querySelectorAll('.p27-rng, [data-paso]').forEach((c) => { c.disabled = fijo; });
   });
@@ -2961,9 +2961,10 @@ document.querySelectorAll('.p27-blks').forEach((lista) => {
     if ('mas' in btn.dataset) { const c = btn.closest('.p27-blk').querySelector('.p27-blk-mas'); c.hidden = !c.hidden; btn.setAttribute('aria-expanded', !c.hidden); return; }
     const b = btn.closest('[data-b]').dataset.b, m = mesaDe(lista);
     if (btn.dataset.paso) mueveActivo(b, m.pesos[b] + +btn.dataset.paso, m);
-    else if ('candado' in btn.dataset) {
+    else if ('candado' in btn.dataset || 'suelta' in btn.dataset) {
       if (!m.candados.delete(b)) m.candados.add(b);
-      arrastre = null; tope(false); sincroniza(); recuerda();
+      arrastre = null; tope(false); calla(); sincroniza(); recuerda();
+      if ('suelta' in btn.dataset) btn.closest('.p27-blk').querySelector('.p27-rng').focus({preventScroll: true}); // el botón desaparece: el foco pasa al deslizador, que ya se puede mover
     } else if (quitaActivo(b, m)) document.getElementById(m === state ? 'catalogo-abrir' : 'juego-catalogo').focus({preventScroll: true});
   });
 });

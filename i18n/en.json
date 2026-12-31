@@ -1372,7 +1372,6 @@
  "cartera.pie.sin": "Worst and best scenario for each asset over {plazo}, on what you have in it and not adjusted for inflation. Explanations appear when you hover or press and hold.",
  "fila.cadena": "see its chain",
  "activo.aria.opciones": "More options for {activo}",
- "activo.aria.opciones.fijo": "More options for {activo}. Weight locked.",
  "zona.explorar.nota": "No time frame or amount here: they only affect “Invest”.",
  "tema": "Theme",
  "graf.contexto": "Context",
@@ -1392,5 +1391,7 @@
  "informe.mas.todo": "More detail, opinions, our own reading and where each figure comes from",
  "informe.fuentes": "Sources:",
  "fondo.posturas": "What the experts expect",
- "alarma.lista": "Your alerts"
+ "alarma.lista": "Your alerts",
+ "activo.aria.soltar": "Unlock the weight of {activo}, which is locked",
+ "expl.candado.puesto": "Weight locked: it stays put when you move the others. Tap to unlock it."
 }

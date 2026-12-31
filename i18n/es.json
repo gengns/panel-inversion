@@ -1372,7 +1372,6 @@
  "cartera.pie.sin": "Peor y mejor escenario de cada activo a {plazo}, sobre lo que tienes puesto en él y sin descontar la inflación. Las explicaciones salen al pasar el ratón o al dejar pulsado.",
  "fila.cadena": "ver su cadena",
  "activo.aria.opciones": "Más opciones de {activo}",
- "activo.aria.opciones.fijo": "Más opciones de {activo}. Peso fijado.",
  "zona.explorar.nota": "Aquí no hay plazo ni importe: solo afectan a «Invertir».",
  "tema": "Tema",
  "graf.contexto": "Contexto",
@@ -1392,5 +1391,7 @@
  "informe.mas.todo": "Más detalle, opiniones, lectura propia y de dónde sale cada cifra",
  "informe.fuentes": "Fuentes:",
  "fondo.posturas": "Qué esperan los expertos",
- "alarma.lista": "Tus alarmas"
+ "alarma.lista": "Tus alarmas",
+ "activo.aria.soltar": "Soltar el peso de {activo}, que está fijado",
+ "expl.candado.puesto": "Peso fijado: no cambia cuando mueves los demás. Púlsalo para soltarlo."
 }
