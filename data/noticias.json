@@ -1,5 +1,32 @@
 [
  {
+  "id": "n35245f25c6",
+  "fecha": "2026-12-31",
+  "titular": "La pérdida de biodiversidad, una amenaza latente para la solvencia de las empresas del Ibex 35",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/extras/entorno/2026-12-31/la-perdida-de-biodiversidad-una-amenaza-latente-para-la-solvencia-de-las-empresas-del-ibex-35.html"
+ },
+ {
+  "id": "n3b927f13d8",
+  "fecha": "2026-12-31",
+  "titular": "Estados Unidos impone aranceles del 15% al cobre y sacude el mercado mundial del metal",
+  "por_que": "",
+  "afecta": "Bolsa mundial",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-31/trump-impone-aranceles-del-15-al-cobre-y-sacude-el-mercado-mundial-del-metal.html"
+ },
+ {
+  "id": "n3f399d4fa2",
+  "fecha": "2026-12-31",
+  "titular": "Trump firma la ley que prohíbe la venta de vehículos chinos en EEUU durante 15 años",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2026/12/31/6b3627e3e9cf4ac7388b4589.html"
+ },
+ {
   "id": "n42c0e5e438",
   "fecha": "2026-12-31",
   "titular": "El mayor goleador del Ibex este 2026 tiene fuerza para subir más del 10%",
@@ -18,6 +45,15 @@
   "url": "https://www.elmundo.es/economia/algoritmo/2026/12/31/6b354ca1fdddff60368b456d.html"
  },
  {
+  "id": "n6ff70f7a63",
+  "fecha": "2026-12-31",
+  "titular": "Trump cierra el mercado estadounidense a los coches chinos al menos hasta 2042",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/2026-12-31/trump-cierra-el-mercado-estadounidense-a-los-coches-chinos-al-menos-hasta-2042.html"
+ },
+ {
   "id": "n707f5c3185",
   "fecha": "2026-12-31",
   "titular": "El año en el que la IA dio el gran salto en la ciencia",
@@ -25,6 +61,42 @@
   "afecta": "Infraestructura de IA",
   "fuente": "Expansión",
   "url": "https://www.expansion.com/tecnologia/2026/12/31/ano-ia-dio-gran-salto-ciencia.html"
+ },
+ {
+  "id": "n9ff255109e",
+  "fecha": "2026-12-31",
+  "titular": "El Ibex 35 amanece con una caída del 0,39%, hasta 19.485 puntos, en la última jornada del año",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Europa Press",
+  "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-amanece-caida-039-19485-puntos-ultima-jornada-ano-20261231093008.html"
+ },
+ {
+  "id": "nb65ae4643b",
+  "fecha": "2026-12-31",
+  "titular": "Petróleo, inflación y dudas en la IA: las Bolsas sortean un campo de minas para cerrar 2026 en positivo",
+  "por_que": "",
+  "afecta": "Infraestructura de IA y Deuda pública",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-31/petroleo-inflacion-y-dudas-en-la-ia-las-bolsas-sortean-un-campo-de-minas-para-cerrar-2026-en-positivo.html"
+ },
+ {
+  "id": "nea747cce77",
+  "fecha": "2026-12-31",
+  "titular": "Denodl aplica IA al suelo para no malgastar agua",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El País",
+  "url": "https://elpais.com/economia/negocios/2026-12-31/denodl-aplica-ia-al-suelo-para-no-malgastar-agua.html"
+ },
+ {
+  "id": "neae8815843",
+  "fecha": "2026-12-31",
+  "titular": "Las Bolsas recortan en la última sesión del año, lastradas por las actas de la Fed",
+  "por_que": "",
+  "afecta": "Liquidez",
+  "fuente": "Cinco Días",
+  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-31/las-bolsas-recortan-en-la-ultima-sesion-del-ano-lastradas-por-las-actas-de-la-fed.html"
  },
  {
   "id": "n030731e3af",
@@ -243,15 +315,6 @@
   "url": "https://elpais.com/economia/2026-12-29/asi-ha-sido-2026-del-repunte-de-inflacion-por-la-subida-del-petroleo-al-desahucio-de-maricarmen-en-plena-crisis-de-la-vivienda.html"
  },
  {
-  "id": "nc0ed0b23e1",
-  "fecha": "2026-12-29",
-  "titular": "Seúl acusa a Corea del Norte de robar un récord de más de 6.500 millones en criptomonedas durante este año",
-  "por_que": "",
-  "afecta": "Emergentes",
-  "fuente": "Europa Press",
-  "url": "https://www.europapress.es/economia/finanzas-00340/noticia-seul-acusa-corea-norte-robar-record-mas-6500-millones-criptomonedas-ano-20261229183932.html"
- },
- {
   "id": "nc331eddd5e",
   "fecha": "2026-12-29",
   "titular": "Euríbor hoy, 29 de diciembre | El euríbor diario sube al 3,380% y confirma la tendencia al alza del mes",
@@ -369,33 +432,6 @@
   "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/27/6b2bf984fc6c83e9658b4587.html"
  },
  {
-  "id": "n62cb0ab721",
-  "fecha": "2026-12-27",
-  "titular": "Hernández de Cos, el 'milagro español' del año al que quería tentar Feijóo y ha logrado el BCE: \"No aceptaré instrucciones\"",
-  "por_que": "",
-  "afecta": "Liquidez",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/macroeconomia/2026/12/27/6b2bed9fe9cf4adc1e8b456f.html"
- },
- {
-  "id": "n99df7bf4aa",
-  "fecha": "2026-12-27",
-  "titular": "Los tres valores del Ibex que caen en Bolsa pese a la mejora de sus perspectivas de beneficios",
-  "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-27/los-tres-valores-del-ibex-que-caen-en-bolsa-pese-a-la-mejora-de-sus-perspectivas-de-beneficios.html"
- },
- {
-  "id": "n9a2912df4e",
-  "fecha": "2026-12-27",
-  "titular": "EE UU castiga a China y Europa paga los platos rotos",
-  "por_que": "",
-  "afecta": "Emergentes",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/opinion/2026-12-27/ee-uu-castiga-a-china-y-europa-paga-los-platos-rotos.html"
- },
- {
   "id": "nabea4ee081",
   "fecha": "2026-12-27",
   "titular": "EE UU estrecha el control sobre el puñado de fabricantes de chips que cambiará el mundo",
@@ -412,23 +448,5 @@
   "afecta": "Deuda pública",
   "fuente": "El País",
   "url": "https://elpais.com/economia/2026-12-26/que-sube-y-que-baja-en-2027-la-inflacion-se-modera-pero-la-vivienda-seguira-encareciendose.html"
- },
- {
-  "id": "n383c4b0058",
-  "fecha": "2026-12-26",
-  "titular": "Mecenas de la IA, asesor de Trump y promotor de ‘chatbots’ pornográficos: ¿Quién es Marc Andreessen?",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Cinco Días",
-  "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-26/mecenas-de-la-ia-asesor-de-trump-y-promotor-de-chatbots-pornograficos-quien-es-marc-andreessen.html"
- },
- {
-  "id": "nc0fe6f4692",
-  "fecha": "2026-12-26",
-  "titular": "Así será la economía mundial en 2027, el año de la verdad para la inteligencia artificial",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El País",
-  "url": "https://elpais.com/economia/negocios/2026-12-26/asi-sera-la-economia-mundial-en-2027-el-ano-de-la-verdad-para-la-inteligencia-artificial.html"
  }
 ]
