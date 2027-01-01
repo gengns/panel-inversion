@@ -1023,4 +1023,19 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 .p27-tuto-res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}.p27-tuto-res dt{font-size:14px;color:var(--color-fg-muted)}.p27-tuto-res dd{margin:0;font-size:22px;font-variant-numeric:tabular-nums}
 .p27-tuto-res small{display:block;font-size:13px;line-height:1.3;color:var(--color-fg-muted)}
 .p27-glos{margin:0}.p27-glos>div{padding:10px 0;border-top:1px solid var(--color-border-line)}.p27-glos dt{font-weight:var(--cds-font-weight-medium)}.p27-glos dd{margin:2px 0 0;max-width:60ch}
-@media (max-width:699px){.p27-tuto,.p27-tuto[open]{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}.p27-tuto-d{width:min(210px,60%);margin-bottom:12px}.p27-tuto-tb{width:100%}.p27-tuto-tb .p27-btn{flex:1}.p27-tuto-fin .p27-btn{flex:1 1 100%}}
+@media (max-width:699px){.p27-tuto,.p27-tuto[open]{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}.p27-tuto-d{width:min(210px,60%);margin-bottom:12px}.p27-tuto-tb{width:100%}.p27-tuto-tb .p27-btn{flex:1}.p27-tuto-fin .p27-btn{flex:1 1 40%;padding-inline:8px}.p27-tuto-fin #tuto-montar{flex-basis:100%}}
+/* Menú de «Cómo funciona» y recorrido por el panel. */
+.p27-como-c{position:relative}
+.p27-como-m{position:absolute;z-index:20;top:calc(100% + 6px);right:0;width:max-content;max-width:calc(100vw - 24px);padding:6px;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:12px;box-shadow:var(--cds-shadow-popover)}
+.p27-como-m button{display:block;width:100%;min-height:44px;padding:8px 14px;font:inherit;text-align:left;color:var(--color-fg);background:none;border:0;border-radius:8px;cursor:pointer}.p27-como-m button:hover{background:var(--color-panel);text-decoration:underline;text-underline-offset:3px}
+.p27-ejemplo{display:none}.p27-hay-reco .p27-ejemplo{display:inline-block;border-style:dashed;font-size:12px;vertical-align:middle}
+.p27-hay-reco body{padding-bottom:60vh} /* para que lo del final también quepa por encima del globo */
+.p27-reco{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:none;color:var(--color-fg)}.p27-reco::backdrop{background:none}
+.p27-foco{position:absolute;box-sizing:border-box;border-radius:12px;outline:3px solid #fff;box-shadow:0 0 0 200vmax rgba(0,0,0,.66);pointer-events:none}
+.p27-globo{position:absolute;box-sizing:border-box;width:min(380px,calc(100vw - 24px));padding:14px 18px;background:var(--color-bg);border:1px solid var(--color-borde-control);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.p27-globo-abajo{left:0;right:0;bottom:0;width:100%;padding:12px 16px;border-width:1px 0 0;border-radius:14px 14px 0 0}
+.p27-globo p,.p27-globo h2{margin:0}.p27-globo h2{margin:6px 0 4px;font-size:19px;line-height:1.25;font-weight:var(--cds-font-weight-medium)}.p27-globo h2:focus-visible{outline:none}
+.p27-globo #reco-que{font-size:16px;line-height:1.45}.p27-globo-n{font-size:12px;color:var(--color-fg-muted)}.p27-globo-n .p27-chip{border-style:dashed}
+.p27-globo-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.p27-globo-b .p27-btn{min-width:44px;min-height:44px}.p27-globo-b [hidden]{display:none}#reco-saltar{margin-right:auto}
+.p27-reco :focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}.p27-globo h2:focus-visible{outline:none}
+@media (prefers-reduced-motion:no-preference){.p27-globo:not(.p27-globo-abajo){transition:left .32s ease-in-out,top .32s ease-in-out}}

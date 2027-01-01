@@ -73,7 +73,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `visita-prueba.mjs`, `tutorial-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs`, `actualidad-prueba.mjs` y `separa-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, el resumen desde la última visita, el tutorial, la partida, los avisos, los gráficos, las zonas «Explorar» y «Actualidad» y que nada quede pegado, cortado ni solapado en los anchos de tableta; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
+| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `visita-prueba.mjs`, `tutorial-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs`, `actualidad-prueba.mjs`, `separa-prueba.mjs` y `recorrido-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, el resumen desde la última visita, el tutorial, el recorrido por el panel, la partida, los avisos, los gráficos, las zonas «Explorar» y «Actualidad» y que nada quede pegado, cortado ni solapado en los anchos de tableta; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, exclusivas de agencia sin su «según», fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene las listas de agencias y de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
 | `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
@@ -324,17 +324,33 @@ Un bloque plegable arriba de «Mi cartera». Describe lo que ha cambiado y no di
 
 Lo comprueba `node scripts/visita-prueba.mjs`.
 
-## Tutorial y glosario
+## «Cómo funciona»: tutorial, recorrido y glosario
+
+«Cómo funciona», en la barra de arriba, abre un menú con tres opciones: «Aprender a invertir» (el tutorial), «Recorrido por el panel» y «Glosario».
+
+### Tutorial y glosario
 
 Ocho pasos cortos para quien nunca ha invertido, cada uno con un dibujo, un título y tres frases, y un glosario con las diez palabras que más salen. Explica, y no recomienda activos ni repartos.
 
 - **La tarjeta** («¿Primera vez?») sale arriba de «Mi cartera» a quien llega sin nada guardado. Se queda hasta que conteste o, al volver, tenga ya una cartera. Terminar, saltar, cerrar o «No, gracias» la quitan para siempre; «Restablecer» la vuelve a ofrecer.
-- **«Cómo funciona»**, en la barra de arriba, lo abre desde el primer paso cuando se quiera. El glosario está a un clic en todos los pasos.
+- **«Aprender a invertir»**, en el menú, lo abre desde el primer paso cuando se quiera. El glosario está a un clic en todos los pasos, y el último ofrece el recorrido.
 - **El ejemplo** del paso 7 reparte 100 € entre la bolsa mundial y la liquidez, a 5 años. Usa los mismos supuestos y las mismas cuentas que «Mi cartera», lleva la marca «Supuesto» y no toca la cartera de nadie.
 - **Para moverse:** los botones, las flechas del teclado, Escape para cerrar y el gesto de «atrás» del móvil, que retrocede un paso y en el primero cierra el tutorial sin salir de la página.
 - **Privacidad.** Solo se guarda en el navegador si ya se ha contestado (`panel-inversion:tutorial`). Con el almacenamiento bloqueado, la tarjeta sale en cada visita.
 
 Las explicaciones del glosario (`glos.*.que`, en `i18n/`) son las mismas que salen al dejar pulsada esa palabra en el panel. Lo comprueba `node scripts/tutorial-prueba.mjs`.
+
+### Recorrido por el panel
+
+Nueve pasos sobre la página de verdad: se oscurece todo menos lo que se explica, y un globo al lado (en el móvil, abajo) lo cuenta en dos frases como mucho. Cambia solo de pestaña y se desplaza hasta cada elemento.
+
+- **Ejemplo temporal.** Enseña una cartera de ejemplo a partes iguales (liquidez, deuda pública, oro y bolsa mundial), con 10.000 € a 5 años y la marca «Ejemplo». No es una propuesta.
+- **Nada se guarda.** Al terminar o saltar vuelve lo que había: cartera, plazo, importe, pestaña, series y posición. Mientras dura no se escribe nada en el navegador, así que recargar o cerrar a mitad tampoco deja rastro, y no cuenta como visita.
+- **Animación.** El foco se desliza en 320 ms; en el paso 4 el deslizador se mueve solo y en el 7 se resalta una línea. Con «Reducir movimiento», todo cambia al instante y sin demostraciones.
+- **Para moverse:** los botones, las flechas, Escape para salir y «atrás», que retrocede un paso.
+- **Si un elemento no existe o está oculto,** ese paso se salta.
+
+Lo comprueba `node scripts/recorrido-prueba.mjs`.
 
 ## Disposición de «Histórico»
 

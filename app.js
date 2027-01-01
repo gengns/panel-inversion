@@ -37,6 +37,7 @@ const pick = (rows, expr) => {
   const col = expr.slice(0, i), val = decodeURIComponent(expr.slice(i + 1));
   return rows.find((r) => String(r[col]) === val) || null;
 };
+let _reco = null; // el recorrido por el panel, mientras dura
 const REAL_INICIAL = true; // «Descontar la inflación» al abrir por primera vez y al restablecer
 const state = {real: REAL_INICIAL, juegoModo: 'escenario', plazo: 5, importe: 50000, esc: 'ia_sigue', tipo: 'clave', pesos: {}, candados: new Set(), tope: false, tab: 'cartera', cartera: null, tocado: false, orden: 'peor', filtro: '', marca: '', graf: null, cor: null, comp: null, juego: null, cad: {cadena: 'centro_datos', vista: 'coste', nodo: 'centro'}};
 const ANIMA = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
@@ -479,7 +480,7 @@ function ponVista(n, v) {
   });
 }
 // Un clic fuera del gráfico y de sus mandos suelta la línea fijada.
-document.addEventListener('click', (e) => { Object.keys(_luces).forEach((n) => { const l = _luces[n]; if (l.fija == null || !l.v || !e.target.isConnected) return; const z = l.v.caja.closest('.p27-pantalla') || l.v.caja; if (z.contains(e.target) || mandosDe(n).some((m) => m.contains(e.target))) return; l.fija = null; alumbra(n); if (l.v.svg !== document.activeElement) l.v.calla(); }); });
+document.addEventListener('click', (e) => { if (e.target.closest('.p27-como-c, #recorrido')) return; Object.keys(_luces).forEach((n) => { const l = _luces[n]; if (l.fija == null || !l.v || !e.target.isConnected) return; const z = l.v.caja.closest('.p27-pantalla') || l.v.caja; if (z.contains(e.target) || mandosDe(n).some((m) => m.contains(e.target))) return; l.fija = null; alumbra(n); if (l.v.svg !== document.activeElement) l.v.calla(); }); });
 // Las filas del recuadro de valores: `{id, s: {color, dash}, t}`; la resaltada, la primera y en negrita.
 function filasTip(n, filas) {
   const id = luzDe(n);
@@ -2692,6 +2693,7 @@ function visitaRellena(a, b) {
 // Una vista que queda entre otras dos con menos de una hora entre ellas sobra: sin ella, lo que cambió se enseña un poco más, nunca menos.
 function visitaAclara(vs) { for (let i = vs.length - 2; i > 0; i--) if (vs[i + 1].hora - vs[i - 1].hora < 36e5) vs.splice(i, 1); }
 function visitaGuarda() {
+  if (_reco) return true;
   let t = JSON.stringify(_visita); if (t === _visitaEscrita) return true;
   if (_visitaEscrita) { // otra pestaña puede haber apuntado las suyas, o haberlo borrado con «Restablecer»
     let o = null; try { o = JSON.parse(localStorage.getItem(CLAVE_VISITA)); } catch (e) { /* no se puede leer */ }
@@ -2759,6 +2761,7 @@ function visitaLinea(c) {
   a.append(t, ' ', pon('span', 'p27-k', c.f)); li.append(a); return li;
 }
 dash.draw('visita', (el) => {
+  if (_reco) return; // el recorrido no cuenta como visita
   const $ = (id) => document.getElementById(id); if (!_visita) { el.hidden = true; return; }
   const foto = visitaFoto(); [..._visita.vistas, _visita.visto].forEach((x) => { if (x) { x.foto = {...x.foto}; visitaRellena(x.foto, foto); } });
   // Solo cuenta como enseñado si el resumen está de verdad a la vista. En la primera visita no hay nada que enseñar y se apunta el punto de partida.
@@ -2854,11 +2857,13 @@ async function tienda() {
 }
 function aviso(ok) { document.querySelectorAll('.p27-unsaved').forEach((p) => { p.hidden = ok; }); }
 async function guarda(col, id, row) {
+  if (_reco) return false;
   let ok = true;
   try { const t = await tienda(); await t.db.doc('data/users/' + t.uid + '/panel/' + col + '/' + id).set(row); } catch (e) { ok = false; }
   aviso(ok); return ok;
 }
 async function borra(col, id) {
+  if (_reco) return false;
   let ok = true;
   try { const t = await tienda(); await t.db.doc('data/users/' + t.uid + '/panel/' + col + '/' + id).delete(); } catch (e) { ok = false; }
   aviso(ok); return ok;
@@ -2919,7 +2924,7 @@ function redibuja() {
 const CLAVE_SESION = 'panel-inversion:sesion';
 let _mudada = false, _lista = false; // hasta recuperar lo guardado no se guarda nada
 function recuerda() {
-  if (!_lista) return;
+  if (!_lista || _reco) return; // en el recorrido no se guarda nada
   try { localStorage.setItem(CLAVE_SESION, JSON.stringify({real: state.real, plazo: state.plazo, importe: state.importe, tab: state.tab, pesos: state.pesos, candados: Array.from(state.candados), cartera: state.cartera, creada: state.creada, orden: state.orden, filtro: state.filtro, marca: state.marca, graf: state.graf, cor: state.cor, comp: state.comp, part: state.part, cad: state.cad, juego: juegoGuarda()})); } catch (e) { /* sin almacenamiento */ }
 }
 function recupera() {
@@ -3015,7 +3020,7 @@ function abre(tab, sinHistoria) {
   document.querySelectorAll('.p27-tab').forEach((b) => { const si = b.dataset.tab === tab; dash.marca(b, si); b.tabIndex = si ? 0 : -1; b.hidden = !NAVEGA[zona].includes(b.dataset.tab); if (si) alCentro(b); });
   // Plazo, importe e inflación son de «Invertir»; la partida lleva los suyos y aquí solo deja la inflación.
   document.getElementById('plazo-bar').hidden = zona !== 'invertir'; document.getElementById('nota-explorar').hidden = zona !== 'explorar'; document.getElementById('nota-actualidad').hidden = zona !== 'actualidad'; document.querySelectorAll('.p27-solo-plazo').forEach((x) => { x.hidden = tab === 'partida'; });
-  if (location.hash !== '#' + tab) try { history[sinHistoria ? 'replaceState' : 'pushState'](null, '', '#' + tab); } catch (e) { /* sin historial */ }
+  if (!_reco && location.hash !== '#' + tab) try { history[sinHistoria ? 'replaceState' : 'pushState'](null, '', '#' + tab); } catch (e) { /* sin historial */ }
   redibuja();
 }
 // Si las pestañas no caben, la elegida se deja a la vista sin mover la página.
@@ -3091,7 +3096,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && _expl &&
 const CLAVE_TUTO = 'panel-inversion:tutorial', TUTO_PASOS = 8, TUTO_ANOS = 5;
 const GLOSARIO = ['activo', 'inflacion', 'deuda', 'bolsa', 'plazo', 'escenario', 'supuesto', 'liquidez', 'tipos', 'curva']; // `glos.<id>.que` es también lo que sale al dejar pulsado
 const enTuto = (id) => document.getElementById('tuto-' + id), tuto = document.getElementById('tutorial');
-let _tuto = '', _tutoPaso = 1, _tutoHondo = 0, _tutoLuego = null, _tutoYendo = false, _tutoDe = null, _tutoPeso = 50, _tutoVe = false;
+let _tuto = '', _tutoPaso = 1, _tutoHondo = 0, _tutoLuego = null, _tutoYendo = false, _tutoDe = null, _tutoPeso = 50, _tutoVe = false, _tutoSolo = false; // `_tutoSolo`: abierto solo para ver el glosario
 function tutoGuarda(v) { _tuto = v; try { localStorage.setItem(CLAVE_TUTO, v); } catch (e) { /* sin almacenamiento: vale para esta visita */ } }
 // Antes de que la página guarde nada: si ya hay algo suyo, no es la primera vez.
 function tutoMira() {
@@ -3107,17 +3112,17 @@ function tutoPinta(p) {
   tuto.querySelectorAll('[data-paso]').forEach((x) => { x.hidden = x.dataset.paso !== String(p); });
   enTuto('n').textContent = glos ? '' : T('tuto.paso', {n: p, total: TUTO_PASOS}); enTuto('b').style.width = (glos ? 0 : (p / TUTO_PASOS) * 100) + '%';
   enTuto('glos').hidden = glos; enTuto('saltar').textContent = T(fin || glos ? 'tuto.cerrar' : 'tuto.saltar');
-  enTuto('atras').hidden = p === 1; enTuto('sig').hidden = glos || fin;
+  enTuto('atras').hidden = p === 1 || _tutoSolo; enTuto('sig').hidden = glos || fin;
   tuto.setAttribute('aria-labelledby', 'h-tuto-' + p); if (p === 7) dash.draw('tuto-ejemplo');
   enTuto('c').scrollTop = 0; tuto.scrollTop = 0; document.getElementById('h-tuto-' + p).focus({preventScroll: true});
 }
 function tutoVa(p) { try { history.pushState({tuto: {paso: p, hondo: _tutoHondo + 1}}, ''); _tutoHondo++; } catch (e) { /* sin historial */ } tutoPinta(p); }
-function tutoAbre(de) { if (tuto.open) return; _tutoDe = de; _tutoHondo = 0; _tutoYendo = false; _tutoPeso = 50; enTuto('r').value = 50; tuto.showModal(); tutoVa(1); }
+function tutoAbre(de, solo = false) { if (tuto.open) return; _tutoDe = de; _tutoSolo = solo; _tutoHondo = 0; _tutoYendo = false; _tutoPeso = 50; enTuto('r').value = 50; tuto.showModal(); tutoVa(solo ? 'glosario' : 1); }
 function tutoAtras() {
-  if (_tutoPaso === 1 || _tutoYendo) return;
+  if (_tutoPaso === 1 || _tutoSolo || _tutoYendo) return;
   if (_tutoHondo > 1) { _tutoYendo = true; history.back(); } else tutoPinta(_tutoPaso === 'glosario' ? 1 : _tutoPaso - 1);
 }
-function tutoFuera(luego) { if (tuto.open) tuto.close(); tutoHecho(); if (luego) luego(); else (_tutoDe && _tutoDe.getClientRects().length ? _tutoDe : document.getElementById('como-funciona')).focus({preventScroll: true}); }
+function tutoFuera(luego) { if (tuto.open) tuto.close(); if (!_tutoSolo) tutoHecho(); if (luego) luego(); else (_tutoDe && _tutoDe.getClientRects().length ? _tutoDe : document.getElementById('como-funciona')).focus({preventScroll: true}); }
 // Al cerrar se quitan sus entradas del historial y lo que siga se hace después: si no, se mezclaría con la entrada de la pestaña que se abra.
 function tutoCierra(luego) {
   if (!tuto.open) return; tuto.close(); const n = _tutoHondo; _tutoHondo = 0;
@@ -3129,7 +3134,7 @@ window.addEventListener('popstate', (e) => {
   e.stopImmediatePropagation(); _tutoYendo = false; const s = e.state && e.state.tuto;
   if (s) { _tutoHondo = s.hondo; tutoPinta(s.paso); } else { _tutoHondo = 0; tutoFuera(); }
 });
-tuto.addEventListener('cancel', (e) => { e.preventDefault(); if (_tutoPaso === 1) tutoCierra(); else tutoAtras(); }); // el gesto de atrás, donde `closedby` no se entiende
+tuto.addEventListener('cancel', (e) => { e.preventDefault(); if (_tutoPaso === 1 || _tutoSolo) tutoCierra(); else tutoAtras(); }); // el gesto de atrás, donde `closedby` no se entiende
 tuto.addEventListener('close', () => { if (_tutoHondo && !_tutoLuego) { const n = _tutoHondo; _tutoHondo = 0; _tutoLuego = () => tutoFuera(); history.go(-n); } }); // si lo cierra el navegador
 tuto.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -3145,7 +3150,19 @@ enTuto('montar').addEventListener('click', () => tutoCierra(() => { abre('carter
 enTuto('jugar').addEventListener('click', () => tutoCierra(() => { abre('partida'); document.getElementById('h-juego').focus(); }));
 enTuto('empezar').addEventListener('click', (e) => tutoAbre(e.currentTarget));
 enTuto('no').addEventListener('click', () => { tutoHecho(); document.getElementById('h-cartera').focus({preventScroll: true}); });
-document.getElementById('como-funciona').addEventListener('click', (e) => tutoAbre(e.currentTarget));
+enTuto('recorrido').addEventListener('click', () => tutoCierra(() => recoAbre()));
+// «Cómo funciona»: un menú con el tutorial, el recorrido y el glosario.
+const como = document.getElementById('como-funciona'), comoMenu = document.getElementById('como-menu');
+function comoVe(si, foco) { comoMenu.hidden = !si; como.setAttribute('aria-expanded', si); if (si && foco) comoMenu.querySelector('button').focus({preventScroll: true}); }
+como.addEventListener('click', (e) => comoVe(comoMenu.hidden, e.detail === 0));
+comoMenu.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; comoVe(false); como.focus({preventScroll: true}); if (b.id === 'como-recorrido') recoAbre(); else tutoAbre(como, b.id === 'como-glosario'); });
+como.parentElement.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !comoMenu.hidden) { comoVe(false); como.focus(); return; }
+  const paso = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (!paso) return; e.preventDefault(); if (comoMenu.hidden) { comoVe(true, true); return; }
+  const bs = Array.from(comoMenu.children), i = bs.indexOf(document.activeElement); bs[(i + paso + bs.length) % bs.length].focus();
+});
+como.parentElement.addEventListener('focusout', (e) => { if (e.relatedTarget && !como.parentElement.contains(e.relatedTarget)) comoVe(false); });
+document.addEventListener('pointerdown', (e) => { if (!comoMenu.hidden && !como.parentElement.contains(e.target)) comoVe(false); });
 enTuto('r').addEventListener('input', (e) => { _tutoPeso = +e.target.value; dash.draw('tuto-ejemplo'); });
 // El ejemplo: 100 € entre dos activos, con las mismas cuentas que «Mi cartera». No toca `state`.
 dash.draw('tuto-ejemplo', () => {
@@ -3155,6 +3172,129 @@ dash.draw('tuto-ejemplo', () => {
   enTuto('bolsa').textContent = F.eur(b); enTuto('liquidez').textContent = F.eur(l); enTuto('r').setAttribute('aria-valuetext', T('tuto.ej.lee', {bolsa: F.eur(b), liquidez: F.eur(l)}));
 });
 dash.draw('glosario', (el) => { el.replaceChildren(...GLOSARIO.map((g) => { const d = pon('div'); d.append(pon('dt', '', T('glos.' + g)), pon('dd', '', T('glos.' + g + '.que'))); return d; })); });
+// --- Recorrido por el panel (`reco*`; #recorrido): nueve pasos sobre la página de verdad, con todo a oscuras menos lo que se explica.
+// Enseña una cartera de ejemplo. Al empezar se hace una copia de todo el estado y al terminar se devuelve; mientras dura (`_reco`) no se guarda nada en el navegador ni cambia el enlace, así que recargar o cerrar a mitad tampoco deja rastro.
+// Cada paso deja una entrada en el historial, como en el tutorial. Un paso cuyo elemento no esté o no se vea se salta.
+const RECO_MS = 320, RECO_EJEMPLO = {liquidez: 25, bonos: 25, oro: 25, global: 25}, RECO_ACTIVO = 'global'; // a partes iguales: un ejemplo, no una propuesta
+const RECO = [
+  {id: 'zonas', tab: 'cartera', en: ['#zonas']},
+  {id: 'plazo', tab: 'cartera', en: ['#plazo-bar']},
+  {id: 'plantillas', tab: 'cartera', en: ['#constructor'], vacia: true},
+  {id: 'fila', tab: 'cartera', en: ['#constructor .p27-blk[data-b="' + RECO_ACTIVO + '"]'], demo: recoDemoFila},
+  {id: 'resultado', tab: 'cartera', en: ['[data-draw="res-hero"]', '#resultado .p27-card:has(#res-barras)']},
+  {id: 'partida', tab: 'partida', en: ['#juego-inicio']},
+  {id: 'historico', tab: 'historico', en: ['#graf-pantalla'], estrecho: ['#graf-pantalla .p27-graf-principal .p27-lienzo'], demo: recoDemoLinea},
+  {id: 'cadenas', tab: 'cadenas', en: ['#cad-vista', '#cad-pantalla .p27-cad-cuerpo']},
+  {id: 'hoy', tab: 'hoy', en: ['#termometro', '#informe-card'], demo: recoDemoPie},
+];
+const reco = document.getElementById('recorrido'), enReco = (id) => document.getElementById('reco-' + id);
+const recoAnima = () => matchMedia('(prefers-reduced-motion: no-preference)').matches;
+let _recoLuego = null; // lo que queda por hacer cuando el historial haya vuelto a donde estaba
+const recoVe = (sel) => sel.map((q) => document.querySelector(q)).filter((x) => x && x.checkVisibility({visibilityProperty: true}) && x.getBoundingClientRect().height > 1);
+const recoDe = (r) => recoVe(r.estrecho && window.innerWidth < 1000 ? r.estrecho : r.en); // donde las series van debajo, solo el dibujo: así cabe la línea que se resalta
+function recoCaja(els) { const rs = els.map((x) => x.getBoundingClientRect()); return {left: d3.min(rs, (r) => r.left), top: d3.min(rs, (r) => r.top), right: d3.max(rs, (r) => r.right), bottom: d3.max(rs, (r) => r.bottom)}; }
+
+function recoAbre() {
+  if (_reco || reco.open) return;
+  const campos = Array.from(document.querySelectorAll('input, select, textarea')).filter((x) => !x.closest('dialog')).map((x) => [x, x.value, x.checked]);
+  _reco = {estado: structuredClone(state), ultima: {..._ultima}, campos: campos, abiertos: Array.from(document.querySelectorAll('.p27 details')).map((d) => [d, d.open]), luces: Object.entries(_luces).map(([n, l]) => [n, l.fija]), y: window.scrollY,
+    paso: 0, hondo: 0, yendo: false, turno: 0, foco: null, els: [], mueve: false, serie: 0, mira: new ResizeObserver(() => { if (_reco && !_reco.mueve) recoColoca(false); })};
+  Object.values(_luces).forEach((l) => { l.fija = null; l.pasa = null; });
+  Object.assign(state, {plazo: 5, importe: 10000, cartera: null, creada: null, juego: null, juegoModo: 'escenario', lectura: null, graf: grafInicial(), plazoVe: false, plantillasVe: false, desdeVe: false, abierto: {comparar: false, partidas: false}}); ponImporte();
+  document.documentElement.classList.add('p27-hay-reco'); _reco.scroll = history.scrollRestoration; history.scrollRestoration = 'manual';
+  reco.showModal(); recoVa(1, 1);
+}
+// Deja la página como la necesita un paso: su pestaña y, en el de montar una cartera, sin activos.
+function recoPrepara(p) {
+  const r = RECO[p - 1]; state.pesos = {}; state.candados.clear(); arrastre = null; if (!r.vacia) ponReparto(RECO_EJEMPLO);
+  state.cartera = null; const l = luz('graf'); l.fija = null; l.pasa = null; sincroniza(); abre(r.tab); if (r.tab === 'partida') juegoRellena(); _reco.els = recoDe(r); return _reco.els.length > 0;
+}
+// Busca desde `p`, hacia delante o hacia atrás, el primer paso que se pueda enseñar.
+function recoBusca(p, dir) { for (let i = p; i >= 1 && i <= RECO.length; i += dir) if (recoPrepara(i)) return i; return 0; }
+function recoVa(p, dir) {
+  const i = recoBusca(p, dir); if (!i) { recoCierra(); return; }
+  try { history.pushState({reco: {paso: i, hondo: _reco.hondo + 1}}, ''); history.scrollRestoration = 'manual'; _reco.hondo++; } catch (e) { /* sin historial */ }
+  recoPinta(i);
+}
+function recoPinta(p) {
+  const r = RECO[p - 1], turno = ++_reco.turno; _reco.paso = p;
+  enReco('n').textContent = T('reco.n', {n: p, total: RECO.length}); enReco('t').textContent = T('reco.' + r.id); enReco('que').textContent = T('reco.' + r.id + '.que');
+  enReco('atras').hidden = _reco.hondo < 2; enReco('sig').textContent = T(p === RECO.length ? 'reco.fin' : 'tuto.siguiente');
+  enReco('t').focus({preventScroll: true});
+  _reco.mira.disconnect(); _reco.els.forEach((x) => _reco.mira.observe(x)); _reco.mira.observe(document.querySelector('.p27'));
+  recoColoca(true).then(() => { if (r.demo && recoAnima()) r.demo(() => !!_reco && _reco.turno === turno); });
+}
+// Coloca el foco y el globo y desplaza la página hasta lo que se explica. El foco se recorta al hueco que deja el globo, para que nunca se tapen.
+function recoColoca(animado) {
+  const q = _reco, g = enReco('globo'), W = document.documentElement.clientWidth, H = window.innerHeight, y0 = window.scrollY, movil = W < 700;
+  if (!q.els.some((x) => x.isConnected)) q.els = recoDe(RECO[q.paso - 1]); if (!q.els.length) return Promise.resolve();
+  const fijo = recoVe(['.p27-juego-cab', '#plazo-bar .p27-bar0']).find((x) => getComputedStyle(x).position === 'sticky' && !q.els.some((e) => e.contains(x))), pegada = fijo ? fijo.offsetHeight + (parseFloat(getComputedStyle(fijo).top) || 0) : 0; // lo que se queda fijo arriba: la cabecera de la partida o, en el móvil, el plazo
+  const r = recoCaja(q.els), gw = g.offsetWidth, gh = g.offsetHeight, lado = !movil && Math.max(W - r.right, r.left) >= gw + 30, alto0 = pegada + 8, fondo = lado ? H - 8 : H - gh - (movil ? 20 : 30);
+  if (r.top - 6 < alto0 || r.bottom + 6 > fondo) { const sobra = fondo - alto0 - (r.bottom - r.top + 12); window.scrollTo(0, y0 + r.top - 6 - alto0 - Math.max(0, Math.min(sobra / 2, 60))); }
+  const y1 = window.scrollY, c = recoCaja(q.els), a = {left: Math.max(4, c.left - 6), top: Math.max(alto0 - 4, c.top - 6), right: Math.min(W - 4, c.right + 6), bottom: Math.min(fondo, c.bottom + 6)};
+  g.classList.toggle('p27-globo-abajo', movil); g.style.left = g.style.top = '';
+  if (!movil) {
+    const x = !lado ? Math.max(12, Math.min(W - gw - 12, a.left)) : W - a.right >= gw + 24 ? a.right + 12 : a.left - gw - 12;
+    g.style.left = x + 'px'; g.style.top = (lado ? Math.max(12, Math.min(H - gh - 12, a.top)) : a.bottom + 12) + 'px';
+  }
+  const pon = (f) => { q.foco = f; Object.assign(enReco('foco').style, {left: f.left + 'px', top: f.top + 'px', width: Math.max(0, f.right - f.left) + 'px', height: Math.max(0, f.bottom - f.top) + 'px'}); }, turno = ++q.serie; q.mueve = true;
+  if (!animado || !recoAnima()) { pon(a); q.mueve = false; return Promise.resolve(); }
+  const de = q.foco || {left: 0, top: 0, right: W, bottom: H}, t0 = performance.now(); window.scrollTo(0, y0);
+  return new Promise((listo) => {
+    const paso = () => {
+      if (_reco !== q || q.serie !== turno) { listo(); return; }
+      const t = Math.min(1, (performance.now() - t0) / RECO_MS), k = d3.easeCubicInOut(t); window.scrollTo(0, y0 + (y1 - y0) * k);
+      pon(Object.fromEntries(Object.keys(a).map((n) => [n, de[n] + (a[n] - de[n]) * k])));
+      if (t < 1) requestAnimationFrame(paso); else { recoColoca(false); listo(); } // se vuelve a medir: algo puede haberse dibujado entre medias
+    }; paso();
+  });
+}
+const recoPausa = (ms) => new Promise((r) => setTimeout(r, ms));
+async function recoDemoFila(sigue) { // el deslizador va y vuelve, y el resultado cambia con él
+  const de = RECO_EJEMPLO[RECO_ACTIVO]; await recoPausa(500);
+  for (const [a, b] of [[de, 60], [60, de]]) { const t0 = performance.now(); let t = 0; while (t < 1) { if (!sigue()) return; t = Math.min(1, (performance.now() - t0) / 400); mueveActivo(RECO_ACTIVO, a + (b - a) * d3.easeCubicInOut(t)); await new Promise(requestAnimationFrame); } await recoPausa(900); }
+  if (sigue()) arrastre = null;
+}
+async function recoDemoLinea(sigue) {
+  for (let i = 0; i < 30 && !luz('graf').v; i++) await recoPausa(100); await recoPausa(500); const l = luz('graf'); if (!sigue() || !l.v || !l.v.curvas.length) return;
+  l.fija = (l.v.curvas.find((c) => c.id === 'oro') || l.v.curvas[0]).id; alumbra('graf');
+}
+async function recoDemoPie(sigue) { // del informe, a las advertencias del pie
+  await recoPausa(3000); if (!sigue()) return; const pie = recoVe(['#pie-aviso']); if (pie.length) { _reco.els = pie; recoColoca(true); }
+}
+// Devuelve la página a como estaba. Nada de esto se guarda: lo guardado no se ha tocado en ningún momento.
+function recoDevuelve() {
+  const q = _reco; q.mira.disconnect(); q.turno++; reco.close(); document.documentElement.classList.remove('p27-hay-reco');
+  Object.keys(state).forEach((k) => { delete state[k]; }); Object.assign(state, q.estado); Object.assign(_ultima, q.ultima); arrastre = null;
+  q.luces.forEach(([n, f]) => { _luces[n].fija = f; }); if (!q.luces.some(([n]) => n === 'graf')) luz('graf').fija = null;
+  ponImporte(); sincroniza(); abre(state.tab);
+  q.campos.forEach(([x, v, c]) => { if (x.isConnected) { x.value = v; x.checked = c; } }); q.abiertos.forEach(([d, si]) => { if (d.isConnected && d.open !== si) d.open = si; });
+  _reco = null; Object.keys(_luces).forEach(alumbra); como.focus({preventScroll: true}); window.scrollTo(0, q.y); requestAnimationFrame(() => window.scrollTo(0, q.y));
+  return q;
+}
+function recoCierra() {
+  if (!_reco) return; const q = recoDevuelve(), vuelve = () => { window.scrollTo(0, q.y); if (document.activeElement === document.body) como.focus({preventScroll: true}); };
+  const fin = () => { vuelve(); setTimeout(() => { if (_reco) return; vuelve(); history.scrollRestoration = q.scroll; }, 60); }; // el navegador mueve la página y el foco después de volver atrás
+  if (q.hondo) { _recoLuego = fin; history.go(-q.hondo); } else fin();
+}
+function recoAtras() { if (!_reco || _reco.yendo || _reco.hondo < 2) return; _reco.yendo = true; history.back(); }
+window.addEventListener('popstate', (e) => {
+  if (_recoLuego) { const f = _recoLuego; _recoLuego = null; e.stopImmediatePropagation(); f(); return; }
+  if (!_reco) return;
+  e.stopImmediatePropagation(); _reco.yendo = false; const s = e.state && e.state.reco;
+  if (!s) { _reco.hondo = 0; recoCierra(); return; }
+  _reco.hondo = s.hondo; if (recoPrepara(s.paso)) recoPinta(s.paso); else if (s.hondo > 1) recoAtras(); else recoCierra();
+});
+reco.addEventListener('cancel', (e) => { e.preventDefault(); if (_reco && _reco.hondo > 1) recoAtras(); else recoCierra(); }); // el gesto de atrás, donde `closedby` no se entiende
+reco.addEventListener('close', () => { if (_reco) recoCierra(); }); // si lo cierra el navegador
+reco.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape') { e.preventDefault(); recoCierra(); } else if (e.key === 'ArrowRight') { e.preventDefault(); recoSigue(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); recoAtras(); } else if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End)$/.test(e.key)) e.preventDefault(); // la página no se mueve por debajo
+});
+['wheel', 'touchmove'].forEach((n) => reco.addEventListener(n, (e) => { if (!e.ctrlKey && !(e.touches && e.touches.length > 1)) e.preventDefault(); }, {passive: false}));
+function recoSigue() { if (_reco && !_reco.yendo) { if (_reco.paso === RECO.length) recoCierra(); else recoVa(_reco.paso + 1, 1); } }
+enReco('sig').addEventListener('click', recoSigue); enReco('atras').addEventListener('click', recoAtras); enReco('saltar').addEventListener('click', recoCierra);
+window.addEventListener('resize', () => { if (_reco) recoColoca(false); });
 // Restablecer pregunta siempre antes y dice cuántas partidas se pierden. Las carteras se quedan.
 const restConfirma = document.getElementById('restablece-confirma');
 document.getElementById('restablecer').addEventListener('click', () => {
@@ -3777,6 +3917,7 @@ const _hash = location.hash.slice(1);
 if ((_mudada && _hash === 'cartera') || !abreEnlace(_hash, true)) abre(state.tab, true);
 juegoRellena();
 partidaGuarda(); // una partida que acabó y se quedó sin guardar
+{ const s = history.state, h = s && ((s.reco || s.tuto) || {}).hondo; if (h > 0) history.go(-h); } // recargada a mitad del recorrido o del tutorial: se quitan sus pasos del historial
 try { localStorage.removeItem('panel-inversion:avisos'); } catch (e) { /* sin almacenamiento */ } // marca de cuando se abrían solas
 window.addEventListener('popstate', () => { const h = location.hash.slice(1); if (PESTANAS.includes(h) && h !== state.tab) abre(h, true); });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== state.tab) abreEnlace(h, true); }); // un enlace escrito a mano

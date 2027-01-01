@@ -35,7 +35,8 @@
     <button type="button" class="p27-segb p27-zona" data-z="actualidad" data-expl="zona.actualidad.que"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8.500h8M8 12h8M8 15.500h5"/></svg><span data-i18n="zona.actualidad"></span></button>
   </div>
   <div class="p27-cab-d">
-    <button type="button" class="p27-btn p27-btn-2 p27-como" id="como-funciona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 1 0 0-17M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.100.9-1.100 1.800M12 16.500h.01"/></svg><span data-i18n="tuto.como"></span></button>
+    <div class="p27-como-c"><button type="button" class="p27-btn p27-btn-2 p27-como" id="como-funciona" aria-expanded="false" aria-controls="como-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 1 0 0-17M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.400-1.100.9-1.100 1.800M12 16.500h.01"/></svg><span data-i18n="tuto.como"></span></button>
+      <div class="p27-como-m" id="como-menu" hidden><button type="button" id="como-aprender" data-i18n="como.aprender"></button><button type="button" id="como-recorrido" data-i18n="como.recorrido"></button><button type="button" id="como-glosario" data-i18n="glos"></button></div></div>
     <button type="button" class="p27-segb p27-tema-gira" id="tema-gira" data-draw="tema-gira"></button>
     <div class="p27-seg p27-temas" role="group" data-unica="si" data-i18n-aria="tema.aria">
       <button type="button" class="p27-segb" data-tema-b="claro" data-i18n-aria="tema.claro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
@@ -101,7 +102,7 @@
   <div class="p27-cartera">
     <div class="p27-card p27-caja" id="constructor">
       <div class="p27-caja-h">
-        <h2 id="h-cartera" tabindex="-1" data-i18n="cartera.titulo"></h2>
+        <h2 id="h-cartera" tabindex="-1" data-i18n="cartera.titulo"></h2><span class="p27-chip p27-ejemplo" data-i18n="reco.ejemplo"></span>
         <p class="p27-k p27-cartera-que"><span data-draw="plantilla-cual" role="status"></span><span data-draw="creada"></span></p>
         <button type="button" class="p27-link p27-despliega" id="plantillas-b" data-draw="plantillas-b" aria-expanded="false" aria-controls="plantillas-caja" data-i18n="plantilla.cambia"></button>
         <div class="p27-desde" id="desde" data-draw="desde">
@@ -129,7 +130,7 @@
     <div class="p27-lado" id="resultado" data-embeddable>
       <div class="p27-card p27-hero" data-draw="res-hero">—</div>
       <div class="p27-card">
-        <h3 id="h-resultado"><span data-i18n="resultado.titulo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h3>
+        <h3 id="h-resultado"><span data-i18n="resultado.titulo"></span> <span class="p27-chip p27-ejemplo" data-i18n="reco.ejemplo"></span> <span class="p27-chip p27-sup" data-i18n="marca.supuesto"></span></h3>
         <div class="p27-chart" id="res-barras" data-draw="res-barras" data-source="supuestos"></div>
         <p class="p27-k" data-i18n="resultado.raya"></p>
       </div>
@@ -1043,7 +1044,7 @@
       <svg viewBox="0 0 120 72" class="p27-tuto-d" aria-hidden="true"><path d="M60 8a28 28 0 1 0 0 56a28 28 0 1 0 0-56M40 16l40 40M50 46c0-8 20-8 20-20a10 10 0 0 0-19-4M60 54h.01M98 14v12M98 32h.01M20 14v12M20 32h.01"/></svg>
       <h2 id="h-tuto-8" tabindex="-1" data-i18n="tuto.8.t"></h2>
       <p data-i18n="tuto.8.a"></p><p data-i18n="tuto.8.b"></p><p data-i18n="tuto.8.c"></p>
-      <div class="p27-tuto-fin"><button type="button" class="p27-btn" id="tuto-montar" data-i18n="tuto.montar"></button><button type="button" class="p27-btn p27-btn-2" id="tuto-jugar" data-i18n="tuto.jugar"></button></div>
+      <div class="p27-tuto-fin"><button type="button" class="p27-btn" id="tuto-montar" data-i18n="tuto.montar"></button><button type="button" class="p27-btn p27-btn-2" id="tuto-jugar" data-i18n="tuto.jugar"></button><button type="button" class="p27-btn p27-btn-2" id="tuto-recorrido" data-i18n="como.recorrido"></button></div>
     </section>
     <section data-paso="glosario" hidden>
       <h2 id="h-tuto-glosario" tabindex="-1" data-i18n="glos"></h2>
@@ -1052,6 +1053,16 @@
     </section>
   </div>
   <div class="p27-tuto-p"><button type="button" class="p27-btn p27-btn-2" id="tuto-atras" data-i18n="tuto.atras"></button><button type="button" class="p27-btn" id="tuto-sig" data-i18n="tuto.siguiente"></button></div>
+</dialog>
+
+<dialog class="p27-reco" id="recorrido" closedby="none" aria-labelledby="reco-t" aria-describedby="reco-que">
+  <div class="p27-foco" id="reco-foco" aria-hidden="true"></div>
+  <div class="p27-globo" id="reco-globo">
+    <p class="p27-globo-n"><span id="reco-n" role="status"></span> <span class="p27-chip" data-i18n="reco.ejemplo"></span> <span data-i18n="reco.ejemplo.que"></span></p>
+    <h2 id="reco-t" tabindex="-1"></h2>
+    <p id="reco-que"></p>
+    <div class="p27-globo-b"><button type="button" class="p27-btn p27-btn-2" id="reco-saltar" data-i18n="tuto.saltar"></button><button type="button" class="p27-btn p27-btn-2" id="reco-atras" data-i18n="tuto.atras"></button><button type="button" class="p27-btn" id="reco-sig"></button></div>
+  </div>
 </dialog>
 
 <dialog class="p27-dialogo p27-avisos" id="avisos" aria-labelledby="h-avisos">
