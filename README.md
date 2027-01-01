@@ -302,7 +302,7 @@ Quien entra sin ninguna cartera, ni en curso ni guardada, la ve vacía, con las 
 
 Un bloque plegable arriba de «Mi cartera». Describe lo que ha cambiado y no dice qué hacer. Todo sale de los datos que la página ya carga.
 
-**Cuándo sale.** En la primera visita no sale: solo se guarda el punto de partida. Después, si no hay cambios, una línea: «Sin cambios desde el (fecha)». Una visita es nueva si han pasado al menos seis horas desde la última vez que se abrió la página; recargar antes conserva el resumen, y lo que cambie entretanto se suma. «Visto» lo pliega hasta que haya algo que no estuviera al pulsarlo.
+**Cuándo sale.** En la primera visita no sale: solo se guarda el punto de partida. Después, si no hay cambios, una línea: «Sin cambios desde el (fecha)». Se compara con lo último que se enseñó hace seis horas o más. Así, recargar no borra el resumen; cada cambio sigue a la vista seis horas como poco desde que se enseña por primera vez; y quien entra cada tres horas ve todos los cambios sin que se acumulen. El punto de comparación solo avanza si el resumen ha estado a la vista: entrar por otra pestaña no cuenta. «Visto» lo pliega hasta que haya algo que no estuviera al pulsarlo.
 
 **Qué cuenta como cambio.** Son reglas fijas: un cambio de estado, no cualquier movimiento de una cifra. Salen en este orden, cinco líneas como mucho y las demás en «Ver el resto»:
 
@@ -315,8 +315,8 @@ Un bloque plegable arriba de «Mi cartera». Describe lo que ha cambiado y no di
 | Inflación (zona euro y EE. UU.) | pasa del 2, del 3 o del 4 %, o deja de pasar, con un decimal. Un 3,0 % justo no pasa del 3 % | el mes del dato |
 | Tensión en los mercados | la media de las últimas cuatro semanas pasa del umbral de «Qué hizo cada activo otras veces» (`umbral_ciss`, en `data/veces.json`), o deja de pasar | la del dato |
 | Informe del día | hay uno con fecha posterior al último que había. Enseña su marca («Revisado» o «Sin revisar») y los titulares de los puntos que tocan a activos de la cartera | la del informe |
-| Titulares | cuántos de los que hay en «Últimos titulares» no estaban en la visita anterior y tocan a activos de la cartera, según el filtro. Solo distingue siete activos: infraestructura de IA, emergentes, oro, deuda pública, liquidez, bolsa europea y bolsa mundial | la del más reciente |
-| Supuestos | cambia alguna rentabilidad o la inflación de un escenario. Añadir un activo al catálogo no cuenta | `cambio`, en `data/escenarios.json` |
+| Titulares | cuántos de los que hay en «Últimos titulares» no estaban en la visita anterior y tocan a activos de la cartera, según el filtro. Se buscan de los doce activos del catálogo (en el de bitcoin entran las criptomonedas en general). De los activos propios no se buscan, y el resumen lo dice | la del más reciente |
+| Supuestos | cambia alguna rentabilidad o la inflación de un escenario. Añadir un activo al catálogo no cuenta | `cambio`, en `data/escenarios.json`. `node scripts/escenarios-prueba.mjs` falla si cambian las cifras y no la fecha |
 
 **Un dato que falta o que no se pudo leer no es un cambio:** se conserva su último estado conocido y se compara cuando vuelva. Tampoco lo es un dato que se ve por primera vez. Los titulares se cuentan aparte en cada idioma, porque salen de fuentes distintas.
 
@@ -508,13 +508,14 @@ Cada gráfico de líneas tiene en la esquina un botón «Pantalla completa». El
 Los titulares no se traducen: en español salen de prensa económica y en inglés, de organismos oficiales y de la sección de IA de TechCrunch. Solo se publican titular, medio, fecha y enlace. «Afecta a» es orientativo: sale de las palabras del titular, con las listas de `scripts/filtro.mjs`. La descripción que manda el medio no se usa, porque traía mucho ruido.
 
 - **Palabras ambiguas** («oro», «cobre», «luz», «chip»…): solo cuentan si otra palabra del titular lo confirma («precio», «onza», «Nvidia»…).
+- **Plata, cobre, cuántica, nuclear y bitcoin:** «plata» pide un contexto de mercado y se descarta si el titular habla de medallas o campeonatos; «cobre», que también es del verbo cobrar, pide «el cobre», «mina de cobre» u otro metal; «nuclear» pide energía, centrales o residuos y se descarta si habla de armas, guerra o Irán; «cuántico» pide ordenadores, chips o cifrado, y «cripto» suelto, mercado o plataformas. «Metales», sin decir cuál, no se asigna a ninguno. Los mismos descartes valen para los temas del archivo.
 - **Exclusiones** («regla de oro», «red de cobre», «blue chip»…): esas frases se quitan antes de buscar.
 - **Fuentes dedicadas a la IA** (`"dedicada": true` en `fuentes.json`, en todos los canales de ese medio; hoy, TechCrunch): hablar de IA no basta. El titular tiene que tocar además empresas cotizadas, chips y centros de datos, inversión, resultados, empleo, energía o regulación (`COTIZADAS` y `ASUNTOS`, en `scripts/filtro.mjs`). Un país emergente o Amazon solos tampoco bastan: tienen que ir con uno de esos asuntos. En los medios generalistas, «IA» sola basta.
 - **Repetidos:** si dos medios publican el mismo titular, o casi, con menos de cuatro días de diferencia, sale una vez.
 
 El mismo script guarda en `data/archivo.json` y `data/en/archivo.json` los titulares de los últimos 30 días que tratan de algún tema del panel: IA y chips, bancos centrales y tipos, energía, metales y emergentes (`TEMAS`, en `scripts/filtro.mjs`). Sin tope por medio, y con los de más de 30 días borrados. La página lo descarga solo al abrir «Últimos 30 días, por temas», en «Qué está pasando».
 
-Para corregir un titular mal clasificado, cambia las listas, apunta el titular en `scripts/filtro-ejemplos.json` con lo que debe salir y ejecuta `node scripts/filtro-prueba.mjs`, que falla si alguno de los ejemplos deja de cumplirse. El workflow lo ejecuta antes de publicar.
+Para corregir un titular mal clasificado, cambia las listas, apunta el titular en `scripts/filtro-ejemplos.json` con lo que debe salir y ejecuta `node scripts/filtro-prueba.mjs`, que falla si alguno de los ejemplos deja de cumplirse. Los que llevan `inventado` no son titulares reales: están para los casos difíciles que aún no han salido. El workflow lo ejecuta antes de publicar.
 
 En GitHub, `.github/workflows/noticias.yml` se ejecuta varias veces al día, cuando GitHub lo lanza: está pedido cada 30 minutos, pero GitHub retrasa o se salta la mayoría (4 de unas 60 entre el 27 y el 29 de diciembre de 2026). Guarda en `main` los titulares (y los datos de mercado, una vez al día, desde las 18:00) si cambian y publica la página. Cada ejecución termina con el paso «Resumen por fuente»: una línea por fuente, `bien` o `FALLO` y el motivo. También publica con cada push a `main`. Necesita *Settings > Pages > Source: GitHub Actions*.
 

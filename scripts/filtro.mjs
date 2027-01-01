@@ -9,11 +9,23 @@ const EXCLUSIONES = [
   'medalla* de plata', 'bodas de plata', 'silver lining', 'red de cobre', 'redes de cobre',
   'luz al final', 'luz verde', 'dar a luz', 'da a luz', 'a la luz', 'sale a la luz', 'olive oil', 'aceite de oliva',
   'arma* nuclear*', 'guerra nuclear', 'submarino* nuclear*', 'familia nuclear', 'nuclear weapon*', 'nuclear war',
+  // plata y cobre que no son el metal
+  'mar del plata', 'rio de la plata', 'ciudad de la plata', 'via de la plata', 'ruta de la plata', 'silver lake', 'silver screen', 'silver economy', 'economia silver', 'generacion silver',
+  'robo* de cobre', 'robar cobre', 'cable* de cobre', 'hilo* de cobre', 'se cobre', 'que cobre', 'que el cobre', 'quien cobre', 'no cobre', 'copper wire*', 'copper theft*', 'copper cable*',
+  'salto* cuantico*', 'quantum leap*', 'fisica cuantica', 'mecanica cuantica', 'quantum physics', 'quantum mechanics',
   'bono social', 'bono cultural', 'bono joven', 'bono transporte',
 ];
 
-// {si: palabras que bastan solas, con: {palabra ambigua: palabras que tienen que acompañarla en el titular}}
+// {si: palabras que bastan solas, con: {palabra ambigua: palabras que tienen que acompañarla en el titular}, sin: palabras que, si salen, descartan el grupo entero}
 const METAL = ['precio*', 'onza*', 'lingote*', 'refugio', 'metal*', 'cotiza*', 'maximo*', 'minimo*', 'sube*', 'baja*', 'cae*', 'repunta*', 'invertir', 'inversor*', 'mina*', 'mineria', 'tonelada*', 'demanda', 'arancel*', 'bancos centrales', 'price*', 'ounce*', 'bullion', 'rally', 'record high', 'mine*', 'mining', 'tariff*', 'demand', 'oro', 'plata', 'cobre', 'gold', 'silver', 'copper'];
+// Para la plata y el cobre hace falta un contexto más estricto: «plata» es también un puesto en un campeonato y «cobre», del verbo cobrar.
+const VALE = ['precio*', 'onza*', 'lingote*', 'refugio', 'metal*', 'cotiza*', 'maximo*', 'minimo*', 'sube*', 'baja*', 'cae*', 'repunta*', 'inversor*', 'mina*', 'mineria', 'tonelada*', 'arancel*', 'price*', 'ounce*', 'bullion', 'rally', 'rallies', 'record high', 'mine', 'mines', 'miner*', 'mining', 'tariff*', 'futures'];
+const DEPORTE = ['medalla*', 'medallero', 'medallista*', 'podio', 'olimpi*', 'campeonato*', 'mundial de', 'europeo de', 'atletismo', 'natacion', 'medal*', 'olympic*', 'championship*', 'podium'];
+const COBRE = ['metal*', 'mina*', 'mineria', 'tonelada*', 'aluminio', 'litio', 'niquel', 'zinc', 'codelco', 'materias primas'];
+const CUANTICA = ['comput*', 'ordenador*', 'procesador*', 'chip*', 'cubit*', 'qubit*', 'cifrado', 'criptografia', 'amenaza', 'ibm', 'ionq', 'rigetti', 'd-wave', 'startup*', 'encryption', 'cryptography', 'threat'];
+const ATOMO = ['energia', 'energetic*', 'central', 'centrales', 'reactor*', 'residuo*', 'electric*', 'almaraz', 'cofrentes', 'asco', 'iberdrola', 'endesa', 'enresa', 'parque', 'apagon', 'centro* de datos', 'energy', 'power', 'plant', 'plants', 'waste', 'fusion', 'data center*', 'grid'];
+const BELICO = ['iran', 'irani', 'iranies', 'iranian', 'tehran', 'teheran', 'arma', 'armas', 'armamento', 'arsenal', 'bomba*', 'misil*', 'guerra', 'ataque*', 'disuasion', 'corea del norte', 'pyongyang', 'otan', 'zaporiyia', 'weapon*', 'warhead*', 'missile*', 'bomb*', 'war', 'strike*', 'deterrent', 'north korea*', 'nato', 'zaporizhzhia'];
+const CRIPTO = ['plataforma*', 'mercado*', 'inversor*', 'fondo*', 'mica', 'precio*', 'robo*', 'divisa*', 'token*', 'exchange*', 'market*', 'investor*', 'etf', 'etfs', 'price*', 'hacks', 'theft*', 'stolen', 'wallet*'];
 const LUZ = ['precio*', 'factura*', 'recibo*', 'tarifa*', 'megavatio*', 'electric*', 'mercado mayorista'];
 const CHIP = ['ia', 'ai', 'semiconductor*', 'nvidia', 'tsmc', 'asml', 'intel', 'amd', 'micron', 'samsung', 'huawei', 'export*', 'fabrica*', 'escasez', 'shortage*', 'crunch', 'china', 'taiwan', 'eeuu', 'trump', 'sector', 'industria', 'data center*', 'centro* de datos'];
 const DEFICIT = ['publico', 'fiscal', 'presupuest*', 'gobierno', 'estado', 'pib', 'deuda', 'budget', 'federal', 'government'];
@@ -48,15 +60,20 @@ const G = {
   redes: {si: ['red electrica', 'redes electricas', 'power grid*']},
   emergentes: {si: ['emergentes', 'emerging markets', 'china', 'chino*', 'chinese', 'india', 'brasil', 'brazil', 'mexico', 'argentina', 'taiwan', 'corea', 'hang seng'], dedicadas: ASUNTOS},
   raras: {si: ['tierras raras', 'rare earth*']},
-  oro: {si: ['metales preciosos', 'precious metals'], con: {oro: METAL, gold: METAL}},
-  metales: {si: ['litio', 'lithium', 'uranio', 'uranium', 'metales industriales'], con: {plata: METAL, silver: METAL, cobre: METAL, copper: METAL}},
+  oro: {si: ['metales preciosos', 'precious metals'], con: {oro: METAL, gold: METAL}, sin: DEPORTE},
+  metales: {si: ['litio', 'lithium', 'uranio', 'uranium']},
+  plata: {si: [], con: {plata: VALE, silver: VALE}, sin: DEPORTE},
+  cobre: {si: ['el cobre', 'del cobre', 'al cobre', 'mina* de cobre', 'tonelada* de cobre', 'metales industriales', 'industrial metals', 'base metals'], con: {cobre: COBRE, copper: VALE.concat('codelco', 'supply', 'demand', 'aluminum', 'aluminium')}, sin: DEPORTE},
+  cuantica: {si: ['computacion cuantica', 'ordenador* cuantico*', 'quantum comput*', 'qubit*'], con: {'cuantic*': CUANTICA, quantum: CUANTICA}},
+  nuclear: {si: [], con: {'nuclear*': ATOMO, uranio: ['precio*', 'mina*', 'mineria', 'central', 'centrales', 'cameco', 'kazatomprom', 'suministro'], uranium: ['price*', 'mine', 'mines', 'mining', 'cameco', 'kazatomprom', 'supply']}, sin: BELICO},
+  bitcoin: {si: ['bitcoin*', 'btc', 'criptomoneda*', 'criptodivisa*', 'criptoactivo*', 'cryptocurrenc*', 'crypto asset*'], con: {cripto: CRIPTO, crypto: CRIPTO}},
   deuda: {si: ['deuda publica', 'prima de riesgo', 'bund', 'treasury', 'treasuries', 'government bond*', 'sovereign debt'], con: {bono: BONO, bonos: BONO, 'deficit*': DEFICIT}},
   precios: {si: ['inflacion', 'inflation', 'ipc', 'consumer price*', 'personal income and outlays']},
   tipos: {si: ['tipos de interes', 'interest rate*', 'euribor', 'bce', 'ecb', 'fed', 'federal reserve', 'reserva federal', 'fomc', 'federal open market committee', 'monetary policy', 'politica monetaria', 'banco de japon', 'bank of japan', 'bancos centrales', 'central bank*']},
   liquidez: {si: ['letras del tesoro', 'money market*'], con: {'deposito*': DEPOSITO}},
   europa: {si: ['ibex*', 'euro stoxx', 'stoxx', 'dax', 'cac 40', 'bolsa espanola', 'bolsa europea', 'bolsas europeas', 'european equities', 'european stocks']},
   mundo: {si: ['wall street', 's&p 500', 'nasdaq', 'dow jones', 'msci', 'bolsa mundial', 'bolsas mundiales', 'stock market*', 'arancel*', 'tariff*']},
-  energia: {si: ['petroleo', 'brent', 'opep', 'opec', 'gas natural', 'natural gas', 'ormuz', 'hormuz', 'electricidad', 'electricity', 'renovables', 'nuclear*', 'crude oil', 'oil price*'], con: {luz: LUZ, crudo: ['petroleo', 'barril*', 'precio*', 'iran', 'opep', 'ormuz']}},
+  energia: {si: ['petroleo', 'brent', 'opep', 'opec', 'gas natural', 'natural gas', 'ormuz', 'hormuz', 'electricidad', 'electricity', 'renovables', 'crude oil', 'oil price*'], con: {luz: LUZ, crudo: ['petroleo', 'barril*', 'precio*', 'iran', 'opep', 'ormuz']}},
 };
 
 // Bloques de la cartera: lo que sale en «Afecta a». Un titular lleva tres como mucho.
@@ -68,6 +85,11 @@ const BLOQUES = [
   [{es: 'Liquidez', en: 'Cash'}, [G.tipos, G.liquidez]],
   [{es: 'Bolsa europea', en: 'European equities'}, [G.europa]],
   [{es: 'Bolsa mundial', en: 'Global equities'}, [G.mundo]],
+  [{es: 'Plata', en: 'Silver'}, [G.plata]],
+  [{es: 'Cobre', en: 'Copper'}, [G.cobre]],
+  [{es: 'Computación cuántica', en: 'Quantum computing'}, [G.cuantica]],
+  [{es: 'Energía nuclear', en: 'Nuclear energy'}, [G.nuclear]],
+  [{es: 'Bitcoin', en: 'Bitcoin'}, [G.bitcoin]],
 ];
 
 export const NOMBRES_BLOQUES = BLOQUES.map(([n]) => n);
@@ -76,8 +98,8 @@ export const NOMBRES_BLOQUES = BLOQUES.map(([n]) => n);
 const TEMAS = [
   ['ia', [G.ia, G.chips, G.redes]],
   ['tipos', [G.tipos, G.precios]],
-  ['energia', [G.energia]],
-  ['metales', [G.oro, G.metales, G.raras]],
+  ['energia', [G.energia, G.nuclear]],
+  ['metales', [G.oro, G.plata, G.cobre, G.metales, G.raras]],
   ['emergentes', [G.emergentes]],
 ];
 
@@ -86,14 +108,17 @@ const patron = (palabras, marcas = 'u') => new RegExp('(?<![\\p{L}\\p{N}])(?:' +
   p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '\\p{L}*')).join('|') + ')(?![\\p{L}\\p{N}])', marcas);
 
 const FUERA = patron(EXCLUSIONES, 'gu');
-const prepara = (grupos) => grupos.flatMap((g) => [
-  ((seguras, panel) => (t, dedicada) => seguras.test(t) && (!dedicada || !panel || panel.test(t)))(patron(g.si), g.dedicadas && patron(g.dedicadas)),
-  // La palabra ambigua no puede ser su propio contexto: se quita antes de buscarlo.
-  ...Object.entries(g.con || {}).map(([p, contexto]) => {
-    const suya = patron([p], 'gu'), otras = patron(contexto.filter((c) => c !== p));
-    return (t) => t.search(suya) >= 0 && otras.test(t.replace(suya, ' '));
-  }),
-]);
+const prepara = (grupos) => grupos.flatMap((g) => {
+  const pruebas = [
+    ...(g.si.length ? [((seguras, panel) => (t, dedicada) => seguras.test(t) && (!dedicada || !panel || panel.test(t)))(patron(g.si), g.dedicadas && patron(g.dedicadas))] : []),
+    // La palabra ambigua no puede ser su propio contexto: se quita antes de buscarlo.
+    ...Object.entries(g.con || {}).map(([p, contexto]) => {
+      const suya = patron([p], 'gu'), otras = patron(contexto.filter((c) => c !== p));
+      return (t) => t.search(suya) >= 0 && otras.test(t.replace(suya, ' '));
+    }),
+  ];
+  const veto = g.sin && patron(g.sin); return veto ? pruebas.map((f) => (t, dedicada) => !veto.test(t) && f(t, dedicada)) : pruebas;
+});
 const LISTOS = BLOQUES.map(([nombre, grupos]) => [nombre, prepara(grupos)]);
 const TEMAS_LISTOS = TEMAS.map(([id, grupos]) => [id, prepara(grupos)]);
 const limpio = (titular) => llano(titular).replace(FUERA, ' ');

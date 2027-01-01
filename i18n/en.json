@@ -1427,5 +1427,11 @@
  "noticias.bloque.global": "Global equities",
  "plantilla.que": "The templates are example splits set by hand, not recommendations.",
  "plantilla.iguales.que": "“Equal parts” is an example split, not a recommendation: it gives the same weight to each asset you already have. It cannot be used while the portfolio is empty.",
- "visita.nombre": "{grupo} ({nombre})"
+ "visita.nombre": "{grupo} ({nombre})",
+ "visita.sin_titulares": "Headlines are not searched for: {lista}.",
+ "noticias.bloque.plata": "Silver",
+ "noticias.bloque.cobre": "Copper",
+ "noticias.bloque.cuantica": "Quantum computing",
+ "noticias.bloque.nuclear": "Nuclear energy",
+ "noticias.bloque.bitcoin": "Bitcoin"
 }

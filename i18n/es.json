@@ -1427,5 +1427,11 @@
  "noticias.bloque.global": "Bolsa mundial",
  "plantilla.que": "Las plantillas son ejemplos de reparto puestos a mano, no recomendaciones.",
  "plantilla.iguales.que": "«A partes iguales» es un ejemplo de reparto, no una recomendación: da el mismo peso a cada activo que ya tienes. Con la cartera vacía no se puede usar.",
- "visita.nombre": "{grupo} ({nombre})"
+ "visita.nombre": "{grupo} ({nombre})",
+ "visita.sin_titulares": "No se buscan titulares de: {lista}.",
+ "noticias.bloque.plata": "Plata",
+ "noticias.bloque.cobre": "Cobre",
+ "noticias.bloque.cuantica": "Computación cuántica",
+ "noticias.bloque.nuclear": "Energía nuclear",
+ "noticias.bloque.bitcoin": "Bitcoin"
 }

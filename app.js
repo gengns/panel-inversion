@@ -2644,10 +2644,11 @@ dash.draw('alarmas', (el) => {
 });
 
 // --- «Qué ha cambiado desde tu última visita» (`#visita`). Reglas fijas, en el README: cuenta un cambio de estado, no cualquier movimiento, y un dato que falta no es un cambio.
-// Describe y no aconseja. Se guarda solo en este navegador: la hora, los estados de la visita anterior (`base`), los últimos conocidos (`ahora`) y los que había al pulsar «Visto» (`visto`).
+// Describe y no aconseja. Se guarda solo en este navegador: los estados que había cada vez que se enseñó el resumen (`vistas`, con su hora) y al pulsar «Visto» (`visto`).
+// Se compara con lo último enseñado hace seis horas o más. Así el punto de comparación no avanza hasta que los cambios se han visto, y ninguno se va antes de seis horas.
 const CLAVE_VISITA = 'panel-inversion:visita', VISITA_MS = 6 * 36e5, MAX_VISITA = 5, UMBRALES_IPC = [2, 3, 4];
 const ANOS_SUPUESTO = ['a2027', 'a2028', 'a2029', 'a2030', 'a2031', 'largo'], FOTO_VACIA = {alarmas: {}, lecturas: {}, informe: '', noticias: {}, supuestos: {}};
-let _visita = null, _visitaEscrita = '', _visitaDebe = null;
+let _visita = null, _visitaBase = null, _visitaMia = null, _visitaEscrita = '', _visitaDebe = null; // `_visitaBase`: con qué se compara; `_visitaMia`: la vista de esta carga
 const esObjeto = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const fotoVale = (f) => esObjeto(f) && ['alarmas', 'lecturas', 'noticias', 'supuestos'].every((k) => esObjeto(f[k])) && typeof f.informe === 'string';
 const filasDe = (n) => { const g = dash.data(n); return g.status === 'ok' && Array.isArray(g.data) ? g.data : []; };
@@ -2678,22 +2679,36 @@ function visitaJunta(a, b) {
   const vivas = guardadas('alarmas').map((r) => r.id), al = {...a.alarmas, ...b.alarmas};
   return {alarmas: Object.fromEntries(vivas.filter((id) => id in al).map((id) => [id, al[id]])), lecturas: {...a.lecturas, ...b.lecturas}, informe: b.informe > a.informe ? b.informe : a.informe, noticias: {...a.noticias, ...b.noticias}, supuestos: {...a.supuestos, ...b.supuestos}};
 }
-function visitaGuarda() {
-  const t = JSON.stringify(_visita); if (t === _visitaEscrita) return true;
-  let otra = null; try { otra = _visitaEscrita && JSON.parse(localStorage.getItem(CLAVE_VISITA)); } catch (e) { /* lo guardado no vale: se escribe encima */ }
-  if (otra && otra.hora > _visita.hora) return true; // otra pestaña abierta después ya lleva la cuenta
-  try {
-    localStorage.setItem(CLAVE_VISITA, t); _visitaEscrita = t; return true;
-  } catch (e) { return false; }
+// Lo que no estaba en unos estados guardados entra con su primer valor conocido, que no es un cambio: una alarma recién creada, otro idioma o un dato que no se pudo leer.
+function visitaRellena(a, b) {
+  const vivas = guardadas('alarmas').map((r) => r.id); ['alarmas', 'lecturas', 'noticias', 'supuestos'].forEach((k) => { a[k] = {...b[k], ...a[k]}; });
+  Object.keys(a.alarmas).forEach((id) => { if (!vivas.includes(id)) delete a.alarmas[id]; });
 }
-// Al abrir la página. Sin nada guardado, o si no se puede guardar, es la primera visita. Con menos de seis horas desde la última vez que se abrió, sigue siendo la misma.
+// Una vista que queda entre otras dos con menos de una hora entre ellas sobra: sin ella, lo que cambió se enseña un poco más, nunca menos.
+function visitaAclara(vs) { for (let i = vs.length - 2; i > 0; i--) if (vs[i + 1].hora - vs[i - 1].hora < 36e5) vs.splice(i, 1); }
+function visitaGuarda() {
+  let t = JSON.stringify(_visita); if (t === _visitaEscrita) return true;
+  if (_visitaEscrita) { // otra pestaña puede haber apuntado las suyas, o haberlo borrado con «Restablecer»
+    let o = null; try { o = JSON.parse(localStorage.getItem(CLAVE_VISITA)); } catch (e) { /* no se puede leer */ }
+    if (!visitaVale(o) || o.origen !== _visita.origen) return true;
+    const vs = _visita.vistas; o.vistas.forEach((x) => { if (x.hora > vs[0].hora && !vs.some((y) => y.hora === x.hora)) vs.push(x); }); vs.sort((a, b) => a.hora - b.hora);
+    if (o.visto && (!_visita.visto || o.visto.hora > _visita.visto.hora)) _visita.visto = o.visto;
+    visitaAclara(vs); t = JSON.stringify(_visita);
+  }
+  try { localStorage.setItem(CLAVE_VISITA, t); _visitaEscrita = t; return true; } catch (e) { return false; }
+}
+const vistaVale = (x) => esObjeto(x) && Number.isFinite(x.hora) && fotoVale(x.foto);
+const visitaVale = (v) => esObjeto(v) && Number.isFinite(v.origen) && Array.isArray(v.vistas) && v.vistas.length > 0 && v.vistas.every(vistaVale) && (v.visto === null || vistaVale(v.visto));
+// Al abrir la página. Sin nada guardado, o si no se puede guardar, es la primera visita.
 function visitaAbre() {
-  let v = null; try { v = JSON.parse(localStorage.getItem(CLAVE_VISITA)); } catch (e) { /* nada guardado */ }
-  const hora = Date.now(), vale = esObjeto(v) && Number.isFinite(v.hora) && fotoVale(v.ahora) && (v.base === null || (fotoVale(v.base) && Number.isFinite(v.desde)));
-  if (!vale) v = {hora: hora, desde: null, base: null, ahora: FOTO_VACIA, visto: null};
-  else if (hora - v.hora >= VISITA_MS) v = {hora: hora, desde: v.hora, base: v.ahora, ahora: v.ahora, visto: null};
-  else v = {...v, hora: hora, visto: fotoVale(v.visto) ? v.visto : null};
-  _visita = v; _visitaEscrita = ''; _visitaDebe = null; if (!visitaGuarda()) _visita = null;
+  const hora = Date.now(); let v = null; try { v = JSON.parse(localStorage.getItem(CLAVE_VISITA)); } catch (e) { /* nada guardado */ }
+  if (esObjeto(v) && !v.vistas && Number.isFinite(v.hora) && fotoVale(v.ahora)) v = {origen: v.hora, vistas: [{hora: v.hora, foto: v.ahora}], visto: null}; // como se guardaba el 1 ene 2027, el primer día
+  if (visitaVale(v)) v.vistas = v.vistas.filter((x) => x.hora <= hora); // por si el reloj ha ido hacia atrás
+  const nueva = !visitaVale(v); if (nueva) v = {origen: hora, vistas: [{hora: hora, foto: FOTO_VACIA}], visto: null};
+  const i = v.vistas.findLastIndex((x) => hora - x.hora >= VISITA_MS); if (i > 0) v.vistas.splice(0, i);
+  _visita = v; _visitaBase = i < 0 ? null : v.vistas[0]; _visitaMia = nueva ? v.vistas[0] : null; _visitaEscrita = ''; _visitaDebe = null;
+  if (v.visto && _visitaBase && _visitaBase.hora >= v.visto.hora) v.visto = null;
+  if (!visitaGuarda()) _visita = null;
 }
 const visitaNombre = (id) => T('visita.nombre', id === 'ciss' ? {grupo: T('termo.tension'), nombre: T('termo.ciss')} : {grupo: T('termo.' + termoGrupo(id)[0]), nombre: termoNombre(id)});
 function visitaEstado(id, x) {
@@ -2732,7 +2747,7 @@ function visitaCambios(antes, foto) {
   return lista;
 }
 // Los activos que puede llevar un titular (BLOQUES, en scripts/filtro.mjs); su texto, en `noticias.bloque.*`.
-const BLOQUES_TITULAR = ['ia', 'emergentes', 'oro', 'bonos', 'liquidez', 'europa', 'global'];
+const BLOQUES_TITULAR = ['ia', 'emergentes', 'oro', 'bonos', 'liquidez', 'europa', 'global', 'plata', 'cobre', 'cuantica', 'nuclear', 'bitcoin'];
 function visitaLinea(c) {
   const li = pon('li'), a = pon('a'), t = pon('span', '', c.t); a.href = '#' + c.a; if (c.lectura) a.dataset.visitaLectura = c.lectura;
   if ('revisado' in c) t.append(' ', pon('span', 'p27-chip ' + (c.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(c.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
@@ -2740,9 +2755,12 @@ function visitaLinea(c) {
 }
 dash.draw('visita', (el) => {
   const $ = (id) => document.getElementById(id); if (!_visita) { el.hidden = true; return; }
-  const foto = visitaFoto(); _visita.ahora = visitaJunta(_visita.ahora, foto); visitaGuarda();
-  el.hidden = !_visita.base; if (el.hidden) return;
-  const d = new Date(_visita.desde), fecha = F.date([d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-')), cs = visitaCambios(_visita.base, foto), det = $('visita-det');
+  const foto = visitaFoto(); [..._visita.vistas, _visita.visto].forEach((x) => { if (x) { x.foto = {...x.foto}; visitaRellena(x.foto, foto); } });
+  // Solo cuenta como enseñado si el resumen está de verdad a la vista. En la primera visita no hay nada que enseñar y se apunta el punto de partida.
+  if (!_visitaMia && _visitaBase && state.tab === 'cartera' && document.visibilityState === 'visible') { _visitaMia = {hora: Date.now(), foto: _visita.vistas.at(-1).foto}; _visita.vistas.push(_visitaMia); visitaAclara(_visita.vistas); }
+  if (_visitaMia) _visitaMia.foto = visitaJunta(_visitaMia.foto, foto);
+  visitaGuarda(); el.hidden = !_visitaBase; if (el.hidden) return;
+  const d = new Date(_visitaBase.hora), fecha = F.date([d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-')), cs = visitaCambios(_visitaBase.foto, foto), det = $('visita-det');
   $('visita-sin').hidden = cs.length > 0; $('visita-sin').textContent = T('visita.sin', {fecha: fecha}); det.hidden = !cs.length;
   const firma = JSON.stringify([dash.idioma, fecha, cs]); // las líneas solo se rehacen si cambian: así no se pierde el foco
   if (el.dataset.firma !== firma) {
@@ -2750,10 +2768,12 @@ dash.draw('visita', (el) => {
     $('visita-l').replaceChildren(...cs.slice(0, MAX_VISITA).map(visitaLinea)); $('visita-l2').replaceChildren(...cs.slice(MAX_VISITA).map(visitaLinea));
     $('visita-resto').hidden = cs.length <= MAX_VISITA; $('visita-mas').textContent = T('visita.mas', {n: cs.length - MAX_VISITA});
   }
+  const sin = catalogo().filter((a) => state.pesos[a.id] > 0 && !BLOQUES_TITULAR.includes(a.id)).map((a) => a.nombre); $('visita-nota').hidden = !sin.length; $('visita-nota').textContent = sin.length ? T('visita.sin_titulares', {lista: sin.join(', ')}) : '';
   // «Visto» lo deja plegado hasta que haya algo que no estuviera al pulsarlo. Lo que se abra o se cierre a mano se respeta.
-  const debe = cs.length > 0 && (!_visita.visto || visitaCambios(_visita.visto, foto).length > 0); if (debe !== _visitaDebe) { _visitaDebe = debe; det.open = debe; }
+  const debe = cs.length > 0 && (!_visita.visto || visitaCambios(_visita.visto.foto, foto).length > 0); if (debe !== _visitaDebe) { _visitaDebe = debe; det.open = debe; }
 });
-document.getElementById('visita-visto').addEventListener('click', () => { if (!_visita) return; _visita.visto = _visita.ahora; visitaGuarda(); dash.draw('visita'); document.querySelector('#visita-det summary').focus({preventScroll: true}); });
+document.getElementById('visita-visto').addEventListener('click', () => { if (!_visita || !_visitaMia) return; _visita.visto = {hora: Date.now(), foto: _visitaMia.foto}; visitaGuarda(); dash.draw('visita'); document.querySelector('#visita-det summary').focus({preventScroll: true}); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dash.draw('visita'); }); // abierta en segundo plano, cuenta desde que se mira
 // La lectura se abre antes de que el enlace lleve a ella.
 document.getElementById('visita').addEventListener('click', (e) => { const a = e.target.closest('[data-visita-lectura]'); if (a) lecturaAbre(a.dataset.visitaLectura); });
 
