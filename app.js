@@ -686,7 +686,7 @@ dash.draw('activos', (el) => {
     document.getElementById('cartera-vacia').hidden = lista.length > 0;
     document.getElementById('constructor').classList.toggle('p27-sin', !lista.length);
     document.getElementById('resultado').classList.toggle('p27-sin', !lista.length);
-    document.querySelectorAll('#cartera-guardar, [data-plantilla="@iguales"]').forEach((b) => { b.disabled = !lista.length; });
+    document.getElementById('cartera-guardar').disabled = !lista.length; document.querySelector('[data-plantilla="@iguales"]').setAttribute('aria-disabled', lista.length ? 'false' : 'true'); // sin `disabled`, para que se pueda leer su explicación
   }
   const veces = m === state ? dash.data('veces').data.activos.map((x) => x.id) : [];
   el.replaceChildren(...porGrupo(lista).flatMap((x) => x.lista).map((a) => {
@@ -2643,6 +2643,120 @@ dash.draw('alarmas', (el) => {
   });
 });
 
+// --- «Qué ha cambiado desde tu última visita» (`#visita`). Reglas fijas, en el README: cuenta un cambio de estado, no cualquier movimiento, y un dato que falta no es un cambio.
+// Describe y no aconseja. Se guarda solo en este navegador: la hora, los estados de la visita anterior (`base`), los últimos conocidos (`ahora`) y los que había al pulsar «Visto» (`visto`).
+const CLAVE_VISITA = 'panel-inversion:visita', VISITA_MS = 6 * 36e5, MAX_VISITA = 5, UMBRALES_IPC = [2, 3, 4];
+const ANOS_SUPUESTO = ['a2027', 'a2028', 'a2029', 'a2030', 'a2031', 'largo'], FOTO_VACIA = {alarmas: {}, lecturas: {}, informe: '', noticias: {}, supuestos: {}};
+let _visita = null, _visitaEscrita = '', _visitaDebe = null;
+const esObjeto = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+const fotoVale = (f) => esObjeto(f) && ['alarmas', 'lecturas', 'noticias', 'supuestos'].every((k) => esObjeto(f[k])) && typeof f.informe === 'string';
+const filasDe = (n) => { const g = dash.data(n); return g.status === 'ok' && Array.isArray(g.data) ? g.data : []; };
+const informesHechos = () => filasDe('informes').length ? informes().filter((r) => r.incidencia !== 'sin_generar') : [];
+// El estado de una lectura: `e` es lo que se compara y `v` (y `b`, el límite de arriba de la Fed), lo que se enseña.
+function visitaLectura(r) {
+  const v = r.valor, uno = +(+v).toFixed(1); if (!Number.isFinite(v)) return null;
+  if (/^curva/.test(r.id)) return {e: v < 0 ? 'si' : 'no', v: v};
+  if (/^m/.test(r.id)) return {e: segun(uno), v: uno};
+  if (/^ipc/.test(r.id)) return {e: UMBRALES_IPC.filter((u) => uno > u).length, v: uno};
+  if (r.id === 'tipo_fed') return Number.isFinite(r.alto) ? {e: v + '-' + r.alto, v: v, b: r.alto} : null;
+  return r.id === 'tipo_bce' ? {e: String(v), v: v} : null;
+}
+// Los estados de ahora mismo. Lo que falta o no se ha podido leer no entra.
+function visitaFoto() {
+  const f = {alarmas: {}, lecturas: {}, informe: informesHechos()[0]?.fecha || '', noticias: {}, supuestos: {}};
+  guardadas('alarmas').forEach((r) => { const ind = indicador(r.indicador); if (ind && Number.isFinite(ind.valor)) f.alarmas[r.id] = alarmaSalta(r, ind); });
+  filasDe('termometro').forEach((r) => { const x = visitaLectura(r); if (x) f.lecturas[r.id] = x; });
+  const t = filasDe('tension')[0], u = dash.data('veces').data.umbral_ciss, s = (t && t.semanas || []).slice(-4);
+  if (s.length === 4 && s.every(Number.isFinite) && Number.isFinite(u)) f.lecturas.ciss = {e: d3.mean(s) > u ? 'si' : 'no', v: +d3.mean(s).toFixed(3)};
+  const ns = filasDe('noticias'); if (ns.length) f.noticias[dash.idioma] = ns.map((r) => r.id);
+  const pone = (k, r) => { const v = ANOS_SUPUESTO.map((a) => r[a]); if (v.every(Number.isFinite)) f.supuestos[k] = v.join(); };
+  filasDe('supuestos').forEach((r) => pone(r.id, r)); filasDe('escenarios').forEach((r) => pone(r.id + '-inflacion', r));
+  return f;
+}
+// Lo que ahora falta conserva su último estado conocido.
+function visitaJunta(a, b) {
+  const vivas = guardadas('alarmas').map((r) => r.id), al = {...a.alarmas, ...b.alarmas};
+  return {alarmas: Object.fromEntries(vivas.filter((id) => id in al).map((id) => [id, al[id]])), lecturas: {...a.lecturas, ...b.lecturas}, informe: b.informe > a.informe ? b.informe : a.informe, noticias: {...a.noticias, ...b.noticias}, supuestos: {...a.supuestos, ...b.supuestos}};
+}
+function visitaGuarda() {
+  const t = JSON.stringify(_visita); if (t === _visitaEscrita) return true;
+  let otra = null; try { otra = _visitaEscrita && JSON.parse(localStorage.getItem(CLAVE_VISITA)); } catch (e) { /* lo guardado no vale: se escribe encima */ }
+  if (otra && otra.hora > _visita.hora) return true; // otra pestaña abierta después ya lleva la cuenta
+  try {
+    localStorage.setItem(CLAVE_VISITA, t); _visitaEscrita = t; return true;
+  } catch (e) { return false; }
+}
+// Al abrir la página. Sin nada guardado, o si no se puede guardar, es la primera visita. Con menos de seis horas desde la última vez que se abrió, sigue siendo la misma.
+function visitaAbre() {
+  let v = null; try { v = JSON.parse(localStorage.getItem(CLAVE_VISITA)); } catch (e) { /* nada guardado */ }
+  const hora = Date.now(), vale = esObjeto(v) && Number.isFinite(v.hora) && fotoVale(v.ahora) && (v.base === null || (fotoVale(v.base) && Number.isFinite(v.desde)));
+  if (!vale) v = {hora: hora, desde: null, base: null, ahora: FOTO_VACIA, visto: null};
+  else if (hora - v.hora >= VISITA_MS) v = {hora: hora, desde: v.hora, base: v.ahora, ahora: v.ahora, visto: null};
+  else v = {...v, hora: hora, visto: fotoVale(v.visto) ? v.visto : null};
+  _visita = v; _visitaEscrita = ''; _visitaDebe = null; if (!visitaGuarda()) _visita = null;
+}
+const visitaNombre = (id) => T('visita.nombre', id === 'ciss' ? {grupo: T('termo.tension'), nombre: T('termo.ciss')} : {grupo: T('termo.' + termoGrupo(id)[0]), nombre: termoNombre(id)});
+function visitaEstado(id, x) {
+  if (/^curva/.test(id)) return T('visita.curva.' + x.e);
+  if (/^m/.test(id)) return T('visita.dinero.' + x.e);
+  if (id === 'ciss') return T('visita.tension.' + x.e, {umbral: F.d3(dash.data('veces').data.umbral_ciss), v: F.d3(x.v)});
+  return /^ipc/.test(id) ? F.pct(x.v) : termoValor({id: id, valor: x.v, alto: x.b});
+}
+// Los cambios entre unos estados y los de ahora, siempre en este orden: alarmas, lecturas, informe, titulares y supuestos.
+function visitaCambios(antes, foto) {
+  const lista = [], mia = Object.keys(state.pesos).filter((b) => state.pesos[b] > 0);
+  guardadas('alarmas').forEach((r) => {
+    if (antes.alarmas[r.id] !== false || foto.alarmas[r.id] !== true) return; const ind = indicador(r.indicador);
+    lista.push({t: T('visita.alarma', {alarma: T(r.condicion === 'sube' ? 'alarma.encima' : 'alarma.debajo', {indicador: ind.indicador, nivel: f2(+r.nivel)}), valor: f2(ind.valor)}), f: F.date(ind.fecha), a: 'alarmas'});
+  });
+  TERMO.flatMap(([, filas]) => filas.map((x) => x[1])).concat('ciss').forEach((id) => {
+    const a = antes.lecturas[id], b = foto.lecturas[id]; if (!a || !b || !Number.isFinite(a.v) || (id === 'tipo_fed' && !Number.isFinite(a.b)) || a.e === b.e) return;
+    const t = T('visita.lectura', {lectura: visitaNombre(id), antes: visitaEstado(id, a), ahora: visitaEstado(id, b)});
+    const cruza = !/^ipc/.test(id) ? '' : ' ' + (b.e > a.e ? T('visita.cruza.sube', {v: F.pct0(UMBRALES_IPC[b.e - 1])}) : T('visita.cruza.baja', {v: F.pct0(UMBRALES_IPC[b.e])}));
+    lista.push({t: t + cruza, f: id === 'ciss' ? F.date(tension().fecha) : termoFecha(termoDe(id)), a: id === 'ciss' ? 'tension' : 'lectura', lectura: id});
+  });
+  const nuevos = informesHechos().filter((r) => r.fecha > antes.informe);
+  if (nuevos.length) {
+    const r = nuevos[0], tocan = r.puntos.filter((x) => x.activos.some((b) => mia.includes(b)));
+    const t = [nuevos.length > 1 ? T('visita.informe.varios', {n: nuevos.length}) : T('visita.informe')];
+    if (mia.length && r.puntos.length) t.push(T('visita.informe.toca', {n: tocan.length, total: r.puntos.length}), tocan.map((x) => T('informe.cita', {v: x[dash.idioma].titular})).join(' · '));
+    lista.push({t: t.join(' ').trim(), f: F.date(r.fecha), a: 'informe-card', revisado: !!r.revisado});
+  }
+  const vistos = antes.noticias[dash.idioma];
+  if (Array.isArray(vistos)) {
+    const mios = BLOQUES_TITULAR.filter((b) => mia.includes(b)).map((b) => T('noticias.bloque.' + b)), ns = filasDe('noticias').filter((r) => !vistos.includes(r.id) && mios.some((m) => String(r.afecta).includes(m)));
+    if (ns.length) lista.push({t: ns.length === 1 ? T('visita.titulares.1') : T('visita.titulares', {n: F.int(ns.length)}), f: F.date(d3.max(ns, (r) => String(r.fecha))), a: 'titulares-card'});
+  }
+  const esc = ESCS.filter((e) => Object.keys(foto.supuestos).some((k) => k.startsWith(e + '-') && k in antes.supuestos && antes.supuestos[k] !== foto.supuestos[k]));
+  if (esc.length) lista.push({t: T('visita.supuestos', {lista: esc.map(nomEsc).join(', ')}), f: F.date(d3.max(esc, (e) => inflacionDe(e).cambio)), a: mia.length ? 'que-escenarios' : 'plazo'});
+  return lista;
+}
+// Los activos que puede llevar un titular (BLOQUES, en scripts/filtro.mjs); su texto, en `noticias.bloque.*`.
+const BLOQUES_TITULAR = ['ia', 'emergentes', 'oro', 'bonos', 'liquidez', 'europa', 'global'];
+function visitaLinea(c) {
+  const li = pon('li'), a = pon('a'), t = pon('span', '', c.t); a.href = '#' + c.a; if (c.lectura) a.dataset.visitaLectura = c.lectura;
+  if ('revisado' in c) t.append(' ', pon('span', 'p27-chip ' + (c.revisado ? 'p27-inf-si' : 'p27-antiguo'), T(c.revisado ? 'informe.revisado' : 'informe.sin_revisar')));
+  a.append(t, ' ', pon('span', 'p27-k', c.f)); li.append(a); return li;
+}
+dash.draw('visita', (el) => {
+  const $ = (id) => document.getElementById(id); if (!_visita) { el.hidden = true; return; }
+  const foto = visitaFoto(); _visita.ahora = visitaJunta(_visita.ahora, foto); visitaGuarda();
+  el.hidden = !_visita.base; if (el.hidden) return;
+  const d = new Date(_visita.desde), fecha = F.date([d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-')), cs = visitaCambios(_visita.base, foto), det = $('visita-det');
+  $('visita-sin').hidden = cs.length > 0; $('visita-sin').textContent = T('visita.sin', {fecha: fecha}); det.hidden = !cs.length;
+  const firma = JSON.stringify([dash.idioma, fecha, cs]); // las líneas solo se rehacen si cambian: así no se pierde el foco
+  if (el.dataset.firma !== firma) {
+    el.dataset.firma = firma; $('visita-cuenta').textContent = cs.length === 1 ? T('visita.cuenta.1', {fecha: fecha}) : T('visita.cuenta', {n: cs.length, fecha: fecha});
+    $('visita-l').replaceChildren(...cs.slice(0, MAX_VISITA).map(visitaLinea)); $('visita-l2').replaceChildren(...cs.slice(MAX_VISITA).map(visitaLinea));
+    $('visita-resto').hidden = cs.length <= MAX_VISITA; $('visita-mas').textContent = T('visita.mas', {n: cs.length - MAX_VISITA});
+  }
+  // «Visto» lo deja plegado hasta que haya algo que no estuviera al pulsarlo. Lo que se abra o se cierre a mano se respeta.
+  const debe = cs.length > 0 && (!_visita.visto || visitaCambios(_visita.visto, foto).length > 0); if (debe !== _visitaDebe) { _visitaDebe = debe; det.open = debe; }
+});
+document.getElementById('visita-visto').addEventListener('click', () => { if (!_visita) return; _visita.visto = _visita.ahora; visitaGuarda(); dash.draw('visita'); document.querySelector('#visita-det summary').focus({preventScroll: true}); });
+// La lectura se abre antes de que el enlace lleve a ella.
+document.getElementById('visita').addEventListener('click', (e) => { const a = e.target.closest('[data-visita-lectura]'); if (a) lecturaAbre(a.dataset.visitaLectura); });
+
 const FECHAS_VISIBLES = 4;
 const TIPOS = ['bancos', 'resultados', 'politica', 'fiscalidad'];
 const hoyISO = () => new Date().toISOString().slice(0, 10);
@@ -2773,7 +2887,7 @@ function sincroniza() {
 function marcasConFoco() { document.querySelectorAll('.p27-sup, .p27-pasado, .p27-moneda').forEach((x) => { if (x.tabIndex < 0 && !x.closest('button, a, label, summary, .p27-solo-llena')) { x.tabIndex = 0; x.setAttribute('role', 'note'); } }); }
 function redibuja() {
   alDiaCreada();
-  ['real', 'moneda', 'nota', 'avisos-lista', 'plantillas', 'plantilla-cual', 'plantillas-b', 'creada', 'activos', 'catalogo', 'plazo-txt', 'plazo-otro', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-dura', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
+  ['visita', 'real', 'moneda', 'nota', 'avisos-lista', 'plantillas', 'plantilla-cual', 'plantillas-b', 'creada', 'activos', 'catalogo', 'plazo-txt', 'plazo-otro', 'desde', 'peso', 'fila-rango', 'mini-rango', 'res-hero', 'anillo', 'anillo-grupos', 'anillo-activos', 'hero-plazo', 'filtros', 'hist-aviso', 'hist-dura', 'hist-nota', 'res-barras', 'res-peor', 'lo-peor', 'c-rango', 'heat', 'c-bloques', 'carteras', 'veces', ...JUEGO, 'res-linea', ...COMP, ...PART, ...(state.tab === 'historico' ? GRAF : []), ...(state.tab === 'juntos' ? COR : []), ...(state.tab === 'hoy' ? ['tension', 'lectura-graf'] : []), ...(state.tab === 'cadenas' ? CAD : [])].forEach((n) => dash.draw(n));
   marcasConFoco(); recuerda();
 }
 // Plazo, importe, pestaña, reparto en curso y vista de las tarjetas (orden, filtro y escenario marcado) se recuerdan en este navegador.
@@ -2900,7 +3014,7 @@ const avisos = document.getElementById('avisos');
 // Todos, agrupados por zona y pestaña. Los que dependen de los datos los escribe su mismo dibujo.
 const AVISOS = [
   ['avisos.general', [['avisos.marcas', ['avisos.supuesto', 'avisos.periodo', 'avisos.hoy', 'avisos.sin', 'avisos.real']]]],
-  ['zona.invertir', [['pestana.cartera', ['escnota.limites', '#hist-dura', 'escnota.ajuste', 'desde.que', 'desde.bolsas', 'peor.no_sumes']], ['pestana.plazo', ['hist.no_predice', 'hist.aviso.suave']], ['pestana.partida', ['juego.aviso', '#real-aviso']]]],
+  ['zona.invertir', [['pestana.cartera', ['escnota.limites', '#hist-dura', 'escnota.ajuste', 'plantilla.que', 'plantilla.iguales.que', 'desde.que', 'desde.bolsas', 'peor.no_sumes']], ['pestana.plazo', ['hist.no_predice', 'hist.aviso.suave']], ['pestana.partida', ['juego.aviso', '#real-aviso']]]],
   ['zona.explorar', [['pestana.historico', ['graf.aviso', 'graf.gem.aviso', 'graf.fondo.aviso', '#graf-depende', 'abanico.aviso', 'abanico.cambia', 'abanico.calculo', 'veces.aviso', 'veces.aviso.mas', 'veces.aviso.azar', 'veces.aviso.tarde', 'adel.aviso', 'adel.limites']], ['pestana.cadenas', ['cad.aviso.coste', 'cad.aviso.inversion', 'cad.aviso.cifras', 'cad.aviso.fabrica', 'cad.aviso.venta', 'cad.temas.aviso', '#cadenas']], ['pestana.juntos', ['cor.aviso']]]],
   ['zona.actualidad', [['pestana.hoy', ['termo.aviso', 'termo.recesion.que', 'termo.liquidez.que', 'termo.tipos.que', 'termo.inflacion.que', 'tension.que', 'informe.aviso.si', 'informe.aviso.no', 'archivo.aviso', 'mercado.nota', 'analisis.nota']], ['pestana.alarmas', ['alarma.nota']]]],
 ];
@@ -2952,9 +3066,10 @@ document.getElementById('restablece-no').addEventListener('click', () => restCon
 document.getElementById('restablece-si').addEventListener('click', () => { restConfirma.close(); restablece(); });
 restConfirma.addEventListener('click', (e) => { if (e.target === restConfirma) restConfirma.close(); });
 function restablece() {
-  try { localStorage.removeItem('panel-inversion:partidas'); } catch (e) { /* sin almacenamiento */ }
+  try { localStorage.removeItem('panel-inversion:partidas'); localStorage.removeItem(CLAVE_VISITA); } catch (e) { /* sin almacenamiento */ }
+  visitaAbre(); // como en la primera visita
   state.part = partInicial(); _renombra = null; olvidaBorrada();
-  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.creada = null; state.abierto = {comparar: false, partidas: false}; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoModo = 'escenario'; ponImporte(); plantilla('equilibrado'); abre('cartera'); juegoRellena();
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.creada = null; state.abierto = {comparar: false, partidas: false}; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoModo = 'escenario'; ponImporte(); state.pesos = {}; state.candados.clear(); state.cartera = null; state.plantillasVe = false; arrastre = null; tope(false); sincroniza(); abre('cartera'); juegoRellena();
 }
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
@@ -2995,7 +3110,7 @@ document.getElementById('propio').addEventListener('submit', async (e) => {
   const id = 'propio_' + Date.now();
   if (await guarda('propios', id, {nombre: nombre, bien: bien, normal: normal, mal: mal})) { e.target.reset(); anadeActivo(id, mesaCatalogo()); }
 });
-document.querySelectorAll('[data-plantilla]').forEach((b) => { b.addEventListener('click', () => plantilla(b.dataset.plantilla)); });
+document.querySelectorAll('[data-plantilla]').forEach((b) => { b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') plantilla(b.dataset.plantilla); }); });
 document.querySelectorAll('.p27-plz').forEach((b) => { b.addEventListener('click', () => { state.plazo = +b.dataset.plazo; sincroniza(); redibuja(); }); });
 document.getElementById('plazo-otro').addEventListener('click', () => { state.plazoVe = !state.plazoVe; dash.draw('plazo-otro'); });
 document.addEventListener('pointerdown', (e) => { if (state.plazoVe && !e.target.closest('.p27-plazo')) { state.plazoVe = false; dash.draw('plazo-otro'); } });
@@ -3553,8 +3668,8 @@ window.addEventListener('afterprint', () => {
   if (!_imp) return;
   _imp.ocultos.forEach((p) => { p.hidden = true; }); _imp.cerrados.forEach((d) => { d.open = false; }); _imp = null;
 });
-plantilla('equilibrado');
-recupera(); _lista = true; ponImporte(); sincroniza();
+if (guardadas('carteras').length) plantilla('equilibrado'); // sin ninguna cartera, ni en curso ni guardada, se empieza en vacío
+recupera(); _lista = true; visitaAbre(); ponImporte(); sincroniza();
 // El enlace manda sobre la pestaña recordada. Sin enlace, la última usada o «Mi cartera».
 const _hash = location.hash.slice(1);
 if ((_mudada && _hash === 'cartera') || !abreEnlace(_hash, true)) abre(state.tab, true);

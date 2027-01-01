@@ -70,5 +70,5 @@ const mira = async (o) => {
     await o.pulsa('[data-decide="cambiar"]'); o.espera(que + 'pulsarlo otra vez lo deja igual', await o.js('state.juego.decision === "igual"'));
   }
 };
-await Promise.all([recorre('cuentas', 1366, 'es', cuentas), recorre('uso', 1366, 'es', uso), recorre('es, 375 px', 375, 'es', mira, 667), recorre('en, 320 px', 320, 'en', mira, 568), recorre('en, 1366 px', 1366, 'en', mira, 600)]);
+await Promise.all([recorre('cuentas', 1366, 'es', cuentas), recorre('uso', 1366, 'es', uso), recorre('es, 375 px', 375, 'es', mira, {alto: 667}), recorre('en, 320 px', 320, 'en', mira, {alto: 568}), recorre('en, 1366 px', 1366, 'en', mira, {alto: 600})]);
 acaba('Partida');

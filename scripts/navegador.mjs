@@ -20,8 +20,9 @@ const s = createServer(async (q, a) => {
 await new Promise((r) => s.listen(0, '127.0.0.1', r));
 const web = 'http://127.0.0.1:' + s.address().port + '/', fallos = []; let hechas = 0;
 
-// Cada recorrido lleva su navegador, con su perfil vacío.
-export async function recorre(nombre, ancho, lang, pasos, alto = 850) {
+// Cada recorrido lleva su navegador, con su perfil vacío. Empieza con la plantilla «Equilibrado» ya puesta, como quien vuelve; con `nueva`, sin nada guardado, como quien entra por primera vez.
+const PESOS = Object.fromEntries(JSON.parse(await readFile(join(raiz, 'data/reparto.json'), 'utf8')).filter((r) => r.perfil === 'equilibrado').map((r) => [r.id.split('-')[1], r.pct]));
+export async function recorre(nombre, ancho, lang, pasos, {alto = 850, nueva = false} = {}) {
   const perfil = await mkdtemp(join(tmpdir(), 'panel-')), p = spawn(chrome, ['--headless', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=0', '--user-data-dir=' + perfil, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
   try {
     const puerto = await new Promise((r, mal) => { let t = ''; p.stderr.on('data', (d) => { t += d; const m = t.match(/ws:\/\/127\.0\.0\.1:(\d+)/); if (m) r(m[1]); }); setTimeout(() => mal(new Error('el navegador no arranca')), 15000); });
@@ -34,6 +35,7 @@ export async function recorre(nombre, ancho, lang, pasos, alto = 850) {
     const js = async (expression) => { const r = await pide('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true}); if (r.exceptionDetails) throw new Error(expression + ': ' + r.exceptionDetails.exception?.description); return r.result.value; };
     const lista = async () => { for (let i = 0; i < 100; i++) { await espera(50); if (await js('typeof abre === "function" && _lista && document.querySelector("#zonas").isConnected').catch(() => false)) { await espera(80); return; } } throw new Error('la página no carga'); };
     await pide('Page.enable'); await pide('Runtime.enable'); await pide('Emulation.setDeviceMetricsOverride', {width: ancho, height: alto, deviceScaleFactor: 1, mobile: ancho < 700});
+    if (!nueva) { await pide('Page.navigate', {url: web + 'favicon.svg'}); for (let i = 0; i < 100 && !await js('location.pathname === "/favicon.svg"').catch(() => false); i++) await espera(50); await js('localStorage.setItem("panel-inversion:sesion", ' + JSON.stringify(JSON.stringify({pesos: PESOS})) + ')'); }
     const o = {
       js, pide, ve: async (enlace) => { await pide('Page.navigate', {url: 'about:blank'}); await pide('Page.navigate', {url: web + '?lang=' + lang + (enlace || '')}); await lista(); },
       recarga: async () => { await pide('Page.reload'); await espera(150); await lista(); },

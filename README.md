@@ -73,7 +73,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs` y `actualidad-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, la partida, los avisos, los gráficos y las zonas «Explorar» y «Actualidad»; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
+| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `visita-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs` y `actualidad-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, el resumen desde la última visita, la partida, los avisos, los gráficos y las zonas «Explorar» y «Actualidad»; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, exclusivas de agencia sin su «según», fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene las listas de agencias y de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
 | `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
@@ -295,6 +295,34 @@ A la izquierda, la cartera en una sola tarjeta: una fila por activo con su peso,
 - «Plantillas», en la cabecera de la tarjeta.
 - «Otro», junto a los plazos de 1, 3, 5 y 10 años: cualquier plazo de 1 a 10.
 - Debajo de los botones: el camino año a año, el anillo por grupos, lo peor que ya ha pasado y qué significa cada escenario.
+
+Quien entra sin ninguna cartera, ni en curso ni guardada, la ve vacía, con las cuatro plantillas a la vista. Son ejemplos de reparto puestos a mano, no recomendaciones: lo dice cada una al dejarla pulsada, y también «Advertencias». Quien ya tenía una cartera la conserva.
+
+## Qué ha cambiado desde tu última visita
+
+Un bloque plegable arriba de «Mi cartera». Describe lo que ha cambiado y no dice qué hacer. Todo sale de los datos que la página ya carga.
+
+**Cuándo sale.** En la primera visita no sale: solo se guarda el punto de partida. Después, si no hay cambios, una línea: «Sin cambios desde el (fecha)». Una visita es nueva si han pasado al menos seis horas desde la última vez que se abrió la página; recargar antes conserva el resumen, y lo que cambie entretanto se suma. «Visto» lo pliega hasta que haya algo que no estuviera al pulsarlo.
+
+**Qué cuenta como cambio.** Son reglas fijas: un cambio de estado, no cualquier movimiento de una cifra. Salen en este orden, cinco líneas como mucho y las demás en «Ver el resto»:
+
+| Línea | Cuenta como cambio | Fecha que lleva |
+|---|---|---|
+| Alarma | no se cumplía en la visita anterior y ahora sí. No cuentan la que se crea ya cumplida ni la que deja de cumplirse | la del dato |
+| Curva de tipos (EE. UU. y zona euro) | pasa de sin invertir a invertida (por debajo de cero), o al revés | la del dato |
+| M1 y M3 menos inflación | pasa de crecer más que los precios a crecer igual o menos, o al revés, con un decimal | el mes del dato |
+| Tipos del BCE y de la Fed | cualquier cambio del tipo oficial | desde cuándo rige |
+| Inflación (zona euro y EE. UU.) | pasa del 2, del 3 o del 4 %, o deja de pasar, con un decimal. Un 3,0 % justo no pasa del 3 % | el mes del dato |
+| Tensión en los mercados | la media de las últimas cuatro semanas pasa del umbral de «Qué hizo cada activo otras veces» (`umbral_ciss`, en `data/veces.json`), o deja de pasar | la del dato |
+| Informe del día | hay uno con fecha posterior al último que había. Enseña su marca («Revisado» o «Sin revisar») y los titulares de los puntos que tocan a activos de la cartera | la del informe |
+| Titulares | cuántos de los que hay en «Últimos titulares» no estaban en la visita anterior y tocan a activos de la cartera, según el filtro. Solo distingue siete activos: infraestructura de IA, emergentes, oro, deuda pública, liquidez, bolsa europea y bolsa mundial | la del más reciente |
+| Supuestos | cambia alguna rentabilidad o la inflación de un escenario. Añadir un activo al catálogo no cuenta | `cambio`, en `data/escenarios.json` |
+
+**Un dato que falta o que no se pudo leer no es un cambio:** se conserva su último estado conocido y se compara cuando vuelva. Tampoco lo es un dato que se ve por primera vez. Los titulares se cuentan aparte en cada idioma, porque salen de fuentes distintas.
+
+**Privacidad.** La hora y los estados vistos se guardan solo en el navegador (`panel-inversion:visita`), y «Restablecer» los borra. Si el almacenamiento falla, está vacío o lo guardado no vale, la página actúa como en la primera visita.
+
+Lo comprueba `node scripts/visita-prueba.mjs`.
 
 ## Disposición de «Histórico»
 

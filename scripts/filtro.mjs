@@ -70,6 +70,8 @@ const BLOQUES = [
   [{es: 'Bolsa mundial', en: 'Global equities'}, [G.mundo]],
 ];
 
+export const NOMBRES_BLOQUES = BLOQUES.map(([n]) => n);
+
 // Temas del archivo de 30 días. Su texto está en i18n/, en `archivo.tema.*`.
 const TEMAS = [
   ['ia', [G.ia, G.chips, G.redes]],

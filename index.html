@@ -84,6 +84,14 @@
 </div>
 
 <section class="p27-sec p27-panel" id="cartera" data-panel="cartera" role="tabpanel" aria-labelledby="tab-cartera">
+  <section class="p27-card p27-visita" id="visita" data-draw="visita" aria-labelledby="h-visita" hidden>
+    <p id="visita-sin" hidden></p>
+    <details id="visita-det"><summary><b id="h-visita" data-i18n="visita.titulo"></b> <span class="p27-k" id="visita-cuenta"></span></summary>
+      <ul class="p27-visita-l" id="visita-l"></ul>
+      <details class="p27-more" id="visita-resto" hidden><summary id="visita-mas"></summary><ul class="p27-visita-l" id="visita-l2"></ul></details>
+      <button type="button" class="p27-btn p27-btn-2" id="visita-visto" data-i18n="visita.visto"></button>
+    </details>
+  </section>
   <div class="p27-cartera">
     <div class="p27-card p27-caja" id="constructor">
       <div class="p27-caja-h">
@@ -97,16 +105,16 @@
         </div>
         <div class="p27-plantillas" id="plantillas-caja" hidden>
           <div class="p27-seg" role="group" data-unica="puede" data-i18n-aria="plantilla.aria" data-draw="plantillas">
-            <button type="button" class="p27-segb" data-plantilla="defensivo" data-i18n="perfil.defensivo"></button>
-            <button type="button" class="p27-segb" data-plantilla="equilibrado" data-i18n="perfil.equilibrado"></button>
-            <button type="button" class="p27-segb" data-plantilla="crecimiento" data-i18n="perfil.crecimiento"></button>
-            <button type="button" class="p27-segb" data-plantilla="@iguales" data-i18n="plantilla.iguales"></button>
+            <button type="button" class="p27-segb" data-plantilla="defensivo" data-expl="plantilla.que" data-i18n="perfil.defensivo"></button>
+            <button type="button" class="p27-segb" data-plantilla="equilibrado" data-expl="plantilla.que" data-i18n="perfil.equilibrado"></button>
+            <button type="button" class="p27-segb" data-plantilla="crecimiento" data-expl="plantilla.que" data-i18n="perfil.crecimiento"></button>
+            <button type="button" class="p27-segb" data-plantilla="@iguales" data-expl="plantilla.iguales.que" data-i18n="plantilla.iguales"></button>
           </div>
           <p class="p27-k" data-i18n="reparto.nota"></p>
         </div>
       </div>
       <div class="p27-blks" data-draw="activos">—</div>
-      <div class="p27-vacia" id="cartera-vacia" hidden><strong data-i18n="cartera.vacia"></strong><span class="p27-k" data-i18n="cartera.vacia.nota"></span></div>
+      <div class="p27-vacia" id="cartera-vacia" hidden><strong data-i18n="cartera.vacia"></strong></div>
       <div class="p27-caja-p">
         <button type="button" class="p27-btn p27-btn-2 p27-anade" id="catalogo-abrir" data-i18n="catalogo.abrir"></button>
         <p class="p27-k"><b class="p27-tope" data-draw="tope" role="status"></b> <span data-draw="nota" data-nota="cartera.pie"></span></p>

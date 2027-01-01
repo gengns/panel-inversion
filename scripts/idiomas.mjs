@@ -2,6 +2,7 @@
 // Uso: node scripts/idiomas.mjs
 import {readFile, readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {NOMBRES_BLOQUES} from './filtro.mjs';
 import {codigosDelPanel, fallosPublicados, GRUPOS as GRUPOS_INFORME} from './informe.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
@@ -77,6 +78,11 @@ for (const e of new Set([...escenarios, ...inflacion.map((x) => x.id)])) {
   const filas = inflacion.filter((x) => x.id === e);
   if (!escenarios.includes(e) || filas.length !== 1 || !['a2027', 'a2028', 'a2029', 'a2030', 'a2031', 'largo'].every((c) => Number.isFinite(filas[0][c]) && filas[0][c] > -100)) mal('data/escenarios.json: ' + e + ' necesita una fila con su inflación de cada año, y nada más');
 }
+for (const x of inflacion) if (!ES_FECHA.test(x.cambio)) mal('data/escenarios.json, ' + x.id + ': falta `cambio`, la fecha del último cambio de sus supuestos');
+// «Desde tu última visita» reconoce los titulares por el nombre que les pone el filtro.
+const bloquesTitular = JSON.parse(((app.match(/const BLOQUES_TITULAR = (\[[^\]]*\])/) || [])[1] || '[]').replace(/'/g, '"'));
+for (const [l, t] of [['es', es], ['en', en]]) if (bloquesTitular.map((b) => t['noticias.bloque.' + b]).sort().join() !== NOMBRES_BLOQUES.map((n) => n[l]).sort().join()) mal('i18n/' + l + '.json: noticias.bloque.* no coincide con BLOQUES (scripts/filtro.mjs)');
+for (const b of bloquesTitular) if (!ids.includes(b)) mal('app.js: BLOQUES_TITULAR lleva ' + b + ', que no está en data/activos.json');
 // Modo partida: un titular por escenario para cada uno de los cinco primeros años y otro para los siguientes.
 for (const e of escenarios) for (const n of [1, 2, 3, 4, 5, 'largo']) if (!(`juego.tit.${e}.${n}` in es)) mal('falta el titular juego.tit.' + e + '.' + n);
 for (const q of ['igual', 'cambiar', 'inicial']) if (!('juego.nota.' + q in es)) mal('falta el texto juego.nota.' + q);

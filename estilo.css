@@ -456,7 +456,7 @@ button[data-expl],.p27-chip{-webkit-user-select:none;user-select:none}
 .p27-leg2 .p27-icono{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
 .p27-anillo .p27-icono{stroke:var(--color-panel);stroke-width:2}
 .p27-anillo .p27-icono path{stroke:inherit;stroke-width:inherit}
-.p27-vacia{border-top:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:var(--cds-pad-xl) 0 0}
+.p27-vacia{border-top:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:var(--cds-pad-xl) 18px}
 .p27-vacia strong{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title)}
 #constructor.p27-sin .p27-anade{align-self:center;font-size:var(--cds-font-size-heading);padding:12px 26px;margin-bottom:var(--cds-pad-xl)}
 .p27-btn:disabled,.p27-segb:disabled{opacity:.45;cursor:default}
@@ -990,3 +990,10 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
  .p27-juego:has(>#juego-tablero[hidden]){display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto 1fr;gap:16px 20px;align-items:start}
  .p27-juego:has(>#juego-tablero[hidden])>*{grid-column:2}.p27-juego:has(>#juego-tablero[hidden])>.p27-juego-cab{grid-column:1/-1}.p27-juego:has(>#juego-tablero[hidden])>#juego-inicio{grid-column:1;grid-row:2/-1}}
 #cad-ficha{display:none}@media (min-width:1000px){#cad-pantalla:not(.p27-llena)>#cad-ficha{display:block}}
+/* «Qué ha cambiado desde tu última visita»: una línea si no hay nada y, si lo hay, plegable. Sin colores de alarma. */
+.p27-visita{padding:4px 18px}.p27-visita>p{margin:0;padding:8px 0;font-size:14px;color:var(--color-fg-muted)}
+.p27-visita summary{min-height:44px;padding:10px 0;cursor:pointer;box-sizing:border-box}#visita-mas{font-size:14px;font-weight:400}
+.p27-visita-l{list-style:none;margin:0;padding:0}.p27-visita-l li{border-top:1px solid var(--color-border-line)}
+.p27-visita-l a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:44px;padding:6px 0;box-sizing:border-box;text-decoration:none}.p27-visita-l a>span:first-child{flex:0 1 auto;max-width:80ch;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.p27-visita-l .p27-chip{display:inline-block}.p27-visita .p27-btn{min-height:44px;margin:8px 0 12px}
+.p27-segb[aria-disabled="true"]{opacity:.45;cursor:default}
