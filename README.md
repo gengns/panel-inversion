@@ -130,6 +130,15 @@ La memoria (HBM y DRAM convencional) y todas las cadenas menos el resto del cent
 
 **Energía de fusión.** Va aparte de la nuclear y enlazada con ella (`frente`: la misma frase en las dos, que explica la diferencia). Los tres caminos que compiten (imanes, láser y pulsos) van al mismo nivel. No se ha encontrado un reparto del coste que se pueda abrir: un cálculo citado por la SCSP da un 60 % a los diodos en una central de láser, pero no se ha podido leer y va solo como nota. Casi todo sale del [informe de la SCSP](https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf), una fundación de EE. UU. que mira el asunto desde allí; las cuotas son del USGS. La de cinta superconductora no existe: el folleto de Shanghai Superconductor solo dice que dos fabricantes pasan de 1.000 km al año. `aviso` se ve en todas las vistas: no hay centrales comerciales y los plazos son anuncios de las empresas.
 
+**Empresas que cotizan.** Criterios fijados el 1 ene 2027, antes de clasificar ninguna; no se cambian después para que una empresa quede mejor o peor.
+
+- Entrada: una empresa cotizada entra en un eslabón solo si una fuente fiable la sitúa entre sus principales productores. Seis como mucho, con «hay más» si las hay. Una filial entra por su matriz solo si la matriz la controla.
+- Orden: por cuota en ese eslabón si está publicada para todas; si no, alfabético. La página dice cuál.
+- Peso: lo que ingresa por esa actividad entre sus ingresos totales, del último ejercicio cerrado y siempre de sus cuentas. «Casi todo su negocio», el 75 % o más; «una parte importante», desde el 20 % y por debajo del 75 %; «una parte pequeña», menos del 20 %.
+- Si sus cuentas solo dan un grupo más amplio que el eslabón (`amplio`), ese porcentaje es un techo: por debajo del 20 % es «una parte pequeña»; por encima, «no lo desglosa», y se enseña el dato del grupo. Si no publica nada que sirva, «no lo desglosa». No se estima nunca.
+- Se dice también qué fabricantes importantes no cotizan, y cada eslabón lleva su fecha de revisión: a los 12 meses sale «Dato antiguo».
+- Sin precios, rentabilidades, objetivos ni opiniones, y sin botón para añadir a la cartera.
+
 **Cuando dos fuentes no coinciden.** Si dos fuentes fiables dejan una respuesta a un lado y a otro del límite, no se elige: se enseñan las dos (`primero.medidas`) y la página pone «Depende de la medida», que no suma al nivel. Es el caso de la minería de tierras raras: 60 % de las de imanes (AIE, 2024) y 69 % de todas (USGS, 2025).
 
 **Precios de la memoria.** Son cifras sueltas del índice de [3DCenter](https://www.3dcenter.org/artikel/speicherkrise-preisindex-dezember-2026), que lo calcula con las ofertas de Geizhals. Las [condiciones de 3DCenter](https://www.3dcenter.org/impressum/copyright), leídas el 29 dic 2026, permiten usar su información sin fin comercial y con un enlace, y prohíben copiar sus artículos, tablas o imágenes: por eso se publican solo los valores de octubre y diciembre, no la serie. **Duda abierta:** las condiciones de Geizhals no se han podido leer, porque su web rechaza la lectura automática, y no se sabe si ponen límites a estas cifras.
