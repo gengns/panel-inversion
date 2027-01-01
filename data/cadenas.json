@@ -5716,7 +5716,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "vapor"
    },
    {
     "id": "combustible",
@@ -6254,6 +6255,1211 @@
      ]
     }
    }
+  ],
+  "frente": {
+   "id": "fusion",
+   "es": "La fisión parte átomos pesados, como el uranio: es lo que hacen las centrales de hoy. La fusión une átomos ligeros, y aún no hay ninguna central comercial.",
+   "en": "Fission splits heavy atoms, such as uranium: that is what today's plants do. Fusion joins light atoms, and there is no commercial plant yet."
+  }
+ },
+ {
+  "id": "fusion",
+  "icono": "estrella",
+  "fecha": "2027-01-01",
+  "activos": [
+   "nuclear"
+  ],
+  "es": {
+   "nombre": "Energía de fusión"
+  },
+  "en": {
+   "nombre": "Fusion power"
+  },
+  "frente": {
+   "id": "nuclear",
+   "es": "La fisión parte átomos pesados, como el uranio: es lo que hacen las centrales de hoy. La fusión une átomos ligeros, y aún no hay ninguna central comercial.",
+   "en": "Fission splits heavy atoms, such as uranium: that is what today's plants do. Fusion joins light atoms, and there is no commercial plant yet."
+  },
+  "aviso": {
+   "es": "No hay ninguna central comercial de fusión. Los plazos que dan las empresas son anuncios suyos, no hechos.",
+   "en": "There is no commercial fusion plant. The dates companies give are their own announcements, not facts."
+  },
+  "resumen": {
+   "es": "No se ha encontrado un reparto público del coste. Siete eslabones cumplen una de las tres preguntas: el tritio, que vende una sola empresa; el tungsteno y el galio, que salen sobre todo de China; el helio y el niobio; y el cobre y el litio, con minas que tardan años en abrir. Del litio-6, que solo hacen Rusia y China, no se ha encontrado ninguna cuota.",
+   "en": "No public cost breakdown was found. Seven links meet one of the three questions: tritium, sold by a single company; tungsten and gallium, which come mostly from China; helium and niobium; and copper and lithium, whose mines take years to open. For lithium-6, made only by Russia and China, no share was found.",
+   "coste": [],
+   "estrechez": [
+    "cobre",
+    "galio",
+    "helio",
+    "litio",
+    "niobio",
+    "tritio",
+    "tungsteno"
+   ]
+  },
+  "fuentes": {
+   "scsp": {
+    "es": "SCSP, informe de suministro de la fusión",
+    "en": "SCSP, fusion supply chain report",
+    "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf",
+    "fecha": "2025-12-01",
+    "estado": "privada"
+   },
+   "wna_fusion": {
+    "es": "Asociación Nuclear Mundial, fusión",
+    "en": "World Nuclear Association, fusion",
+    "url": "https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power",
+    "fecha": "2026-12-23",
+    "estado": "privada"
+   },
+   "fia_2026": {
+    "es": "Asociación de la Industria de la Fusión, suministro en 2026",
+    "en": "Fusion Industry Association, supply chain in 2026",
+    "url": "https://www.fusionindustryassociation.org/fia-launches-2026-fusion-industry-supply-chain-report/",
+    "fecha": "2026-06-23",
+    "estado": "privada"
+   },
+   "ssc_folleto": {
+    "es": "Shanghai Superconductor, folleto para salir a bolsa (en chino)",
+    "en": "Shanghai Superconductor, listing prospectus (in Chinese)",
+    "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202612/002081_20261229_BTWF.pdf",
+    "fecha": "2026-12-29",
+    "estado": "empresa"
+   },
+   "f4e_vasija": {
+    "es": "Fusion for Energy (UE), cámara de vacío de ITER",
+    "en": "Fusion for Energy (EU), ITER vacuum vessel",
+    "url": "https://fusionforenergy.europa.eu/news/iter-vacuum-vessel-journey-factory-assembly-tokamak/",
+    "fecha": "2026-08-20",
+    "estado": "publica"
+   },
+   "ans_vasija": {
+    "es": "Nuclear Newswire, última pieza de la cámara de ITER",
+    "en": "Nuclear Newswire, last ITER vessel sector",
+    "url": "https://www.ans.org/news/2026-10-07/article-8469/iter-welcomes-last-major-component-needed-for-core-machine-assembly/",
+    "fecha": "2026-10-07",
+    "estado": "prensa"
+   },
+   "f4e_divertor": {
+    "es": "Fusion for Energy (UE), divertor de ITER",
+    "en": "Fusion for Energy (EU), ITER divertor",
+    "url": "https://fusionforenergy.europa.eu/news/divertor-inner-vertical-target-f4e-alsymex-series-manufacturing/",
+    "fecha": "2024-08-07",
+    "estado": "publica"
+   },
+   "f4e_girotron": {
+    "es": "Fusion for Energy (UE), girotrones de ITER",
+    "en": "Fusion for Energy (EU), ITER gyrotrons",
+    "url": "https://fusionforenergy.europa.eu/news/europe-signs-contract-for-the-manufacturing-of-iter-electron-cyclotron-gyrotrons",
+    "fecha": "2024-02-20",
+    "estado": "publica"
+   },
+   "usgs_w": {
+    "es": "USGS, tungsteno",
+    "en": "USGS, tungsten",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tungsten.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "usgs_he": {
+    "es": "USGS, helio y gases nobles",
+    "en": "USGS, helium and rare gases",
+    "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf",
+    "fecha": "2026-02-01",
+    "estado": "publica"
+   },
+   "mofcom_w": {
+    "es": "Ministerio de Comercio de China, anuncio 10 de 2025 (en chino)",
+    "en": "China Ministry of Commerce, announcement 10 of 2025 (in Chinese)",
+    "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_e623090907fc4e1092f0a4db72f57b95.html",
+    "fecha": "2025-02-04",
+    "estado": "publica"
+   },
+   "ukaea_t": {
+    "es": "UKAEA, tritio de los reactores de agua pesada",
+    "en": "UKAEA, tritium from heavy water reactors",
+    "url": "https://scientific-publications.ukaea.uk/wp-content/uploads/3B76859550CE98DC127082F1E5B5381C8B96.PDF",
+    "fecha": "2018-10-07",
+    "estado": "publica"
+   },
+   "nei_li6": {
+    "es": "Nuclear Engineering International, litio enriquecido",
+    "en": "Nuclear Engineering International, enriched lithium",
+    "url": "https://www.neimagazine.com/analysis/enriched-lithium-and-advanced-nuclear/",
+    "fecha": "2025-11-12",
+    "estado": "prensa"
+   }
+  },
+  "nodos": [
+   {
+    "id": "fusion",
+    "capa": 0,
+    "padres": [],
+    "es": {
+     "nombre": "Central de fusión",
+     "que": "Une átomos ligeros para sacar calor y, con él, electricidad. Hoy no existe ninguna central comercial. Aquí van tres caminos que compiten; no se sabe cuál se impondrá."
+    },
+    "en": {
+     "nombre": "Fusion plant",
+     "que": "Joins light atoms to get heat and, from it, electricity. No commercial plant exists today. Here are three competing paths; it is not known which will prevail."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "ITER, el mayor experimento, en Francia, prevé empezar a investigar en 2034 y usar el combustible definitivo desde 2039.",
+      "en": "ITER, the largest experiment, in France, plans to start research in 2034 and to use the final fuel from 2039.",
+      "fuente": "wna_fusion"
+     },
+     {
+      "es": "Helion, que vendió por adelantado electricidad a Microsoft, decía en septiembre de 2026 que arrancaría su central en 2028 y la tendría a plena potencia en 2029 o 2030. Es un anuncio de la empresa, no un hecho.",
+      "en": "Helion, which pre-sold electricity to Microsoft, said in September 2026 that it would start up its plant in 2028 and reach full power in 2029 or 2030. It is a company announcement, not a fact.",
+      "fuente": "wna_fusion"
+     },
+     {
+      "es": "En 2026, las empresas de fusión encuestadas señalaban como mayores atascos los sistemas de potencia (48 %), el manejo del calor (44 %) y las cámaras y bombas de vacío (32 % cada una). Es el porcentaje de quienes lo citan, no un peso en el coste.",
+      "en": "In 2026, the fusion companies surveyed named power systems (48%), heat management (44%) and vacuum vessels and pumps (32% each) as the main bottlenecks. This is the share of those who mention it, not a share of the cost.",
+      "fuente": "fia_2026"
+     }
+    ]
+   },
+   {
+    "id": "magnetico",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "fusion",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Confinamiento magnético",
+     "que": "Sujeta el gas ardiendo con imanes muy potentes, sin que toque las paredes. Es el camino de ITER y el de más máquinas."
+    },
+    "en": {
+     "nombre": "Magnetic confinement",
+     "que": "Holds the burning gas with very powerful magnets, without it touching the walls. It is the path of ITER and of most machines."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "inercial",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "fusion",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Láser",
+     "que": "Aplasta con láseres una bolita de combustible en una fracción de segundo, y repite."
+    },
+    "en": {
+     "nombre": "Laser",
+     "que": "Crushes a pellet of fuel with lasers in a fraction of a second, and repeats."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "pulsos",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "fusion",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Otros caminos, por pulsos",
+     "que": "Mezclan imanes y compresión: descargas eléctricas enormes o pistones que aprietan el gas unos instantes."
+    },
+    "en": {
+     "nombre": "Other, pulsed paths",
+     "que": "They mix magnets and compression: huge electric discharges or pistons that squeeze the gas for an instant."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "de": "nuclear",
+    "id": "turbinas_vapor",
+    "capa": 1,
+    "padres": [
+     {
+      "id": "fusion",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ]
+   },
+   {
+    "id": "imanes_sc",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "magnetico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Imanes superconductores",
+     "que": "Bobinas que conducen sin perder energía y crean el campo que sujeta el gas."
+    },
+    "en": {
+     "nombre": "Superconducting magnets",
+     "que": "Coils that conduct without losing energy and create the field that holds the gas."
+    },
+    "primero": null,
+    "sustituto": {
+     "es": "Algunas empresas usan imanes de cobre, que no necesitan frío extremo pero aguantan mucha menos corriente.",
+     "en": "Some companies use copper magnets, which need no extreme cold but can handle much less current.",
+     "fuente": "scsp",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Commonwealth Fusion Systems es la mayor compradora del mundo de esta cinta y fabrica sus propios imanes.",
+      "en": "Commonwealth Fusion Systems is the world's largest buyer of this tape and makes its own magnets.",
+      "fuente": "scsp"
+     }
+    ],
+    "tema": "frio",
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Commonwealth Fusion Systems, para sus propias máquinas.",
+       "en": "Commonwealth Fusion Systems, for its own machines.",
+       "fuente": "scsp",
+       "pais": "us"
+      }
+     ]
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "cinta",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "imanes_sc",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Cinta superconductora",
+     "que": "Cinta fina, llamada REBCO, que permite imanes más fuertes y máquinas más pequeñas. Lleva una capa finísima de tierras raras."
+    },
+    "en": {
+     "nombre": "Superconducting tape",
+     "que": "Thin tape, called REBCO, that allows stronger magnets and smaller machines. It has a very thin layer of rare earths."
+    },
+    "primero": null,
+    "sustituto": {
+     "es": "Los cables de niobio hacen lo mismo con más frío y máquinas más grandes.",
+     "en": "Niobium cables do the same with more cold and larger machines.",
+     "fuente": "scsp",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Solo dos fabricantes pasan de 1.000 kilómetros al año: Shanghai Superconductor y Faraday Factory Japan. Lo dice el primero en su folleto; no hay una cuota mundial.",
+      "en": "Only two makers exceed 1,000 kilometers a year: Shanghai Superconductor and Faraday Factory Japan. The former says so in its prospectus; there is no global share.",
+      "fuente": "ssc_folleto"
+     },
+     {
+      "es": "Shanghai Superconductor hizo 1.180 kilómetros en 2025, el 42 % de lo que podía hacer. Entre enero y junio de 2026 usó el 13 % de su capacidad.",
+      "en": "Shanghai Superconductor made 1,180 kilometers in 2025, 42% of what it could make. Between January and June 2026 it used 13% of its capacity.",
+      "fuente": "ssc_folleto"
+     },
+     {
+      "es": "Casi todo el itrio que lleva viene de China, pero hace falta muy poco: unos 100 kilos para una central entera.",
+      "en": "Almost all the yttrium in it comes from China, but very little is needed: about 100 kilograms for a whole plant.",
+      "fuente": "scsp"
+     }
+    ],
+    "tema": "frio",
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Shanghai Superconductor y otros tres fabricantes.",
+       "en": "Shanghai Superconductor and three other makers.",
+       "fuente": "scsp",
+       "pais": "cn"
+      },
+      {
+       "es": "Faraday Factory Japan, Fujikura y Sumitomo.",
+       "en": "Faraday Factory Japan, Fujikura and Sumitomo.",
+       "fuente": "scsp",
+       "pais": "jp"
+      },
+      {
+       "es": "SuperPower, filial de la japonesa Furukawa, y MetOx, con poco volumen.",
+       "en": "SuperPower, a subsidiary of Japan's Furukawa, and MetOx, in small volumes.",
+       "fuente": "scsp",
+       "pais": "us"
+      }
+     ]
+    },
+    "precio": {
+     "sueltos": [
+      {
+       "es": "Unos 20 dólares el metro en Japón; los fabricantes chinos quieren bajar a 7. Son cifras de 2025.",
+       "en": "About $20 per meter in Japan; Chinese makers want to get down to $7. These are 2025 figures.",
+       "fuente": "scsp"
+      }
+     ]
+    }
+   },
+   {
+    "de": "cuantico",
+    "id": "niobio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "imanes_sc",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ]
+   },
+   {
+    "id": "frio",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "magnetico",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "inercial",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Criogenia",
+     "que": "Las máquinas que enfrían los imanes casi al cero absoluto y congelan las bolitas de combustible."
+    },
+    "en": {
+     "nombre": "Cryogenics",
+     "que": "The machines that cool the magnets close to absolute zero and freeze the fuel pellets."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Las empresas que mandan son sobre todo europeas, como Air Liquide y Linde Kryotechnik. La fuente no da cuotas.",
+      "en": "The leading companies are mostly European, such as Air Liquide and Linde Kryotechnik. The source gives no shares.",
+      "fuente": "scsp"
+     }
+    ],
+    "tema": "frio",
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Air Liquide.",
+       "en": "Air Liquide.",
+       "fuente": "scsp",
+       "pais": "fr"
+      },
+      {
+       "es": "Linde Kryotechnik, suizo-alemana.",
+       "en": "Linde Kryotechnik, Swiss-German.",
+       "fuente": "scsp",
+       "pais": "ch"
+      }
+     ]
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "helio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "frio",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Helio",
+     "que": "El gas que, licuado, da el frío más intenso. Sale con el gas natural."
+    },
+    "en": {
+     "nombre": "Helium",
+     "que": "The gas that, once liquefied, gives the most intense cold. It comes out with natural gas."
+    },
+    "primero": {
+     "es": "EE. UU. produjo cerca del 43 % del helio del mundo en 2025. Catar, el 33 %.",
+     "en": "The US produced about 43% of the world's helium in 2025. Qatar, 33%.",
+     "fuente": "usgs_he",
+     "valor": 43,
+     "ambito": "pais",
+     "pais": "us",
+     "ano": 2025,
+     "calculado": true
+    },
+    "sustituto": {
+     "es": "Nada lo sustituye por debajo de unos 256 grados bajo cero. La cinta superconductora puede funcionar con menos frío, con nitrógeno.",
+     "en": "Nothing replaces it below about −429 °F. Superconducting tape can work at less extreme cold, with nitrogen.",
+     "fuente": "usgs_he",
+     "hay": false
+    },
+    "plazo": null,
+    "notas": [],
+    "tema": "frio",
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "us",
+        "valor": 43
+       },
+       {
+        "pais": "qa",
+        "valor": 33
+       },
+       {
+        "pais": "ru",
+        "valor": 9
+       },
+       {
+        "pais": "dz",
+        "valor": 6
+       }
+      ],
+      "resto": 9,
+      "es": "Helio de todos los usos, no solo para la fusión. El total está redondeado.",
+      "en": "Helium for all uses, not only fusion. The total is rounded.",
+      "fuente": "usgs_he",
+      "calculado": true
+     }
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "vasija",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "magnetico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Cámara de vacío",
+     "que": "El recipiente de acero donde arde el gas. La de ITER pesa 5.200 toneladas y va en nueve trozos."
+    },
+    "en": {
+     "nombre": "Vacuum vessel",
+     "que": "The steel container where the gas burns. ITER's weighs 5,200 metric tons and comes in nine pieces."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "El último de los nueve trozos de la de ITER llegó a la obra en octubre de 2026: cinco europeos y cuatro coreanos.",
+      "en": "The last of ITER's nine pieces reached the site in October 2026: five European and four Korean.",
+      "fuente": "ans_vasija"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Ansaldo Nucleare, Westinghouse y Walter Tosto, para ITER.",
+       "en": "Ansaldo Nucleare, Westinghouse and Walter Tosto, for ITER.",
+       "fuente": "f4e_vasija",
+       "pais": "it"
+      },
+      {
+       "es": "Las piezas coreanas de ITER.",
+       "en": "The Korean pieces of ITER.",
+       "fuente": "f4e_vasija",
+       "pais": "kr"
+      }
+     ]
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "pared",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "magnetico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Pared y divertor",
+     "que": "Lo que mira al gas ardiendo y se lleva el calor y las cenizas. En ITER va cubierto de tungsteno."
+    },
+    "en": {
+     "nombre": "Wall and divertor",
+     "que": "What faces the burning gas and carries away the heat and ash. In ITER it is covered with tungsten."
+    },
+    "primero": null,
+    "sustituto": {
+     "es": "Algunas empresas eligen paredes líquidas, de metal o de sales fundidas. Están en investigación.",
+     "en": "Some companies choose liquid walls, of metal or molten salts. They are still being researched.",
+     "fuente": "scsp",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Alsymex, para ITER.",
+       "en": "Alsymex, for ITER.",
+       "fuente": "f4e_divertor",
+       "pais": "fr"
+      },
+      {
+       "es": "Research Instruments, para ITER.",
+       "en": "Research Instruments, for ITER.",
+       "fuente": "f4e_divertor",
+       "pais": "de"
+      },
+      {
+       "es": "La parte exterior del divertor de ITER.",
+       "en": "The outer part of the ITER divertor.",
+       "fuente": "f4e_divertor",
+       "pais": "jp"
+      },
+      {
+       "es": "La parte central del divertor de ITER.",
+       "en": "The central part of the ITER divertor.",
+       "fuente": "f4e_divertor",
+       "pais": "ru"
+      }
+     ]
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "tungsteno",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "pared",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Tungsteno",
+     "que": "El metal que aguanta más calor sin fundirse. En EE. UU., la mayor parte va a herramientas de corte."
+    },
+    "en": {
+     "nombre": "Tungsten",
+     "que": "The metal that withstands the most heat without melting. In the US, most of it goes into cutting tools."
+    },
+    "primero": {
+     "es": "China extrajo cerca del 79 % del tungsteno del mundo en 2025.",
+     "en": "China mined about 79% of the world's tungsten in 2025.",
+     "fuente": "usgs_w",
+     "valor": 79,
+     "ambito": "pais",
+     "pais": "cn",
+     "ano": 2025,
+     "calculado": true
+    },
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": {
+      "medida": "produccion",
+      "ano": 2025,
+      "reparto": [
+       {
+        "pais": "cn",
+        "valor": 79
+       },
+       {
+        "pais": "vn",
+        "valor": 4
+       },
+       {
+        "pais": "kz",
+        "valor": 3
+       }
+      ],
+      "resto": 14,
+      "es": "Tungsteno extraído de las minas, para todos los usos.",
+      "en": "Tungsten mined, for all uses.",
+      "fuente": "usgs_w",
+      "calculado": true
+     }
+    },
+    "comercio": [
+     {
+      "efecto": "vigente",
+      "es": "China exige permiso desde el 4 de febrero de 2025 para exportar varios productos de tungsteno, entre ellos el metal casi puro en piezas grandes.",
+      "en": "Since February 4, 2025, China has required a license to export several tungsten products, including large pieces of almost pure metal.",
+      "fuente": [
+       "mofcom_w"
+      ],
+      "revisado": "2027-01-01"
+     }
+    ],
+    "precio": {
+     "sueltos": [
+      {
+       "es": "El concentrado pasó en 2025 de 266 a 551 dólares por cada 10 kilos de óxido, en Róterdam.",
+       "en": "Concentrate rose during 2025 from $266 to $551 per 10 kilograms of oxide, in Rotterdam.",
+       "fuente": "usgs_w"
+      }
+     ]
+    }
+   },
+   {
+    "id": "calentamiento",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "magnetico",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Calentamiento del plasma",
+     "que": "Lleva el gas a más de 100 millones de grados, con microondas (girotrones) o con haces de partículas."
+    },
+    "en": {
+     "nombre": "Plasma heating",
+     "que": "Brings the gas to more than 100 million degrees, with microwaves (gyrotrons) or particle beams."
+    },
+    "primero": null,
+    "sustituto": {
+     "es": "Las microondas y los haces de partículas son alternativas: las empresas pueden elegir.",
+     "en": "Microwaves and particle beams are alternatives: companies can choose.",
+     "fuente": "scsp",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "De los 24 girotrones de ITER, Rusia y Japón hacen ocho cada uno, Europa seis, e India dos. Es el reparto de un proyecto, no del mercado.",
+      "en": "Of ITER's 24 gyrotrons, Russia and Japan make eight each, Europe six and India two. This is how one project is split, not the market.",
+      "fuente": "f4e_girotron"
+     },
+     {
+      "es": "El contrato de los seis europeos, con Thales, dura unos seis años. Incluye diseñarlos, hacerlos y probarlos; no es lo que se tarda en ampliar una fábrica.",
+      "en": "The contract for the six European ones, with Thales, runs for about six years. It covers designing, making and testing them; it is not the time to expand a factory.",
+      "fuente": "f4e_girotron"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Thales, girotrones para ITER.",
+       "en": "Thales, gyrotrons for ITER.",
+       "fuente": "f4e_girotron",
+       "pais": "fr"
+      },
+      {
+       "es": "Kyoto Fusioneering, girotrones.",
+       "en": "Kyoto Fusioneering, gyrotrons.",
+       "fuente": "scsp",
+       "pais": "jp"
+      },
+      {
+       "es": "Girotrones: dominó el sector durante décadas.",
+       "en": "Gyrotrons: it dominated the field for decades.",
+       "fuente": "scsp",
+       "pais": "ru"
+      },
+      {
+       "es": "General Atomics y TAE, haces de partículas.",
+       "en": "General Atomics and TAE, particle beams.",
+       "fuente": "scsp",
+       "pais": "us"
+      }
+     ]
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "id": "laseres",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "inercial",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Láseres de potencia",
+     "que": "Diodos que dan la luz y lentes que la guían. Tienen que disparar varias veces por segundo durante años."
+    },
+    "en": {
+     "nombre": "High-power lasers",
+     "que": "Diodes that provide the light and lenses that guide it. They have to fire several times a second for years."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Es el mayor atasco de las empresas que van por este camino, según la SCSP, que recoge un cálculo: los diodos serían el 60 % del coste de una central de láser. No se ha podido leer ese cálculo, así que no se usa como peso.",
+      "en": "It is the biggest bottleneck for companies on this path, according to the SCSP, which quotes one calculation: diodes would be 60% of the cost of a laser plant. That calculation could not be read, so it is not used as a share.",
+      "fuente": "scsp"
+     },
+     {
+      "es": "China es el país que más diodos exporta. Los de mejor calidad salen de EE. UU., Japón y Europa, sobre todo de Alemania.",
+      "en": "China exports more diodes than any other country. The best ones come from the US, Japan and Europe, above all Germany.",
+      "fuente": "scsp"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No hay un precio público. Según la SCSP, tendría que bajar unas diez veces.",
+      "en": "There is no public price. According to the SCSP, it would have to fall about tenfold."
+     }
+    }
+   },
+   {
+    "de": "espacio",
+    "id": "galio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "laseres",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ]
+   },
+   {
+    "de": "espacio",
+    "id": "germanio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "laseres",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ]
+   },
+   {
+    "id": "blancos",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "inercial",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Blancos de combustible",
+     "que": "Las bolitas congeladas que recibe el láser. Una central gastaría muchísimas al día."
+    },
+    "en": {
+     "nombre": "Fuel targets",
+     "que": "The frozen pellets the laser hits. A plant would use a huge number a day."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Sus materiales no son escasos. Lo difícil es hacerlas casi perfectas y muy baratas.",
+      "en": "Their materials are not scarce. The hard part is making them almost perfect and very cheap.",
+      "fuente": "scsp"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sueltos": [
+      {
+       "es": "En el laboratorio NIF, de EE. UU., pueden costar más de 10.000 dólares cada una. Muchos creen que harían falta a un dólar.",
+       "en": "At the US laboratory NIF, they can cost more than $10,000 each. Many believe they would need to cost one dollar.",
+       "fuente": "scsp"
+      }
+     ]
+    }
+   },
+   {
+    "id": "combustible_f",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "magnetico",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "inercial",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "pulsos",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Combustible",
+     "que": "Casi todas las empresas quieren usar deuterio y tritio, dos formas pesadas del hidrógeno."
+    },
+    "en": {
+     "nombre": "Fuel",
+     "que": "Almost all companies want to use deuterium and tritium, two heavy forms of hydrogen."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "grupo": true
+   },
+   {
+    "id": "deuterio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "combustible_f",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Deuterio",
+     "que": "Está en el agua del mar y no se acaba. Hay que separarlo."
+    },
+    "en": {
+     "nombre": "Deuterium",
+     "que": "It is in seawater and will not run out. It has to be separated."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sueltos": [
+      {
+       "es": "Unos 13 dólares el gramo, en 2025.",
+       "en": "About $13 per gram, in 2025.",
+       "fuente": "scsp"
+      }
+     ]
+    }
+   },
+   {
+    "id": "tritio",
+    "capa": 3,
+    "padres": [
+     {
+      "id": "combustible_f",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Tritio",
+     "que": "Es radiactivo y apenas existe en la naturaleza: la mitad desaparece cada doce años. Las centrales tendrían que fabricar el suyo."
+    },
+    "en": {
+     "nombre": "Tritium",
+     "que": "It is radioactive and barely exists in nature: half of it disappears every twelve years. Plants would have to make their own."
+    },
+    "primero": {
+     "es": "Solo una empresa lo vende: Ontario Power Generation, de Canadá, que lo saca de sus centrales nucleares.",
+     "en": "Only one company sells it: Ontario Power Generation, of Canada, which gets it from its nuclear plants.",
+     "fuente": "scsp",
+     "valor": 100,
+     "tres": null,
+     "ambito": "empresa"
+    },
+    "sustituto": {
+     "es": "Hay combustibles sin tritio, como el hidrógeno con boro, que algunas empresas prefieren. Piden bastante más temperatura.",
+     "en": "There are fuels without tritium, such as hydrogen with boron, which some companies prefer. They need much higher temperatures.",
+     "fuente": "scsp",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Hay entre 25 y 30 kilos disponibles en el mundo, e ITER prevé gastar 12.",
+      "en": "There are between 25 and 30 kilograms available in the world, and ITER plans to use 12.",
+      "fuente": "scsp"
+     },
+     {
+      "es": "Los reactores de agua pesada, como los de Canadá, son la única fuente comercial. El estudio es de 2018.",
+      "en": "Heavy water reactors, such as those in Canada, are the only commercial source. The study is from 2018.",
+      "fuente": "ukaea_t"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "Ontario Power Generation.",
+       "en": "Ontario Power Generation.",
+       "fuente": "scsp",
+       "pais": "ca"
+      }
+     ]
+    },
+    "precio": {
+     "sueltos": [
+      {
+       "es": "Entre 30.000 y 50.000 dólares el gramo, en 2025.",
+       "en": "Between $30,000 and $50,000 per gram, in 2025.",
+       "fuente": "scsp"
+      }
+     ]
+    }
+   },
+   {
+    "id": "litio6",
+    "capa": 4,
+    "padres": [
+     {
+      "id": "tritio",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Litio-6",
+     "que": "Una forma del litio que, dentro de la máquina, se convierte en tritio. Hay que separarla del litio normal."
+    },
+    "en": {
+     "nombre": "Lithium-6",
+     "que": "A form of lithium that turns into tritium inside the machine. It has to be separated from ordinary lithium."
+    },
+    "primero": null,
+    "sustituto": null,
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Solo Rusia y China producen litio enriquecido, y no consta que lo vendan para centrales de otros países. La fuente no da cuotas.",
+      "en": "Only Russia and China produce enriched lithium, and it is not known to be available for plants elsewhere. The source gives no shares.",
+      "fuente": "nei_li6"
+     },
+     {
+      "es": "EE. UU. no tiene producción comercial. Es el punto de más riesgo del informe de la SCSP.",
+      "en": "The US has no commercial production. It is the highest-risk item in the SCSP report.",
+      "fuente": "scsp"
+     },
+     {
+      "es": "Cuánto hay que enriquecerlo depende del diseño: hay cálculos del 25 % y del 90 %.",
+      "en": "How much it must be enriched depends on the design: there are estimates of 25% and 90%.",
+      "fuente": "scsp"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "de": "coche",
+    "id": "litio",
+    "capa": 5,
+    "padres": [
+     {
+      "id": "litio6",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "sustituto": null
+   },
+   {
+    "id": "electronica_f",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "magnetico",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "inercial",
+      "peso": null,
+      "motivo": "dato"
+     },
+     {
+      "id": "pulsos",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ],
+    "es": {
+     "nombre": "Electrónica de potencia",
+     "que": "Interruptores y condensadores que sueltan de golpe muchísima electricidad. En los caminos por pulsos es de lo que más cuesta."
+    },
+    "en": {
+     "nombre": "Power electronics",
+     "que": "Switches and capacitors that release a huge amount of electricity at once. On the pulsed paths it is among the biggest costs."
+    },
+    "primero": null,
+    "sustituto": {
+     "es": "En algunos diseños, las baterías pueden hacer el trabajo de los condensadores.",
+     "en": "In some designs, batteries can do the job of the capacitors.",
+     "fuente": "scsp",
+     "hay": true
+    },
+    "plazo": null,
+    "notas": [
+     {
+      "es": "Los condensadores tardan entre 18 y 24 meses en llegar. Es un plazo de entrega, no lo que se tarda en ampliar una fábrica.",
+      "en": "Capacitors take 18 to 24 months to arrive. That is the delivery time, not the time to expand a factory.",
+      "fuente": "scsp"
+     },
+     {
+      "es": "Helion solo encontró un proveedor capaz, en China, y acabó montando su propia fábrica de condensadores.",
+      "en": "Helion found only one capable supplier, in China, and ended up building its own capacitor factory.",
+      "fuente": "scsp"
+     },
+     {
+      "es": "El proveedor de interruptores más conocido, Dynex, es hoy de una empresa china.",
+      "en": "The best-known supplier of switches, Dynex, now belongs to a Chinese company.",
+      "fuente": "scsp"
+     }
+    ],
+    "fabrica": {
+     "empresas": null,
+     "paises": null,
+     "sitios": [
+      {
+       "es": "OCEM: interruptores.",
+       "en": "OCEM: switches.",
+       "fuente": "scsp",
+       "pais": "it"
+      },
+      {
+       "es": "JEMA: interruptores.",
+       "en": "JEMA: switches.",
+       "fuente": "scsp",
+       "pais": "es"
+      },
+      {
+       "es": "Siemens: interruptores.",
+       "en": "Siemens: switches.",
+       "fuente": "scsp",
+       "pais": "de"
+      }
+     ]
+    },
+    "precio": {
+     "sin": {
+      "es": "No se ha encontrado un precio público.",
+      "en": "No public price was found."
+     }
+    }
+   },
+   {
+    "de": "red",
+    "id": "cobre",
+    "capa": 2,
+    "padres": [
+     {
+      "id": "pulsos",
+      "peso": null,
+      "motivo": "dato"
+     }
+    ]
+   }
   ]
  },
  {
@@ -6523,7 +7729,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "frio"
    },
    {
     "id": "helio3",
@@ -6588,7 +7795,8 @@
        "fuente": "tqi_he3"
       }
      ]
-    }
+    },
+    "tema": "frio"
    },
    {
     "id": "laser",
@@ -6807,7 +8015,8 @@
       "es": "No se ha encontrado un precio público.",
       "en": "No public price was found."
      }
-    }
+    },
+    "tema": "frio"
    },
    {
     "id": "control",
@@ -7685,7 +8894,8 @@
        "fuente": "usgs_ga"
       }
      ]
-    }
+    },
+    "tema": "galio"
    },
    {
     "id": "germanio",
@@ -7738,7 +8948,8 @@
        "fuente": "usgs_ge"
       }
      ]
-    }
+    },
+    "tema": "galio"
    },
    {
     "id": "radiacion",

@@ -1531,5 +1531,18 @@
  "reco.cadenas": "What each thing depends on",
  "reco.cadenas.que": "Here you can see which parts are needed to make something and where they could easily run short. Tap a part to open its card.",
  "reco.hoy": "How things are today",
- "reco.hoy.que": "Press a reading to see its history; the daily report is below. The warnings are at the bottom of every tab."
+ "reco.hoy.que": "Press a reading to see its history; the daily report is below. The warnings are at the bottom of every tab.",
+ "cad.tema.frio": "Extreme cold and superconductors",
+ "cad.tema.frio.que": "Fusion magnets and many quantum computers only work close to absolute zero.",
+ "cad.tema.galio": "Gallium and germanium",
+ "cad.tema.galio.que": "Two metals in satellite solar cells and in laser diodes.",
+ "cad.tema.vapor": "Steam turbines",
+ "cad.tema.vapor.que": "They turn heat into electricity, whether it comes from splitting atoms or joining them.",
+ "cad.frente": "Not the same as:",
+ "cad.pais.qa": "Qatar",
+ "cad.pais.dz": "Algeria",
+ "cad.pais.ch": "Switzerland",
+ "cad.pais.it": "Italy",
+ "cad.pais.es": "Spain",
+ "cad.pais.vn": "Vietnam"
 }

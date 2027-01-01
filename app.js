@@ -3055,7 +3055,7 @@ const AVISOS = [
 ];
 const CON_TITULO = {'escnota.ajuste': 'escnota.ajuste.titulo', 'juego.aviso': 'juego.aviso.titulo', 'avisos.supuesto': 'leyenda.supuesto', 'avisos.periodo': 'expl.real_periodo', 'avisos.hoy': 'expl.moneda.hoy', 'avisos.sin': 'expl.moneda.sin', 'avisos.real': 'expl.real'};
 function avisoDe(k) {
-  if (k === '#cadenas') return ((dash.data('cadenas') || {}).data || []).filter((c) => c.aviso_coste).map((c) => pon('li', '', c[dash.idioma].nombre + ': ' + c.aviso_coste[dash.idioma]));
+  if (k === '#cadenas') return ((dash.data('cadenas') || {}).data || []).flatMap((c) => [c.aviso, c.aviso_coste].filter(Boolean).map((a) => pon('li', '', c[dash.idioma].nombre + ': ' + a[dash.idioma])));
   if (k[0] === '#') { const li = pon('li'); li.dataset.draw = k.slice(1); return [li]; }
   return [pon('li', '', (k === 'graf.aviso' || k === 'graf.gem.aviso' ? T(k + '.titulo') + ' ' : '') + T(k, CON_TITULO[k] ? {1: T(CON_TITULO[k])} : {}))];
 }
@@ -3564,13 +3564,14 @@ function cadBoton(id, nodo) { const b = pon('button', 'p27-segb', cadenas().find
 dash.draw('cad-enlaces', (el) => {
   const c = cadena(), l = dash.idioma, filas = [], fila = (clave, xs) => { if (!xs.length) return; const ul = pon('ul'); ul.append(...xs.map(([id, ns]) => { const li = pon('li'); li.append(cadBoton(id), ' ', ns.map((n) => n[l].nombre).join(', ')); return li; })); filas.push(pon('b', '', T(clave)), ul); };
   const con = (ns) => ns.filter((x) => x[1].length), otras = cadenas().filter((o) => o.id !== c.id);
+  if (c.frente) { const p = pon('p', 'p27-cad-frente'); p.append(pon('b', '', T('cad.frente')), ' ', cadBoton(c.frente.id), ' ', c.frente[l]); filas.push(p); } // dos cadenas que se confunden
   fila('cad.enl.dependen', con(otras.map((o) => [o.id, o.nodos.filter((n) => n.cadena === c.id)])));
   fila('cad.enl.usa', con(otras.map((o) => [o.id, c.nodos.filter((n) => n.cadena === o.id)])));
   fila('cad.enl.comparte', con(otras.map((o) => [o.id, c.nodos.filter((n) => cadComparten(c, n).includes(o))])));
   el.hidden = !filas.length; el.replaceChildren(...filas);
 });
 // Lo que comparten varias cadenas, por temas (`tema` en cada eslabón). El orden es siempre este: no se ordenan por riesgo. Un tema que solo está en una cadena no sale.
-const CAD_TEMAS = ['cobre', 'tierras', 'chips', 'red', 'baterias'];
+const CAD_TEMAS = ['cobre', 'tierras', 'chips', 'red', 'baterias', 'frio', 'galio', 'vapor'];
 dash.draw('cad-temas', (el) => {
   const l = dash.idioma, veces = d3.rollup(cadenas().flatMap((c) => c.nodos.map((n) => cadOrigen(c, n))), (v) => v.length, (x) => x);
   el.replaceChildren(...CAD_TEMAS.flatMap((t) => {
@@ -3590,7 +3591,8 @@ dash.draw('cad-activos', (el) => {
 });
 dash.draw('cad-vista', () => { document.querySelectorAll('[data-cad-vista]').forEach((b) => dash.marca(b, b.dataset.cadVista === state.cad.vista)); });
 dash.draw('cad-ayuda', (el) => { el.textContent = T('cad.ayuda.' + state.cad.vista); });
-dash.draw('cad-ojo', (el) => { const a = state.cad.vista === 'coste' && cadena().aviso_coste; el.hidden = !a; el.textContent = a ? a[dash.idioma] : ''; });
+// `aviso` vale para toda la cadena y se ve en todas las vistas; `aviso_coste`, solo en la del coste.
+dash.draw('cad-ojo', (el) => { const c = cadena(), a = [c.aviso, state.cad.vista === 'coste' && c.aviso_coste].filter(Boolean); el.hidden = !a.length; el.textContent = a.map((x) => x[dash.idioma]).join(' '); });
 dash.draw('cad-leyenda', (el) => {
   const li = (muestra, texto) => { const x = pon('li'); x.append(muestra, texto); return x; }, vista = state.cad.vista, paises = [...new Set(cadena().nodos.map((n) => cadPais(n)?.pais).filter(Boolean))];
   el.replaceChildren(...(vista === 'estrechez' ? [li(cadMarca(true), T('cad.ley.si')), li(cadMarca(false), T('cad.ley.no')), li(cadMarca(null), T('cad.ley.nada')), ...(cadena().nodos.some((n) => cadNivel(n).dep) ? [li(cadMarca('depende'), T('cad.ley.depende'))] : []), ...[0, 1, 2, 3, 'nada'].map((k) => li(pon('span', 'p27-cad-c p27-cad-n-' + k), T('cad.nivel.' + k)))] : []),

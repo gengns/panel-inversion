@@ -1531,5 +1531,18 @@
  "reco.cadenas": "De qué depende cada cosa",
  "reco.cadenas.que": "Aquí se ve qué piezas hacen falta para fabricar algo y dónde es fácil que falten. Toca una pieza para abrir su ficha.",
  "reco.hoy": "Cómo está todo hoy",
- "reco.hoy.que": "Pulsa una lectura para ver su historia; debajo está el informe del día. Al pie de todas las pestañas están las advertencias."
+ "reco.hoy.que": "Pulsa una lectura para ver su historia; debajo está el informe del día. Al pie de todas las pestañas están las advertencias.",
+ "cad.tema.frio": "Frío extremo y superconductores",
+ "cad.tema.frio.que": "Los imanes de la fusión y muchos ordenadores cuánticos solo funcionan casi al cero absoluto.",
+ "cad.tema.galio": "Galio y germanio",
+ "cad.tema.galio.que": "Dos metales de las células solares de los satélites y de los diodos de los láseres.",
+ "cad.tema.vapor": "Turbinas de vapor",
+ "cad.tema.vapor.que": "Convierten el calor en electricidad, venga de partir átomos o de unirlos.",
+ "cad.frente": "No es lo mismo que:",
+ "cad.pais.qa": "Catar",
+ "cad.pais.dz": "Argelia",
+ "cad.pais.ch": "Suiza",
+ "cad.pais.it": "Italia",
+ "cad.pais.es": "España",
+ "cad.pais.vn": "Vietnam"
 }

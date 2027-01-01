@@ -163,7 +163,8 @@ for (const c of cadListas) {
   const textos = (x, campos, que) => ['es', 'en'].forEach((l) => campos.forEach((k) => { if (typeof (k ? x[l]?.[k] : x[l]) !== 'string' || !(k ? x[l][k] : x[l]).trim()) mal(que + ': falta el texto en ' + l); }));
   if (!ES_FECHA.test(c.fecha) || porId.size !== c.nodos.length) mal(donde + ': falta la fecha o hay un id repetido');
   if (!iconos.some((i) => i.id === c.icono)) mal(donde + ': el icono ' + c.icono + ' no está en data/iconos.json');
-  textos(c, ['nombre'], donde); if (c.aviso_coste) textos(c.aviso_coste, [''], donde + ', aviso');
+  textos(c, ['nombre'], donde); if (c.aviso_coste) textos(c.aviso_coste, [''], donde + ', aviso'); if (c.aviso) textos(c.aviso, [''], donde + ', aviso');
+  if (c.frente) { textos(c.frente, [''], donde + ', frente'); const o = cadCrudas.find((x) => x.id === c.frente.id); if (o?.frente?.id !== c.id || o.frente.es !== c.frente.es || o.frente.en !== c.frente.en) mal(donde + ': `frente` tiene que estar igual en las dos cadenas'); }
   if (c.nodos.some((n) => n.padres.some((p) => c.fuentes[p.peso?.fuente]?.estado === 'proyeccion')) && !c.aviso_coste) mal(donde + ': si los pesos son una proyección, `aviso_coste` tiene que decirlo');
   // La frase de arriba nombra lo que más pesa en el producto y los eslabones con más respuestas «sí»: si los datos cambian, hay que reescribirla.
   if (c.resumen) {
