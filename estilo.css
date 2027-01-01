@@ -758,7 +758,7 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 /* «Histórico»: el gráfico delante y, al lado, las series en casillas. */
 .p27 .p27-graf-dice{margin:0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);max-width:none;min-height:1.4em}
 #graf-lado{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
-#graf-lado .p27-familias{flex-direction:column;align-items:stretch;gap:12px}#graf-lado .p27-seg{gap:2px}
+#graf-lado .p27-familias{flex-direction:column;align-items:stretch;gap:12px}#graf-lado .p27-seg{gap:6px}
 #graf-lado .p27-serie-b{min-height:36px;width:100%;justify-content:flex-start;text-align:left;border-color:transparent;border-radius:6px;background:none}
 #graf-lado .p27-serie-b[aria-pressed="true"]{padding:3px 6px;border:0;background:none}
 #graf-lado .p27-serie-b:hover{background:var(--color-bg)}
@@ -810,7 +810,7 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 .p27-tab[aria-selected="false"]:hover{color:var(--color-fg);border-bottom-color:var(--color-borde-control)}
 .p27-tab[aria-selected="true"]{border-bottom-color:var(--color-fg);-webkit-text-stroke:.4px currentColor}
 .p27-sub-nota{margin:0;max-width:none}
-.p27-sub .p27-bar0{gap:8px 20px}
+.p27-sub .p27-bar0{gap:8px 20px;padding-block:12px} /* 12 px hasta las pestañas, cuando van encima, y hasta la línea */
 .p27-plazo{position:relative}
 .p27-plz{min-width:36px;min-height:32px;text-align:center}
 .p27-otro-b{font:inherit;font-size:var(--cds-font-size-caption);min-height:32px;padding:3px 10px;color:var(--color-fg);background:none;border:1px dashed var(--color-borde-control);border-radius:999px;cursor:pointer;font-variant-numeric:tabular-nums}
@@ -909,7 +909,7 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
  .p27-cab-d{gap:6px}
  .p27-sub{display:contents}
  .p27-tabs{border-bottom:1px solid var(--color-border-line);margin:calc(0px - var(--cds-gap-lg)) calc(-1*var(--lado)) 0;padding:0 var(--lado);align-self:stretch;max-width:none}
- .p27-sub .p27-bar0{padding-bottom:8px;margin-top:-12px;background:var(--color-bg)}
+ .p27-sub .p27-bar0{padding-block:8px 12px;margin-top:-12px;background:var(--color-bg)}
  .p27-bar0 .p27-eur{display:contents}
  #nota-explorar{display:none}#nota-actualidad{margin:-8px 0 -6px}
  /* La inflación va en la primera fila de la barra, que se esconde al bajar: se queda fijo lo que cambia. */
@@ -944,7 +944,7 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 #graf-lado .p27-more>summary{display:flex;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--color-borde-control);border-radius:12px;font-size:14px;list-style:none;text-decoration:none;color:var(--color-fg)}
 #graf-lado .p27-more>summary::-webkit-details-marker{display:none}#graf-lado .p27-more>summary::after{content:" ▾" / "";white-space:pre}#graf-lado .p27-more[open]>summary::after{content:" ▴" / ""}
 #graf-lado .p27-more[open]>summary{margin-bottom:12px}#graf-lado .p27-more #graf-ajustes{margin-top:12px}
-#graf-contexto{gap:2px}
+#graf-contexto{gap:6px}
 .p27-graf-t{display:contents}
 .p27-graf-cab:has(>.p27-graf-t){display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t n b" "k k k";gap:2px 14px;align-items:start}
 .p27-graf-t>.p27-graf-dice{grid-area:t}.p27-graf-t>.p27-k{grid-area:k}.p27-graf-cab>#graf-tramo{grid-area:n;padding-top:4px}.p27-graf-cab:has(>.p27-graf-t)>.p27-llena-b{grid-area:b}

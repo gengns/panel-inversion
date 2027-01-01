@@ -73,7 +73,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `visita-prueba.mjs`, `tutorial-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs` y `actualidad-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, el resumen desde la última visita, el tutorial, la partida, los avisos, los gráficos y las zonas «Explorar» y «Actualidad»; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
+| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `visita-prueba.mjs`, `tutorial-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs`, `actualidad-prueba.mjs` y `separa-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, el resumen desde la última visita, el tutorial, la partida, los avisos, los gráficos, las zonas «Explorar» y «Actualidad» y que nada quede pegado, cortado ni solapado en los anchos de tableta; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, exclusivas de agencia sin su «según», fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene las listas de agencias y de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
 | `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
@@ -293,7 +293,7 @@ A la izquierda, la cartera en una sola tarjeta: una fila por activo con su peso,
 
 - «⋯», en cada fila: bajar o subir de 5 en 5 puntos, fijar el peso y quitar el activo. Un peso fijado enseña su candado en la fila; al pulsarlo se suelta.
 - «Plantillas», en la cabecera de la tarjeta.
-- «Otro», junto a los plazos de 1, 3, 5 y 10 años: cualquier plazo de 1 a 10.
+- «Otro», junto a los plazos de 1, 3, 5 y 10 años: cualquier plazo de 1 a 10. El elegido sale en su orden («7 años», entre 5 y 10).
 - Debajo de los botones: el camino año a año, el anillo por grupos, lo peor que ya ha pasado y qué significa cada escenario.
 
 Quien entra sin ninguna cartera, ni en curso ni guardada, la ve vacía, con las cuatro plantillas a la vista. Son ejemplos de reparto puestos a mano, no recomendaciones: lo dice cada una al dejarla pulsada, y también «Advertencias». Quien ya tenía una cartera la conserva.

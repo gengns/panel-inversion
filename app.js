@@ -750,7 +750,11 @@ const anosTxt = (n) => T(n === 1 ? 'anos.uno' : 'anos.varios', {n: n});
 dash.draw('plazo-txt', (el) => { el.textContent = anosTxt(state.plazo); });
 // En pantalla ancha, los demás plazos están a un clic: el botón dice el elegido si no es uno de los cuatro.
 state.plazoVe = false;
-dash.draw('plazo-otro', (el) => { const suelto = ![1, 3, 5, 10].includes(state.plazo); el.textContent = suelto ? anosTxt(state.plazo) : T('plazo.otro'); el.classList.toggle('p27-puesto', suelto); el.setAttribute('aria-expanded', state.plazoVe); document.getElementById('plazo-caja').classList.toggle('p27-ve', state.plazoVe); });
+dash.draw('plazo-otro', (el) => { const suelto = ![1, 3, 5, 10].includes(state.plazo); el.textContent = suelto ? anosTxt(state.plazo) : T('plazo.otro'); el.classList.toggle('p27-puesto', suelto);
+  // El elegido a mano va en su orden entre los fijos («7 años», entre 5 y 10); «Otro», al final.
+  const grupo = document.querySelector('.p27-plazo > .p27-seg'), tras = suelto ? Array.from(grupo.querySelectorAll('.p27-plz')).find((b) => +b.dataset.plazo > state.plazo) : null, conFoco = document.activeElement === el;
+  if (tras ? el.nextElementSibling !== tras : el.parentElement === grupo) { if (tras) tras.before(el); else grupo.after(el); if (conFoco) el.focus({preventScroll: true}); }
+  el.setAttribute('aria-expanded', state.plazoVe); document.getElementById('plazo-caja').classList.toggle('p27-ve', state.plazoVe); });
 dash.draw('peso', (el) => {
   const m = mesaDe(el); if (!m) return;
   const w = m.pesos[el.dataset.b] || 0, t = d3.sum(Object.values(m.pesos));
@@ -2958,7 +2962,12 @@ function recupera() {
     const k = s.creada; if (k && /^\d{4}-\d\d-\d\d$/.test(k.fecha) && k.fecha <= hoyISO() && k.pesos && typeof k.pesos === 'object' && !Array.isArray(k.pesos)) state.creada = {fecha: k.fecha, pesos: {...k.pesos}};
   }
 }
-const ponImporte = () => document.querySelectorAll('#sim-importe').forEach((i) => { i.value = state.importe; });
+// El importe lleva separador de millares salvo mientras se escribe. Al leerlo valen las dos formas: «50.000» y «50000».
+const ponImporte = () => { const i = document.getElementById('sim-importe'); i.value = document.activeElement === i ? String(state.importe) : F.int(state.importe); };
+function leeImporte(t) {
+  const es = dash.idioma !== 'en', mil = es ? '.' : ',', x = t.replace(/[\s€]/g, '');
+  return Number(new RegExp('^\\d{1,3}(\\' + mil + '\\d{3})+(\\D|$)').test(x) ? x.split(mil).join('').replace(',', '.') : x.replace(',', '.'));
+}
 function plantilla(nombre) {
   if (nombre === '@iguales') ponReparto(Object.fromEntries(Object.keys(state.pesos).map((b) => [b, 1])));
   else {
@@ -3208,9 +3217,11 @@ document.addEventListener('pointerdown', (e) => { if (state.plazoVe && !e.target
 document.querySelector('.p27-plazo').addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.plazoVe) { state.plazoVe = false; dash.draw('plazo-otro'); document.getElementById('plazo-otro').focus(); } });
 document.querySelectorAll('.p27-plz-r').forEach((r) => { r.addEventListener('input', () => { state.plazo = +r.value; sincroniza(); redibuja(); }); });
 document.querySelectorAll('.p27-esc').forEach((sel) => { sel.addEventListener('change', () => { state.esc = sel.value; dash.draw('c-bloques'); }); });
-document.querySelectorAll('#sim-importe').forEach((inp) => {
-  inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (isFinite(v) && v > 0) { state.importe = v; redibuja(); } });
-});
+{
+  const inp = document.getElementById('sim-importe'), pon = (v) => { if (isFinite(v) && v > 0) { state.importe = v; redibuja(); } };
+  inp.addEventListener('input', () => pon(leeImporte(inp.value))); inp.addEventListener('focus', ponImporte); inp.addEventListener('blur', () => { inp.value = F.int(state.importe); });
+  inp.addEventListener('keydown', (e) => { const d = {ArrowUp: 1000, ArrowDown: -1000}[e.key]; if (d) { e.preventDefault(); pon(Math.max(100, state.importe + d)); ponImporte(); } });
+}
 document.querySelectorAll('[data-draw="real"]').forEach((x) => { x.addEventListener('change', (e) => { state.real = e.target.checked; redibuja(); }); });
 const compCambia = () => { COMP.forEach((n) => dash.draw(n)); recuerda(); };
 document.getElementById('comp-lista').addEventListener('click', (e) => {
