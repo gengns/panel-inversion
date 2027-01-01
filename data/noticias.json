@@ -1,5 +1,14 @@
 [
  {
+  "id": "n2effa48ef6",
+  "fecha": "2027-01-01",
+  "titular": "China amenaza con represalias por el veto de EEUU a sus coches: baterías, minerales y tierras raras",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/2027/01/01/6b378699e9cf4af01d8b456f.html"
+ },
+ {
   "id": "n076ad0d590",
   "fecha": "2026-12-31",
   "titular": "Las gestoras centran sus inversiones de 2027 en los ganadores de la IA y en la vuelta de la renta fija",
@@ -358,15 +367,6 @@
   "afecta": "Infraestructura de IA",
   "fuente": "El País",
   "url": "https://elpais.com/economia/2026-12-29/el-consumo-de-luz-para-ia-se-dispara-mientras-el-pp-plantea-derogar-el-decreto-de-centros-de-datos.html"
- },
- {
-  "id": "n43b73224bf",
-  "fecha": "2026-12-28",
-  "titular": "Telefónica continúa la venta de activos en el exterior con la red de cobre de Brasil y dos 'contact centers' en Alemania",
-  "por_que": "",
-  "afecta": "Emergentes",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/empresas/2026/12/28/6b2121d6e85ece32248b45a4.html"
  },
  {
   "id": "n4c1403438d",

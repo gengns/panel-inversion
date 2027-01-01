@@ -46,7 +46,7 @@
  {
   "id": "tipo_bce",
   "valor": 2.75,
-  "fecha": "2026-12-31",
+  "fecha": "2027-01-01",
   "desde": "2026-12-23",
   "sentido": 1,
   "cambios": 3,
@@ -60,7 +60,7 @@
  {
   "id": "tipo_fed",
   "valor": 4,
-  "fecha": "2026-12-31",
+  "fecha": "2027-01-01",
   "desde": "2026-12-10",
   "sentido": 1,
   "cambios": 2,
