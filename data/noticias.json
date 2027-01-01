@@ -1,5 +1,14 @@
 [
  {
+  "id": "n044eeaef5a",
+  "fecha": "2027-01-01",
+  "titular": "Por qué las empresas deben prepararse ya para una amenaza cuántica que aún no ha llegado",
+  "por_que": "",
+  "afecta": "Computación cuántica",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/tecnologia/2027/01/01/empresas-deben-prepararse-amenaza-cuantica-aun-llegado.html"
+ },
+ {
   "id": "n2effa48ef6",
   "fecha": "2027-01-01",
   "titular": "China amenaza con represalias por el veto de EEUU a sus coches: baterías, minerales y tierras raras",
@@ -9,6 +18,15 @@
   "url": "https://www.elmundo.es/economia/2027/01/01/6b378699e9cf4af01d8b456f.html"
  },
  {
+  "id": "n731bedcc77",
+  "fecha": "2027-01-01",
+  "titular": "Alex Karp, el filósofo que domina el campo de batalla con la IA",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/tecnologia/2027/01/01/alex-karp-filosofo-domina-campo-batalla-ia.html"
+ },
+ {
   "id": "n076ad0d590",
   "fecha": "2026-12-31",
   "titular": "Las gestoras centran sus inversiones de 2027 en los ganadores de la IA y en la vuelta de la renta fija",
@@ -16,6 +34,15 @@
   "afecta": "Infraestructura de IA",
   "fuente": "Europa Press",
   "url": "https://www.europapress.es/economia/finanzas-00340/noticia-gestoras-centran-inversiones-2027-ganadores-ia-vuelta-renta-fija-20261231123003.html"
+ },
+ {
+  "id": "n0ac04b01f6",
+  "fecha": "2026-12-31",
+  "titular": "El año de la institucionalización de las criptomonedas",
+  "por_que": "",
+  "afecta": "Bitcoin",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/criptomonedas/2026/12/31/ano-institucionalizacion-criptomonedas.html"
  },
  {
   "id": "n35245f25c6",
@@ -31,7 +58,7 @@
   "fecha": "2026-12-31",
   "titular": "Estados Unidos impone aranceles del 15% al cobre y sacude el mercado mundial del metal",
   "por_que": "",
-  "afecta": "Bolsa mundial",
+  "afecta": "Bolsa mundial y Cobre",
   "fuente": "El País",
   "url": "https://elpais.com/economia/2026-12-31/trump-impone-aranceles-del-15-al-cobre-y-sacude-el-mercado-mundial-del-metal.html"
  },
@@ -315,6 +342,15 @@
   "url": "https://elpais.com/economia/2026-12-30/la-inflacion-cae-al-35-en-diciembre-por-la-bajada-del-precio-de-los-carburantes.html"
  },
  {
+  "id": "n11b9548781",
+  "fecha": "2026-12-29",
+  "titular": "Tres detonantes de los tres meses fatídicos del bitcoin",
+  "por_que": "",
+  "afecta": "Bitcoin",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/criptomonedas/2026/12/29/tres-detonantes-tres-meses-fatidicos-bitcoin.html"
+ },
+ {
   "id": "n2ac9eccb89",
   "fecha": "2026-12-29",
   "titular": "Lula nombra a Rossano Maranhão como nuevo consejero delegado de Banco do Brasil",
@@ -405,13 +441,13 @@
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-28/el-yen-cae-a-minimos-de-julio-tras-el-ataque-de-ee-uu-a-cuba-y-crecen-los-rumores-de-intervencion-del-banco-de-japon.html"
  },
  {
-  "id": "n9d567ffaa6",
+  "id": "na25d74d81d",
   "fecha": "2026-12-28",
-  "titular": "Los valores del Ibex que afrontan 2027 más presionados por los bajistas",
+  "titular": "El reloj de arena que obliga a cambiar todas las cerraduras de Internet cada vez más rápido y hace temblar a la banca y el bitcoin",
   "por_que": "",
-  "afecta": "Bolsa europea",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/mercados/2026/12/28/valores-ibex-afrontan-2027-presionados-bajistas.html"
+  "afecta": "Bitcoin",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/28/6b25785be9cf4ac5538b459f.html"
  },
  {
   "id": "nf0f7ecbe03",
@@ -421,6 +457,15 @@
   "afecta": "Infraestructura de IA",
   "fuente": "El País",
   "url": "https://elpais.com/economia/2026-12-28/singapur-imputa-a-megaspeed-en-el-centro-del-escandalo-de-nvidia.html"
+ },
+ {
+  "id": "nff4e1daa90",
+  "fecha": "2026-12-28",
+  "titular": "Seis meses después de MiCA: grandes ausencias (Binance) y una petición de los reguladores para poder \"bloquear\" a los proveedores de criptomonedas",
+  "por_que": "",
+  "afecta": "Bitcoin",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/dinero-inversion/2026/12/28/6b293029e9cf4a586a8b458f.html"
  },
  {
   "id": "nabea4ee081",

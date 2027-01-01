@@ -101,6 +101,8 @@ const TEMAS = [
   ['energia', [G.energia, G.nuclear]],
   ['metales', [G.oro, G.plata, G.cobre, G.metales, G.raras]],
   ['emergentes', [G.emergentes]],
+  ['cuantica', [G.cuantica]],
+  ['bitcoin', [G.bitcoin]],
 ];
 
 const llano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -121,10 +123,36 @@ const prepara = (grupos) => grupos.flatMap((g) => {
 });
 const LISTOS = BLOQUES.map(([nombre, grupos]) => [nombre, prepara(grupos)]);
 const TEMAS_LISTOS = TEMAS.map(([id, grupos]) => [id, prepara(grupos)]);
+
+// Relleno: titulares que salen a diario solo para dar la cotización («El precio del Bitcoin hoy») y predicciones de precio de estos activos. No se guardan en ningún sitio.
+const DE_ESTOS = '(?:bitcoin|btc|ethereum|cripto(?:moneda|divisa|activo)?s?|plata|cobre|uranio|silver|copper|uranium|crypto(?:currenc(?:y|ies))?)';
+const RELLENO = [
+  `(?:precio|cotizacion|valor) (?:del?|de la|de las|de los) ${DE_ESTOS} hoy`, `^${DE_ESTOS},? (?:hoy|today)`, `${DE_ESTOS} price(?:s)? today`, `price of ${DE_ESTOS} today`,
+  `(?:cuanto (?:vale|cuesta|valdra)|a cuanto (?:esta|cotiza)) .*${DE_ESTOS}`,
+  `(?:prediccion(?:es)?|pronosticos?|precio objetivo) .*${DE_ESTOS}`, `${DE_ESTOS} .*(?:prediccion(?:es)?|pronosticos?|precio objetivo)`, `${DE_ESTOS} price (?:prediction|forecast|target)s?`, `price (?:prediction|forecast|target)s? .*${DE_ESTOS}`,
+  `${DE_ESTOS} .*(?:llegara|alcanzara|valdra|podria (?:llegar|alcanzar|subir|caer|valer)|(?:could|will|may) (?:hit|reach|fall to|rise to)) .*\\d`,
+].map((p) => new RegExp('(?<![\\p{L}\\p{N}])(?:' + p + ')', 'u'));
+export const relleno = (titular) => RELLENO.some((p) => p.test(llano(titular)));
+
+// Máximo por activo y día de los titulares que solo hablan de alguno de estos cinco, para que no tapen a los demás. Los que tocan también otro activo del panel entran siempre y no cuentan.
+// `antes`: las direcciones ya guardadas, que tienen preferencia: así la lista no baila de una lectura a otra.
+const CON_TOPE = new Set(BLOQUES.filter(([, [g]]) => [G.plata, G.cobre, G.cuantica, G.nuclear, G.bitcoin].includes(g)).map(([n]) => n.es));
+export const MAX_POR_ACTIVO = 2;
+const soloDe = (n, dedicada) => { const b = bloques(n.titular, 'es', dedicada); return b.length && b.every((x) => CON_TOPE.has(x)) ? b : null; };
+export const esSolo = (n, dedicada = false) => !!soloDe(n, dedicada);
+export function conTope(noticias, antes = new Set(), dedicadas = new Set()) {
+  const van = {}, fuera = new Set();
+  [...noticias].sort((a, b) => antes.has(b.url) - antes.has(a.url)).forEach((n) => {
+    const b = soloDe(n, dedicadas.has(n.fuente)); if (!b) return; const claves = b.map((x) => n.fecha + x);
+    if (claves.every((k) => van[k] >= MAX_POR_ACTIVO)) fuera.add(n); else claves.forEach((k) => { van[k] = (van[k] || 0) + 1; });
+  });
+  return noticias.filter((n) => !fuera.has(n));
+}
 const limpio = (titular) => llano(titular).replace(FUERA, ' ');
 
 // `dedicada`: si el titular viene de una fuente dedicada a la IA.
 export function bloques(titular, idioma, dedicada = false) {
+  if (relleno(titular)) return [];
   const t = limpio(titular);
   return LISTOS.filter(([, pruebas]) => pruebas.some((p) => p(t, dedicada))).map(([n]) => n[idioma]).slice(0, 3);
 }
@@ -132,6 +160,7 @@ export function bloques(titular, idioma, dedicada = false) {
 export const afecta = (titular, idioma, dedicada) => bloques(titular, idioma, dedicada).join(', ').replace(/, ([^,]*)$/, idioma === 'en' ? ' and $1' : ' y $1');
 
 export function temas(titular, dedicada = false) {
+  if (relleno(titular)) return [];
   const t = limpio(titular);
   return TEMAS_LISTOS.filter(([, pruebas]) => pruebas.some((p) => p(t, dedicada))).map(([id]) => id);
 }

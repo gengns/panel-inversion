@@ -7,7 +7,7 @@
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {afecta, sinRepetidos, temas} from './filtro.mjs';
+import {afecta, conTope, esSolo, sinRepetidos, temas} from './filtro.mjs';
 import {diaEnMadrid, motivo, resumen} from './registro.mjs';
 import {campo, sinHtml} from './rss.mjs';
 
@@ -90,15 +90,17 @@ async function actualiza(idioma, carpeta, ahora) {
   if (!bien) { di('No ha respondido ningún canal: se dejan los archivos como estaban.'); return 0; }
   const comun = {medios: new Set(fuentes.map((f) => f.fuente)), ahora};
 
-  const porFuente = {}; // tope por medio: se quedan las más recientes
-  const noticias = junta(await leeLista(carpeta + '/noticias.json'), leidas, {...comun, dias: DIAS,
-    clasifica: ({id, fecha, titular, fuente, url}) => { const bloques = afecta(titular, idioma, dedicadas.has(fuente)); return bloques ? {id, fecha, titular, por_que: '', afecta: bloques, fuente, url} : null; }})
-    .filter((n) => (porFuente[n.fuente] = (porFuente[n.fuente] || 0) + 1) <= MAX_POR_FUENTE);
+  // Tope por activo y día en los cinco de `conTope`, y por medio: se quedan las más recientes. Las que solo hablan de esos cinco tienen su propio tope y no ocupan sitio en el del medio.
+  const urls = (l) => new Set(l.map((n) => n.url)), habia = await leeLista(carpeta + '/noticias.json'), porFuente = {};
+  const hay = conTope(junta(habia, leidas, {...comun, dias: DIAS,
+    clasifica: ({id, fecha, titular, fuente, url}) => { const bloques = afecta(titular, idioma, dedicadas.has(fuente)); return bloques ? {id, fecha, titular, por_que: '', afecta: bloques, fuente, url} : null; }}), urls(habia), dedicadas);
+  const noticias = hay.filter((n) => esSolo(n, dedicadas.has(n.fuente)) || (porFuente[n.fuente] = (porFuente[n.fuente] || 0) + 1) <= MAX_POR_FUENTE);
   if (!noticias.length) di('No hay noticias recientes: se deja el archivo como estaba.');
   else di((await guarda(carpeta + '/noticias.json', JSON.stringify(noticias, null, 1)) ? 'Escritas ' : 'Sin cambios: ') + noticias.length + ' noticias.');
 
-  const archivo = junta(await leeLista(carpeta + '/archivo.json'), leidas, {...comun, dias: DIAS_ARCHIVO,
-    clasifica: ({id, fecha, titular, fuente, url}) => { const t = temas(titular, dedicadas.has(fuente)); return t.length ? {id, fecha, titular, temas: t, fuente, url} : null; }});
+  const guardados = await leeLista(carpeta + '/archivo.json');
+  const archivo = conTope(junta(guardados, leidas, {...comun, dias: DIAS_ARCHIVO,
+    clasifica: ({id, fecha, titular, fuente, url}) => { const t = temas(titular, dedicadas.has(fuente)); return t.length ? {id, fecha, titular, temas: t, fuente, url} : null; }}), urls(guardados), dedicadas);
   // Una fila por línea: ocupa menos y en el historial solo cambian las que entran o salen.
   di((await guarda(carpeta + '/archivo.json', '[\n' + archivo.map((n) => JSON.stringify(n)).join(',\n') + '\n]\n') ? 'Escritos ' : 'Sin cambios: ') + archivo.length + ' titulares en el archivo de ' + DIAS_ARCHIVO + ' días.');
   return bien;

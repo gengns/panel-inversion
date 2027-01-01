@@ -2066,7 +2066,7 @@ dash.draw('lectura', (el) => {
 });
 
 // --- Archivo de 30 días: se descarga al abrir su desplegable. Titulares tal como los publica cada medio, sin resumir ni traducir.
-const TEMAS_ARCHIVO = ['ia', 'tipos', 'energia', 'metales', 'emergentes'], PASO_ARCHIVO = 20;
+const TEMAS_ARCHIVO = ['ia', 'tipos', 'energia', 'metales', 'emergentes', 'cuantica', 'bitcoin'], PASO_ARCHIVO = 20;
 state.archivo = {tema: '', ver: PASO_ARCHIVO};
 function pintaArchivo(el, filas) {
   const a = state.archivo, botones = el.querySelector('.p27-archivo-temas'), caja = el.querySelector('.p27-archivo-l'), mas = el.querySelector('.p27-archivo-mas');
