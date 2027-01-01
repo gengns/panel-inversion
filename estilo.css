@@ -997,3 +997,30 @@ html:has(#partida:not([hidden]) #juego-tablero:not([hidden])){scroll-padding-top
 .p27-visita-l a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;min-height:44px;padding:6px 0;box-sizing:border-box;text-decoration:none}.p27-visita-l a>span:first-child{flex:0 1 auto;max-width:80ch;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .p27-visita-l .p27-chip{display:inline-block}.p27-visita .p27-btn{min-height:44px;margin:8px 0 12px}
 .p27-segb[aria-disabled="true"]{opacity:.45;cursor:default}
+/* Tutorial, su tarjeta y el glosario. Sin animaciones. */
+.p27-cab .p27-como{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;white-space:nowrap}
+.p27-como svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:699px),(min-width:1000px) and (max-width:1199px){.p27-cab .p27-como{padding:0}.p27-como span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.p27-tuto-t{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px 18px}
+.p27-tuto-t[hidden],.p27-tuto [hidden]{display:none}
+.p27-tuto-t h3,.p27-tuto-t p{margin:0}.p27-tuto-t h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.p27-tuto-tb,.p27-tuto-fin{display:flex;flex-wrap:wrap;gap:8px}
+.p27-tuto .p27-btn,.p27-tuto-t .p27-btn{min-height:44px}
+.p27-tuto{width:min(600px,calc(100vw - 24px));overflow:hidden}
+.p27-tuto[open]{display:flex;flex-direction:column;height:min(700px,calc(100dvh - 24px))}
+.p27-tuto-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 20px 0}.p27-tuto-h p{flex:1;margin:0;font-size:14px;color:var(--color-fg-muted)}
+.p27-tuto-b{flex-basis:100%;height:4px;border-radius:2px;background:var(--color-carril)}.p27-tuto-b>span{display:block;height:100%;border-radius:2px;background:var(--color-fg)}
+.p27-tuto-c{flex:1;min-height:0;overflow-y:auto;padding:16px 20px;overscroll-behavior:contain}
+.p27-tuto-c h2{margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:var(--cds-font-weight-medium)}.p27-tuto-c h2:focus-visible{outline:none}
+.p27-tuto-c section>p{margin:0 0 10px;font-size:17px;line-height:1.5}.p27-tuto-c section>.p27-k{font-size:14px}
+.p27-tuto-d{display:block;width:min(260px,70%);margin:0 auto 16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p27-tuto-p{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--color-border-line)}.p27-tuto-p .p27-btn{min-width:110px}#tuto-sig{margin-left:auto}
+.p27-tuto-fin{margin-top:18px}
+[data-paso="7"] .p27-tuto-d{width:110px;margin-bottom:8px}[data-paso="7"]>p{margin-bottom:6px;font-size:16px}
+.p27-tuto-ej{margin-top:14px;padding:12px 14px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}.p27-tuto-ej p{margin:0;font-size:14px}
+.p27-tuto-dos{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-variant-numeric:tabular-nums}
+.p27-tuto-ej .p27-rng{display:block;width:100%;height:44px;margin:0;cursor:pointer}
+.p27-tuto-res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}.p27-tuto-res dt{font-size:14px;color:var(--color-fg-muted)}.p27-tuto-res dd{margin:0;font-size:22px;font-variant-numeric:tabular-nums}
+.p27-tuto-res small{display:block;font-size:13px;line-height:1.3;color:var(--color-fg-muted)}
+.p27-glos{margin:0}.p27-glos>div{padding:10px 0;border-top:1px solid var(--color-border-line)}.p27-glos dt{font-weight:var(--cds-font-weight-medium)}.p27-glos dd{margin:2px 0 0;max-width:60ch}
+@media (max-width:699px){.p27-tuto,.p27-tuto[open]{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}.p27-tuto-d{width:min(210px,60%);margin-bottom:12px}.p27-tuto-tb{width:100%}.p27-tuto-tb .p27-btn{flex:1}.p27-tuto-fin .p27-btn{flex:1 1 100%}}

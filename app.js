@@ -708,7 +708,7 @@ dash.draw('catalogo', (el) => {
   const foco = el.contains(document.activeElement) ? document.activeElement.closest('[data-b]') : null;
   el.replaceChildren(...porGrupo(catalogo()).map(({g, lista}) => {
     const s = document.createElement('section'); s.dataset.g = g;
-    const h = document.createElement('h3'); h.className = 'p27-punto'; h.textContent = T('grupo.' + g);
+    const h = document.createElement('h3'); h.className = 'p27-punto'; h.textContent = T('grupo.' + g); if (g === 'bolsa') h.dataset.expl = 'glos.bolsa.que';
     const rejilla = document.createElement('div'); rejilla.className = 'p27-catalogo';
     rejilla.append(...lista.map((a) => {
       const c = desdeMolde('molde-tarjeta', a), rs = finales.filter((r) => r.bloque_id === a.id).map((r) => real(r.indice, r.anos, r.escenario_id)), dentro = a.id in m.pesos;
@@ -1188,7 +1188,8 @@ dash.draw('graf-series', (el) => {
     el.replaceChildren(...FAMILIAS[el.dataset.que].map(([f, ids]) => {
       const d = pon('div', 'p27-ctl'), g = pon('div', 'p27-seg'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', T('familia.' + f));
       g.append(...ids.map((id) => dibujables().find((s) => s.id === id)).filter(Boolean).map((s) => { const b = pon('button', 'p27-segb', s.pais ? T('pais.' + s.pais) : nomSerie(s)); b.classList.add('p27-serie-b'); b.type = 'button'; b.dataset.serieB = s.id; b.prepend(muestraSerie(s, 22)); b.style.setProperty('--serie', colorSerie(s).color); return b; }));
-      d.append(pon('span', 'p27-k', T('familia.' + f)), g);
+      const n = pon('span', 'p27-k', T('familia.' + f)), q = {bolsa: 'bolsa', bolsa_mes: 'bolsa', deuda: 'deuda', dinero: 'liquidez', precios: 'inflacion'}[f]; if (q) n.dataset.expl = 'glos.' + q + '.que';
+      d.append(n, g);
       return d;
     }));
   }
@@ -1789,7 +1790,7 @@ dash.draw('lecturas', (el) => {
   el.replaceChildren(...TERMO.concat([['tension', [['ciss', 'ciss']]]]).map(([grupo, filas]) => {
     const s = pon('section', 'p27-lec-g'), h = pon('h4', '', T('termo.' + grupo)), fila = pon('div', 'p27-lec-f'); s.append(h, fila);
     filas.forEach(([nombre, id]) => {
-      const r = id === 'ciss' ? tension() : termoDe(id), b = pon('button', 'p27-segb p27-lec'); b.type = 'button'; b.dataset.lectura = id; b.append(pon('span', 'p27-lec-n', T('termo.' + nombre))); fila.append(b);
+      const r = id === 'ciss' ? tension() : termoDe(id), b = pon('button', 'p27-segb p27-lec'); b.type = 'button'; b.dataset.lectura = id; const q = {curva: 'curva', tipo: 'tipos', ipc: 'inflacion'}[id.split('_')[0]]; if (q) b.dataset.expl = 'glos.' + q + '.que'; b.append(pon('span', 'p27-lec-n', T('termo.' + nombre))); fila.append(b);
       if (!r) { b.append(pon('span', '', T('sin_dato'))); b.disabled = true; dash.marca(b, false); return; }
       b.append(pon('span', 'p27-lec-v', id === 'ciss' ? F.d3(r.valor) : termoValor(r))); const pie = pon('span', 'p27-lec-p'); pie.append(pon('span', 'p27-lec-d', id === 'ciss' ? F.date(r.fecha) : termoFecha(r)), ' · ', pon('span', 'p27-lec-q', id === 'ciss' ? tensionPuesto(r) : termoPuesto(r))); b.append(pie);
       if (id === 'ciss' ? tensionVieja(r) : termoViejo(r)) pie.append(' ', pon('b', '', T('mercado.antiguo')));
@@ -3056,7 +3057,7 @@ document.getElementById('avisos-cerrar').addEventListener('click', () => avisos.
 avisos.addEventListener('click', (e) => { if (e.target === avisos) avisos.close(); });
 // Explicaciones: una frase corta al pasar el ratón, al recibir el foco del teclado o al dejar pulsado. Nunca es el único sitio donde se dice: está también en «Advertencias» o en la ayuda de su apartado.
 // La clave va en `data-expl` o, para las marcas que se repiten, en EXPL.
-const EXPL = [['.p27-sup', () => 'expl.supuesto'], ['.p27-pasado', () => 'expl.real_periodo'], ['.p27-moneda', () => (state.real ? 'expl.moneda.hoy' : 'expl.moneda.sin')]];
+const EXPL = [['.p27-sup', () => 'glos.supuesto.que'], ['.p27-pasado', () => 'expl.real_periodo'], ['.p27-moneda', () => (state.real ? 'expl.moneda.hoy' : 'expl.moneda.sin')]];
 const cajaExpl = document.getElementById('expl'); let _expl = null, _relojExpl = 0, _pulsado = false;
 const explDe = (t) => { if (!(t instanceof Element)) return null; const x = t.closest('[data-expl],' + EXPL.map(([s]) => s).join()); return x && {x: x, clave: x.dataset.expl || EXPL.find(([s]) => x.matches(s))[1]()}; };
 function explica(q) {
@@ -3075,6 +3076,76 @@ document.addEventListener('contextmenu', (e) => { if (_pulsado) e.preventDefault
 document.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { const q = explDe(e.target); if (q && q.x === e.target) explica(q); } });
 document.addEventListener('focusout', calla); window.addEventListener('scroll', calla, {passive: true, capture: true});
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && _expl && !cajaExpl.closest('dialog')) calla(); });
+// --- Tutorial para quien nunca ha invertido (`tuto*`; #tutorial, #tuto-tarjeta): ocho pasos y un glosario. Explica y no recomienda.
+// La tarjeta se ofrece a quien llega sin nada guardado, hasta que conteste o tenga una cartera. Lo contestado se guarda solo en este navegador: «ofrece», «otra» (tras «Restablecer») o «hecho».
+// Cada paso deja una entrada en el historial: «atrás» retrocede un paso y, en el primero, cierra el tutorial sin salir de la página.
+const CLAVE_TUTO = 'panel-inversion:tutorial', TUTO_PASOS = 8, TUTO_ANOS = 5;
+const GLOSARIO = ['activo', 'inflacion', 'deuda', 'bolsa', 'plazo', 'escenario', 'supuesto', 'liquidez', 'tipos', 'curva']; // `glos.<id>.que` es también lo que sale al dejar pulsado
+const enTuto = (id) => document.getElementById('tuto-' + id), tuto = document.getElementById('tutorial');
+let _tuto = '', _tutoPaso = 1, _tutoHondo = 0, _tutoLuego = null, _tutoYendo = false, _tutoDe = null, _tutoPeso = 50, _tutoVe = false;
+function tutoGuarda(v) { _tuto = v; try { localStorage.setItem(CLAVE_TUTO, v); } catch (e) { /* sin almacenamiento: vale para esta visita */ } }
+// Antes de que la página guarde nada: si ya hay algo suyo, no es la primera vez.
+function tutoMira() {
+  let hay = false; try { _tuto = localStorage.getItem(CLAVE_TUTO) || ''; hay = Object.keys(localStorage).some((k) => k.startsWith('panel-inversion:') && k !== CLAVE_TUTO); } catch (e) { /* sin almacenamiento */ }
+  if (!_tuto) tutoGuarda(hay ? 'hecho' : 'ofrece');
+}
+function tutoTarjeta() { // al abrir la página; una vez a la vista no se va sola, para no mover lo que hay debajo
+  _tutoVe = _tuto === 'otra' || (_tuto === 'ofrece' && !Object.keys(state.pesos).length && !guardadas('carteras').length); enTuto('tarjeta').hidden = !_tutoVe;
+}
+function tutoHecho() { tutoGuarda('hecho'); tutoTarjeta(); }
+function tutoPinta(p) {
+  _tutoPaso = p; const glos = p === 'glosario', fin = p === TUTO_PASOS;
+  tuto.querySelectorAll('[data-paso]').forEach((x) => { x.hidden = x.dataset.paso !== String(p); });
+  enTuto('n').textContent = glos ? '' : T('tuto.paso', {n: p, total: TUTO_PASOS}); enTuto('b').style.width = (glos ? 0 : (p / TUTO_PASOS) * 100) + '%';
+  enTuto('glos').hidden = glos; enTuto('saltar').textContent = T(fin || glos ? 'tuto.cerrar' : 'tuto.saltar');
+  enTuto('atras').hidden = p === 1; enTuto('sig').hidden = glos || fin;
+  tuto.setAttribute('aria-labelledby', 'h-tuto-' + p); if (p === 7) dash.draw('tuto-ejemplo');
+  enTuto('c').scrollTop = 0; tuto.scrollTop = 0; document.getElementById('h-tuto-' + p).focus({preventScroll: true});
+}
+function tutoVa(p) { try { history.pushState({tuto: {paso: p, hondo: _tutoHondo + 1}}, ''); _tutoHondo++; } catch (e) { /* sin historial */ } tutoPinta(p); }
+function tutoAbre(de) { if (tuto.open) return; _tutoDe = de; _tutoHondo = 0; _tutoYendo = false; _tutoPeso = 50; enTuto('r').value = 50; tuto.showModal(); tutoVa(1); }
+function tutoAtras() {
+  if (_tutoPaso === 1 || _tutoYendo) return;
+  if (_tutoHondo > 1) { _tutoYendo = true; history.back(); } else tutoPinta(_tutoPaso === 'glosario' ? 1 : _tutoPaso - 1);
+}
+function tutoFuera(luego) { if (tuto.open) tuto.close(); tutoHecho(); if (luego) luego(); else (_tutoDe && _tutoDe.getClientRects().length ? _tutoDe : document.getElementById('como-funciona')).focus({preventScroll: true}); }
+// Al cerrar se quitan sus entradas del historial y lo que siga se hace después: si no, se mezclaría con la entrada de la pestaña que se abra.
+function tutoCierra(luego) {
+  if (!tuto.open) return; tuto.close(); const n = _tutoHondo; _tutoHondo = 0;
+  if (n) { _tutoLuego = () => tutoFuera(luego); history.go(-n); } else tutoFuera(luego);
+}
+window.addEventListener('popstate', (e) => {
+  if (_tutoLuego) { const f = _tutoLuego; _tutoLuego = null; e.stopImmediatePropagation(); f(); return; }
+  if (!tuto.open) return;
+  e.stopImmediatePropagation(); _tutoYendo = false; const s = e.state && e.state.tuto;
+  if (s) { _tutoHondo = s.hondo; tutoPinta(s.paso); } else { _tutoHondo = 0; tutoFuera(); }
+});
+tuto.addEventListener('cancel', (e) => { e.preventDefault(); if (_tutoPaso === 1) tutoCierra(); else tutoAtras(); }); // el gesto de atrás, donde `closedby` no se entiende
+tuto.addEventListener('close', () => { if (_tutoHondo && !_tutoLuego) { const n = _tutoHondo; _tutoHondo = 0; _tutoLuego = () => tutoFuera(); history.go(-n); } }); // si lo cierra el navegador
+tuto.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape') { e.preventDefault(); tutoCierra(); return; }
+  if (e.target.matches('input')) return; // las flechas mueven el deslizador
+  if (e.key === 'ArrowRight' && !enTuto('sig').hidden) { e.preventDefault(); tutoVa(_tutoPaso + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); tutoAtras(); }
+});
+enTuto('sig').addEventListener('click', () => { if (!_tutoYendo && _tutoPaso < TUTO_PASOS) tutoVa(_tutoPaso + 1); });
+enTuto('atras').addEventListener('click', tutoAtras);
+enTuto('glos').addEventListener('click', () => { if (!_tutoYendo) tutoVa('glosario'); });
+enTuto('saltar').addEventListener('click', () => tutoCierra());
+enTuto('montar').addEventListener('click', () => tutoCierra(() => { abre('cartera'); document.getElementById('h-cartera').focus(); }));
+enTuto('jugar').addEventListener('click', () => tutoCierra(() => { abre('partida'); document.getElementById('h-juego').focus(); }));
+enTuto('empezar').addEventListener('click', (e) => tutoAbre(e.currentTarget));
+enTuto('no').addEventListener('click', () => { tutoHecho(); document.getElementById('h-cartera').focus({preventScroll: true}); });
+document.getElementById('como-funciona').addEventListener('click', (e) => tutoAbre(e.currentTarget));
+enTuto('r').addEventListener('input', (e) => { _tutoPeso = +e.target.value; dash.draw('tuto-ejemplo'); });
+// El ejemplo: 100 € entre dos activos, con las mismas cuentas que «Mi cartera». No toca `state`.
+dash.draw('tuto-ejemplo', () => {
+  const b = _tutoPeso, l = 100 - b, filas = dash.data('indices').data.filter((r) => r.anos === TUTO_ANOS), de = (a, e) => filas.find((r) => r.bloque_id === a && r.escenario_id === e).indice;
+  const v = ESCS.map((e) => ({e: e, v: real((b * de('global', e) + l * de('liquidez', e)) / 100, TUTO_ANOS, e)}));
+  [['peor', d3.least(v, (x) => x.v)], ['mejor', d3.greatest(v, (x) => x.v)]].forEach(([id, x]) => enTuto(id).replaceChildren(frente(x.v, 100, F.eur(x.v)), pon('small', '', nomEsc(x.e))));
+  enTuto('bolsa').textContent = F.eur(b); enTuto('liquidez').textContent = F.eur(l); enTuto('r').setAttribute('aria-valuetext', T('tuto.ej.lee', {bolsa: F.eur(b), liquidez: F.eur(l)}));
+});
+dash.draw('glosario', (el) => { el.replaceChildren(...GLOSARIO.map((g) => { const d = pon('div'); d.append(pon('dt', '', T('glos.' + g)), pon('dd', '', T('glos.' + g + '.que'))); return d; })); });
 // Restablecer pregunta siempre antes y dice cuántas partidas se pierden. Las carteras se quedan.
 const restConfirma = document.getElementById('restablece-confirma');
 document.getElementById('restablecer').addEventListener('click', () => {
@@ -3087,9 +3158,9 @@ document.getElementById('restablece-si').addEventListener('click', () => { restC
 restConfirma.addEventListener('click', (e) => { if (e.target === restConfirma) restConfirma.close(); });
 function restablece() {
   try { localStorage.removeItem('panel-inversion:partidas'); localStorage.removeItem(CLAVE_VISITA); } catch (e) { /* sin almacenamiento */ }
-  visitaAbre(); // como en la primera visita
+  visitaAbre(); tutoGuarda('otra'); // como en la primera visita
   state.part = partInicial(); _renombra = null; olvidaBorrada();
-  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.creada = null; state.abierto = {comparar: false, partidas: false}; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoModo = 'escenario'; ponImporte(); state.pesos = {}; state.candados.clear(); state.cartera = null; state.plantillasVe = false; arrastre = null; tope(false); sincroniza(); abre('cartera'); juegoRellena();
+  state.real = REAL_INICIAL; state.plazo = 5; state.importe = 50000; state.creada = null; state.abierto = {comparar: false, partidas: false}; state.orden = 'peor'; state.filtro = ''; state.marca = ''; state.graf = grafInicial(); state.cor = corInicial(); state.comp = compInicial(); state.juego = null; state.juegoModo = 'escenario'; ponImporte(); state.pesos = {}; state.candados.clear(); state.cartera = null; state.plantillasVe = false; arrastre = null; tope(false); sincroniza(); tutoTarjeta(); abre('cartera'); juegoRellena();
 }
 document.querySelectorAll('.p27-blks').forEach((lista) => {
   const de = (e) => e.target.closest('[data-b]').dataset.b;
@@ -3689,7 +3760,7 @@ window.addEventListener('afterprint', () => {
   _imp.ocultos.forEach((p) => { p.hidden = true; }); _imp.cerrados.forEach((d) => { d.open = false; }); _imp = null;
 });
 if (guardadas('carteras').length) plantilla('equilibrado'); // sin ninguna cartera, ni en curso ni guardada, se empieza en vacío
-recupera(); _lista = true; visitaAbre(); ponImporte(); sincroniza();
+tutoMira(); recupera(); _lista = true; visitaAbre(); tutoTarjeta(); ponImporte(); sincroniza();
 // El enlace manda sobre la pestaña recordada. Sin enlace, la última usada o «Mi cartera».
 const _hash = location.hash.slice(1);
 if ((_mudada && _hash === 'cartera') || !abreEnlace(_hash, true)) abre(state.tab, true);

@@ -73,7 +73,7 @@ En Claude Code, dentro del repositorio, `/informe` busca lo de las últimas 24 h
 | `scripts/personas.mjs` | Enseña lo último de esas personas, por su RSS público. No guarda nada |
 | `scripts/cifras.mjs` | Comprueba que cada cifra lleva fuente, fecha y, si es de mercado, periodo; avisa de las que tienen más de 30 días |
 | `scripts/selectores.mjs` | Comprueba que cada selector marca su opción elegida igual en toda la página; con `--navegador`, la abre y pulsa todas las opciones |
-| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `visita-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs` y `actualidad-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, el resumen desde la última visita, la partida, los avisos, los gráficos y las zonas «Explorar» y «Actualidad»; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
+| `scripts/zonas-prueba.mjs`, `cartera-prueba.mjs`, `visita-prueba.mjs`, `tutorial-prueba.mjs`, `partida-prueba.mjs`, `avisos-prueba.mjs`, `graficos-prueba.mjs`, `explorar-prueba.mjs` y `actualidad-prueba.mjs` | Abren la página en un Chromium sin ventana y comprueban las tres zonas y sus enlaces, la cartera, el resumen desde la última visita, el tutorial, la partida, los avisos, los gráficos y las zonas «Explorar» y «Actualidad»; lo común está en `navegador.mjs`. El workflow las pasa solas (`prueba-ci.sh`) tras cada push y al lanzarlo a mano, y si falla alguna no publica |
 | `scripts/informe.mjs` | Valida el borrador y lo publica. Rechaza puntos sin fuente primaria ni dos medios, cifras que no digan de qué fuente salen o que solo estén en fuentes indirectas, exclusivas de agencia sin su «según», fechas fuera de plazo, campos de más, un idioma a medias, frases de compra o venta y borradores que no declaren `WebFetch` como lector. Con `sin-lector` apunta solo que hoy no se ha podido generar |
 | `scripts/informe-cifras.mjs` | Encuentra las cifras de un texto y tiene las listas de agencias y de webs que siempre son fuente indirecta. No detecta los números pequeños escritos con letras |
 | `borrador/informe.json` | El borrador, con lo descartado, lo que no se ha podido verificar y las páginas que traían instrucciones. No se sube |
@@ -323,6 +323,18 @@ Un bloque plegable arriba de «Mi cartera». Describe lo que ha cambiado y no di
 **Privacidad.** La hora y los estados vistos se guardan solo en el navegador (`panel-inversion:visita`), y «Restablecer» los borra. Si el almacenamiento falla, está vacío o lo guardado no vale, la página actúa como en la primera visita.
 
 Lo comprueba `node scripts/visita-prueba.mjs`.
+
+## Tutorial y glosario
+
+Ocho pasos cortos para quien nunca ha invertido, cada uno con un dibujo, un título y tres frases, y un glosario con las diez palabras que más salen. Explica, y no recomienda activos ni repartos.
+
+- **La tarjeta** («¿Primera vez?») sale arriba de «Mi cartera» a quien llega sin nada guardado. Se queda hasta que conteste o, al volver, tenga ya una cartera. Terminar, saltar, cerrar o «No, gracias» la quitan para siempre; «Restablecer» la vuelve a ofrecer.
+- **«Cómo funciona»**, en la barra de arriba, lo abre desde el primer paso cuando se quiera. El glosario está a un clic en todos los pasos.
+- **El ejemplo** del paso 7 reparte 100 € entre la bolsa mundial y la liquidez, a 5 años. Usa los mismos supuestos y las mismas cuentas que «Mi cartera», lleva la marca «Supuesto» y no toca la cartera de nadie.
+- **Para moverse:** los botones, las flechas del teclado, Escape para cerrar y el gesto de «atrás» del móvil, que retrocede un paso y en el primero cierra el tutorial sin salir de la página.
+- **Privacidad.** Solo se guarda en el navegador si ya se ha contestado (`panel-inversion:tutorial`). Con el almacenamiento bloqueado, la tarjeta sale en cada visita.
+
+Las explicaciones del glosario (`glos.*.que`, en `i18n/`) son las mismas que salen al dejar pulsada esa palabra en el panel. Lo comprueba `node scripts/tutorial-prueba.mjs`.
 
 ## Disposición de «Histórico»
 
