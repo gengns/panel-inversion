@@ -525,6 +525,34 @@
    "simbolo": "002428",
    "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225152695.PDF"
   },
+  "prysmian": {
+   "nombre": "Prysmian",
+   "pais": "it",
+   "bolsa": "Euronext Milan",
+   "simbolo": "PRY",
+   "url": "https://borsaitaliana.it/borsa/azioni/scheda/IT0004176001.html?lang=en"
+  },
+  "nexans": {
+   "nombre": "Nexans",
+   "pais": "fr",
+   "bolsa": "Euronext Paris",
+   "simbolo": "NEX",
+   "url": "https://www.nexans.com/finance/nexans-share/"
+  },
+  "rusal": {
+   "nombre": "Rusal",
+   "pais": "ru",
+   "bolsa": "HKEX",
+   "simbolo": "486",
+   "url": "https://newsfile.moomoo.com/public/NN-PersistNoticeAttachment/7781/20260318/12056504-0.PDF"
+  },
+  "hongqiao": {
+   "nombre": "China Hongqiao",
+   "pais": "cn",
+   "bolsa": "HKEX",
+   "simbolo": "1378",
+   "url": "https://www.itiger.com/news/1194876099"
+  },
   "unitree": {
    "nombre": "Unitree",
    "pais": "cn",
@@ -3630,6 +3658,268 @@
    "falta": {
     "es": "La fuente nombra también a Umicore y a Teck. No se han comprobado para este metal.",
     "en": "The source also names Umicore and Teck. They were not checked for this metal."
+   }
+  },
+  "red/red": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Es la obra completa: las empresas están en cada una de sus partes.",
+    "en": "This is the whole build: the companies are in each of its parts."
+   }
+  },
+  "red/aparamenta": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": {
+    "es": "También está entre las cinco mayores ABB, de Suiza, que cotiza.",
+    "en": "ABB, from Switzerland, is also among the five largest, and it is listed.",
+    "url": "https://www.gminsights.com/industry-analysis/gas-insulated-switchgear-market",
+    "fecha": "2026-10-01"
+   },
+   "criterio": [
+    {
+     "es": "Global Market Insights, los cinco mayores en aparamenta aislada en gas en 2025",
+     "en": "Global Market Insights, the five largest in gas-insulated switchgear in 2025",
+     "url": "https://www.gminsights.com/industry-analysis/gas-insulated-switchgear-market",
+     "fecha": "2026-10-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "gevernova",
+     "es": "Fabrica interruptores y equipos para subestaciones.",
+     "en": "Makes breakers and equipment for substations.",
+     "pct": 17.4,
+     "seg": 6620,
+     "total": 38068,
+     "moneda": "USD",
+     "segmento": {
+      "es": "equipos para redes, con transformadores y otros",
+      "en": "grid equipment, with transformers and other products"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf",
+     "fecha": "2026-01-29"
+    },
+    {
+     "id": "hitachi",
+     "es": "Es la dueña de Hitachi Energy, que fabrica interruptores y subestaciones.",
+     "en": "Owns Hitachi Energy, which makes breakers and substations.",
+     "pct": 28.4,
+     "seg": 3005.6,
+     "total": 10586.7,
+     "moneda": "JPY",
+     "segmento": {
+      "es": "redes eléctricas, con muchos otros equipos",
+      "en": "power grids, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.hitachi.com/content/dam/hitachi/global/en/press/files/2026/04/260427/2025_Anpre.pdf",
+     "fecha": "2026-04-27"
+    },
+    {
+     "id": "schneider",
+     "es": "Fabrica interruptores y equipos de media y baja tensión.",
+     "en": "Makes breakers and medium- and low-voltage equipment.",
+     "pct": 82.5,
+     "seg": 33130,
+     "total": 40152,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "gestión de la energía, con muchos otros equipos",
+      "en": "energy management, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/02/FCECO081066_20260226.pdf",
+     "fecha": "2026-02-26"
+    },
+    {
+     "id": "siemensenergy",
+     "es": "Fabrica interruptores y subestaciones de alta tensión. Es la primera de la lista de la fuente, con más del 15 %.",
+     "en": "Makes high-voltage breakers and substations. It ranks first in the source, with over 15%.",
+     "pct": 31.9,
+     "seg": 14.11,
+     "total": 44.2,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "redes eléctricas, con muchos otros equipos",
+      "en": "power grids, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en septiembre de 2026",
+      "en": "in the fiscal year ended in September 2026"
+     },
+     "url": "https://greentechlead.com/wind/siemens-energy-revenue-jumps-15-5-to-e44-2-billion-orders-hit-e68-1-billion-backlog-reaches-record-e164-billion-56470",
+     "fecha": "2026-11-11"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente mide solo la aparamenta aislada en gas, la de alta tensión que ocupa poco sitio. No se ha encontrado una lista de toda la aparamenta.",
+    "en": "The source covers only gas-insulated switchgear, the compact high-voltage kind. No list covering all switchgear was found."
+   }
+  },
+  "red/lineas": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "Agencia Internacional de la Energía, fabricantes de cables más destacados, con ingresos de 2023",
+     "en": "International Energy Agency, most prominent cable makers, with 2023 revenue",
+     "url": "https://cenarioenergia.com.br/wp-content/uploads/2025/02/BuildingtheFutureTransmissionGrid.pdf",
+     "fecha": "2025-02-25"
+    }
+   ],
+   "lista": [
+    {
+     "id": "furukawa",
+     "es": "Fabrica cables eléctricos y de fibra óptica.",
+     "en": "Makes power and fiber-optic cables.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://envalith.com/en/companies/5801/segments",
+     "fecha": "2026-05-14"
+    },
+    {
+     "id": "nexans",
+     "es": "Fabrica cables para llevar electricidad bajo tierra, bajo el mar y por el aire.",
+     "en": "Makes cables that carry electricity underground, under the sea and overhead.",
+     "pct": 41.9,
+     "seg": 3269,
+     "total": 7810,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "cables para el transporte y el reparto de electricidad",
+      "en": "cables for power transmission and distribution"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.nexans.com/app/uploads/2026/02/2025_nexans-annual-consolidated-financial-statements.pdf",
+     "fecha": "2026-02-19"
+    },
+    {
+     "id": "prysmian",
+     "es": "Fabrica cables para llevar electricidad bajo tierra, bajo el mar y por el aire.",
+     "en": "Makes cables that carry electricity underground, under the sea and overhead.",
+     "pct": 36.0,
+     "seg": 7073,
+     "total": 19650,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "cables para el transporte y el reparto de electricidad",
+      "en": "cables for power transmission and distribution"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.lobbyregister.bundestag.de/media/76/ab/819091/PRY-2025_Optimized.pdf",
+     "fecha": "2026-02-26"
+    }
+   ],
+   "fuera": []
+  },
+  "red/aluminio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Statista, mayores productores de aluminio de 2025",
+     "en": "Statista, largest aluminum producers in 2025",
+     "url": "https://www.statista.com/statistics/280920/largest-aluminium-companies-worldwide/",
+     "fecha": "2026-07-28"
+    }
+   ],
+   "lista": [
+    {
+     "id": "chalco",
+     "es": "Es la empresa cotizada de Chinalco, el mayor productor. Hace alúmina y aluminio.",
+     "en": "It is the listed arm of Chinalco, the largest producer. Makes alumina and aluminum.",
+     "pct": 57.4,
+     "seg": 138468.013,
+     "total": 241125.217,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "aluminio primario, con aleaciones y ánodos de carbono",
+      "en": "primary aluminum, with alloys and carbon anodes"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225048106.PDF",
+     "fecha": "2026-03-28"
+    },
+    {
+     "id": "hongqiao",
+     "es": "Hace alúmina y aluminio en China.",
+     "en": "Makes alumina and aluminum in China.",
+     "pct": 65.3,
+     "seg": 106.096,
+     "total": 162.354,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "productos de aleación de aluminio",
+      "en": "aluminum alloy products"
+     },
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.itiger.com/news/1194876099",
+     "fecha": "2026-03-23"
+    },
+    {
+     "id": "rusal",
+     "es": "Hace alúmina y aluminio, sobre todo en Rusia.",
+     "en": "Makes alumina and aluminum, mostly in Russia.",
+     "pct": 80.4,
+     "seg": 11909,
+     "total": 14812,
+     "moneda": "USD",
+     "segmento": {
+      "es": "aluminio primario y aleaciones",
+      "en": "primary aluminum and alloys"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://newsfile.moomoo.com/public/NN-PersistNoticeAttachment/7781/20260318/12056504-0.PDF",
+     "fecha": "2026-03-18"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente cita también a Xinfa, de China. No se ha encontrado que cotice.",
+    "en": "The source also names Xinfa, from China. No listing was found for it."
    }
   },
   "robot/robot": {
