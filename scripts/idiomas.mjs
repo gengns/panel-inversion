@@ -222,7 +222,10 @@ if (cot) {
     if (!ES_FECHA.test(e.revisado) || !Array.isArray(e.fuera) || e.lista.length > 4 || !['cuota', 'alfabetico'].includes(e.orden)) mal('data/cotizadas.json, ' + k + ': falta la revisión, sobran empresas (cuatro como mucho) o no dice su orden');
     if (e.lista.length ? !e.criterio.length : !e.ninguna) mal('data/cotizadas.json, ' + k + ': falta la fuente del criterio o el motivo de que no haya ninguna'); if (e.ninguna) dos(e.ninguna, k); if (e.falta) dos(e.falta, k); if (e.mas && e.mas !== true) { dos(e.mas, k); web(e.mas, k); }
     for (const x of [...e.criterio, ...e.fuera]) { dos(x, k); web(x, k); }
+    if (e.debil) { dos(e.debil, k); if (!e.lista.length || !e.debil.tipos?.length || e.debil.tipos.some((t) => !['metodo', 'alcance', 'parte'].includes(t))) mal('data/cotizadas.json, ' + k + ': la marca de fuente débil va con empresas y con su tipo (metodo, alcance o parte)'); }
     e.lista.forEach((x, i, a) => {
+      // Una cifra de menos de un año, o de 2024 o antes, lleva su periodo junto al porcentaje.
+      if (x.pct !== null && !!x.cerca !== (/trimestre|semestre|hasta|^de /.test(x.periodo.es) || Math.max(...x.periodo.es.match(/20\d\d/g)) <= 2024)) mal('data/cotizadas.json, ' + k + ', ' + x.id + ': `cerca` no cuadra con su periodo');
       const aqui = k + ', ' + x.id; if (!cot.empresas[x.id] || a.findIndex((y) => y.id === x.id) !== i) mal('data/cotizadas.json, ' + aqui + ': no está en `empresas` o está repetida');
       dos(x, aqui); dos(x.periodo, aqui); web(x, aqui); if (!x.fecha) mal('data/cotizadas.json, ' + aqui + ': falta la fecha de las cuentas'); if (x.pct !== null) dos(x.segmento, aqui); if (x.cuota) dos(x.cuota, aqui); if (x.base) dos(x.base, aqui); if (x.nota) dos(x.nota, aqui);
       if (x.sin && x.pct !== null) mal('data/cotizadas.json, ' + aqui + ': «sin comprobar» no lleva porcentaje');

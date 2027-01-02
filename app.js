@@ -3050,7 +3050,7 @@ const avisos = document.getElementById('avisos');
 const AVISOS = [
   ['avisos.general', [['avisos.marcas', ['avisos.supuesto', 'avisos.periodo', 'avisos.hoy', 'avisos.sin', 'avisos.real']]]],
   ['zona.invertir', [['pestana.cartera', ['escnota.limites', '#hist-dura', 'escnota.ajuste', 'plantilla.que', 'plantilla.iguales.que', 'desde.que', 'desde.bolsas', 'peor.no_sumes']], ['pestana.plazo', ['hist.no_predice', 'hist.aviso.suave']], ['pestana.partida', ['juego.aviso', '#real-aviso']]]],
-  ['zona.explorar', [['pestana.historico', ['graf.aviso', 'graf.gem.aviso', 'graf.fondo.aviso', '#graf-depende', 'abanico.aviso', 'abanico.cambia', 'abanico.calculo', 'veces.aviso', 'veces.aviso.mas', 'veces.aviso.azar', 'veces.aviso.tarde', 'adel.aviso', 'adel.limites']], ['pestana.cadenas', ['cad.aviso.coste', 'cad.aviso.inversion', 'cad.aviso.cifras', 'cad.aviso.fabrica', 'cad.aviso.venta', 'cad.temas.aviso', 'cad.cot.aviso', '#cadenas']], ['pestana.juntos', ['cor.aviso']]]],
+  ['zona.explorar', [['pestana.historico', ['graf.aviso', 'graf.gem.aviso', 'graf.fondo.aviso', '#graf-depende', 'abanico.aviso', 'abanico.cambia', 'abanico.calculo', 'veces.aviso', 'veces.aviso.mas', 'veces.aviso.azar', 'veces.aviso.tarde', 'adel.aviso', 'adel.limites']], ['pestana.cadenas', ['cad.aviso.coste', 'cad.aviso.inversion', 'cad.aviso.cifras', 'cad.aviso.fabrica', 'cad.aviso.venta', 'cad.temas.aviso', 'cad.cot.aviso', 'cad.cot.debil.que', '#cadenas']], ['pestana.juntos', ['cor.aviso']]]],
   ['zona.actualidad', [['pestana.hoy', ['termo.aviso', 'termo.recesion.que', 'termo.liquidez.que', 'termo.tipos.que', 'termo.inflacion.que', 'tension.que', 'informe.aviso.si', 'informe.aviso.no', 'archivo.aviso', 'mercado.nota', 'analisis.nota']], ['pestana.alarmas', ['alarma.nota']]]],
 ];
 const CON_TITULO = {'escnota.ajuste': 'escnota.ajuste.titulo', 'juego.aviso': 'juego.aviso.titulo', 'avisos.supuesto': 'leyenda.supuesto', 'avisos.periodo': 'expl.real_periodo', 'avisos.hoy': 'expl.moneda.hoy', 'avisos.sin': 'expl.moneda.sin', 'avisos.real': 'expl.real'};
@@ -3076,7 +3076,7 @@ const cajaExpl = document.getElementById('expl'); let _expl = null, _relojExpl =
 const explDe = (t) => { if (!(t instanceof Element)) return null; const x = t.closest('[data-expl],' + EXPL.map(([s]) => s).join()); return x && {x: x, clave: x.dataset.expl || EXPL.find(([s]) => x.matches(s))[1]()}; };
 function explica(q) {
   calla(); if (!q || !q.x.isConnected) return;
-  _expl = q.x; cajaExpl.textContent = T(q.clave); (q.x.closest('dialog, .p27-llena') || document.querySelector('.p27')).append(cajaExpl); // dentro de un cuadro o a pantalla completa, la frase va dentro
+  _expl = q.x; cajaExpl.textContent = q.x.dataset.explTexto || T(q.clave); (q.x.closest('dialog, .p27-llena') || document.querySelector('.p27')).append(cajaExpl); // dentro de un cuadro o a pantalla completa, la frase va dentro
   cajaExpl.hidden = false; q.x.setAttribute('aria-describedby', 'expl');
   const r = q.x.getBoundingClientRect(), w = cajaExpl.offsetWidth, h = cajaExpl.offsetHeight, abajo = r.bottom + 8 + h < innerHeight;
   cajaExpl.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; cajaExpl.style.top = Math.max(8, abajo ? r.bottom + 8 : r.top - h - 8) + 'px';
@@ -3711,13 +3711,15 @@ function cotCuerpo(d, clave) {
   const s = [pon('p', 'p27-cot-aviso', T('cad.cot.aviso'))], cita = (x) => { const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T(x.leida ? 'cad.cot.fuente.leida' : 'cad.fuente', {fecha: F.date(x.fecha)}), [enlaceA(x.url, x[l])]); return p; };
   if (!e.lista.length) s.push(pon('p', '', e.ninguna[l]));
   else {
+    // «Selección con fuente débil» (`debil`): su motivo sale al dejar pulsado y está escrito abajo, en «Por qué están estas».
+    if (e.debil) { const p = pon('p'), m = conFoco(pon('span', 'p27-chip p27-cad-ojo p27-cot-debil', T('cad.cot.debil')), 'cad.cot.debil.que'); m.dataset.explTexto = e.debil[l]; p.append(m); s.push(p); }
     if (e.lista.length > 1) s.push(pon('p', 'p27-k', T('cad.cot.orden.' + e.orden)));
     const ul = pon('ul', 'p27-cot');
     e.lista.forEach((x) => {
       const m = d.empresas[x.id], li = pon('li'), cab = pon('p', 'p27-cot-cab'), peso = cotPeso(x, COT_CASI, COT_PARTE), por = pon('p', 'p27-cot-peso'), que = pon('p'), sin = peso === 'nada' || peso === 'sin', seg = {segmento: x.segmento?.[l], periodo: x.periodo[l]};
       cab.append(pon('b', '', m.nombre), ' ', pon('span', 'p27-k', T('cad.pais.' + m.pais) + ' · ' + m.bolsa + ': '), enlaceA(m.url, m.simbolo));
       // Primero la cifra y después la etiqueta; sin dato de este eslabón, en gris y sin cifra.
-      if (sin) por.append(pon('span', 'p27-k', T('cad.cot.peso.' + peso))); else por.append(pon('b', '', x.base ? F.pct(x.pct) + ' ' + x.base[l] : x.amplio ? T('cad.cot.tope', {pct: F.pct(x.pct)}) : F.pct(x.pct)), ' · ' + T('cad.cot.peso.' + peso));
+      if (sin) por.append(pon('span', 'p27-k', T('cad.cot.peso.' + peso) + (x.cerca ? ' · ' + x.periodo[l] : ''))); else por.append(pon('b', '', x.base ? F.pct(x.pct) + ' ' + x.base[l] : x.amplio ? T('cad.cot.tope', {pct: F.pct(x.pct)}) : F.pct(x.pct)), (x.cerca ? ' ' + x.periodo[l] : '') + ' · ' + T('cad.cot.peso.' + peso)); // `cerca`: cifra de menos de un año o de 2024 o antes
       que.textContent = T('cad.cot.' + (x.sin ? 'sincomprobar' : x.pct == null ? 'sin' : x.amplio ? 'amplio' : 'pct'), seg); if (x.nota) que.textContent += ' ' + x.nota[l]; if (sin) que.className = 'p27-k';
       li.append(cab, pon('p', '', x[l])); if (x.cuota) li.append(pon('p', '', x.cuota[l])); li.append(por, que, conFuenteCot(x));
       const otros = cotOtros(d, x.id, clave);
@@ -3727,7 +3729,7 @@ function cotCuerpo(d, clave) {
     s.push(ul); if (e.mas) { const p = pon('p', '', T('cad.cot.mas')); if (e.mas[l]) p.append(' ' + e.mas[l] + ' ', enlaceA(e.mas.url, T('cad.cot.fuente'))); s.push(p); } if (e.falta) s.push(pon('p', '', e.falta[l]));
   }
   if (e.fuera.length) { const ul = pon('ul', 'p27-cad-sitios'); e.fuera.forEach((x) => { const li = pon('li'), p = pon('p'); p.append(pon('b', '', x.nombre + ': '), x[l] + '. ', enlaceA(x.url, T('cad.cot.fuente'))); li.append(p); ul.append(li); }); s.push(pon('h6', '', T('cad.cot.fuera')), ul); }
-  if (e.criterio.length) s.push(pon('h6', '', T('cad.cot.criterio')), pon('p', 'p27-k', T('cad.cot.criterio.que')), ...e.criterio.map(cita));
+  if (e.criterio.length) s.push(pon('h6', '', T(e.lista.length ? 'cad.cot.criterio' : 'cad.cot.criterio.no')), pon('p', 'p27-k', T('cad.cot.criterio.que')), ...(e.debil ? [pon('p', '', T('cad.cot.debil.motivo', {motivo: e.debil[l]}))] : []), ...e.criterio.map(cita));
   s.push(pon('p', 'p27-k', T('cad.cot.umbrales', {casi: COT_CASI, parte: COT_PARTE})));
   const k = pon('p', 'p27-k', T('cad.com.revisado', {fecha: F.date(e.revisado)})); if (cotViejo(e.revisado)) k.append(' ', pon('span', 'p27-chip p27-cad-ojo', T('mercado.antiguo'))); s.push(k);
   return s;

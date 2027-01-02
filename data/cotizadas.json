@@ -763,13 +763,6 @@
    "simbolo": "5713",
    "url": "https://www2.jpx.co.jp/disc/57130/140120250807533916.pdf"
   },
-  "castech": {
-   "nombre": "CASTECH",
-   "pais": "cn",
-   "bolsa": "SZSE",
-   "simbolo": "002222",
-   "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227139.pdf"
-  },
   "spacex": {
    "nombre": "SpaceX",
    "pais": "us",
@@ -811,13 +804,6 @@
    "bolsa": "NYSE",
    "simbolo": "NEU",
    "url": "https://www.newmarket.com/investor-relations/"
-  },
-  "microchip": {
-   "nombre": "Microchip",
-   "pais": "us",
-   "bolsa": "Nasdaq",
-   "simbolo": "MCHP",
-   "url": "https://finviz.com/news/352360/microchip-technology-announces-financial-results-for-fourth-quarter-and-fiscal-year-2026"
   },
   "echostar": {
    "nombre": "EchoStar",
@@ -1382,6 +1368,12 @@
      "en": "ASML, EUV lithography machines",
      "url": "https://www.asml.com/en/products/euv-lithography-systems",
      "fecha": "2026-12-29"
+    },
+    {
+     "es": "Tom’s Hardware, la única que vende máquinas EUV",
+     "en": "Tom’s Hardware, the only supplier of EUV machines",
+     "url": "https://www.tomshardware.com/tech-industry/semiconductors/asml-projects-usd71-billion-in-revenue-by-2030-as-demand-for-euv-lithography-machines-intensifies-due-to-ai-boom-china-sales-lag-behind-while-company-cashes-in-on-high-end-twinscan-systems",
+     "fecha": "2026-01-29"
     }
    ],
    "lista": [
@@ -1614,7 +1606,14 @@
      "en": "a German limited company (GmbH), a type of company that cannot be listed",
      "url": "https://www.gminsights.com/industry-analysis/data-center-cooling-market"
     }
-   ]
+   ],
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies."
+   }
   },
   "centro_datos/estructura": {
    "revisado": "2027-01-02",
@@ -1665,6 +1664,13 @@
    "falta": {
     "es": "La fuente nombra también a Holder, DPR, Clayco, Whiting-Turner, Fortis y JE Dunn. No se ha comprobado si cotizan.",
     "en": "The source also names Holder, DPR, Clayco, Whiting-Turner, Fortis and JE Dunn. Whether they are listed has not been checked."
+   },
+   "debil": {
+    "tipos": [
+     "alcance"
+    ],
+    "es": "La fuente mide solo Estados Unidos, no el mundo.",
+    "en": "The source covers only the United States, not the world."
    }
   },
   "red/transformadores": {
@@ -2581,6 +2587,14 @@
    "falta": {
     "es": "La fuente solo dice que es la primera en China. No se ha encontrado la lista de las demás.",
     "en": "The source only says it ranks first in China. The list of the others was not found."
+   },
+   "debil": {
+    "tipos": [
+     "metodo",
+     "alcance"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas. La fuente mide solo China, no el mundo.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies. The source covers only China, not the world."
    }
   },
   "coche/niquel": {
@@ -2820,6 +2834,13 @@
    "falta": {
     "es": "La fuente solo cuenta los coches vendidos en China.",
     "en": "The source only counts cars sold in China."
+   },
+   "debil": {
+    "tipos": [
+     "alcance"
+    ],
+    "es": "La fuente cuenta solo los coches vendidos en China, no los del mundo.",
+    "en": "The source counts only cars sold in China, not worldwide."
    }
   },
   "coche/imanes": {
@@ -2897,6 +2918,13 @@
    "falta": {
     "es": "En China cotizan otros grandes fabricantes. No se ha encontrado una lista fiable que los ordene.",
     "en": "Other large makers are listed in China. No reliable ranking of them was found."
+   },
+   "debil": {
+    "tipos": [
+     "parte"
+    ],
+    "es": "JL MAG entra por lo que dice su propio informe anual.",
+    "en": "JL MAG is included on the basis of its own annual report."
    }
   },
   "coche/refino": {
@@ -3150,7 +3178,14 @@
      "en": "A German company, in third place",
      "url": "https://techinsights.com/ja/node/61404"
     }
-   ]
+   ],
+   "debil": {
+    "tipos": [
+     "alcance"
+    ],
+    "es": "BYD y CRRC Times entran por una fuente que mide solo China.",
+    "en": "BYD and CRRC Times are included through a source that covers only China."
+   }
   },
   "fusion/fusion": {
    "revisado": "2027-01-02",
@@ -3222,6 +3257,13 @@
    "falta": {
     "es": "Ninguna vende electricidad todavía, así que no hay cuotas. Estar aquí solo significa que cotiza y que desarrolla la fusión.",
     "en": "None sells electricity yet, so there are no shares. Being here only means it is listed and is developing fusion."
+   },
+   "debil": {
+    "tipos": [
+     "parte"
+    ],
+    "es": "Las fuentes son anuncios de las propias empresas.",
+    "en": "The sources are announcements by the companies themselves."
    }
   },
   "fusion/imanes_sc": {
@@ -3278,6 +3320,14 @@
    "falta": {
     "es": "Solo cuenta quién hizo los imanes de ITER. No se ha encontrado una cuota mundial.",
     "en": "This only counts who made the ITER magnets. No worldwide share was found."
+   },
+   "debil": {
+    "tipos": [
+     "alcance",
+     "parte"
+    ],
+    "es": "Solo cuenta quién fabrica para un proyecto, el ITER, no quién produce más en el mundo. Lo dice una de las empresas.",
+    "en": "It only covers who builds for one project, ITER, not who produces the most in the world. It is stated by one of the companies."
    }
   },
   "fusion/cinta": {
@@ -3336,6 +3386,13 @@
    "falta": {
     "es": "La fuente nombra también a Sumitomo, que no se ha podido comprobar.",
     "en": "The source also names Sumitomo, which could not be checked."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "La fuente nombra a estas empresas sin dar su cuota ni decir cómo las ha elegido.",
+    "en": "The source names these companies without giving their share or saying how it chose them."
    }
   },
   "fusion/frio": {
@@ -3391,7 +3448,14 @@
      "fecha": "2026-02-26"
     }
    ],
-   "fuera": []
+   "fuera": [],
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "La fuente nombra a estas empresas sin dar su cuota ni decir cómo las ha elegido.",
+    "en": "The source names these companies without giving their share or saying how it chose them."
+   }
   },
   "fusion/helio": {
    "revisado": "2027-01-02",
@@ -3451,6 +3515,14 @@
    "falta": {
     "es": "Solo cuenta quién fabrica para ITER.",
     "en": "This only counts who makes parts for ITER."
+   },
+   "debil": {
+    "tipos": [
+     "alcance",
+     "parte"
+    ],
+    "es": "Solo cuenta quién fabrica para un proyecto, el ITER, no quién produce más en el mundo. Lo dice la propia empresa.",
+    "en": "It only covers who builds for one project, ITER, not who produces the most in the world. It is stated by the company itself."
    }
   },
   "fusion/tungsteno": {
@@ -3494,6 +3566,13 @@
    "falta": {
     "es": "China extrae casi todo el tungsteno y tiene otros fabricantes que cotizan. No se ha encontrado una lista fiable que los ordene.",
     "en": "China mines almost all tungsten and has other listed producers. No reliable ranking of them was found."
+   },
+   "debil": {
+    "tipos": [
+     "parte"
+    ],
+    "es": "La fuente es un informe de una casa de bolsa dedicado solo a esta empresa.",
+    "en": "The source is a brokerage report about this company alone."
    }
   },
   "fusion/calentamiento": {
@@ -3547,7 +3626,14 @@
      "en": "A Japanese company, already among the major suppliers",
      "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
     }
-   ]
+   ],
+   "debil": {
+    "tipos": [
+     "alcance"
+    ],
+    "es": "Solo cuenta quién fabrica para un proyecto, el ITER, no quién produce más en el mundo.",
+    "en": "It only covers who builds for one project, ITER, not who produces the most in the world."
+   }
   },
   "fusion/laseres": {
    "revisado": "2027-01-02",
@@ -3586,6 +3672,13 @@
    "falta": {
     "es": "Es la única que nombra la fuente como gran fabricante. No se ha encontrado una cuota.",
     "en": "It is the only one the source names as a major maker. No share was found."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "La fuente nombra a esta empresa sin dar su cuota ni decir cómo la ha elegido.",
+    "en": "The source names this company without giving its share or saying how it chose it."
    }
   },
   "fusion/blancos": {
@@ -3744,7 +3837,14 @@
      "en": "A Spanish company that makes switches",
      "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
     }
-   ]
+   ],
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "La fuente nombra a estas empresas sin dar su cuota ni decir cómo las ha elegido.",
+    "en": "The source names these companies without giving their share or saying how it chose them."
+   }
   },
   "cuantico/niobio": {
    "revisado": "2027-01-02",
@@ -3785,7 +3885,14 @@
      "en": "A Brazilian company, the largest producer in the world",
      "url": "https://www.cbmm.com/en"
     }
-   ]
+   ],
+   "debil": {
+    "tipos": [
+     "parte"
+    ],
+    "es": "La única fuente es el informe anual de la propia empresa.",
+    "en": "The only source is the company’s own annual report."
+   }
   },
   "espacio/galio": {
    "revisado": "2027-01-02",
@@ -3816,6 +3923,13 @@
    "falta": {
     "es": "La fuente mide el galio y el germanio juntos. Otros productores chinos no se han comprobado.",
     "en": "The source covers gallium and germanium together. Other Chinese producers were not checked."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies."
    }
   },
   "espacio/germanio": {
@@ -3854,6 +3968,13 @@
    "falta": {
     "es": "La fuente nombra también a Umicore y a Teck. No se han comprobado para este metal.",
     "en": "The source also names Umicore and Teck. They were not checked for this metal."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies."
    }
   },
   "nuclear/nuclear": {
@@ -4418,6 +4539,13 @@
    "falta": {
     "es": "La fuente mide solo la aparamenta aislada en gas, la de alta tensión que ocupa poco sitio. No se ha encontrado una lista de toda la aparamenta.",
     "en": "The source covers only gas-insulated switchgear, the compact high-voltage kind. No list covering all switchgear was found."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies."
    }
   },
   "red/lineas": {
@@ -4634,7 +4762,14 @@
      "en": "The largest by shipments, with 44%. In July 2026 it began the process to list in Hong Kong, and there is no news that it has finished",
      "url": "https://technode.com/2026/07/27/agibot-starts-hong-kong-ipo-process/"
     }
-   ]
+   ],
+   "debil": {
+    "tipos": [
+     "parte"
+    ],
+    "es": "UBTech entra por lo que dicen sus propias cuentas.",
+    "en": "UBTech is included on the basis of its own accounts."
+   }
   },
   "robot/lineales": {
    "revisado": "2027-01-02",
@@ -4713,6 +4848,14 @@
    "falta": {
     "es": "La única cuota encontrada es de China y de 2022. No se ha encontrado una mundial ni más reciente.",
     "en": "The only share found is for China in 2022. No worldwide or newer one was found."
+   },
+   "debil": {
+    "tipos": [
+     "metodo",
+     "alcance"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas. La fuente mide solo China, no el mundo.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies. The source covers only China, not the world."
    }
   },
   "robot/reductoras": {
@@ -4755,7 +4898,8 @@
       "en": "from April to December 2025"
      },
      "url": "https://assets.minkabu.jp/news/article_media_content/urn:newsml:tdnet.info:20260218564339/140120260218564339.pdf",
-     "fecha": "2026-02-18"
+     "fecha": "2026-02-18",
+     "cerca": true
     },
     {
      "id": "laifual",
@@ -4776,7 +4920,8 @@
       "en": "in the first half of 2026"
      },
      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802824.pdf",
-     "fecha": "2026-08-28"
+     "fecha": "2026-08-28",
+     "cerca": true
     },
     {
      "id": "leaderdrive",
@@ -4803,7 +4948,15 @@
      "fecha": "2026-07-10"
     }
    ],
-   "fuera": []
+   "fuera": [],
+   "debil": {
+    "tipos": [
+     "metodo",
+     "alcance"
+    ],
+    "es": "Las cuotas mundiales son de una consultora que no explica cómo mide, y la de Laifual es solo de China.",
+    "en": "The global shares come from a consultancy that does not explain how it measures, and Laifual’s covers only China."
+   }
   },
   "robot/motores": {
    "revisado": "2027-01-02",
@@ -4880,6 +5033,13 @@
    "falta": {
     "es": "La fuente mide todos los rodamientos, no solo los de precisión. Nombra también a NTN, Timken, JTEKT e ILJIN, que no se han podido comprobar.",
     "en": "The source covers all bearings, not only precision ones. It also names NTN, Timken, JTEKT and ILJIN, which could not be checked."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies."
    }
   },
   "robot/codificadores": {
@@ -4917,7 +5077,8 @@
       "en": "in 2024"
      },
      "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223192794.PDF",
-     "fecha": "2025-04-22"
+     "fecha": "2025-04-22",
+     "cerca": true
     }
    ],
    "fuera": [
@@ -4933,7 +5094,15 @@
      "en": "A Japanese company, among those that lead the market",
      "url": "https://www.chinabaogao.com/market/202606/803341.html"
     }
-   ]
+   ],
+   "debil": {
+    "tipos": [
+     "metodo",
+     "alcance"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas. La fuente mide solo China, no el mundo.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies. The source covers only China, not the world."
+   }
   },
   "robot/placas": {
    "revisado": "2027-01-02",
@@ -5053,6 +5222,13 @@
    "falta": {
     "es": "La fuente cita también a XPeng, que hace chips para su propio robot, a AMD y a otras cuatro empresas chinas. No se han comprobado.",
     "en": "The source also names XPeng, which makes chips for its own robot, AMD and four other Chinese companies. They were not checked."
+   },
+   "debil": {
+    "tipos": [
+     "alcance"
+    ],
+    "es": "La fuente mira solo los robots de China, no los del mundo.",
+    "en": "The source looks only at robots from China, not worldwide."
    }
   },
   "robot/sensores": {
@@ -5126,6 +5302,13 @@
    "falta": {
     "es": "Los sensores de los robots son de varios tipos. Aquí solo están los de visión y los láser.",
     "en": "Robots use several kinds of sensors. Only vision and lidar are covered here."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "La cuota de Orbbec es de una consultora que no explica cómo mide.",
+    "en": "Orbbec’s share comes from a consultancy that does not explain how it measures."
    }
   },
   "robot/baterias": {
@@ -5359,7 +5542,8 @@
       "en": "from July to September 2026"
      },
      "url": "https://finviz.com/news/417558/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook",
-     "fecha": "2026-11-05"
+     "fecha": "2026-11-05",
+     "cerca": true
     },
     {
      "id": "rigetti",
@@ -5382,7 +5566,14 @@
      "fecha": "2026-03-04"
     }
    ],
-   "fuera": []
+   "fuera": [],
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "La fuente nombra a estas empresas sin dar su cuota ni decir cómo las ha elegido.",
+    "en": "The source names these companies without giving their share or saying how it chose them."
+   }
   },
   "cuantico/criogenia": {
    "revisado": "2027-01-02",
@@ -5433,25 +5624,15 @@
      "en": "War on the Rocks, the two that dominate lithium niobate wafers",
      "url": "https://warontherocks.com/2025/10/the-supply-chain-chokepoints-in-quantum/",
      "fecha": "2025-10-20"
+    },
+    {
+     "es": "CASTECH, informe anual de 2025: no menciona este cristal",
+     "en": "CASTECH, 2025 annual report: does not mention this crystal",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227139.pdf",
+     "fecha": "2026-04-29"
     }
    ],
    "lista": [
-    {
-     "id": "castech",
-     "es": "Hace cristales para láseres y piezas ópticas, entre ellos el niobato de litio.",
-     "en": "Makes laser crystals and optical parts, including lithium niobate.",
-     "pct": null,
-     "nota": {
-      "es": "Su informe anual no menciona este cristal.",
-      "en": "Its annual report does not mention this crystal."
-     },
-     "periodo": {
-      "es": "en 2025",
-      "en": "in 2025"
-     },
-     "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227139.pdf",
-     "fecha": "2026-04-29"
-    },
     {
      "id": "smm",
      "es": "Hace cristales para electrónica. Sobre todo extrae y refina níquel, cobre y oro.",
@@ -5466,7 +5647,18 @@
      "fecha": "2025-08-07"
     }
    ],
-   "fuera": []
+   "fuera": [],
+   "falta": {
+    "es": "El artículo nombra también a CASTECH, de China, que cotiza. Se ha retirado: su informe anual no menciona este cristal. Otras dos búsquedas solo dieron anuncios de informes de pago y foros, sin una cuota que se pueda comprobar.",
+    "en": "The article also names CASTECH, from China, which is listed. It was removed: its annual report does not mention this crystal. Two more searches only turned up ads for paid reports and forums, with no share that can be checked."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "La fuente es un artículo de opinión que no dice de dónde saca el dato.",
+    "en": "The source is an opinion article that does not say where the figure comes from."
+   }
   },
   "cuantico/cubits": {
    "revisado": "2027-01-02",
@@ -5588,6 +5780,13 @@
    "falta": {
     "es": "La fuente cita también motores de Aerojet Rocketdyne, Blue Origin, Rocket Lab, ArianeGroup y empresas públicas de China, Rusia y la India, sin cuotas.",
     "en": "The source also names engines from Aerojet Rocketdyne, Blue Origin, Rocket Lab, ArianeGroup and state companies in China, Russia and India, without shares."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "La fuente dice que es la que más motores hace, pero no da su cuota ni explica de dónde lo saca.",
+    "en": "The source says it makes the most engines, but gives no share and does not explain where that comes from."
    }
   },
   "espacio/propelentes": {
@@ -5620,6 +5819,13 @@
    "falta": {
     "es": "Es solo EE. UU. y solo los cohetes sólidos. No se ha encontrado una fuente del resto del mundo.",
     "en": "This covers only the US and only solid rockets. No source was found for the rest of the world."
+   },
+   "debil": {
+    "tipos": [
+     "alcance"
+    ],
+    "es": "La fuente habla solo de Estados Unidos, no del mundo.",
+    "en": "The source covers only the United States, not the world."
    }
   },
   "espacio/solar": {
@@ -5708,31 +5914,24 @@
    "orden": "alfabetico",
    "criterio": [
     {
-     "es": "Mordor Intelligence, empresas destacadas en chips resistentes a la radiación",
-     "en": "Mordor Intelligence, prominent companies in radiation-hardened chips",
+     "es": "Mordor Intelligence, chips resistentes a la radiación",
+     "en": "Mordor Intelligence, radiation-hardened chips",
      "url": "https://www.mordorintelligence.com/industry-reports/radiation-hardened-electronics-market",
      "fecha": "2026-03-11"
-    }
-   ],
-   "lista": [
+    },
     {
-     "id": "microchip",
-     "es": "Hace chips para el espacio, además de los de coches, fábricas y aparatos.",
-     "en": "Makes chips for space, as well as for cars, factories and appliances.",
-     "pct": null,
-     "sin": true,
-     "periodo": {
-      "es": "del ejercicio cerrado en marzo de 2026",
-      "en": "in the fiscal year ended in March 2026"
-     },
-     "url": "https://finviz.com/news/352360/microchip-technology-announces-financial-results-for-fourth-quarter-and-fiscal-year-2026",
-     "fecha": "2026-05-07"
+     "es": "NASA, el procesador del robot Perseverance: un RAD 750 de BAE",
+     "en": "NASA, the Perseverance rover’s processor: a BAE RAD 750",
+     "url": "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/",
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
+   "lista": [],
    "fuera": [],
-   "falta": {
-    "es": "La fuente destaca también a BAE Systems, que cotiza en Londres, pero no se ha podido comprobar su símbolo en la bolsa ni en su web.",
-    "en": "The source also highlights BAE Systems, listed in London, but its symbol could not be checked with the exchange or on its website."
+   "ninguna": {
+    "es": "No hay ninguna con una fuente que convenza. Se buscó una cuota de un organismo público o de un medio especializado, y solo salieron informes comerciales, que no explican cómo miden, y páginas de los propios fabricantes. El de Mordor Intelligence, que destacaba a Microchip, atribuye a Honeywell el RAD750, un chip que la NASA da como de BAE.",
+    "en": "None has a convincing source. We looked for a share from a public body or a specialist outlet, and found only commercial reports, which do not explain how they measure, and the makers’ own pages. The one from Mordor Intelligence, which highlighted Microchip, credits Honeywell with the RAD750, a chip NASA lists as BAE’s."
    }
   },
   "espacio/propulsion": {
@@ -5821,6 +6020,13 @@
    "falta": {
     "es": "La fuente no cuenta los terminales de Starlink, de SpaceX, ni los enlaces por láser entre satélites.",
     "en": "The source does not count the terminals of SpaceX’s Starlink, or laser links between satellites."
+   },
+   "debil": {
+    "tipos": [
+     "metodo"
+    ],
+    "es": "Sale de un informe comercial que no explica cómo elige ni mide a las empresas.",
+    "en": "It comes from a commercial report that does not explain how it chooses or measures the companies."
    }
   }
  }
