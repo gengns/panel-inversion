@@ -1,0 +1,1342 @@
+{
+ "empresas": {
+  "nvidia": {
+   "nombre": "Nvidia",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "NVDA",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026"
+  },
+  "alphabet": {
+   "nombre": "Alphabet (Google)",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "GOOGL",
+   "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf"
+  },
+  "amazon": {
+   "nombre": "Amazon",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "AMZN",
+   "url": "https://www.nasdaq.com/press-release/amazoncom-announces-fourth-quarter-results-2026-02-05"
+  },
+  "amd": {
+   "nombre": "AMD",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "AMD",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results"
+  },
+  "skhynix": {
+   "nombre": "SK hynix",
+   "pais": "kr",
+   "bolsa": "KRX",
+   "simbolo": "000660",
+   "url": "https://kind.krx.co.kr/external/2026/03/17/000735/20260317002879/11011.htm"
+  },
+  "samsung": {
+   "nombre": "Samsung Electronics",
+   "pais": "kr",
+   "bolsa": "KRX",
+   "simbolo": "005930",
+   "url": "https://www.samsung.com/global/ir/stock-information/listing-Info/"
+  },
+  "micron": {
+   "nombre": "Micron",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "MU",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf"
+  },
+  "cxmt": {
+   "nombre": "CXMT",
+   "pais": "cn",
+   "bolsa": "SSE STAR",
+   "simbolo": "688825",
+   "url": "https://pdf.dfcfw.com/pdf/H2_AN202607231827294068_1.pdf"
+  },
+  "tsmc": {
+   "nombre": "TSMC",
+   "pais": "tw",
+   "bolsa": "TWSE",
+   "simbolo": "2330",
+   "url": "https://isin.twse.com.tw/isin/e_single_main.jsp?owncode=2330"
+  },
+  "ase": {
+   "nombre": "ASE Technology",
+   "pais": "tw",
+   "bolsa": "TWSE",
+   "simbolo": "3711",
+   "url": "https://isin.twse.com.tw/isin/e_single_main.jsp?owncode=3711"
+  },
+  "amkor": {
+   "nombre": "Amkor",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "AMKR",
+   "url": "https://amkortech.gcs-web.com/news-releases/news-release-details/amkor-technology-reports-financial-results-fourth-quarter-and-11"
+  },
+  "smic": {
+   "nombre": "SMIC",
+   "pais": "cn",
+   "bolsa": "HKEX",
+   "simbolo": "00981",
+   "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032601294.pdf"
+  },
+  "asml": {
+   "nombre": "ASML",
+   "pais": "nl",
+   "bolsa": "Euronext Amsterdam",
+   "simbolo": "ASML",
+   "url": "https://investor.asml.com/share-information"
+  },
+  "arista": {
+   "nombre": "Arista Networks",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "ANET",
+   "url": "https://s21.q4cdn.com/861911615/files/doc_news/Arista-Networks-Inc--Reports-Fourth-Quarter-and-Year-End-2025-Financial-Results-2026.pdf"
+  },
+  "cisco": {
+   "nombre": "Cisco",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "CSCO",
+   "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m08/cisco-reports-fourth-quarter-earnings.html"
+  },
+  "vertiv": {
+   "nombre": "Vertiv",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "VRT",
+   "url": "https://s205.q4cdn.com/554782763/files/doc_financials/2025/ar/Vertiv-2025-Annual-Report.pdf"
+  },
+  "schneider": {
+   "nombre": "Schneider Electric",
+   "pais": "fr",
+   "bolsa": "Euronext Paris",
+   "simbolo": "SU",
+   "url": "https://www.se.com/ww/en/about-us/investor-relations/share-information/share-price.jsp"
+  },
+  "carrier": {
+   "nombre": "Carrier",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "CARR",
+   "url": "https://s205.q4cdn.com/164393362/files/doc_financials/2025/ar/Annual-Report-2025.pdf"
+  },
+  "trane": {
+   "nombre": "Trane Technologies",
+   "pais": "ie",
+   "bolsa": "NYSE",
+   "simbolo": "TT",
+   "url": "https://www.trane.com/commercial/asia-pacific/my/en/about-us/press-releases/Trane-Technologies-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results-Robust-Bookings-and-Backlog-Provide-Strong-Visibility-Entering-2026.html"
+  },
+  "hochtief": {
+   "nombre": "Hochtief",
+   "pais": "de",
+   "bolsa": "Xetra",
+   "simbolo": "HOT",
+   "url": "https://www.hochtief.com/investor-relations/hochtief-share"
+  },
+  "hitachi": {
+   "nombre": "Hitachi",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "6501",
+   "url": "https://www2.infomart.co.jp/web/jp/images/upload/3677/140120260427511921_22801870.pdf"
+  },
+  "siemensenergy": {
+   "nombre": "Siemens Energy",
+   "pais": "de",
+   "bolsa": "Xetra",
+   "simbolo": "ENR",
+   "url": "https://www.siemens-energy.com/global/en/home/investor-relations/share.html"
+  },
+  "mitsubishielectric": {
+   "nombre": "Mitsubishi Electric",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "6503",
+   "url": "https://www.mitsubishielectric.com/en/pr/2026/pdf/0428_co1.pdf"
+  },
+  "baosteel": {
+   "nombre": "Baosteel",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "600019",
+   "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821750666_1.pdf"
+  },
+  "gevernova": {
+   "nombre": "GE Vernova",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "GEV",
+   "url": "https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf"
+  },
+  "mhi": {
+   "nombre": "Mitsubishi Heavy Industries",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "7011",
+   "url": "https://www.mhi.com/finance/stock/status"
+  },
+  "bhp": {
+   "nombre": "BHP",
+   "pais": "au",
+   "bolsa": "ASX",
+   "simbolo": "BHP",
+   "url": "https://investingnews.com/daily/resource-investing/base-metals-investing/copper-investing/top-copper-producing-companies/"
+  },
+  "freeport": {
+   "nombre": "Freeport-McMoRan",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "FCX",
+   "url": "https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf"
+  },
+  "southern": {
+   "nombre": "Southern Copper",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "SCCO",
+   "url": "https://investingnews.com/daily/resource-investing/base-metals-investing/copper-investing/top-copper-producing-companies/"
+  },
+  "zijin": {
+   "nombre": "Zijin Mining",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "601899",
+   "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042902638.pdf"
+  }
+ },
+ "eslabones": {
+  "centro_datos/centro": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Es la obra completa: las empresas están en cada una de sus partes.",
+    "en": "This is the whole build: the companies are in each of its parts."
+   }
+  },
+  "centro_datos/chip": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "criterio": [
+    {
+     "es": "Epoch AI, cuota de chips de IA por diseñador",
+     "en": "Epoch AI, AI chip market share by designer",
+     "url": "https://epoch.ai/graphs/ai-chip-market-share-by-designer",
+     "fecha": "2026-12-31"
+    }
+   ],
+   "lista": [
+    {
+     "id": "nvidia",
+     "es": "Diseña los chips de IA más usados. Los fabrica TSMC.",
+     "en": "Designs the most widely used AI chips. TSMC makes them.",
+     "cuota": {
+      "valor": 63,
+      "es": "Cuota: 63 % de la potencia de cálculo vendida o enviada en el 2.º trimestre de 2026.",
+      "en": "Share: 63% of the computing power sold or shipped in Q2 2026."
+     },
+     "pct": 75.2,
+     "seg": 162361,
+     "total": 215938,
+     "moneda": "USD",
+     "segmento": {
+      "es": "procesadores para centros de datos",
+      "en": "processors for data centers"
+     },
+     "periodo": {
+      "es": "del ejercicio cerrado en enero de 2026",
+      "en": "in the fiscal year ended in January 2026"
+     },
+     "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/Q426/Q4FY26-CFO-Commentary.pdf",
+     "fecha": "2026-02-25"
+    },
+    {
+     "id": "alphabet",
+     "es": "Diseña sus propios chips, los TPU, sobre todo para sus centros de datos.",
+     "en": "Designs its own chips, called TPUs, mostly for its own data centers.",
+     "cuota": {
+      "valor": 25,
+      "es": "Cuota: 25 % de la potencia de cálculo vendida o enviada en el 2.º trimestre de 2026.",
+      "en": "Share: 25% of the computing power sold or shipped in Q2 2026."
+     },
+     "pct": 14.6,
+     "seg": 58705,
+     "total": 402836,
+     "moneda": "USD",
+     "segmento": {
+      "es": "Google Cloud, el alquiler de servidores y programas",
+      "en": "Google Cloud, which rents out servers and software"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/GOOG-10-K-2025.pdf",
+     "fecha": "2026-02-04"
+    },
+    {
+     "id": "amazon",
+     "es": "Diseña sus propios chips, los Trainium, para su servicio de servidores.",
+     "en": "Designs its own chips, called Trainium, for its server rental service.",
+     "cuota": {
+      "valor": 5,
+      "es": "Cuota: 5 % de la potencia de cálculo vendida o enviada en el 2.º trimestre de 2026.",
+      "en": "Share: 5% of the computing power sold or shipped in Q2 2026."
+     },
+     "pct": 18.0,
+     "seg": 128.7,
+     "total": 716.9,
+     "moneda": "USD",
+     "segmento": {
+      "es": "AWS, el alquiler de servidores",
+      "en": "AWS, which rents out servers"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.nasdaq.com/press-release/amazoncom-announces-fourth-quarter-results-2026-02-05",
+     "fecha": "2026-02-05"
+    },
+    {
+     "id": "amd",
+     "es": "Diseña los chips de IA Instinct.",
+     "en": "Designs the Instinct AI chips.",
+     "cuota": {
+      "valor": 4,
+      "es": "Cuota: 4 % de la potencia de cálculo vendida o enviada en el 2.º trimestre de 2026.",
+      "en": "Share: 4% of the computing power sold or shipped in Q2 2026."
+     },
+     "pct": 48.0,
+     "seg": 16.6,
+     "total": 34.6,
+     "moneda": "USD",
+     "segmento": {
+      "es": "centros de datos, con sus chips de IA y sus procesadores normales",
+      "en": "data centers, with its AI chips and its regular processors"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://ir.amd.com/news-events/press-releases/detail/1276/amd-reports-fourth-quarter-and-full-year-2025-financial-results",
+     "fecha": "2026-02-03"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Huawei",
+     "es": "es de sus empleados y no tiene acciones en bolsa. Cuota: 3 %",
+     "en": "owned by its employees, with no shares on any exchange. Share: 3%",
+     "url": "https://www.huawei.com/en/media-center/company-facts"
+    }
+   ]
+  },
+  "centro_datos/hbm": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "criterio": [
+    {
+     "es": "Counterpoint Research, citado por The Korea Times",
+     "en": "Counterpoint Research, cited by The Korea Times",
+     "url": "https://www.koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits",
+     "fecha": "2026-12-13"
+    }
+   ],
+   "lista": [
+    {
+     "id": "skhynix",
+     "es": "Fabrica memoria HBM.",
+     "en": "Makes HBM memory.",
+     "cuota": {
+      "valor": 44,
+      "es": "Cuota: 44 % de los ingresos por HBM en el 3.er trimestre de 2026.",
+      "en": "Share: 44% of HBM revenue in Q3 2026."
+     },
+     "pct": 100.0,
+     "seg": 97146675,
+     "total": 97146675,
+     "moneda": "KRW",
+     "segmento": {
+      "es": "todos sus chips de memoria, DRAM y NAND juntas",
+      "en": "all its memory chips, DRAM and NAND together"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://kind.krx.co.kr/external/2026/03/17/000735/20260317002879/11011.htm",
+     "fecha": "2026-03-17"
+    },
+    {
+     "id": "samsung",
+     "es": "Fabrica memoria HBM.",
+     "en": "Makes HBM memory.",
+     "cuota": {
+      "valor": 35,
+      "es": "Cuota: 35 % de los ingresos por HBM en el 3.er trimestre de 2026.",
+      "en": "Share: 35% of HBM revenue in Q3 2026."
+     },
+     "pct": 39.0,
+     "seg": 1301282,
+     "total": 3336059,
+     "moneda": "KRW",
+     "segmento": {
+      "es": "la división de chips, con memoria, procesadores y fabricación por encargo",
+      "en": "the chip division, with memory, processors and contract manufacturing"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://kind.krx.co.kr/external/2026/03/10/001404/20260310003123/11011.htm",
+     "fecha": "2026-03-10"
+    },
+    {
+     "id": "micron",
+     "es": "Fabrica memoria HBM.",
+     "en": "Makes HBM memory.",
+     "cuota": {
+      "valor": 21,
+      "es": "Cuota: 21 % de los ingresos por HBM en el 3.er trimestre de 2026.",
+      "en": "Share: 21% of HBM revenue in Q3 2026."
+     },
+     "pct": 75.6,
+     "seg": 100679,
+     "total": 133188,
+     "moneda": "USD",
+     "segmento": {
+      "es": "toda su memoria DRAM, también la que no es HBM",
+      "en": "all its DRAM memory, including what is not HBM"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en septiembre de 2026",
+      "en": "in the fiscal year ended in September 2026"
+     },
+     "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+     "fecha": "2026-10-09"
+    }
+   ],
+   "fuera": []
+  },
+  "centro_datos/dram": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "TrendForce, ingresos por DRAM del 3.er trimestre",
+     "en": "TrendForce, Q3 DRAM revenue",
+     "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+     "fecha": "2026-12-01"
+    },
+    {
+     "es": "Yicai, en la web de la Bolsa de Shanghái, sobre CXMT",
+     "en": "Yicai, on the Shanghai Stock Exchange website, on CXMT",
+     "url": "https://english.sse.com.cn/news/newsrelease/voice/c/c_20260710_10825103.shtml",
+     "fecha": "2026-07-10"
+    }
+   ],
+   "lista": [
+    {
+     "id": "cxmt",
+     "es": "Fabrica memoria DRAM para servidores, ordenadores y móviles.",
+     "en": "Makes DRAM memory for servers, computers and phones.",
+     "cuota": {
+      "valor": 8,
+      "es": "Cuota: 8 % de la memoria DRAM a comienzos de 2026, una medida distinta de la de las otras tres.",
+      "en": "Share: 8% of DRAM memory in early 2026, a different measure from the other three."
+     },
+     "pct": 98,
+     "segmento": {
+      "es": "memoria DRAM: DDR, el 32 %, y LPDDR, el 66 %",
+      "en": "DRAM memory: DDR, 32%, and LPDDR, 66%"
+     },
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://english.sse.com.cn/news/newsrelease/voice/c/c_20260710_10825103.shtml",
+     "fecha": "2026-07-10"
+    },
+    {
+     "id": "micron",
+     "es": "Fabrica memoria DRAM para servidores, ordenadores y móviles.",
+     "en": "Makes DRAM memory for servers, computers and phones.",
+     "cuota": {
+      "valor": 20.6,
+      "es": "Cuota: 20,6 % de los ingresos por DRAM en el 3.er trimestre de 2026.",
+      "en": "Share: 20.6% of DRAM revenue in Q3 2026."
+     },
+     "pct": 75.6,
+     "seg": 100679,
+     "total": 133188,
+     "moneda": "USD",
+     "segmento": {
+      "es": "memoria DRAM, con la HBM incluida",
+      "en": "DRAM memory, including HBM"
+     },
+     "periodo": {
+      "es": "del ejercicio cerrado en septiembre de 2026",
+      "en": "in the fiscal year ended in September 2026"
+     },
+     "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+     "fecha": "2026-10-09"
+    },
+    {
+     "id": "samsung",
+     "es": "Fabrica memoria DRAM para servidores, ordenadores y móviles.",
+     "en": "Makes DRAM memory for servers, computers and phones.",
+     "cuota": {
+      "valor": 37.8,
+      "es": "Cuota: 37,8 % de los ingresos por DRAM en el 3.er trimestre de 2026.",
+      "en": "Share: 37.8% of DRAM revenue in Q3 2026."
+     },
+     "pct": 39.0,
+     "seg": 1301282,
+     "total": 3336059,
+     "moneda": "KRW",
+     "segmento": {
+      "es": "la división de chips, con memoria, procesadores y fabricación por encargo",
+      "en": "the chip division, with memory, processors and contract manufacturing"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://kind.krx.co.kr/external/2026/03/10/001404/20260310003123/11011.htm",
+     "fecha": "2026-03-10"
+    },
+    {
+     "id": "skhynix",
+     "es": "Fabrica memoria DRAM para servidores, ordenadores y móviles.",
+     "en": "Makes DRAM memory for servers, computers and phones.",
+     "cuota": {
+      "valor": 28.7,
+      "es": "Cuota: 28,7 % de los ingresos por DRAM en el 3.er trimestre de 2026.",
+      "en": "Share: 28.7% of DRAM revenue in Q3 2026."
+     },
+     "pct": 100.0,
+     "seg": 97146675,
+     "total": 97146675,
+     "moneda": "KRW",
+     "segmento": {
+      "es": "todos sus chips de memoria, DRAM y NAND juntas",
+      "en": "all its memory chips, DRAM and NAND together"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://kind.krx.co.kr/external/2026/03/17/000735/20260317002879/11011.htm",
+     "fecha": "2026-03-17"
+    }
+   ],
+   "fuera": []
+  },
+  "centro_datos/empaquetado": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "TrendForce, empresas de empaquetado de 2024",
+     "en": "TrendForce, packaging companies in 2024",
+     "url": "https://www.trendforce.com/presscenter/news/20250513-12577.html",
+     "fecha": "2025-05-13"
+    },
+    {
+     "es": "TrendForce, capacidad de CoWoS de TSMC",
+     "en": "TrendForce, TSMC CoWoS capacity",
+     "url": "https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands/",
+     "fecha": "2026-06-15"
+    }
+   ],
+   "lista": [
+    {
+     "id": "amkor",
+     "es": "Empaqueta chips por encargo. Es la segunda de las especializadas.",
+     "en": "Packages chips for other companies. It is the second-largest specialist.",
+     "pct": 82.8,
+     "seg": 5556,
+     "total": 6708,
+     "moneda": "USD",
+     "segmento": {
+      "es": "productos avanzados, con otras técnicas, memoria y pruebas",
+      "en": "advanced products, with other techniques, memory and testing"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://amkortech.gcs-web.com/news-releases/news-release-details/amkor-technology-reports-financial-results-fourth-quarter-and-11",
+     "fecha": "2026-02-09"
+    },
+    {
+     "id": "ase",
+     "es": "Empaqueta chips por encargo. Es la primera de las especializadas.",
+     "en": "Packages chips for other companies. It is the largest specialist.",
+     "pct": 48,
+     "segmento": {
+      "es": "todo el empaquetado, también el que no es avanzado",
+      "en": "all packaging, including what is not advanced"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.stocktitan.net/news/TWSE/ase-technology-holding-co-ltd-reports-its-unaudited-consolidated-vxdb2f2a12km.html",
+     "fecha": "2026-02-05"
+    },
+    {
+     "id": "tsmc",
+     "es": "Une procesador y memoria con su técnica CoWoS.",
+     "en": "Joins processor and memory with its CoWoS technique.",
+     "pct": 8,
+     "segmento": {
+      "es": "empaquetado avanzado, cifra aproximada que dio la empresa",
+      "en": "advanced packaging, an approximate figure given by the company"
+     },
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finance.yahoo.com/news/taiwan-semiconductor-manufacturing-q4-earnings-080340798.html",
+     "fecha": "2026-01-15"
+    }
+   ],
+   "fuera": []
+  },
+  "centro_datos/logico": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "criterio": [
+    {
+     "es": "TrendForce, fabricantes de chips por encargo del 3.er trimestre",
+     "en": "TrendForce, Q3 contract chipmakers",
+     "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html",
+     "fecha": "2026-12-10"
+    },
+    {
+     "es": "TrendForce, chips de 7 nm de SMIC",
+     "en": "TrendForce, SMIC 7nm chips",
+     "url": "https://www.trendforce.com/news/2026/02/25/news-china-reportedly-aims-to-boost-7nm-5nm-output-fivefold-in-two-years-driven-by-smic-and-hua-hong/",
+     "fecha": "2026-02-25"
+    }
+   ],
+   "lista": [
+    {
+     "id": "tsmc",
+     "es": "Fabrica la mayoría de los procesadores de IA.",
+     "en": "Makes most AI processors.",
+     "cuota": {
+      "valor": 74,
+      "es": "Cuota: 74 % de la fabricación de chips por encargo en el 3.er trimestre de 2026, no solo de los avanzados.",
+      "en": "Share: 74% of contract chipmaking in Q3 2026, not only advanced chips."
+     },
+     "pct": 74,
+     "segmento": {
+      "es": "chips de 7 nm o menos, medidos solo sobre lo que ingresa por fabricar obleas",
+      "en": "chips of 7nm or smaller, measured only against its wafer revenue"
+     },
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://telecomlead.com/semiconductor/tsmc-delivers-record-2025-revenue-and-profit-as-ai-chip-demand-fuels-growth-us-expansion-accelerates-124150?noamp=mobile",
+     "fecha": "2026-01-16"
+    },
+    {
+     "id": "samsung",
+     "es": "Fabrica chips avanzados por encargo y para sí misma.",
+     "en": "Makes advanced chips for other companies and for itself.",
+     "cuota": {
+      "valor": 5.4,
+      "es": "Cuota: 5,4 % de la fabricación de chips por encargo en el 3.er trimestre de 2026, no solo de los avanzados.",
+      "en": "Share: 5.4% of contract chipmaking in Q3 2026, not only advanced chips."
+     },
+     "pct": 39.0,
+     "seg": 1301282,
+     "total": 3336059,
+     "moneda": "KRW",
+     "segmento": {
+      "es": "la división de chips, con memoria, procesadores y fabricación por encargo",
+      "en": "the chip division, with memory, processors and contract manufacturing"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://kind.krx.co.kr/external/2026/03/10/001404/20260310003123/11011.htm",
+     "fecha": "2026-03-10"
+    },
+    {
+     "id": "smic",
+     "es": "Es la fabricante china más avanzada: ha hecho chips de 7 nm.",
+     "en": "The most advanced Chinese maker: it has produced 7nm chips.",
+     "cuota": {
+      "valor": 5.1,
+      "es": "Cuota: 5,1 % de la fabricación de chips por encargo en el 3.er trimestre de 2026, no solo de los avanzados.",
+      "en": "Share: 5.1% of contract chipmaking in Q3 2026, not only advanced chips."
+     },
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032601294.pdf",
+     "fecha": "2026-03-26"
+    }
+   ],
+   "fuera": []
+  },
+  "centro_datos/euv": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "criterio": [
+    {
+     "es": "ASML, máquinas de litografía EUV",
+     "en": "ASML, EUV lithography machines",
+     "url": "https://www.asml.com/en/products/euv-lithography-systems",
+     "fecha": "2026-12-29"
+    }
+   ],
+   "lista": [
+    {
+     "id": "asml",
+     "es": "Es la única que fabrica estas máquinas.",
+     "en": "The only company that makes these machines.",
+     "cuota": {
+      "valor": 100,
+      "es": "Cuota: es la única fabricante.",
+      "en": "Share: it is the only maker."
+     },
+     "pct": 35.5,
+     "seg": 11.6,
+     "total": 32.7,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "venta de máquinas EUV, sin contar su mantenimiento",
+      "en": "sales of EUV machines, not counting maintenance"
+     },
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.tomshardware.com/tech-industry/semiconductors/asml-projects-usd71-billion-in-revenue-by-2030-as-demand-for-euv-lithography-machines-intensifies-due-to-ai-boom-china-sales-lag-behind-while-company-cashes-in-on-high-end-twinscan-systems",
+     "fecha": "2026-01-29"
+    }
+   ],
+   "fuera": []
+  },
+  "centro_datos/redes": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "IDC, conmutadores Ethernet del 3.er trimestre",
+     "en": "IDC, Q3 Ethernet switches",
+     "url": "https://www.idc.com/resource-center/blog/ethernet-switch-market-surges-51-4-to-22-3b-in-3q26-as-ai-infrastructure-demand-drives-record-datacenter-spending/",
+     "fecha": "2026-12-10"
+    }
+   ],
+   "lista": [
+    {
+     "id": "nvidia",
+     "es": "Vende conmutadores y cables para unir servidores de IA.",
+     "en": "Sells switches and cables that connect AI servers.",
+     "cuota": {
+      "valor": 20.3,
+      "es": "Cuota: 20,3 % de los conmutadores Ethernet para centros de datos en el 3.er trimestre de 2026.",
+      "en": "Share: 20.3% of data center Ethernet switches in Q3 2026."
+     },
+     "pct": 14.5,
+     "seg": 31376,
+     "total": 215938,
+     "moneda": "USD",
+     "segmento": {
+      "es": "redes para centros de datos",
+      "en": "networking for data centers"
+     },
+     "periodo": {
+      "es": "del ejercicio cerrado en enero de 2026",
+      "en": "in the fiscal year ended in January 2026"
+     },
+     "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/Q426/Q4FY26-CFO-Commentary.pdf",
+     "fecha": "2026-02-25"
+    },
+    {
+     "id": "arista",
+     "es": "Vende conmutadores para grandes centros de datos.",
+     "en": "Sells switches for large data centers.",
+     "cuota": {
+      "valor": 18.5,
+      "es": "Cuota: 18,5 % de los conmutadores Ethernet para centros de datos en el 3.er trimestre de 2026.",
+      "en": "Share: 18.5% of data center Ethernet switches in Q3 2026."
+     },
+     "pct": 84.1,
+     "seg": 7576.9,
+     "total": 9005.7,
+     "moneda": "USD",
+     "segmento": {
+      "es": "todos sus equipos, también los de oficinas",
+      "en": "all its equipment, including what goes into offices"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://s21.q4cdn.com/861911615/files/doc_news/Arista-Networks-Inc--Reports-Fourth-Quarter-and-Year-End-2025-Financial-Results-2026.pdf",
+     "fecha": "2026-02-12"
+    },
+    {
+     "id": "cisco",
+     "es": "Vende conmutadores para centros de datos y oficinas.",
+     "en": "Sells switches for data centers and offices.",
+     "cuota": {
+      "valor": 17.6,
+      "es": "Cuota: 17,6 % de los conmutadores Ethernet para centros de datos en el 3.er trimestre de 2026.",
+      "en": "Share: 17.6% of data center Ethernet switches in Q3 2026."
+     },
+     "pct": 54.7,
+     "seg": 34668,
+     "total": 63325,
+     "moneda": "USD",
+     "segmento": {
+      "es": "todos sus equipos de red, también los de oficinas y operadoras",
+      "en": "all its networking equipment, including offices and carriers"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en julio de 2026",
+      "en": "in the fiscal year ended in July 2026"
+     },
+     "url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2026/m08/cisco-reports-fourth-quarter-earnings.html",
+     "fecha": "2026-08-12"
+    }
+   ],
+   "fuera": []
+  },
+  "centro_datos/refrigeracion": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Global Market Insights, refrigeración de centros de datos",
+     "en": "Global Market Insights, data center cooling",
+     "url": "https://www.gminsights.com/industry-analysis/data-center-cooling-market",
+     "fecha": "2026-09-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "carrier",
+     "es": "Vende enfriadoras y refrigeración líquida.",
+     "en": "Sells chillers and liquid cooling.",
+     "pct": 4.6,
+     "seg": 1000,
+     "total": 21747,
+     "moneda": "USD",
+     "segmento": {
+      "es": "centros de datos, unos 1.000 millones de dólares",
+      "en": "data centers, about $1 billion"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://s205.q4cdn.com/164393362/files/doc_financials/2025/ar/Annual-Report-2025.pdf",
+     "fecha": "2026-02-05"
+    },
+    {
+     "id": "schneider",
+     "es": "Vende refrigeración de aire y de líquido, además de equipos eléctricos.",
+     "en": "Sells air and liquid cooling, as well as electrical equipment.",
+     "cuota": {
+      "valor": 16.2,
+      "es": "Cuota: 16,2 % del mercado en 2025.",
+      "en": "Share: 16.2% of the market in 2025."
+     },
+     "pct": 82.5,
+     "seg": 33130,
+     "total": 40152,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "gestión de la energía, casi toda eléctrica",
+      "en": "energy management, mostly electrical"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/02/FCECO081066_20260226.pdf",
+     "fecha": "2026-02-26"
+    },
+    {
+     "id": "trane",
+     "es": "Vende enfriadoras para edificios y centros de datos.",
+     "en": "Sells chillers for buildings and data centers.",
+     "cuota": {
+      "valor": 3.1,
+      "es": "Cuota: 3,1 % del mercado en 2025.",
+      "en": "Share: 3.1% of the market in 2025."
+     },
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.trane.com/commercial/asia-pacific/my/en/about-us/press-releases/Trane-Technologies-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results-Robust-Bookings-and-Backlog-Provide-Strong-Visibility-Entering-2026.html",
+     "fecha": "2026-01-29"
+    },
+    {
+     "id": "vertiv",
+     "es": "Vende refrigeración y equipos eléctricos para centros de datos.",
+     "en": "Sells cooling and electrical equipment for data centers.",
+     "cuota": {
+      "valor": 17.5,
+      "es": "Cuota: 17,5 % del mercado en 2025.",
+      "en": "Share: 17.5% of the market in 2025."
+     },
+     "pct": 80.2,
+     "seg": 8207.0,
+     "total": 10229.9,
+     "moneda": "USD",
+     "segmento": {
+      "es": "todos sus equipos, también los eléctricos",
+      "en": "all its equipment, including electrical"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://s205.q4cdn.com/554782763/files/doc_financials/2025/ar/Vertiv-2025-Annual-Report.pdf",
+     "fecha": "2026-04-24"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "STULZ",
+     "es": "es una sociedad limitada alemana (GmbH), una forma de empresa que no puede cotizar",
+     "en": "a German limited company (GmbH), a type of company that cannot be listed",
+     "url": "https://www.gminsights.com/industry-analysis/data-center-cooling-market"
+    }
+   ]
+  },
+  "centro_datos/estructura": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Building Design+Construction, constructoras de centros de datos en EE. UU.",
+     "en": "Building Design+Construction, US data center builders",
+     "url": "https://www.bdcnetwork.com/giants-400/news/55321777/top-data-center-construction-firms-for-2025",
+     "fecha": "2025-10-07"
+    },
+    {
+     "es": "Börsen-Zeitung, sobre Hochtief, Turner y ACS",
+     "en": "Börsen-Zeitung, on Hochtief, Turner and ACS",
+     "url": "https://www.boersen-zeitung.de/unternehmen-branchen/hochtief-mutter-acs-verneint-plaene-fuer-komplettuebernahme",
+     "fecha": "2026-11-08"
+    }
+   ],
+   "lista": [
+    {
+     "id": "hochtief",
+     "es": "Es la dueña de Turner, una de las mayores constructoras de centros de datos de EE. UU. La española ACS, que también cotiza, tiene algo más del 75 % de Hochtief.",
+     "en": "Owns Turner, one of the largest US data center builders. Spain’s ACS, also listed, holds just over 75% of Hochtief.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.hochtief.com/news-media/press-releases/press-release/hochtief-2025-operational-net-profit-up-26-percent-to-eur-789-million-is-above-guidance",
+     "fecha": "2026-02-19"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "HITT",
+     "es": "es una empresa familiar, según Forbes",
+     "en": "family-owned, according to Forbes",
+     "url": "https://www.constructiondive.com/news/bechtel-hitt-family-owned-large-construction-firms/820693/"
+    },
+    {
+     "nombre": "Mortenson",
+     "es": "es una empresa familiar, según Forbes",
+     "en": "family-owned, according to Forbes",
+     "url": "https://www.constructiondive.com/news/bechtel-hitt-family-owned-large-construction-firms/820693/"
+    }
+   ],
+   "falta": {
+    "es": "La fuente nombra también a Holder, DPR, Clayco, Whiting-Turner, Fortis y JE Dunn. No se ha comprobado si cotizan.",
+    "en": "The source also names Holder, DPR, Clayco, Whiting-Turner, Fortis and JE Dunn. Whether they are listed has not been checked."
+   }
+  },
+  "red/transformadores": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "Departamento de Energía de EE. UU., con cuotas de 2019",
+     "en": "US Department of Energy, with 2019 shares",
+     "url": "https://www.energy.gov/sites/default/files/2022-02/Electric%20Grid%20Supply%20Chain%20Report%20-%20Final.pdf",
+     "fecha": "2022-02-24"
+    }
+   ],
+   "lista": [
+    {
+     "id": "hitachi",
+     "es": "Es la dueña de Hitachi Energy, que fabrica transformadores.",
+     "en": "Owns Hitachi Energy, which makes transformers.",
+     "cuota": {
+      "valor": 12.0,
+      "es": "Cuota: 12,0 % de todos los transformadores en 2019.",
+      "en": "Share: 12.0% of all transformers in 2019."
+     },
+     "pct": 28.4,
+     "seg": 3005.6,
+     "total": 10586.7,
+     "moneda": "JPY",
+     "segmento": {
+      "es": "redes eléctricas, con muchos otros equipos",
+      "en": "power grids, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.hitachi.com/content/dam/hitachi/global/en/press/files/2026/04/260427/2025_Anpre.pdf",
+     "fecha": "2026-04-27"
+    },
+    {
+     "id": "siemensenergy",
+     "es": "Fabrica transformadores. Ha cambiado su marca a Omterra, pero la empresa que cotiza conserva el nombre.",
+     "en": "Makes transformers. Its brand is now Omterra, but the listed company keeps its name.",
+     "cuota": {
+      "valor": 10.7,
+      "es": "Cuota: 10,7 % de todos los transformadores en 2019.",
+      "en": "Share: 10.7% of all transformers in 2019."
+     },
+     "pct": 31.9,
+     "seg": 14.11,
+     "total": 44.2,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "redes eléctricas, con muchos otros equipos",
+      "en": "power grids, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en septiembre de 2026",
+      "en": "in the fiscal year ended in September 2026"
+     },
+     "url": "https://greentechlead.com/wind/siemens-energy-revenue-jumps-15-5-to-e44-2-billion-orders-hit-e68-1-billion-backlog-reaches-record-e164-billion-56470",
+     "fecha": "2026-11-11"
+    },
+    {
+     "id": "schneider",
+     "es": "Fabrica transformadores y otros equipos eléctricos.",
+     "en": "Makes transformers and other electrical equipment.",
+     "cuota": {
+      "valor": 6.4,
+      "es": "Cuota: 6,4 % de todos los transformadores en 2019.",
+      "en": "Share: 6.4% of all transformers in 2019."
+     },
+     "pct": 82.5,
+     "seg": 33130,
+     "total": 40152,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "gestión de la energía, con muchos otros equipos",
+      "en": "energy management, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/02/FCECO081066_20260226.pdf",
+     "fecha": "2026-02-26"
+    },
+    {
+     "id": "mitsubishielectric",
+     "es": "Fabrica transformadores grandes. La fuente dice solo «Mitsubishi».",
+     "en": "Makes large transformers. The source says only “Mitsubishi”.",
+     "cuota": {
+      "valor": 6.1,
+      "es": "Cuota: 6,1 % de todos los transformadores en 2019.",
+      "en": "Share: 6.1% of all transformers in 2019."
+     },
+     "pct": 7.1,
+     "seg": 421.4,
+     "total": 5894.7,
+     "moneda": "JPY",
+     "segmento": {
+      "es": "sistemas de energía, con muchos otros equipos",
+      "en": "energy systems, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.mitsubishielectric.com/en/pr/2026/pdf/0428_co1.pdf",
+     "fecha": "2026-04-28"
+    }
+   ],
+   "fuera": []
+  },
+  "red/acero": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Ruilin Pei (INN-MAG), citado por Fastmarkets",
+     "en": "Ruilin Pei (INN-MAG), cited by Fastmarkets",
+     "url": "https://www.fastmarkets.com/insights/chinese-electrical-steel-boost",
+     "fecha": "2024-09-20"
+    }
+   ],
+   "lista": [
+    {
+     "id": "baosteel",
+     "es": "Hizo 500.000 toneladas de este acero en 2023, la mayor parte de las 620.000 de China.",
+     "en": "Made 500,000 metric tons of this steel in 2023, most of China’s 620,000.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821750666_1.pdf",
+     "fecha": "2026-04-29"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "También lo fabrican empresas de Japón, Corea del Sur y otros países. No se ha podido abrir una fuente fiable que diga cuáles son las principales.",
+    "en": "Companies in Japan, South Korea and other countries make it too. No reliable source naming the main ones could be opened."
+   }
+  },
+  "red/turbinas": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Power, los tres mayores fabricantes",
+     "en": "Power, the three largest makers",
+     "url": "https://www.powermag.com/ansaldo-us-gas-turbine-market-equipment-crunch/",
+     "fecha": "2026-09-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "gevernova",
+     "es": "Fabrica turbinas de gas y las mantiene.",
+     "en": "Makes and services gas turbines.",
+     "pct": 42.0,
+     "seg": 16006,
+     "total": 38068,
+     "moneda": "USD",
+     "segmento": {
+      "es": "turbinas de gas, con su mantenimiento",
+      "en": "gas turbines, including maintenance"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf",
+     "fecha": "2026-01-29"
+    },
+    {
+     "id": "mhi",
+     "es": "Fabrica turbinas de gas con la marca Mitsubishi Power.",
+     "en": "Makes gas turbines under the Mitsubishi Power brand.",
+     "pct": 19.9,
+     "seg": 992.2,
+     "total": 4974.1,
+     "moneda": "JPY",
+     "segmento": {
+      "es": "centrales de gas de ciclo combinado",
+      "en": "combined-cycle gas plants"
+     },
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.mhi.com/finance/library/result/pdf/fy20254q/presentation.pdf",
+     "fecha": "2026-05-12"
+    },
+    {
+     "id": "siemensenergy",
+     "es": "Fabrica turbinas de gas y las mantiene.",
+     "en": "Makes and services gas turbines.",
+     "pct": 32.8,
+     "seg": 14.5,
+     "total": 44.2,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "servicios de gas, con turbinas de vapor y generadores",
+      "en": "gas services, with steam turbines and generators"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en septiembre de 2026",
+      "en": "in the fiscal year ended in September 2026"
+     },
+     "url": "https://greentechlead.com/wind/siemens-energy-revenue-jumps-15-5-to-e44-2-billion-orders-hit-e68-1-billion-backlog-reaches-record-e164-billion-56470",
+     "fecha": "2026-11-11"
+    }
+   ],
+   "fuera": []
+  },
+  "red/cobre": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "Investing News Network, con los informes de las empresas",
+     "en": "Investing News Network, from company reports",
+     "url": "https://investingnews.com/daily/resource-investing/base-metals-investing/copper-investing/top-copper-producing-companies/",
+     "fecha": "2026-05-19"
+    }
+   ],
+   "lista": [
+    {
+     "id": "bhp",
+     "es": "Extrae cobre, sobre todo en Chile y Australia.",
+     "en": "Mines copper, mostly in Chile and Australia.",
+     "cuota": {
+      "valor": 1470,
+      "es": "Producción: 1,47 millones de toneladas en 2025.",
+      "en": "Output: 1.47 million metric tons in 2025."
+     },
+     "pct": 49.4,
+     "seg": 29031,
+     "total": 58760,
+     "moneda": "USD",
+     "segmento": {
+      "es": "cobre, con el oro y otros metales que salen con él",
+      "en": "copper, with the gold and other metals mined with it"
+     },
+     "periodo": {
+      "es": "del ejercicio cerrado en junio de 2026",
+      "en": "in the fiscal year ended in June 2026"
+     },
+     "url": "https://announcements.asx.com.au/asxpdf/20260818/pdf/072vxz8zkb38v3.pdf",
+     "fecha": "2026-08-18"
+    },
+    {
+     "id": "freeport",
+     "es": "Extrae y refina cobre en EE. UU., Indonesia, Perú y Chile.",
+     "en": "Mines and refines copper in the US, Indonesia, Peru and Chile.",
+     "cuota": {
+      "valor": 1080,
+      "es": "Producción: 1,08 millones de toneladas en 2025.",
+      "en": "Output: 1.08 million metric tons in 2025."
+     },
+     "pct": 74.6,
+     "seg": 19325,
+     "total": 25915,
+     "moneda": "USD",
+     "segmento": {
+      "es": "cobre en todas sus formas",
+      "en": "copper in all its forms"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://s22.q4cdn.com/529358580/files/doc_financials/10-K/10_k2025.pdf",
+     "fecha": "2026-02-13"
+    },
+    {
+     "id": "southern",
+     "es": "Extrae y refina cobre en Perú y México.",
+     "en": "Mines and refines copper in Peru and Mexico.",
+     "cuota": {
+      "valor": 953.3,
+      "es": "Producción: 953.337 toneladas en 2025.",
+      "en": "Output: 953,337 metric tons in 2025."
+     },
+     "pct": null,
+     "sin": true,
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/02/12/southern-copper-scco-q4-2025-earnings-transcript",
+     "fecha": "2026-02-12"
+    },
+    {
+     "id": "zijin",
+     "es": "Extrae cobre en China, Congo y Serbia.",
+     "en": "Mines copper in China, Congo and Serbia.",
+     "cuota": {
+      "valor": 885.6,
+      "es": "Producción que le corresponde: 885.569 toneladas en 2025.",
+      "en": "Its share of output: 885,569 metric tons in 2025."
+     },
+     "pct": 27.6,
+     "segmento": {
+      "es": "negocio del cobre",
+      "en": "copper business"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0322/2026032200055.pdf",
+     "fecha": "2026-03-22"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Codelco",
+     "es": "es del Estado chileno. Produjo 1,44 millones de toneladas en 2025, la segunda del mundo",
+     "en": "owned by the Chilean state. It produced 1.44 million metric tons in 2025, second in the world",
+     "url": "https://investingnews.com/daily/resource-investing/base-metals-investing/copper-investing/top-copper-producing-companies/"
+    }
+   ]
+  }
+ }
+}

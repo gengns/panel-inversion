@@ -210,6 +210,28 @@ for (const c of cadListas) {
     else if (n.precio) { const t = n.precio.tienda; conFuente(n.precio.contrato, 'precio de contrato'); textos(t.base, [''], aqui + ', precio'); t.filas.forEach((r) => { textos(r, [''], aqui + ', precio'); if (r.valores.length !== t.fechas.length || !r.valores.every(Number.isFinite)) mal(aqui + ', precio: faltan valores'); }); if (t.fuentes.length !== t.fechas.length || t.fuentes.some((f) => !Object.hasOwn(c.fuentes, f)) || t.fechas.some((f) => !/^\d{4}-\d{2}$/.test(f))) mal(aqui + ', precio: falta la fuente o el mes'); }
   }
 }
+// «Empresas que cotizan»: cada una con su bolsa y su símbolo, lo que hace y el peso sacado de sus cuentas, en los dos idiomas; cuatro como mucho y en el orden que se dice.
+const cot = await json('data/cotizadas.json');
+if (cot) {
+  const dos = (x, donde) => { if (!x?.es?.trim() || !x?.en?.trim()) mal('data/cotizadas.json, ' + donde + ': falta un texto en uno de los dos idiomas'); }, web = (x, donde) => { if (!/^https:\/\//.test(x.url) || (x.fecha !== undefined && !ES_FECHA.test(x.fecha))) mal('data/cotizadas.json, ' + donde + ': falta el enlace https o la fecha'); };
+  const usadas = new Set(Object.values(cot.eslabones).flatMap((e) => e.lista.map((x) => x.id)));
+  for (const [id, m] of Object.entries(cot.empresas)) { web(m, id); if (!m.nombre || !m.bolsa || !m.simbolo || !('cad.pais.' + m.pais in es)) mal('data/cotizadas.json, ' + id + ': falta el nombre, el país, la bolsa o el símbolo'); if (!usadas.has(id)) mal('data/cotizadas.json, ' + id + ': no está en ningún eslabón'); }
+  for (const [k, e] of Object.entries(cot.eslabones)) {
+    const [c, n] = k.split('/'), nodo = cadCrudas.find((x) => x.id === c)?.nodos.find((x) => x.id === n && !x.de);
+    if (!nodo || nodo.grupo) mal('data/cotizadas.json, ' + k + ': no es un eslabón escrito en esa cadena');
+    if (!ES_FECHA.test(e.revisado) || !Array.isArray(e.fuera) || e.lista.length > 4 || !['cuota', 'alfabetico'].includes(e.orden)) mal('data/cotizadas.json, ' + k + ': falta la revisión, sobran empresas (cuatro como mucho) o no dice su orden');
+    if (e.lista.length ? !e.criterio.length : !e.ninguna) mal('data/cotizadas.json, ' + k + ': falta la fuente del criterio o el motivo de que no haya ninguna'); if (e.ninguna) dos(e.ninguna, k); if (e.falta) dos(e.falta, k);
+    for (const x of [...e.criterio, ...e.fuera]) { dos(x, k); web(x, k); }
+    e.lista.forEach((x, i, a) => {
+      const aqui = k + ', ' + x.id; if (!cot.empresas[x.id] || a.findIndex((y) => y.id === x.id) !== i) mal('data/cotizadas.json, ' + aqui + ': no está en `empresas` o está repetida');
+      dos(x, aqui); dos(x.periodo, aqui); web(x, aqui); if (!x.fecha) mal('data/cotizadas.json, ' + aqui + ': falta la fecha de las cuentas'); if (x.pct !== null) dos(x.segmento, aqui); if (x.cuota) dos(x.cuota, aqui);
+      if (x.sin && x.pct !== null) mal('data/cotizadas.json, ' + aqui + ': «sin comprobar» no lleva porcentaje');
+      if (x.pct !== null && !(x.pct >= 0 && x.pct <= 100)) mal('data/cotizadas.json, ' + aqui + ': el peso no es un porcentaje');
+      if (x.seg !== undefined && Math.abs(x.seg / x.total * 100 - x.pct) > 0.06) mal('data/cotizadas.json, ' + aqui + ': el porcentaje no sale de sus cuentas: ' + (x.seg / x.total * 100).toFixed(2));
+      if (i && (e.orden === 'cuota' ? !(x.cuota?.valor <= a[i - 1].cuota?.valor) : cot.empresas[x.id]?.nombre.localeCompare(cot.empresas[a[i - 1].id]?.nombre, 'es', {sensitivity: 'base'}) < 0)) mal('data/cotizadas.json, ' + aqui + ': no va en el orden que dice');
+    });
+  }
+} else mal('falta data/cotizadas.json');
 // Tablas de una fuente: textos en los dos idiomas, estado conocido, filas completas, y cada una se usa en la página o en un eslabón (o lleva `sin_usar`).
 const tablas = await json('data/tablas.json') || [], enCadenas = (await json('data/cadenas.json') || []).flatMap((c) => c.nodos.flatMap((n) => n.tablas || []));
 for (const t of tablas) {
@@ -234,7 +256,7 @@ for (const r of ['data/fuentes.json', 'data/en/fuentes.json']) {
 const lectura = await json('data/lectura.json') || {};
 for (const i of ['es', 'en']) if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/.test(lectura[i])) mal('data/lectura.json: falta la hora de la última lectura en ' + i);
 // Los que se cargan aparte: cada titular del archivo, con su fecha, su enlace y temas que tienen texto.
-const aparte = lista('APARTE');
+const aparte = lista('APARTE').filter((n) => !compartidos.includes(n));
 for (const n of aparte) for (const r of ['data/' + n + '.json', 'data/en/' + n + '.json']) for (const x of await json(r) || []) {
   if (!x.titular || !x.fuente || !ES_FECHA.test(x.fecha) || !/^https:\/\//.test(x.url) || !(x.temas || []).length) mal(r + ', ' + x.id + ': falta el titular, la fuente, la fecha, el enlace https o el tema');
   for (const t of x.temas || []) if (!('archivo.tema.' + t in es)) mal(r + ', ' + x.id + ': falta el texto archivo.tema.' + t);

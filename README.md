@@ -132,12 +132,13 @@ La memoria (HBM y DRAM convencional) y todas las cadenas menos el resto del cent
 
 **Empresas que cotizan.** Criterios fijados el 1 ene 2027, antes de clasificar ninguna; no se cambian después para que una empresa quede mejor o peor.
 
-- Entrada: una empresa cotizada entra en un eslabón solo si una fuente fiable la sitúa entre sus principales productores. Seis como mucho, con «hay más» si las hay. Una filial entra por su matriz solo si la matriz la controla.
+- Entrada: una empresa cotizada entra en un eslabón solo si una fuente fiable la sitúa entre sus principales productores. Cuatro como mucho, con «hay más» si las hay (eran seis; el propietario lo bajó el 1 ene 2027, antes de publicar ninguna). Una filial entra por su matriz solo si la matriz la controla.
 - Orden: por cuota en ese eslabón si está publicada para todas; si no, alfabético. La página dice cuál.
 - Peso: lo que ingresa por esa actividad entre sus ingresos totales, del último ejercicio cerrado y siempre de sus cuentas. «Casi todo su negocio», el 75 % o más; «una parte importante», desde el 20 % y por debajo del 75 %; «una parte pequeña», menos del 20 %.
-- Si sus cuentas solo dan un grupo más amplio que el eslabón (`amplio`), ese porcentaje es un techo: por debajo del 20 % es «una parte pequeña»; por encima, «no lo desglosa», y se enseña el dato del grupo. Si no publica nada que sirva, «no lo desglosa». No se estima nunca.
+- Si sus cuentas solo dan un grupo más amplio que el eslabón (`amplio`), ese porcentaje es un techo: por debajo del 20 % es «una parte pequeña»; por encima, «no lo desglosa», y se enseña el dato del grupo. «No lo desglosa» se pone solo si se han leído sus cuentas y no lo dicen; si no se ha encontrado el dato, «sin comprobar». No se estima nunca. Cuando la web de la empresa no deja abrir sus cuentas, se leen en un medio y la página lo dice (`medio`).
 - Se dice también qué fabricantes importantes no cotizan, y cada eslabón lleva su fecha de revisión: a los 12 meses sale «Dato antiguo».
 - Sin precios, rentabilidades, objetivos ni opiniones, y sin botón para añadir a la cartera.
+- Los datos están en `data/cotizadas.json`, a mano y con los dos idiomas dentro. El 2 ene 2027 solo está la cadena del centro de datos de IA (con los eslabones que toma de la red eléctrica); en las demás sale «sin buscar».
 
 **Cuando dos fuentes no coinciden.** Si dos fuentes fiables dejan una respuesta a un lado y a otro del límite, no se elige: se enseñan las dos (`primero.medidas`) y la página pone «Depende de la medida», que no suma al nivel. Es el caso de la minería de tierras raras: 60 % de las de imanes (AIE, 2024) y 69 % de todas (USGS, 2025).
 

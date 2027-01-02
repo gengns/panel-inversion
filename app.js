@@ -3050,7 +3050,7 @@ const avisos = document.getElementById('avisos');
 const AVISOS = [
   ['avisos.general', [['avisos.marcas', ['avisos.supuesto', 'avisos.periodo', 'avisos.hoy', 'avisos.sin', 'avisos.real']]]],
   ['zona.invertir', [['pestana.cartera', ['escnota.limites', '#hist-dura', 'escnota.ajuste', 'plantilla.que', 'plantilla.iguales.que', 'desde.que', 'desde.bolsas', 'peor.no_sumes']], ['pestana.plazo', ['hist.no_predice', 'hist.aviso.suave']], ['pestana.partida', ['juego.aviso', '#real-aviso']]]],
-  ['zona.explorar', [['pestana.historico', ['graf.aviso', 'graf.gem.aviso', 'graf.fondo.aviso', '#graf-depende', 'abanico.aviso', 'abanico.cambia', 'abanico.calculo', 'veces.aviso', 'veces.aviso.mas', 'veces.aviso.azar', 'veces.aviso.tarde', 'adel.aviso', 'adel.limites']], ['pestana.cadenas', ['cad.aviso.coste', 'cad.aviso.inversion', 'cad.aviso.cifras', 'cad.aviso.fabrica', 'cad.aviso.venta', 'cad.temas.aviso', '#cadenas']], ['pestana.juntos', ['cor.aviso']]]],
+  ['zona.explorar', [['pestana.historico', ['graf.aviso', 'graf.gem.aviso', 'graf.fondo.aviso', '#graf-depende', 'abanico.aviso', 'abanico.cambia', 'abanico.calculo', 'veces.aviso', 'veces.aviso.mas', 'veces.aviso.azar', 'veces.aviso.tarde', 'adel.aviso', 'adel.limites']], ['pestana.cadenas', ['cad.aviso.coste', 'cad.aviso.inversion', 'cad.aviso.cifras', 'cad.aviso.fabrica', 'cad.aviso.venta', 'cad.temas.aviso', 'cad.cot.aviso', '#cadenas']], ['pestana.juntos', ['cor.aviso']]]],
   ['zona.actualidad', [['pestana.hoy', ['termo.aviso', 'termo.recesion.que', 'termo.liquidez.que', 'termo.tipos.que', 'termo.inflacion.que', 'tension.que', 'informe.aviso.si', 'informe.aviso.no', 'archivo.aviso', 'mercado.nota', 'analisis.nota']], ['pestana.alarmas', ['alarma.nota']]]],
 ];
 const CON_TITULO = {'escnota.ajuste': 'escnota.ajuste.titulo', 'juego.aviso': 'juego.aviso.titulo', 'avisos.supuesto': 'leyenda.supuesto', 'avisos.periodo': 'expl.real_periodo', 'avisos.hoy': 'expl.moneda.hoy', 'avisos.sin': 'expl.moneda.sin', 'avisos.real': 'expl.real'};
@@ -3697,6 +3697,57 @@ function cadPrecio(n) {
   t.filas.forEach((r) => { const tr = pon('tr'); tr.append(th(r[l], 'row'), ...r.valores.map((v) => pon('td', '', F.spct0(v)))); cuerpo.append(tr); }); tabla.append(cabeza, cuerpo);
   return [pon('p', '', t.base[l]), tabla, ...t.fuentes.map((f) => cadFuente(f)), ...cadDatos([p.contrato])];
 }
+// «Empresas que cotizan» (data/cotizadas.json, que se carga al abrir el apartado). El peso sale del porcentaje de sus cuentas y de dos límites fijos, explicados en el README y en la página.
+const COT_CASI = 75, COT_PARTE = 20, COT_MESES = 12;
+// «Sin comprobar» (`sin`): no se ha encontrado el dato en sus cuentas. «No lo desglosa»: se han leído y no lo dicen.
+// Si sus cuentas solo dan un segmento más amplio que el eslabón (`amplio`), ese porcentaje es un techo: por debajo del 20 % la actividad es pequeña seguro; por encima no se sabe.
+// scripts/idiomas.mjs lee de aquí esta función.
+function cotPeso(x, casi, parte) { return x.sin ? 'sin' : x.pct == null || (x.amplio && x.pct >= parte) ? 'nada' : x.pct >= casi ? 'casi' : x.pct >= parte ? 'parte' : 'poco'; }
+const cotViejo = (f) => { const d = new Date(f); d.setUTCMonth(d.getUTCMonth() + COT_MESES); return Date.now() > d; };
+let _cotAbierto = false; // al pasar de un eslabón a otro, el apartado sigue como estaba
+function cotCuerpo(d, clave) {
+  const l = dash.idioma, e = d.eslabones[clave]; if (!e) return [cadSinBuscar()];
+  const s = [pon('p', 'p27-cot-aviso', T('cad.cot.aviso'))], cita = (x) => { const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T('cad.fuente', {fecha: F.date(x.fecha)}), [enlaceA(x.url, x[l])]); return p; };
+  if (!e.lista.length) s.push(pon('p', '', e.ninguna[l]));
+  else {
+    if (e.lista.length > 1) s.push(pon('p', 'p27-k', T('cad.cot.orden.' + e.orden)));
+    const ul = pon('ul', 'p27-cot');
+    e.lista.forEach((x) => {
+      const m = d.empresas[x.id], li = pon('li'), cab = pon('p', 'p27-cot-cab'), peso = cotPeso(x, COT_CASI, COT_PARTE), por = pon('p'), v = F.pct(x.pct);
+      cab.append(pon('b', '', m.nombre), ' ', pon('span', 'p27-k', T('cad.pais.' + m.pais) + ' · ' + m.bolsa + ': '), enlaceA(m.url, m.simbolo));
+      por.append(pon('span', 'p27-chip', T('cad.cot.peso.' + peso)), ' ', x.pct == null ? T(x.sin ? 'cad.cot.sincomprobar' : 'cad.cot.sin', {periodo: x.periodo[l]}) : T('cad.cot.' + (x.amplio ? 'amplio' : 'pct'), {pct: v, segmento: x.segmento[l], periodo: x.periodo[l]}));
+      li.append(cab, pon('p', '', x[l])); if (x.cuota) li.append(pon('p', '', x.cuota[l])); li.append(por, conFuenteCot(x));
+      const otros = cotOtros(d, x.id, clave);
+      if (otros.length) { const seg = pon('div', 'p27-seg'); seg.append(pon('span', 'p27-k', T('cad.cot.otros')), ...otros); li.append(seg); }
+      ul.append(li);
+    });
+    s.push(ul); if (e.mas) s.push(pon('p', '', T('cad.cot.mas'))); if (e.falta) s.push(pon('p', '', e.falta[l]));
+  }
+  if (e.fuera.length) { const ul = pon('ul', 'p27-cad-sitios'); e.fuera.forEach((x) => { const li = pon('li'), p = pon('p'); p.append(pon('b', '', x.nombre + ': '), x[l] + '. ', enlaceA(x.url, T('cad.cot.fuente'))); li.append(p); ul.append(li); }); s.push(pon('h6', '', T('cad.cot.fuera')), ul); }
+  if (e.criterio.length) s.push(pon('h6', '', T('cad.cot.criterio')), pon('p', 'p27-k', T('cad.cot.criterio.que')), ...e.criterio.map(cita));
+  s.push(pon('p', 'p27-k', T('cad.cot.umbrales', {casi: COT_CASI, parte: COT_PARTE})));
+  const k = pon('p', 'p27-k', T('cad.com.revisado', {fecha: F.date(e.revisado)})); if (cotViejo(e.revisado)) k.append(' ', pon('span', 'p27-chip p27-cad-ojo', T('mercado.antiguo'))); s.push(k);
+  return s;
+}
+// `medio`: las cuentas se han leído en un medio, porque la web de la empresa no deja abrirlas.
+const conFuenteCot = (x) => { const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T('cad.cot.cuentas', {fecha: F.date(x.fecha)}), [enlaceA(x.url, T(x.medio ? 'cad.cot.cuentas.medio' : 'cad.cot.cuentas.que'))]); return p; };
+// Los demás eslabones donde sale la misma empresa: en la cadena abierta si también están ahí y, si no, en la suya, con su nombre.
+function cotOtros(d, id, clave) {
+  const c = cadena(), l = dash.idioma;
+  return Object.entries(d.eslabones).filter(([k, e]) => k !== clave && e.lista.some((x) => x.id === id)).map(([k]) => {
+    const [o, nodo] = k.split('/'), aqui = c.nodos.find((n) => n.id === nodo && (n.de || c.id) === o), de = aqui ? c : cadenas().find((x) => x.id === o), b = cadBoton(de.id, nodo);
+    b.textContent = de.nodos.find((n) => n.id === nodo)[l].nombre + (aqui ? '' : ' (' + de[l].nombre + ')'); return b;
+  });
+}
+function cadCotizan(c, n) {
+  const caja = pon('details', 'p27-cad-ficha p27-cad-cot'), cuerpo = pon('div'), pinta = () => {
+    _cotAbierto = caja.open; if (!caja.open || caja.dataset.listo) return;
+    const idioma = dash.idioma; cuerpo.replaceChildren(pon('p', 'p27-k', T('cad.cot.cargando')));
+    dash.trae('cotizadas').then((d) => { if (idioma !== dash.idioma) return; caja.dataset.listo = '1'; cuerpo.replaceChildren(...cotCuerpo(d, (n.de || c.id) + '/' + n.id)); }).catch((e) => { console.warn(e); cuerpo.replaceChildren(pon('p', '', T('cad.cot.error'))); });
+  };
+  caja.append(pon('summary', '', T('cad.ficha.cotizan')), cuerpo); caja.addEventListener('toggle', pinta); caja.open = _cotAbierto;
+  return caja;
+}
 dash.draw('cad-det', (el) => {
   const c = cadena(), l = dash.idioma, porId = new Map(c.nodos.map((x) => [x.id, x])), n = porId.get(state.cad.nodo), v = cadNivel(n); let s = [pon('h4', '', n[l].nombre), pon('p', '', n[l].que)];
   const enlaces = (clave, ns) => { s.push(pon('h5', '', T(clave))); if (!ns.length) { s.push(pon('p', 'p27-k', T('cad.det.nada'))); return; } const d = pon('div', 'p27-seg'); ns.forEach((x) => { const b = pon('button', 'p27-segb', x[l].nombre); b.type = 'button'; b.dataset.cadIr = x.id; d.append(b); }); s.push(d); };
@@ -3721,7 +3772,7 @@ dash.draw('cad-det', (el) => {
     if (n.consumo) consumo.push(pon('h5', '', T('cad.ficha.consumo')), ...cadDatos(n.consumo));
   } else s.push(pon('p', 'p27-k', T('cad.det.producto')));
   if (n.capa ? !n.grupo : n.fabrica) { ficha('cad.ficha.fabrica', cadFabrica(n)); ficha('cad.ficha.comercio', cadComercio(n)); ficha('cad.ficha.precio', cadPrecio(n)); }
-  if (fichas.children.length) s.push(fichas); s.push(...consumo);
+  if (fichas.children.length) s.push(fichas); if (!n.grupo) s.push(cadCotizan(c, n)); s.push(...consumo);
   if (n.notas.length) { s.push(pon('h5', '', T('cad.det.notas'))); s.push(...cadDatos(n.notas)); }
   (n.tablas || []).forEach((id) => { const d = pon('div', 'p27-cad-ficha p27-cad-tb'); d.append(...tablaDe(id, 'h5')); s.push(d); });
   // Todas las fuentes que cita este eslabón, estén donde estén.

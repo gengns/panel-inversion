@@ -33,6 +33,7 @@ for (const n of ['emergentes', 'sectores', 'tendencias']) for (const r of await 
   if (!a || a.desde !== r.desde || a.hasta !== r.hasta || (v != null && Math.abs(v - a.cambio) > 0.051)) fallos.push(n + '.json, ' + r.id + ': no coincide con ' + r.calculo + ' en ano2026.json');
 }
 for (const r of await json('ano2026')) { if (!FECHA.test(r.desde || '') || !r.moneda) fallos.push('ano2026.json, ' + r.id + ': falta el periodo o la moneda'); edad('ano2026.json, ' + r.id, r.hasta); }
+for (const [k, e] of Object.entries((await json('cotizadas')).eslabones)) if (dias(e.revisado) > 365) viejas.push('cotizadas.json, ' + k + ': revisado hace ' + dias(e.revisado) + ' días');
 for (const c of await json('cadenas')) for (const n of c.nodos) {
   if (n.precio?.tienda) edad('cadenas.json, ' + n.id + ', precio', n.precio.tienda.fechas.at(-1));
   for (const x of n.comercio || []) if (dias(x.revisado) > 180) viejas.push('cadenas.json, ' + n.id + ', comercio: revisado hace ' + dias(x.revisado) + ' días');
