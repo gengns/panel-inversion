@@ -734,6 +734,41 @@
    "bolsa": "SZSE",
    "simbolo": "300827",
    "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225169447.PDF"
+  },
+  "ionq": {
+   "nombre": "IonQ",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "IONQ",
+   "url": "https://finance.yahoo.com/news/ionq-q4-earnings-call-highlights-143807226.html"
+  },
+  "rigetti": {
+   "nombre": "Rigetti",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "RGTI",
+   "url": "https://finviz.com/news/330039/rigetti-computing-reports-fourth-quarter-and-full-year-2025-financial-results"
+  },
+  "quantinuum": {
+   "nombre": "Quantinuum",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "QNT",
+   "url": "https://finviz.com/news/417558/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook"
+  },
+  "smm": {
+   "nombre": "Sumitomo Metal Mining",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "5713",
+   "url": "https://www2.jpx.co.jp/disc/57130/140120250807533916.pdf"
+  },
+  "castech": {
+   "nombre": "CASTECH",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "002222",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227139.pdf"
   }
  },
  "eslabones": {
@@ -5184,6 +5219,194 @@
     }
    ],
    "fuera": []
+  },
+  "cuantico/cuantico": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": {
+    "es": "También cotizan otras, como D-Wave, Infleqtion o IQM, e IBM, que hace estos ordenadores entre muchos otros productos.",
+    "en": "Others are listed too, such as D-Wave, Infleqtion and IQM, as well as IBM, which makes these computers among many other products.",
+    "url": "https://thequantuminsider.com/2026/12/15/top-quantum-computing-companies/",
+    "fecha": "2026-12-15"
+   },
+   "criterio": [
+    {
+     "es": "The Quantum Insider, empresas de ordenadores cuánticos en diciembre de 2026",
+     "en": "The Quantum Insider, quantum computing companies in December 2026",
+     "url": "https://thequantuminsider.com/2026/12/15/top-quantum-computing-companies/",
+     "fecha": "2026-12-15"
+    }
+   ],
+   "lista": [
+    {
+     "id": "ionq",
+     "es": "Hace ordenadores de iones atrapados. También vende redes y sensores cuánticos y ha comprado una fábrica de chips.",
+     "en": "Makes trapped-ion computers. It also sells quantum networks and sensors and has bought a chip factory.",
+     "pct": 100.0,
+     "seg": 130,
+     "total": 130,
+     "moneda": "USD",
+     "segmento": {
+      "es": "todo lo cuántico: ordenadores, servicios y otros productos",
+      "en": "everything quantum: computers, services and other products"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finance.yahoo.com/news/ionq-q4-earnings-call-highlights-143807226.html",
+     "fecha": "2026-02-26"
+    },
+    {
+     "id": "quantinuum",
+     "es": "Hace ordenadores de iones atrapados y sus programas.",
+     "en": "Makes trapped-ion computers and their software.",
+     "pct": 100.0,
+     "seg": 9.1,
+     "total": 9.1,
+     "moneda": "USD",
+     "segmento": {
+      "es": "todo lo cuántico: ordenadores, servicios y otros productos",
+      "en": "everything quantum: computers, services and other products"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "de julio a septiembre de 2026",
+      "en": "from July to September 2026"
+     },
+     "url": "https://finviz.com/news/417558/quantinuum-reports-third-quarter-2026-results-and-raises-full-year-revenue-outlook",
+     "fecha": "2026-11-05"
+    },
+    {
+     "id": "rigetti",
+     "es": "Hace ordenadores con circuitos superconductores.",
+     "en": "Makes computers with superconducting circuits.",
+     "pct": 100.0,
+     "seg": 7.1,
+     "total": 7.1,
+     "moneda": "USD",
+     "segmento": {
+      "es": "todo lo cuántico: ordenadores, servicios y otros productos",
+      "en": "everything quantum: computers, services and other products"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finviz.com/news/330039/rigetti-computing-reports-fourth-quarter-and-full-year-2025-financial-results",
+     "fecha": "2026-03-04"
+    }
+   ],
+   "fuera": []
+  },
+  "cuantico/criogenia": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "War on the Rocks, los tres fabricantes que dominan",
+     "en": "War on the Rocks, the three dominant makers",
+     "url": "https://warontherocks.com/2025/10/the-supply-chain-chokepoints-in-quantum/",
+     "fecha": "2025-10-20"
+    }
+   ],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "La mayor, Bluefors, no cotiza. Oxford Instruments sí, pero en junio de 2025 acordó vender el negocio que hace estas neveras a Quantum Design, que no cotiza. Tampoco se ha encontrado que cotice Janis.",
+    "en": "The largest, Bluefors, is not listed. Oxford Instruments is, but in June 2025 it agreed to sell the business that makes these refrigerators to Quantum Design, which is not listed. No listing was found for Janis either."
+   }
+  },
+  "cuantico/helio3": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Sale sobre todo de programas nucleares de los Estados. En EE. UU. lo vende el Departamento de Energía.",
+    "en": "It comes mostly from government nuclear programs. In the US, the Department of Energy sells it."
+   }
+  },
+  "cuantico/laser": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable que diga quiénes son los mayores en láseres para ordenadores cuánticos.",
+    "en": "No reliable source was found naming the largest makers of lasers for quantum computers."
+   }
+  },
+  "cuantico/niobato": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "War on the Rocks, las dos que dominan las obleas de niobato de litio",
+     "en": "War on the Rocks, the two that dominate lithium niobate wafers",
+     "url": "https://warontherocks.com/2025/10/the-supply-chain-chokepoints-in-quantum/",
+     "fecha": "2025-10-20"
+    }
+   ],
+   "lista": [
+    {
+     "id": "castech",
+     "es": "Hace cristales para láseres y piezas ópticas, entre ellos el niobato de litio.",
+     "en": "Makes laser crystals and optical parts, including lithium niobate.",
+     "pct": null,
+     "nota": {
+      "es": "Su informe anual no menciona este cristal.",
+      "en": "Its annual report does not mention this crystal."
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227139.pdf",
+     "fecha": "2026-04-29"
+    },
+    {
+     "id": "smm",
+     "es": "Hace cristales para electrónica. Sobre todo extrae y refina níquel, cobre y oro.",
+     "en": "Makes crystals for electronics. It mainly mines and refines nickel, copper and gold.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www2.jpx.co.jp/disc/57130/140120250807533916.pdf",
+     "fecha": "2025-08-07"
+    }
+   ],
+   "fuera": []
+  },
+  "cuantico/cubits": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Cada fabricante de ordenadores diseña sus propios chips. No se ha encontrado una fuente fiable sobre quién los fabrica para otros.",
+    "en": "Each computer maker designs its own chips. No reliable source was found on who makes them for others."
+   }
+  },
+  "cuantico/control": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable con los mayores. Varias de las más citadas, como Quantum Machines, Qblox y Zurich Instruments, no cotizan.",
+    "en": "No reliable source naming the largest was found. Several of the most cited, such as Quantum Machines, Qblox and Zurich Instruments, are not listed."
+   }
   }
  }
 }
