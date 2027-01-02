@@ -1,6 +1,6 @@
 {
  "dia": "2027-01-01",
- "intentos": 1,
+ "intentos": 2,
  "leidas": [
   "BCE",
   "Bundesbank",
@@ -12,16 +12,12 @@
   "BLS, inflación",
   "BCE, seguimiento",
   "Banco Mundial, seguimiento",
-  "Banco Mundial, bolsa"
+  "Banco Mundial, bolsa",
+  "Taiwán, oro",
+  "BOE"
  ],
  "fallos": {
   "Tesoro de EE. UU.": [
-   "2027-01-01"
-  ],
-  "Taiwán, oro": [
-   "2027-01-01"
-  ],
-  "BOE": [
    "2027-01-01"
   ],
   "Tesoro de EE. UU., curva": [

@@ -1,5 +1,23 @@
 [
  {
+  "id": "n8d3bd7924e",
+  "fecha": "2027-01-02",
+  "titular": "El magnate chino que levantó un imperio de baterías y prepara su desembarco multimillonario en España",
+  "por_que": "",
+  "afecta": "Emergentes",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2027/01/02/6acf4f7f21efa0ca618b4575.html"
+ },
+ {
+  "id": "na1b157a39f",
+  "fecha": "2027-01-02",
+  "titular": "Diez valores duplican la subida del 12,8% del Ibex en 2026",
+  "por_que": "",
+  "afecta": "Bolsa europea",
+  "fuente": "Expansión",
+  "url": "https://www.expansion.com/mercados/2027/01/02/diez-valores-duplican-subida-12-8-ibex-2026.html"
+ },
+ {
   "id": "n044eeaef5a",
   "fecha": "2027-01-01",
   "titular": "Por qué las empresas deben prepararse ya para una amenaza cuántica que aún no ha llegado",
@@ -124,6 +142,15 @@
   "afecta": "Bolsa europea",
   "fuente": "Europa Press",
   "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-amanece-caida-039-19485-puntos-ultima-jornada-ano-20261231093008.html"
+ },
+ {
+  "id": "na6f8f67a4d",
+  "fecha": "2026-12-31",
+  "titular": "Del anatema de la IA en educación a plataformas de acompañamiento total como Mathew",
+  "por_que": "",
+  "afecta": "Infraestructura de IA",
+  "fuente": "El Mundo",
+  "url": "https://www.elmundo.es/economia/empresas/2026/12/31/6b2c06a1e4d4d86c5c8b45b9.html"
  },
  {
   "id": "nb65ae4643b",
@@ -279,15 +306,6 @@
   "url": "https://www.europapress.es/economia/bolsa-00348/noticia-ibex-35-abre-alza-02-roza-19600-puntos-crudo-cayendo-debajo-90-dolares-20261230091554.html"
  },
  {
-  "id": "n83af5632a7",
-  "fecha": "2026-12-30",
-  "titular": "El detenido en Barcelona usó la IA maliciosa Artex para convertir su ordenador en \"un ejército\" de 'hackers' atacando la DGT",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/2026/12/30/6b351cfc21efa0fc288b45bb.html"
- },
- {
   "id": "nb767a510bb",
   "fecha": "2026-12-30",
   "titular": "Chips: más ingresos, menos confianza",
@@ -387,15 +405,6 @@
   "url": "https://www.expansion.com/mercados/euribor/2026/12/29/euribor-hoy-29-diciembre-euribor-diario-sube-3-380-confirma-tendencia-alza-mes.html"
  },
  {
-  "id": "ncef7409219",
-  "fecha": "2026-12-29",
-  "titular": "Google reconoce haber sido víctima de un ciberataque que robó código de sus principales modelos de IA",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "El Mundo",
-  "url": "https://www.elmundo.es/economia/empresas/2026/12/29/6b33e27efdddff8d2a8b4597.html"
- },
- {
   "id": "ne2eafca2a7",
   "fecha": "2026-12-29",
   "titular": "El consumo de luz para IA se dispara mientras el PP plantea derogar el decreto de centros de datos",
@@ -421,15 +430,6 @@
   "afecta": "Bolsa europea",
   "fuente": "Cinco Días",
   "url": "https://cincodias.elpais.com/mercados-financieros/2026-12-28/la-bolsa-y-el-ibex-35.html"
- },
- {
-  "id": "n733de075cf",
-  "fecha": "2026-12-28",
-  "titular": "Tensión bursátil en 2027 por los chips europeos y los de Estados Unidos",
-  "por_que": "",
-  "afecta": "Infraestructura de IA",
-  "fuente": "Expansión",
-  "url": "https://www.expansion.com/inversion/2026/12/28/tension-bursatil-2027-chips-europeos-estados-unidos.html"
  },
  {
   "id": "n8c6b8088cc",
