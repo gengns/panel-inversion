@@ -210,6 +210,216 @@
    "simbolo": "601899",
    "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042902638.pdf"
   },
+  "byd": {
+   "nombre": "BYD",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "002594",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF"
+  },
+  "geely": {
+   "nombre": "Geely Automobile",
+   "pais": "cn",
+   "bolsa": "HKEX",
+   "simbolo": "175",
+   "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800309.pdf"
+  },
+  "tesla": {
+   "nombre": "Tesla",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "TSLA",
+   "url": "https://electrek.co/2026/01/28/tesla-tsla-releases-q4-2025-financial-results-slight-beat-on-earnings/"
+  },
+  "catl": {
+   "nombre": "CATL",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "300750",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF"
+  },
+  "lges": {
+   "nombre": "LG Energy Solution",
+   "pais": "kr",
+   "bolsa": "KRX",
+   "simbolo": "373220",
+   "url": "https://en.prnasia.com/releases/global/lg-energy-solution-releases-2025-financial-results-520662.shtml"
+  },
+  "yuneng": {
+   "nombre": "Hunan Yuneng",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "301358",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225155057.PDF"
+  },
+  "wanrun": {
+   "nombre": "Wanrun",
+   "pais": "cn",
+   "bolsa": "SSE STAR",
+   "simbolo": "688275",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225181265.PDF"
+  },
+  "lopal": {
+   "nombre": "Lopal",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "603906",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195645.PDF"
+  },
+  "btr": {
+   "nombre": "BTR",
+   "pais": "cn",
+   "bolsa": "BSE",
+   "simbolo": "920185",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225197178.PDF"
+  },
+  "shangtai": {
+   "nombre": "Shangtai Technology",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "001301",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225138388.PDF"
+  },
+  "shanshan": {
+   "nombre": "Shanshan",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "600884",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-06-18/1225375971.PDF"
+  },
+  "ganfeng": {
+   "nombre": "Ganfeng Lithium",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "002460",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059953.PDF"
+  },
+  "sqm": {
+   "nombre": "SQM",
+   "pais": "cl",
+   "bolsa": "NYSE",
+   "simbolo": "SQM",
+   "url": "https://ir.sqm.com/static-files/b30e61e9-840c-4413-910d-5dc432a12100"
+  },
+  "albemarle": {
+   "nombre": "Albemarle",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "ALB",
+   "url": "https://www.albemarle.com/au/en/news/albemarle-reports-fourth-quarter-and-full-year-2025-results"
+  },
+  "riotinto": {
+   "nombre": "Rio Tinto",
+   "pais": "gb",
+   "bolsa": "LSE",
+   "simbolo": "RIO",
+   "url": "https://www.riotinto.com/en/invest/shareholder-information/share-price"
+  },
+  "pls": {
+   "nombre": "PLS Group",
+   "pais": "au",
+   "bolsa": "ASX",
+   "simbolo": "PLS",
+   "url": "https://announcements.asx.com.au/asxpdf/20260824/pdf/07331wl38jn0s4.pdf"
+  },
+  "cngr": {
+   "nombre": "CNGR",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "300919",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225054811.PDF"
+  },
+  "glencore": {
+   "nombre": "Glencore",
+   "pais": "ch",
+   "bolsa": "LSE",
+   "simbolo": "GLEN",
+   "url": "https://pdf.dfcfw.com/pdf/H22_AN202602181819954579_1.pdf"
+  },
+  "south32": {
+   "nombre": "South32",
+   "pais": "au",
+   "bolsa": "ASX",
+   "simbolo": "S32",
+   "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/073906c80vj1yy.pdf"
+  },
+  "inovance": {
+   "nombre": "Inovance Automotive",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "301656",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225213189.PDF"
+  },
+  "infineon": {
+   "nombre": "Infineon",
+   "pais": "de",
+   "bolsa": "Xetra",
+   "simbolo": "IFX",
+   "url": "https://www.infineon.com/assets/row/public/documents/corporate/press/2026/infpr202611-025e.pdf"
+  },
+  "stm": {
+   "nombre": "STMicroelectronics",
+   "pais": "ch",
+   "bolsa": "NYSE",
+   "simbolo": "STM",
+   "url": "https://finviz.com/news/291127/stmicroelectronics-reports-q4-and-fy-2025-financial-results"
+  },
+  "jlmag": {
+   "nombre": "JL MAG",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "300748",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225030339.PDF"
+  },
+  "tdk": {
+   "nombre": "TDK",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "6762",
+   "url": "https://www.tdk.com/system/files/2026042800_0mqf56xw_en.pdf"
+  },
+  "shinetsu": {
+   "nombre": "Shin-Etsu Chemical",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "4063",
+   "url": "https://www.shinetsu.co.jp/en/ir/stock/"
+  },
+  "northernre": {
+   "nombre": "China Northern Rare Earth",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "600111",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225118607.PDF"
+  },
+  "chinare": {
+   "nombre": "China Rare Earth Resources",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "000831",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225218157.PDF"
+  },
+  "lynas": {
+   "nombre": "Lynas",
+   "pais": "au",
+   "bolsa": "ASX",
+   "simbolo": "LYC",
+   "url": "https://announcements.asx.com.au/asxpdf/20260826/pdf/0737tbnynjls6y.pdf"
+  },
+  "mp": {
+   "nombre": "MP Materials",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "MP",
+   "url": "https://s25.q4cdn.com/570172628/files/doc_financials/2025/q4/Release-Q4-2025-FINAL.pdf"
+  },
+  "baotou": {
+   "nombre": "Baotou Steel",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "600010",
+   "url": "https://pdf.dfcfw.com/pdf/H2_AN202604171821305263_1.pdf"
+  },
   "generalfusion": {
    "nombre": "General Fusion",
    "pais": "ca",
@@ -1571,6 +1781,1151 @@
      "es": "es del Estado chileno. Produjo 1,44 millones de toneladas en 2025, la segunda del mundo",
      "en": "owned by the Chilean state. It produced 1.44 million metric tons in 2025, second in the world",
      "url": "https://investingnews.com/daily/resource-investing/base-metals-investing/copper-investing/top-copper-producing-companies/"
+    }
+   ]
+  },
+  "coche/coche": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "Battery Tech, ventas mundiales de enero a septiembre de 2026, con datos de SNE Research",
+     "en": "Battery Tech, world sales from January to September 2026, with SNE Research data",
+     "url": "https://battery-tech.net/battery-markets-news/global-ev-sales-2026/",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "byd",
+     "es": "Fabrica coches eléctricos e híbridos enchufables, y también sus baterías. Es la que más vende.",
+     "en": "Makes electric cars and plug-in hybrids, and also their batteries. It sells the most.",
+     "cuota": {
+      "valor": 16.0,
+      "es": "Cuota: 16,0 % de los coches eléctricos e híbridos enchufables vendidos de enero a septiembre de 2026.",
+      "en": "Share: 16.0% of electric cars and plug-in hybrids sold from January to September 2026."
+     },
+     "pct": 80.7,
+     "seg": 648645.636,
+     "total": 803964.958,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "coches, con sus baterías y otros productos",
+      "en": "cars, with their batteries and other products"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+     "fecha": "2026-03-28"
+    },
+    {
+     "id": "geely",
+     "es": "Fabrica coches eléctricos, híbridos y de gasolina. Su grupo es el segundo que más eléctricos vende.",
+     "en": "Makes electric, hybrid and gasoline cars. Its group ranks second in electric car sales.",
+     "pct": 90.1,
+     "seg": 310979.986,
+     "total": 345232.201,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "todos sus coches, también los de gasolina",
+      "en": "all its cars, including gasoline ones"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800309.pdf",
+     "fecha": "2026-03-18"
+    },
+    {
+     "id": "tesla",
+     "es": "Solo fabrica coches eléctricos. También vende baterías para la red.",
+     "en": "Makes only electric cars. It also sells batteries for the grid.",
+     "cuota": {
+      "valor": 8.2,
+      "es": "Cuota: 8,2 % de los coches eléctricos e híbridos enchufables vendidos de enero a septiembre de 2026.",
+      "en": "Share: 8.2% of electric cars and plug-in hybrids sold from January to September 2026."
+     },
+     "pct": 73.3,
+     "seg": 69.52,
+     "total": 94.82,
+     "moneda": "USD",
+     "segmento": {
+      "es": "coches",
+      "en": "cars"
+     },
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.just-auto.com/news/tesla-2025-revenue-slips/",
+     "fecha": "2026-01-29"
+    }
+   ],
+   "fuera": []
+  },
+  "coche/bateria": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable sobre quién monta el paquete completo. Las empresas que fabrican lo de dentro están en «Celdas».",
+    "en": "No reliable source was found on who assembles the full pack. The companies that make what goes inside are under “Cells.”"
+   }
+  },
+  "coche/celdas": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "CnEVPost, cuotas de enero a octubre de 2026, con datos de SNE Research",
+     "en": "CnEVPost, shares from January to October 2026, with SNE Research data",
+     "url": "https://cnevpost.com/2026/12/02/global-ev-battery-market-share-jan-oct-2026/",
+     "fecha": "2026-12-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "catl",
+     "es": "Es el mayor fabricante mundial de baterías para coches eléctricos.",
+     "en": "The world’s largest maker of electric car batteries.",
+     "cuota": {
+      "valor": 38.4,
+      "es": "Cuota: 38,4 % de la capacidad de las baterías puestas en coches de enero a octubre de 2026.",
+      "en": "Share: 38.4% of the capacity of batteries installed in cars from January to October 2026."
+     },
+     "pct": 74.7,
+     "seg": 316506.369,
+     "total": 423701.834,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "baterías para vehículos",
+      "en": "batteries for vehicles"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+     "fecha": "2026-03-10"
+    },
+    {
+     "id": "byd",
+     "es": "Fabrica baterías, sobre todo para sus propios coches.",
+     "en": "Makes batteries, mostly for its own cars.",
+     "cuota": {
+      "valor": 15.6,
+      "es": "Cuota: 15,6 % de la capacidad de las baterías puestas en coches de enero a octubre de 2026.",
+      "en": "Share: 15.6% of the capacity of batteries installed in cars from January to October 2026."
+     },
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+     "fecha": "2026-03-28"
+    },
+    {
+     "id": "lges",
+     "es": "Fabrica baterías para coches de muchas marcas y para la red.",
+     "en": "Makes batteries for many car brands and for the grid.",
+     "cuota": {
+      "valor": 7.8,
+      "es": "Cuota: 7,8 % de la capacidad de las baterías puestas en coches de enero a octubre de 2026.",
+      "en": "Share: 7.8% of the capacity of batteries installed in cars from January to October 2026."
+     },
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://en.prnasia.com/releases/global/lg-energy-solution-releases-2025-financial-results-520662.shtml",
+     "fecha": "2026-01-29"
+    }
+   ],
+   "fuera": []
+  },
+  "coche/catodo": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": {
+    "es": "En los cátodos con níquel, el primero es Ronbay, que cotiza en Shanghái. No se ha podido leer su informe anual.",
+    "en": "In nickel cathodes, the leader is Ronbay, listed in Shanghai. Its annual report could not be read.",
+    "url": "https://battery-tech.net/battery-markets-news/lfp-cathode-material-consumption/",
+    "fecha": "2027-01-02"
+   },
+   "criterio": [
+    {
+     "es": "Battery Tech, material usado de enero a septiembre de 2026, con datos de SNE Research",
+     "en": "Battery Tech, material used from January to September 2026, with SNE Research data",
+     "url": "https://battery-tech.net/battery-markets-news/lfp-cathode-material-consumption/",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "yuneng",
+     "es": "Fabrica cátodos de hierro y fosfato. Es el mayor del mundo en este tipo.",
+     "en": "Makes iron phosphate cathodes. It is the world’s largest in this type.",
+     "pct": 97.9,
+     "seg": 33909.853,
+     "total": 34624.768,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "cátodos de fosfato",
+      "en": "phosphate cathodes"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225155057.PDF",
+     "fecha": "2026-04-23"
+    },
+    {
+     "id": "lopal",
+     "es": "Fabrica cátodos de hierro y fosfato, y también productos químicos para vehículos.",
+     "en": "Makes iron phosphate cathodes, and also chemicals for vehicles.",
+     "pct": 69.3,
+     "seg": 6195.177,
+     "total": 8937.777,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "cátodos de hierro y fosfato",
+      "en": "iron phosphate cathodes"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225195645.PDF",
+     "fecha": "2026-04-25"
+    },
+    {
+     "id": "wanrun",
+     "es": "Fabrica cátodos de hierro y fosfato. Es el segundo en este tipo.",
+     "en": "Makes iron phosphate cathodes. It ranks second in this type.",
+     "pct": 97.1,
+     "seg": 11153.643,
+     "total": 11491.784,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "cátodos de hierro y fosfato",
+      "en": "iron phosphate cathodes"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225181265.PDF",
+     "fecha": "2026-04-25"
+    }
+   ],
+   "fuera": []
+  },
+  "coche/anodo": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "Battery Tech, material usado de enero a septiembre de 2026, con datos de SNE Research",
+     "en": "Battery Tech, material used from January to September 2026, with SNE Research data",
+     "url": "https://battery-tech.net/battery-markets-news/ev-anode-materials-consumption/",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "btr",
+     "es": "Es el mayor fabricante de ánodos del mundo. También hace cátodos.",
+     "en": "The world’s largest anode maker. It also makes cathodes.",
+     "pct": 79.6,
+     "seg": 13515.45,
+     "total": 16982.825,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "ánodos",
+      "en": "anodes"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225197178.PDF",
+     "fecha": "2026-04-24"
+    },
+    {
+     "id": "shangtai",
+     "es": "Fabrica ánodos de grafito. Es el tercero del mundo.",
+     "en": "Makes graphite anodes. It ranks third in the world.",
+     "pct": 91.8,
+     "seg": 7293.272,
+     "total": 7943.04,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "ánodos",
+      "en": "anodes"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225138388.PDF",
+     "fecha": "2026-04-22"
+    },
+    {
+     "id": "shanshan",
+     "es": "Es el segundo fabricante de ánodos. También hace láminas para pantallas.",
+     "en": "The second-largest anode maker. It also makes films for screens.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-06-18/1225375971.PDF",
+     "fecha": "2026-06-18"
+    }
+   ],
+   "fuera": []
+  },
+  "coche/litio_ref": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "IISD, perfil del litio, con datos de Benchmark Mineral Intelligence",
+     "en": "IISD, lithium profile, with Benchmark Mineral Intelligence data",
+     "url": "https://www.iisd.org/system/files/2026-06/commodity-profile-lithium.pdf",
+     "fecha": "2026-06-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "sqm",
+     "es": "Saca litio de las salmueras de Chile y lo refina.",
+     "en": "Extracts lithium from Chile’s brines and refines it.",
+     "cuota": {
+      "valor": 17,
+      "es": "Cuota: 17 % de los compuestos de litio producidos en 2025.",
+      "en": "Share: 17% of lithium compounds produced in 2025."
+     },
+     "pct": 50.0,
+     "seg": 2288.2,
+     "total": 4576.2,
+     "moneda": "USD",
+     "segmento": {
+      "es": "litio, de la mina al producto refinado",
+      "en": "lithium, from the mine to the refined product"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://ir.sqm.com/static-files/b30e61e9-840c-4413-910d-5dc432a12100",
+     "fecha": "2026-02-27"
+    },
+    {
+     "id": "albemarle",
+     "es": "Extrae litio en Chile, Australia y EE. UU., y lo refina.",
+     "en": "Mines lithium in Chile, Australia and the US, and refines it.",
+     "cuota": {
+      "valor": 12,
+      "es": "Cuota: 12 % de los compuestos de litio producidos en 2025.",
+      "en": "Share: 12% of lithium compounds produced in 2025."
+     },
+     "pct": 52.7,
+     "seg": 2710.035,
+     "total": 5142.733,
+     "moneda": "USD",
+     "segmento": {
+      "es": "litio, de la mina al producto refinado",
+      "en": "lithium, from the mine to the refined product"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.albemarle.com/au/en/news/albemarle-reports-fourth-quarter-and-full-year-2025-results",
+     "fecha": "2026-02-11"
+    },
+    {
+     "id": "ganfeng",
+     "es": "Refina litio en China y también fabrica baterías.",
+     "en": "Refines lithium in China and also makes batteries.",
+     "cuota": {
+      "valor": 12,
+      "es": "Cuota: 12 % de los compuestos de litio producidos en 2025.",
+      "en": "Share: 12% of lithium compounds produced in 2025."
+     },
+     "pct": 55.8,
+     "seg": 12876.404,
+     "total": 23081.733,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "productos de litio, sin contar las baterías",
+      "en": "lithium products, not counting batteries"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059953.PDF",
+     "fecha": "2026-03-31"
+    },
+    {
+     "id": "riotinto",
+     "es": "Produce litio en Argentina. Vive sobre todo del hierro, el aluminio y el cobre.",
+     "en": "Produces lithium in Argentina. Most of its revenue comes from iron, aluminum and copper.",
+     "cuota": {
+      "valor": 7,
+      "es": "Cuota: 7 % de los compuestos de litio producidos en 2025.",
+      "en": "Share: 7% of lithium compounds produced in 2025."
+     },
+     "pct": 1.6,
+     "seg": 944,
+     "total": 57638,
+     "moneda": "USD",
+     "segmento": {
+      "es": "litio",
+      "en": "lithium"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://announcements.asx.com.au/asxpdf/20260219/pdf/06whs6pphd7pxk.pdf",
+     "fecha": "2026-02-19"
+    }
+   ],
+   "fuera": []
+  },
+  "coche/litio": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "IISD, perfil del litio, con datos de Benchmark Mineral Intelligence",
+     "en": "IISD, lithium profile, with Benchmark Mineral Intelligence data",
+     "url": "https://www.iisd.org/system/files/2026-06/commodity-profile-lithium.pdf",
+     "fecha": "2026-06-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "sqm",
+     "es": "Saca litio de las salmueras de Chile.",
+     "en": "Extracts lithium from Chile’s brines.",
+     "cuota": {
+      "valor": 17,
+      "es": "Cuota: 17 % del litio extraído en 2025.",
+      "en": "Share: 17% of lithium mined in 2025."
+     },
+     "pct": 50.0,
+     "seg": 2288.2,
+     "total": 4576.2,
+     "moneda": "USD",
+     "segmento": {
+      "es": "litio, de la mina al producto refinado",
+      "en": "lithium, from the mine to the refined product"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://ir.sqm.com/static-files/b30e61e9-840c-4413-910d-5dc432a12100",
+     "fecha": "2026-02-27"
+    },
+    {
+     "id": "albemarle",
+     "es": "Extrae litio en Chile, Australia y EE. UU.",
+     "en": "Mines lithium in Chile, Australia and the US.",
+     "cuota": {
+      "valor": 14,
+      "es": "Cuota: 14 % del litio extraído en 2025.",
+      "en": "Share: 14% of lithium mined in 2025."
+     },
+     "pct": 52.7,
+     "seg": 2710.035,
+     "total": 5142.733,
+     "moneda": "USD",
+     "segmento": {
+      "es": "litio, de la mina al producto refinado",
+      "en": "lithium, from the mine to the refined product"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.albemarle.com/au/en/news/albemarle-reports-fourth-quarter-and-full-year-2025-results",
+     "fecha": "2026-02-11"
+    },
+    {
+     "id": "pls",
+     "es": "Extrae mineral de litio en Australia. Saca también algo de tantalio.",
+     "en": "Mines lithium ore in Australia. It also gets some tantalum.",
+     "cuota": {
+      "valor": 7,
+      "es": "Cuota: 7 % del litio extraído en 2025.",
+      "en": "Share: 7% of lithium mined in 2025."
+     },
+     "pct": null,
+     "periodo": {
+      "es": "del ejercicio cerrado en junio de 2026",
+      "en": "in the fiscal year ended in June 2026"
+     },
+     "url": "https://announcements.asx.com.au/asxpdf/20260824/pdf/07331wl38jn0s4.pdf",
+     "fecha": "2026-08-24"
+    },
+    {
+     "id": "ganfeng",
+     "es": "Tiene parte de minas de litio en varios países.",
+     "en": "Owns stakes in lithium mines in several countries.",
+     "cuota": {
+      "valor": 5,
+      "es": "Cuota: 5 % del litio extraído en 2025.",
+      "en": "Share: 5% of lithium mined in 2025."
+     },
+     "pct": 55.8,
+     "seg": 12876.404,
+     "total": 23081.733,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "productos de litio, sin contar las baterías",
+      "en": "lithium products, not counting batteries"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225059953.PDF",
+     "fecha": "2026-03-31"
+    }
+   ],
+   "fuera": []
+  },
+  "coche/niquel_ref": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Guanyan, mercado chino del sulfato de níquel en 2023",
+     "en": "Guanyan, Chinese nickel sulfate market in 2023",
+     "url": "https://www.chinabaogao.com/jingzheng/202501/739580.html",
+     "fecha": "2025-01-08"
+    }
+   ],
+   "lista": [
+    {
+     "id": "cngr",
+     "es": "Refina níquel y fabrica con él el material previo al cátodo.",
+     "en": "Refines nickel and turns it into the material that comes before the cathode.",
+     "pct": 37.0,
+     "seg": 17807.816,
+     "total": 48139.977,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "metales para baterías, sobre todo níquel, en todas sus formas",
+      "en": "battery metals, mainly nickel, in every form"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225054811.PDF",
+     "fecha": "2026-03-31"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente solo dice que es la primera en China. No se ha encontrado la lista de las demás.",
+    "en": "The source only says it ranks first in China. The list of the others was not found."
+   }
+  },
+  "coche/niquel": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable con la parte de cada empresa. Casi todo sale de Indonesia.",
+    "en": "No reliable source was found with each company’s share. Almost all of it comes from Indonesia."
+   }
+  },
+  "coche/cobalto_ref": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Las fuentes fiables solo dan la parte de cada país, no la de cada empresa.",
+    "en": "Reliable sources only give each country’s share, not each company’s."
+   }
+  },
+  "coche/cobalto": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "criterio": [
+    {
+     "es": "IISD, perfil del cobalto, con datos de S&P Global",
+     "en": "IISD, cobalt profile, with S&P Global data",
+     "url": "https://www.iisd.org/system/files/2026-05/commodity-profile-cobalt.pdf",
+     "fecha": "2026-05-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "cmoc",
+     "es": "Es la que más cobalto extrae, junto con cobre, en el Congo. También comercia con metales.",
+     "en": "Mines the most cobalt, along with copper, in the Congo. It also trades metals.",
+     "cuota": {
+      "valor": 33,
+      "es": "Cuota: 33 % del cobalto extraído en 2024.",
+      "en": "Share: 33% of cobalt mined in 2024."
+     },
+     "pct": 3.0,
+     "seg": 6171.143,
+     "total": 206684,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "cobalto",
+      "en": "cobalt"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://stockmc.xueqiu.com/202604/603993_20260402_QYFW.pdf",
+     "fecha": "2026-04-02"
+    },
+    {
+     "id": "glencore",
+     "es": "Extrae cobalto junto con cobre en el Congo. Vive sobre todo de comerciar con materias primas.",
+     "en": "Mines cobalt along with copper in the Congo. Most of its revenue comes from commodity trading.",
+     "cuota": {
+      "valor": 13,
+      "es": "Cuota: 13 % del cobalto extraído en 2024.",
+      "en": "Share: 13% of cobalt mined in 2024."
+     },
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://pdf.dfcfw.com/pdf/H22_AN202602181819954579_1.pdf",
+     "fecha": "2026-02-18"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Eurasian Resources Group",
+     "es": "Empresa privada de Luxemburgo, con un 8 %",
+     "en": "A private company in Luxembourg, with 8%",
+     "url": "https://www.iisd.org/system/files/2026-05/commodity-profile-cobalt.pdf"
+    },
+    {
+     "nombre": "Gécamines",
+     "es": "Empresa pública del Congo, con un 7 %",
+     "en": "A public company of the Congo, with 7%",
+     "url": "https://www.iisd.org/system/files/2026-05/commodity-profile-cobalt.pdf"
+    }
+   ],
+   "falta": {
+    "es": "La fuente da también un 6 % a CATL, por su parte en las minas de CMOC. Está en «Celdas».",
+    "en": "The source also gives 6% to CATL, for its stake in CMOC’s mines. It is listed under “Cells.”"
+   }
+  },
+  "coche/manganeso_ref": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable con la parte de cada empresa. Casi todas son chinas.",
+    "en": "No reliable source was found with each company’s share. Almost all are Chinese."
+   }
+  },
+  "coche/manganeso": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Mysteel, South32, mayor productora de manganeso",
+     "en": "Mysteel, South32, largest manganese miner",
+     "url": "https://www.mysteel.net/news/5093072-south32s-share-of-mn-ore-output-falls-27-on-year-in-fy25",
+     "fecha": "2025-07-22"
+    },
+    {
+     "es": "Eramet, sus minas de manganeso en Gabón",
+     "en": "Eramet, its manganese mines in Gabon",
+     "url": "https://eramet.com/en/activities/manganese",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "south32",
+     "es": "Extrae manganeso en Australia y Sudáfrica, a medias con un socio.",
+     "en": "Mines manganese in Australia and South Africa, jointly with a partner.",
+     "pct": null,
+     "nota": {
+      "es": "Lo hace con empresas a medias, que no entran en sus ingresos.",
+      "en": "It does so through joint companies that are not part of its revenue."
+     },
+     "periodo": {
+      "es": "del ejercicio cerrado en junio de 2026",
+      "en": "in the fiscal year ended in June 2026"
+     },
+     "url": "https://announcements.asx.com.au/asxpdf/20260827/pdf/073906c80vj1yy.pdf",
+     "fecha": "2026-08-27"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "Eramet, de Francia, explota en Gabón la mayor mina del mundo y también cotiza. No se ha podido comprobar su símbolo en la bolsa ni en su web.",
+    "en": "Eramet, from France, runs the world’s largest mine, in Gabon, and is also listed. Its symbol could not be checked with the exchange or on its website."
+   }
+  },
+  "coche/grafito": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "IISD, perfil del grafito, con datos de Benchmark Mineral Intelligence",
+     "en": "IISD, graphite profile, with Benchmark Mineral Intelligence data",
+     "url": "https://www.iisd.org/system/files/2026-07/commodity-profile-natural-graphite.pdf",
+     "fecha": "2026-07-01"
+    }
+   ],
+   "lista": [],
+   "fuera": [
+    {
+     "nombre": "China Minmetals",
+     "es": "Grupo público chino, el que más grafito natural extrae",
+     "en": "A Chinese state group, the largest natural graphite miner",
+     "url": "https://www.iisd.org/system/files/2026-07/commodity-profile-natural-graphite.pdf"
+    }
+   ],
+   "ninguna": {
+    "es": "La mayor es un grupo público chino. De las otras cuatro que nombra la fuente no se ha encontrado que coticen.",
+    "en": "The largest is a Chinese state group. None of the other four the source names was found to be listed."
+   }
+  },
+  "coche/motor": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "DoNews, sistemas de motor montados en China en el 1.er semestre de 2026, con datos de Gasgoo",
+     "en": "DoNews, motor systems installed in China in the first half of 2026, with Gasgoo data",
+     "url": "https://www.donews.com/news/detail/4/6666617.html",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "byd",
+     "es": "Fabrica los motores de sus propios coches.",
+     "en": "Makes the motors for its own cars.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+     "fecha": "2026-03-28"
+    },
+    {
+     "id": "inovance",
+     "es": "Fabrica motores y su control para muchas marcas de coches.",
+     "en": "Makes motors and their controls for many car brands.",
+     "pct": 87.5,
+     "seg": 18106.347,
+     "total": 20697.0,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "motores con su control electrónico",
+      "en": "motors with their electronic controls"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225213189.PDF",
+     "fecha": "2026-04-28"
+    },
+    {
+     "id": "tesla",
+     "es": "Fabrica los motores de sus propios coches.",
+     "en": "Makes the motors for its own cars.",
+     "pct": null,
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.just-auto.com/news/tesla-2025-revenue-slips/",
+     "fecha": "2026-01-29"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente solo cuenta los coches vendidos en China.",
+    "en": "The source only counts cars sold in China."
+   }
+  },
+  "coche/imanes": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "AIE, tierras raras",
+     "en": "IEA, rare earths",
+     "url": "https://iea.blob.core.windows.net/assets/88d2b060-4c5b-46cc-8727-c60576cb937d/RareearthelementsPathwaystosecureanddiversifiedsupplychains.pdf",
+     "fecha": "2026-05-01"
+    },
+    {
+     "es": "JL MAG, informe anual: primera del mundo en 2024",
+     "en": "JL MAG, annual report: first in the world in 2024",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225030339.PDF",
+     "fecha": "2026-03-26"
+    }
+   ],
+   "lista": [
+    {
+     "id": "jlmag",
+     "es": "Fabrica imanes de tierras raras, sobre todo para coches eléctricos.",
+     "en": "Makes rare earth magnets, mostly for electric cars.",
+     "pct": 91.1,
+     "seg": 7028.084,
+     "total": 7717.522,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "imanes",
+      "en": "magnets"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225030339.PDF",
+     "fecha": "2026-03-26"
+    },
+    {
+     "id": "shinetsu",
+     "es": "Fabrica imanes, pero vive sobre todo del PVC y de las obleas de silicio.",
+     "en": "Makes magnets, but its main businesses are PVC and silicon wafers.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.shinetsu.co.jp/en/ir/",
+     "fecha": "2026-04-28"
+    },
+    {
+     "id": "tdk",
+     "es": "Fabrica imanes, pero vive sobre todo de las baterías pequeñas.",
+     "en": "Makes magnets, but its main business is small batteries.",
+     "pct": 10.5,
+     "seg": 262903,
+     "total": 2504820,
+     "moneda": "JPY",
+     "segmento": {
+      "es": "productos magnéticos, con piezas de discos duros",
+      "en": "magnetic products, with hard drive parts"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.tdk.com/system/files/2026042800_0mqf56xw_en.pdf",
+     "fecha": "2026-04-28"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "En China cotizan otros grandes fabricantes. No se ha encontrado una lista fiable que los ordene.",
+    "en": "Other large makers are listed in China. No reliable ranking of them was found."
+   }
+  },
+  "coche/refino": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "AIE, tierras raras",
+     "en": "IEA, rare earths",
+     "url": "https://iea.blob.core.windows.net/assets/88d2b060-4c5b-46cc-8727-c60576cb937d/RareearthelementsPathwaystosecureanddiversifiedsupplychains.pdf",
+     "fecha": "2026-05-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "northernre",
+     "es": "Refina las tierras raras de la mayor mina de China. También hace imanes.",
+     "en": "Refines the rare earths from China’s largest mine. It also makes magnets.",
+     "pct": 76.7,
+     "seg": 32637.397,
+     "total": 42563.083,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "tierras raras, con metales e imanes",
+      "en": "rare earths, with metals and magnets"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225118607.PDF",
+     "fecha": "2026-04-18"
+    },
+    {
+     "id": "chinare",
+     "es": "Separa tierras raras. Es la empresa cotizada del grupo público China Rare Earth.",
+     "en": "Separates rare earths. It is the listed company of the state-owned China Rare Earth Group.",
+     "pct": 99.4,
+     "seg": 3161.677,
+     "total": 3182.09,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "óxidos y metales de tierras raras",
+      "en": "rare earth oxides and metals"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225218157.PDF",
+     "fecha": "2026-04-28"
+    },
+    {
+     "id": "lynas",
+     "es": "Extrae tierras raras en Australia y las refina en Malasia.",
+     "en": "Mines rare earths in Australia and refines them in Malaysia.",
+     "pct": 100.0,
+     "seg": 977.9,
+     "total": 977.9,
+     "moneda": "AUD",
+     "segmento": {
+      "es": "tierras raras, mina y refino juntos",
+      "en": "rare earths, mine and refining together"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en junio de 2026",
+      "en": "in the fiscal year ended in June 2026"
+     },
+     "url": "https://announcements.asx.com.au/asxpdf/20260826/pdf/0737tbnynjls6y.pdf",
+     "fecha": "2026-08-26"
+    },
+    {
+     "id": "mp",
+     "es": "Extrae y refina tierras raras en EE. UU. También hace imanes.",
+     "en": "Mines and refines rare earths in the US. It also makes magnets.",
+     "pct": 71.5,
+     "seg": 160.369,
+     "total": 224.441,
+     "moneda": "USD",
+     "segmento": {
+      "es": "mina y refino juntos",
+      "en": "mine and refining together"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://s25.q4cdn.com/570172628/files/doc_financials/2025/q4/Release-Q4-2025-FINAL.pdf",
+     "fecha": "2026-02-26"
+    }
+   ],
+   "fuera": []
+  },
+  "coche/mineria": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "AIE, tierras raras",
+     "en": "IEA, rare earths",
+     "url": "https://iea.blob.core.windows.net/assets/88d2b060-4c5b-46cc-8727-c60576cb937d/RareearthelementsPathwaystosecureanddiversifiedsupplychains.pdf",
+     "fecha": "2026-05-01"
+    },
+    {
+     "es": "China Northern Rare Earth, informe anual: de dónde sale su mineral",
+     "en": "China Northern Rare Earth, annual report: where its ore comes from",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-18/1225118607.PDF",
+     "fecha": "2026-04-18"
+    }
+   ],
+   "lista": [
+    {
+     "id": "baotou",
+     "es": "Fabrica acero y saca las tierras raras del mineral de Bayan Obo, la mayor mina de China.",
+     "en": "Makes steel and extracts rare earths from the ore of Bayan Obo, China’s largest mine.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202604171821305263_1.pdf",
+     "fecha": "2026-04-17"
+    },
+    {
+     "id": "lynas",
+     "es": "Explota la mina de Mount Weld, en Australia.",
+     "en": "Runs the Mount Weld mine in Australia.",
+     "pct": 100.0,
+     "seg": 977.9,
+     "total": 977.9,
+     "moneda": "AUD",
+     "segmento": {
+      "es": "tierras raras, mina y refino juntos",
+      "en": "rare earths, mine and refining together"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en junio de 2026",
+      "en": "in the fiscal year ended in June 2026"
+     },
+     "url": "https://announcements.asx.com.au/asxpdf/20260826/pdf/0737tbnynjls6y.pdf",
+     "fecha": "2026-08-26"
+    },
+    {
+     "id": "mp",
+     "es": "Explota la mina de Mountain Pass, en EE. UU.",
+     "en": "Runs the Mountain Pass mine in the US.",
+     "pct": 71.5,
+     "seg": 160.369,
+     "total": 224.441,
+     "moneda": "USD",
+     "segmento": {
+      "es": "mina y refino juntos",
+      "en": "mine and refining together"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://s25.q4cdn.com/570172628/files/doc_financials/2025/q4/Release-Q4-2025-FINAL.pdf",
+     "fecha": "2026-02-26"
+    }
+   ],
+   "fuera": []
+  },
+  "coche/electronica": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "TechInsights, chips de potencia para coches en 2025",
+     "en": "TechInsights, power chips for cars in 2025",
+     "url": "https://techinsights.com/ja/node/61404",
+     "fecha": "2026-04-16"
+    },
+    {
+     "es": "DoNews, módulos de potencia montados en China en el 1.er semestre de 2026, con datos de Gasgoo",
+     "en": "DoNews, power modules installed in China in the first half of 2026, with Gasgoo data",
+     "url": "https://www.donews.com/news/detail/4/6666617.html",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "byd",
+     "es": "Fabrica los módulos de potencia de sus propios coches.",
+     "en": "Makes the power modules for its own cars.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+     "fecha": "2026-03-28"
+    },
+    {
+     "id": "crrctimes",
+     "es": "Fabrica módulos de potencia para coches. Sobre todo hace equipos para trenes.",
+     "en": "Makes power modules for cars. It mostly makes equipment for trains.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225041946.PDF",
+     "fecha": "2026-03-28"
+    },
+    {
+     "id": "infineon",
+     "es": "Es el mayor fabricante mundial de chips de potencia para coches.",
+     "en": "The world’s largest maker of power chips for cars.",
+     "pct": 46.9,
+     "seg": 7672,
+     "total": 16353,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "todos sus chips para coches",
+      "en": "all its chips for cars"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en septiembre de 2026",
+      "en": "in the fiscal year ended in September 2026"
+     },
+     "url": "https://www.infineon.com/assets/row/public/documents/corporate/press/2026/infpr202611-025e.pdf",
+     "fecha": "2026-11-10"
+    },
+    {
+     "id": "stm",
+     "es": "Fabrica chips de potencia y muchos otros. Es la segunda en coches.",
+     "en": "Makes power chips and many others. It ranks second in cars.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finviz.com/news/291127/stmicroelectronics-reports-q4-and-fy-2025-financial-results",
+     "fecha": "2026-01-29"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Bosch",
+     "es": "Empresa alemana, la tercera",
+     "en": "A German company, in third place",
+     "url": "https://techinsights.com/ja/node/61404"
     }
    ]
   },
