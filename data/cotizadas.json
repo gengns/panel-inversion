@@ -525,6 +525,69 @@
    "simbolo": "002428",
    "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225152695.PDF"
   },
+  "cameco": {
+   "nombre": "Cameco",
+   "pais": "ca",
+   "bolsa": "NYSE",
+   "simbolo": "CCJ",
+   "url": "https://www.cameco.com/sites/default/files/documents/2025-Q4-News-Release.pdf"
+  },
+  "kazatomprom": {
+   "nombre": "Kazatomprom",
+   "pais": "kz",
+   "bolsa": "LSE",
+   "simbolo": "KAP",
+   "url": "https://www.londonstockexchange.com/en/news/article/KAP/kap-announces-2025-full-year-financial-results/17512100"
+  },
+  "yizhong": {
+   "nombre": "China First Heavy Industries",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "601106",
+   "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821762853_1.pdf"
+  },
+  "jsw": {
+   "nombre": "Japan Steel Works",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "5631",
+   "url": "https://www2.jpx.co.jp/disc/56310/140120250731526276.pdf"
+  },
+  "shanghaielectric": {
+   "nombre": "Shanghai Electric",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "601727",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052328.PDF"
+  },
+  "dongfang": {
+   "nombre": "Dongfang Electric",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "600875",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225068260.PDF"
+  },
+  "harbin": {
+   "nombre": "Harbin Electric",
+   "pais": "cn",
+   "bolsa": "HKEX",
+   "simbolo": "1133",
+   "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032603158.pdf"
+  },
+  "solstice": {
+   "nombre": "Solstice Advanced Materials",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "SOLS",
+   "url": "https://www.solstice.com/us/en/news-events/press-releases/2026/02/solstice-advanced-materials-reports-fourth-quarter-2025-results"
+  },
+  "centrus": {
+   "nombre": "Centrus Energy",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "LEU",
+   "url": "https://finviz.com/news/306530/centrus-reports-fourth-quarter-and-full-year-2025-results-and-provides-2026-guidance"
+  },
   "prysmian": {
    "nombre": "Prysmian",
    "pais": "it",
@@ -3659,6 +3722,450 @@
     "es": "La fuente nombra también a Umicore y a Teck. No se han comprobado para este metal.",
     "en": "The source also names Umicore and Teck. They were not checked for this metal."
    }
+  },
+  "nuclear/nuclear": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Es la obra completa: las empresas están en cada una de sus partes.",
+    "en": "This is the whole build: the companies are in each of its parts."
+   }
+  },
+  "nuclear/pesados": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Asociación Nuclear Mundial, empresas con prensas para forjar piezas muy pesadas",
+     "en": "World Nuclear Association, companies with presses for very heavy forgings",
+     "url": "https://world-nuclear.org/information-library/nuclear-power-reactors/other/heavy-manufacturing-of-power-plants",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "yizhong",
+     "es": "Forja y fabrica vasijas de reactor. Dice tener más del 70 % del mercado de vasijas en China.",
+     "en": "Forges and makes reactor vessels. It says it has over 70% of the reactor vessel market in China.",
+     "pct": 15.5,
+     "seg": 1524.053,
+     "total": 9817.204,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "equipos nucleares",
+      "en": "nuclear equipment"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202604291821762853_1.pdf",
+     "fecha": "2026-04-29"
+    },
+    {
+     "id": "jsw",
+     "es": "Forja las piezas más grandes de vasijas, generadores de vapor y turbinas.",
+     "en": "Forges the largest parts of vessels, steam generators and turbines.",
+     "pct": 16.6,
+     "seg": 45.7,
+     "total": 274.8,
+     "moneda": "JPY",
+     "segmento": {
+      "es": "piezas de acero e ingeniería, también para otras centrales",
+      "en": "steel parts and engineering, also for other power plants"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://edinetdb.jp/company/E01232/presentations/",
+     "fecha": "2026-05-18"
+    },
+    {
+     "id": "shanghaielectric",
+     "es": "Forja y fabrica vasijas, generadores de vapor y turbinas.",
+     "en": "Forges and makes vessels, steam generators and turbines.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052328.PDF",
+     "fecha": "2026-03-31"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "También forja estas piezas Doosan Enerbility, de Corea del Sur. Cotiza, pero no se ha podido comprobar en su bolsa ni en su web. La francesa Le Creusot es de Framatome, que no cotiza.",
+    "en": "Doosan Enerbility, from South Korea, also forges these parts. It is listed, but this could not be checked with its exchange or on its website. France’s Le Creusot belongs to Framatome, which is not listed."
+   }
+  },
+  "nuclear/turbinas_vapor": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "Turbomachinery International, pedidos de 2025, con datos de McCoy Power Reports",
+     "en": "Turbomachinery International, 2025 orders, with McCoy Power Reports data",
+     "url": "https://www.turbomachinerymag.com/view/steam-turbines-gas-turbine-bottleneck-siemens-energy",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "harbin",
+     "es": "Fabrica turbinas de vapor, generadores y calderas.",
+     "en": "Makes steam turbines, generators and boilers.",
+     "cuota": {
+      "valor": 18.5,
+      "es": "Cuota: 18,5 % de la potencia de todas las turbinas de vapor pedidas en 2025, no solo las nucleares.",
+      "en": "Share: 18.5% of the capacity of all steam turbines ordered in 2025, not only nuclear ones."
+     },
+     "pct": 63.6,
+     "seg": 29083.84,
+     "total": 45697.92,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "equipos para centrales nuevas de todo tipo",
+      "en": "equipment for new power plants of every kind"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032603158.pdf",
+     "fecha": "2026-03-26"
+    },
+    {
+     "id": "shanghaielectric",
+     "es": "Fabrica turbinas de vapor, generadores y calderas.",
+     "en": "Makes steam turbines, generators and boilers.",
+     "cuota": {
+      "valor": 17.9,
+      "es": "Cuota: 17,9 % de la potencia de todas las turbinas de vapor pedidas en 2025, no solo las nucleares.",
+      "en": "Share: 17.9% of the capacity of all steam turbines ordered in 2025, not only nuclear ones."
+     },
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225052328.PDF",
+     "fecha": "2026-03-31"
+    },
+    {
+     "id": "dongfang",
+     "es": "Fabrica turbinas de vapor, de gas, de agua y de viento.",
+     "en": "Makes steam, gas, water and wind turbines.",
+     "cuota": {
+      "valor": 11.5,
+      "es": "Cuota: 11,5 % de la potencia de todas las turbinas de vapor pedidas en 2025, no solo las nucleares.",
+      "en": "Share: 11.5% of the capacity of all steam turbines ordered in 2025, not only nuclear ones."
+     },
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225068260.PDF",
+     "fecha": "2026-04-01"
+    },
+    {
+     "id": "gevernova",
+     "es": "Fabrica y mantiene turbinas de vapor, sobre todo para centrales nucleares de Norteamérica y de carbón.",
+     "en": "Makes and services steam turbines, mainly for nuclear plants in North America and coal plants.",
+     "cuota": {
+      "valor": 8.4,
+      "es": "Cuota: 8,4 % de la potencia de todas las turbinas de vapor pedidas en 2025, no solo las nucleares.",
+      "en": "Share: 8.4% of the capacity of all steam turbines ordered in 2025, not only nuclear ones."
+     },
+     "pct": 5.1,
+     "seg": 1937,
+     "total": 38068,
+     "moneda": "USD",
+     "segmento": {
+      "es": "turbinas de vapor, con su mantenimiento, sin las de las centrales de gas",
+      "en": "steam turbines, with their maintenance, not counting those in gas plants"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf",
+     "fecha": "2026-01-29"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Arabelle Solutions",
+     "es": "es de la eléctrica francesa EDF, que es pública. Hace las turbinas Arabelle, para centrales nucleares grandes",
+     "en": "owned by the French utility EDF, which is state-owned. It makes the Arabelle turbines for large nuclear plants",
+     "url": "https://world-nuclear.org/information-library/nuclear-power-reactors/other/heavy-manufacturing-of-power-plants"
+    }
+   ]
+  },
+  "nuclear/uranio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "World Nuclear News, los dos mayores productores",
+     "en": "World Nuclear News, the two largest producers",
+     "url": "https://www.world-nuclear-news.org/articles/cameco-kazatomprom-release-2025-figures",
+     "fecha": "2026-02-16"
+    },
+    {
+     "es": "Samruk-Kazyna, dueña de Kazatomprom",
+     "en": "Samruk-Kazyna, owner of Kazatomprom",
+     "url": "https://sk.kz/ar2025/en/production-mining.html",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "cameco",
+     "es": "Extrae uranio en Canadá y tiene parte de una mina en Kazajistán.",
+     "en": "Mines uranium in Canada and owns part of a mine in Kazakhstan.",
+     "pct": 82.5,
+     "seg": 2874,
+     "total": 3482,
+     "moneda": "CAD",
+     "segmento": {
+      "es": "uranio",
+      "en": "uranium"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.cameco.com/sites/default/files/documents/2025-Q4-News-Release.pdf",
+     "fecha": "2026-02-13"
+    },
+    {
+     "id": "kazatomprom",
+     "es": "Extrae uranio en Kazajistán. Es la mayor del mundo, con cerca del 20 % de la producción.",
+     "en": "Mines uranium in Kazakhstan. It is the world’s largest, with about 20% of output.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://sk.kz/ar2025/en/production-mining.html",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Orano",
+     "es": "es casi toda del Estado francés",
+     "en": "almost entirely owned by the French state",
+     "url": "https://en.wikipedia.org/wiki/Orano"
+    }
+   ],
+   "falta": {
+    "es": "No se ha podido abrir una lista de las demás productoras con sus cuotas.",
+    "en": "No list of the other producers with their shares could be opened."
+   }
+  },
+  "nuclear/conversion": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Asociación Nuclear Mundial, plantas de conversión",
+     "en": "World Nuclear Association, conversion plants",
+     "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/conversion-and-deconversion",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "cameco",
+     "es": "Tiene la planta de conversión de Port Hope, en Canadá.",
+     "en": "Owns the Port Hope conversion plant in Canada.",
+     "pct": 16.1,
+     "seg": 562,
+     "total": 3482,
+     "moneda": "CAD",
+     "segmento": {
+      "es": "conversión, con la fabricación de combustible",
+      "en": "conversion, with fuel fabrication"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.cameco.com/sites/default/files/documents/2025-Q4-News-Release.pdf",
+     "fecha": "2026-02-13"
+    },
+    {
+     "id": "solstice",
+     "es": "Tiene la única planta de conversión de EE. UU. Fabrica sobre todo gases refrigerantes y otros productos químicos.",
+     "en": "Owns the only conversion plant in the US. It mainly makes refrigerants and other chemicals.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.solstice.com/us/en/news-events/press-releases/2026/02/solstice-advanced-materials-reports-fourth-quarter-2025-results",
+     "fecha": "2026-02-11"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Orano",
+     "es": "es casi toda del Estado francés",
+     "en": "almost entirely owned by the French state",
+     "url": "https://en.wikipedia.org/wiki/Orano"
+    }
+   ],
+   "falta": {
+    "es": "Las demás plantas están en China y Rusia y son de empresas públicas.",
+    "en": "The other plants are in China and Russia and belong to state companies."
+   }
+  },
+  "nuclear/enriquecimiento": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "criterio": [
+    {
+     "es": "Asociación Nuclear Mundial, grandes empresas de enriquecimiento",
+     "en": "World Nuclear Association, major enrichment companies",
+     "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/uranium-enrichment",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Ninguna de las cuatro grandes cotiza: Rosatom y CNNC son públicas, Orano es casi toda del Estado francés y Urenco es de los gobiernos británico y neerlandés y de dos eléctricas alemanas.",
+    "en": "None of the big four is listed: Rosatom and CNNC are state-owned, Orano belongs almost entirely to the French state, and Urenco belongs to the British and Dutch governments and two German utilities."
+   }
+  },
+  "nuclear/haleu": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Asociación Nuclear Mundial, quién produce HALEU",
+     "en": "World Nuclear Association, who produces HALEU",
+     "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/high-assay-low-enriched-uranium-haleu",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "centrus",
+     "es": "Produce HALEU en una planta de demostración en Ohio, para el Gobierno de EE. UU. Sobre todo revende uranio enriquecido por otros.",
+     "en": "Produces HALEU at a demonstration plant in Ohio for the US government. It mostly resells uranium enriched by others.",
+     "pct": 22.8,
+     "seg": 102.5,
+     "total": 448.7,
+     "moneda": "USD",
+     "segmento": {
+      "es": "servicios técnicos, con el HALEU y otros trabajos",
+      "en": "technical services, with HALEU and other work"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finviz.com/news/306530/centrus-reports-fourth-quarter-and-full-year-2025-results-and-provides-2026-guidance",
+     "fecha": "2026-02-10"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Tenex",
+     "es": "es de la empresa pública rusa Rosatom",
+     "en": "owned by the Russian state company Rosatom",
+     "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/high-assay-low-enriched-uranium-haleu"
+    }
+   ]
+  },
+  "nuclear/barras": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Asociación Nuclear Mundial, las cuatro que dominan el combustible de agua ligera",
+     "en": "World Nuclear Association, the four that dominate light water fuel",
+     "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/fuel-fabrication",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "cameco",
+     "es": "Tiene el 49 % de Westinghouse, una de las cuatro. También fabrica combustible para los reactores canadienses.",
+     "en": "Owns 49% of Westinghouse, one of the four. It also makes fuel for Canadian reactors.",
+     "pct": 16.1,
+     "seg": 562,
+     "total": 3482,
+     "moneda": "CAD",
+     "segmento": {
+      "es": "fabricación de combustible, con la conversión",
+      "en": "fuel fabrication, with conversion"
+     },
+     "amplio": true,
+     "nota": {
+      "es": "Su parte de Westinghouse no está en esos ingresos.",
+      "en": "Its share of Westinghouse is not in that revenue."
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.cameco.com/sites/default/files/documents/2025-Q4-News-Release.pdf",
+     "fecha": "2026-02-13"
+    },
+    {
+     "id": "gevernova",
+     "es": "Hace combustible para reactores de agua en ebullición, el de la marca Global Nuclear Fuel.",
+     "en": "Makes fuel for boiling water reactors, sold as Global Nuclear Fuel.",
+     "pct": 2.7,
+     "seg": 1018,
+     "total": 38068,
+     "moneda": "USD",
+     "segmento": {
+      "es": "todo su negocio nuclear, con reactores y servicios",
+      "en": "its whole nuclear business, with reactors and services"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.gevernova.com/sites/default/files/gevernova_2025_form10-k.pdf",
+     "fecha": "2026-01-29"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Framatome",
+     "es": "es de la eléctrica pública francesa EDF",
+     "en": "owned by the French state utility EDF",
+     "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/fuel-fabrication"
+    },
+    {
+     "nombre": "TVEL",
+     "es": "es de la empresa pública rusa Rosatom",
+     "en": "owned by the Russian state company Rosatom",
+     "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/fuel-fabrication"
+    }
+   ]
   },
   "red/red": {
    "revisado": "2027-01-02",
