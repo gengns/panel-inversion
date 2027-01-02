@@ -713,6 +713,27 @@
    "bolsa": "SSE STAR",
    "simbolo": "688322",
    "url": "https://pdf.dfcfw.com/pdf/H2_AN202604191821320839_1.pdf"
+  },
+  "sungrow": {
+   "nombre": "Sungrow",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "300274",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225066678.PDF"
+  },
+  "kehua": {
+   "nombre": "Kehua",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "002335",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225194937.PDF"
+  },
+  "sineng": {
+   "nombre": "Sineng Electric",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "300827",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225169447.PDF"
   }
  },
  "eslabones": {
@@ -5000,6 +5021,169 @@
     "es": "No se ha encontrado una fuente fiable que diga quién vende más baterías para robots. Las mayores fábricas de celdas son las de la cadena «Coche eléctrico».",
     "en": "No reliable source was found that says who sells the most batteries for robots. The largest cell factories are those in the “Electric car” chain."
    }
+  },
+  "almacenamiento/almacen": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Es la obra completa: las empresas están en cada una de sus partes.",
+    "en": "This is the whole build: the companies are in each of its parts."
+   }
+  },
+  "almacenamiento/fosforico": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable que diga qué empresas son las mayores. Varias empresas chinas de abonos que lo fabrican cotizan, pero sus cuentas no separan el ácido purificado del corriente.",
+    "en": "No reliable source naming the largest companies was found. Several listed Chinese fertilizer companies make it, but their accounts do not separate the purified acid from the ordinary kind."
+   }
+  },
+  "almacenamiento/inversores": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Wood Mackenzie, los tres mayores en inversores para grandes baterías en 2025: suman cerca del 43 %",
+     "en": "Wood Mackenzie, the three largest in inverters for large batteries in 2025: about 43% together",
+     "url": "https://www.woodmac.com/press-releases/pcs-inverter-market-share-rankings-2026/",
+     "fecha": "2026-11-17"
+    }
+   ],
+   "lista": [
+    {
+     "id": "kehua",
+     "es": "Fabrica inversores para baterías y para placas solares. También tiene centros de datos.",
+     "en": "Makes inverters for batteries and solar panels. It also runs data centers.",
+     "pct": 46.6,
+     "seg": 3799.13,
+     "total": 8160.262,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "energías nuevas, con los inversores solares y los sistemas completos",
+      "en": "new energy, with solar inverters and complete systems"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225194937.PDF",
+     "fecha": "2026-04-27"
+    },
+    {
+     "id": "sineng",
+     "es": "Fabrica inversores para placas solares y para baterías.",
+     "en": "Makes inverters for solar panels and batteries.",
+     "pct": 36.2,
+     "seg": 2037.186,
+     "total": 5630.198,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "inversores para baterías, con sistemas completos",
+      "en": "battery inverters, with complete systems"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-24/1225169447.PDF",
+     "fecha": "2026-04-24"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Power Electronics",
+     "es": "es una empresa española que no cotiza, y la primera del mundo en 2025",
+     "en": "a Spanish company that is not listed, and the world’s largest in 2025",
+     "url": "https://www.woodmac.com/press-releases/pcs-inverter-market-share-rankings-2026/"
+    }
+   ]
+  },
+  "almacenamiento/gestion": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable. Las listas publicadas mezclan a quien fabrica los chips con quien hace el sistema entero, y muchos integradores hacen el suyo.",
+    "en": "No reliable source was found. Published lists mix chip makers with companies that build the whole system, and many integrators make their own."
+   }
+  },
+  "almacenamiento/integracion": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "Wood Mackenzie, los tres mayores de 2025: Tesla y Sungrow, los dos primeros, y BYD; suman el 30 %",
+     "en": "Wood Mackenzie, the three largest in 2025: Tesla and Sungrow, the top two, and BYD; 30% together",
+     "url": "https://www.woodmac.com/press-releases/2026-bess-market-share-chinese-integrators-76-percent-global-dominance-2025/",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "byd",
+     "es": "Fabrica las celdas y los sistemas completos. Es el tercero.",
+     "en": "Makes the cells and the complete systems. It ranks third.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+     "fecha": "2026-03-28"
+    },
+    {
+     "id": "sungrow",
+     "es": "Monta sistemas completos y fabrica sus inversores.",
+     "en": "Builds complete systems and makes their inverters.",
+     "pct": 41.8,
+     "seg": 37286.579,
+     "total": 89184.357,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "sistemas de baterías",
+      "en": "battery systems"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-01/1225066678.PDF",
+     "fecha": "2026-04-01"
+    },
+    {
+     "id": "tesla",
+     "es": "Monta los sistemas Megapack, para la red, y las baterías Powerwall, para casas.",
+     "en": "Builds Megapack systems for the grid and Powerwall batteries for homes.",
+     "pct": 13.5,
+     "seg": 12.8,
+     "total": 94.82,
+     "moneda": "USD",
+     "segmento": {
+      "es": "generación y almacenamiento de energía, con las placas solares",
+      "en": "energy generation and storage, with solar panels"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.just-auto.com/news/tesla-2025-revenue-slips/",
+     "fecha": "2026-01-29"
+    }
+   ],
+   "fuera": []
   }
  }
 }
