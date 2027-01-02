@@ -210,6 +210,111 @@
    "simbolo": "601899",
    "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042902638.pdf"
   },
+  "generalfusion": {
+   "nombre": "General Fusion",
+   "pais": "ca",
+   "bolsa": "Nasdaq",
+   "simbolo": "GFUZ",
+   "url": "https://www.nasdaq.com/press-release/general-fusion-completes-business-combination-spring-valley-acquisition-corp-iii-0"
+  },
+  "trumpmedia": {
+   "nombre": "Trump Media & Technology Group",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "DJT",
+   "url": "https://finviz.com/news/434416/trump-media-technology-group-and-tae-technologies-close-merger"
+  },
+  "fujikura": {
+   "nombre": "Fujikura",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "5803",
+   "url": "https://www2.jpx.co.jp/disc/58030/081220260514532598_tse-acedjpsm-58030-20260514358030-ixbrl.htm"
+  },
+  "furukawa": {
+   "nombre": "Furukawa Electric",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "5801",
+   "url": "https://www.furukawa.co.jp/en/ir/stock/information.html"
+  },
+  "airliquide": {
+   "nombre": "Air Liquide",
+   "pais": "fr",
+   "bolsa": "Euronext Paris",
+   "simbolo": "AI",
+   "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/02/FCECO080999_20260220.pdf"
+  },
+  "linde": {
+   "nombre": "Linde",
+   "pais": "ie",
+   "bolsa": "Nasdaq",
+   "simbolo": "LIN",
+   "url": "https://www.lobbyregister.bundestag.de/media/42/b1/812501/2025-annual-report-to-shareholders.pdf"
+  },
+  "thales": {
+   "nombre": "Thales",
+   "pais": "fr",
+   "bolsa": "Euronext Paris",
+   "simbolo": "HO",
+   "url": "https://www.edrmagazine.eu/wp-content/uploads/2026/03/2025-Q4-Thales.pdf"
+  },
+  "canon": {
+   "nombre": "Canon",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "7751",
+   "url": "https://global.canon/en/ir/results/2025/rslt2025e.pdf"
+  },
+  "chinatungsten": {
+   "nombre": "China Tungsten and Hightech",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "000657",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225183873.PDF"
+  },
+  "coherent": {
+   "nombre": "Coherent",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "COHR",
+   "url": "https://finviz.com/news/381358/coherent-corp-reports-fourth-quarter-and-full-year-fiscal-2026-results"
+  },
+  "crrctimes": {
+   "nombre": "CRRC Times Electric",
+   "pais": "cn",
+   "bolsa": "SSE STAR",
+   "simbolo": "688187",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225041946.PDF"
+  },
+  "siemens": {
+   "nombre": "Siemens",
+   "pais": "de",
+   "bolsa": "Xetra",
+   "simbolo": "SIE",
+   "url": "https://press.siemens.com/global/en/node/7496"
+  },
+  "cmoc": {
+   "nombre": "CMOC",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "603993",
+   "url": "https://stockmc.xueqiu.com/202604/603993_20260402_QYFW.pdf"
+  },
+  "chalco": {
+   "nombre": "Chalco",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "601600",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225048106.PDF"
+  },
+  "yunnange": {
+   "nombre": "Yunnan Germanium",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "002428",
+   "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225152695.PDF"
+  },
   "unitree": {
    "nombre": "Unitree",
    "pais": "cn",
@@ -1468,6 +1573,709 @@
      "url": "https://investingnews.com/daily/resource-investing/base-metals-investing/copper-investing/top-copper-producing-companies/"
     }
    ]
+  },
+  "fusion/fusion": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "General Fusion, cierre de la fusión que la llevó a bolsa",
+     "en": "General Fusion, closing of the merger that took it public",
+     "url": "https://www.nasdaq.com/press-release/general-fusion-completes-business-combination-spring-valley-acquisition-corp-iii-0",
+     "fecha": "2026-07-10"
+    },
+    {
+     "es": "Trump Media y TAE, cierre de la fusión",
+     "en": "Trump Media and TAE, closing of the merger",
+     "url": "https://finviz.com/news/434416/trump-media-technology-group-and-tae-technologies-close-merger",
+     "fecha": "2026-12-16"
+    }
+   ],
+   "lista": [
+    {
+     "id": "generalfusion",
+     "es": "Desarrolla una central que comprime el gas con pistones. Cotiza desde julio de 2026, tras unirse a Spring Valley III.",
+     "en": "Is developing a plant that compresses the gas with pistons. Listed since July 2026, after merging with Spring Valley III.",
+     "pct": null,
+     "sin": true,
+     "nota": {
+      "es": "Avisa de que puede que nunca llegue a tener ingresos.",
+      "en": "It warns that it may never have revenue."
+     },
+     "periodo": {
+      "es": "hasta septiembre de 2026",
+      "en": "up to September 2026"
+     },
+     "url": "https://www.financialcontent.com/article/gnwcq-2026-11-16-general-fusion-reports-third-quarter-2026-results",
+     "fecha": "2026-11-16"
+    },
+    {
+     "id": "trumpmedia",
+     "es": "Es dueña de la red Truth Social y, desde el 16 de diciembre de 2026, también de TAE Technologies, que desarrolla la fusión.",
+     "en": "Owns the Truth Social network and, since December 16, 2026, also TAE Technologies, which is developing fusion.",
+     "pct": null,
+     "sin": true,
+     "nota": {
+      "es": "Sus últimas cuentas anuales son anteriores a la unión con TAE.",
+      "en": "Its latest annual accounts predate the merger with TAE."
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.financialcontent.com/article/gnwcq-2026-2-27-trump-media-and-technology-group-reports-full-year-2025-results",
+     "fecha": "2026-02-27"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Commonwealth Fusion Systems",
+     "es": "Empresa de EE. UU.",
+     "en": "A US company",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    },
+    {
+     "nombre": "Helion",
+     "es": "Empresa de EE. UU.",
+     "en": "A US company",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    }
+   ],
+   "falta": {
+    "es": "Ninguna vende electricidad todavía, así que no hay cuotas. Estar aquí solo significa que cotiza y que desarrolla la fusión.",
+    "en": "None sells electricity yet, so there are no shares. Being here only means it is listed and is developing fusion."
+   }
+  },
+  "fusion/imanes_sc": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Mitsubishi Heavy, imanes de ITER",
+     "en": "Mitsubishi Heavy, ITER magnets",
+     "url": "https://www.mhi.com/news/210524.html",
+     "fecha": "2021-05-24"
+    },
+    {
+     "es": "Mitsubishi Heavy, cinco de los nueve imanes que entregó Japón",
+     "en": "Mitsubishi Heavy, five of the nine magnets Japan delivered",
+     "url": "https://www.mhi.com/news/25100201.html",
+     "fecha": "2025-10-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "mitsubishielectric",
+     "es": "Hizo las bobinas de cinco de los grandes imanes de ITER.",
+     "en": "Made the coils for five of ITER’s large magnets.",
+     "pct": null,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.mitsubishielectric.com/en/pr/2026/pdf/0428_co1.pdf",
+     "fecha": "2026-04-28"
+    },
+    {
+     "id": "mhi",
+     "es": "Montó cinco de los grandes imanes de ITER y fabricó piezas para todos.",
+     "en": "Assembled five of ITER’s large magnets and made parts for all of them.",
+     "pct": null,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.mhi.com/finance/library/result/pdf/fy20254q/presentation.pdf",
+     "fecha": "2026-05-12"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Commonwealth Fusion Systems",
+     "es": "Fabrica los imanes de sus propias máquinas",
+     "en": "Makes the magnets for its own machines",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    }
+   ],
+   "falta": {
+    "es": "Solo cuenta quién hizo los imanes de ITER. No se ha encontrado una cuota mundial.",
+    "en": "This only counts who made the ITER magnets. No worldwide share was found."
+   }
+  },
+  "fusion/cinta": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "SCSP, la cadena de suministro de la fusión",
+     "en": "SCSP, the fusion supply chain",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf",
+     "fecha": "2025-12-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "fujikura",
+     "es": "Fabrica esta cinta y otros cables.",
+     "en": "Makes this tape and other cables.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www2.jpx.co.jp/disc/58030/081220260514532598_tse-acedjpsm-58030-20260514358030-ixbrl.htm",
+     "fecha": "2026-05-14"
+    },
+    {
+     "id": "furukawa",
+     "es": "Es dueña de SuperPower, que fabrica esta cinta en EE. UU.",
+     "en": "Owns SuperPower, which makes this tape in the US.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://envalith.com/en/companies/5801/segments",
+     "fecha": "2026-05-14"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Faraday Factory Japan",
+     "es": "Uno de los mayores fabricantes",
+     "en": "One of the largest makers",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    },
+    {
+     "nombre": "Shanghai Superconductor",
+     "es": "El mayor fabricante chino. Prepara su salida a la bolsa de Shanghái: publicó el folleto en diciembre de 2026",
+     "en": "The largest Chinese maker. It is preparing to list in Shanghai: it published its prospectus in December 2026",
+     "url": "https://static.sse.com.cn/stock/disclosure/announcement/c/202612/002081_20261229_BTWF.pdf"
+    }
+   ],
+   "falta": {
+    "es": "La fuente nombra también a Sumitomo, que no se ha podido comprobar.",
+    "en": "The source also names Sumitomo, which could not be checked."
+   }
+  },
+  "fusion/frio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "SCSP, la cadena de suministro de la fusión",
+     "en": "SCSP, the fusion supply chain",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf",
+     "fecha": "2025-12-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "airliquide",
+     "es": "Fabrica las máquinas que licúan helio y vende gases.",
+     "en": "Makes the machines that liquefy helium, and sells gases.",
+     "pct": 3.2,
+     "seg": 855,
+     "total": 26940,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "ingeniería y tecnologías, con muchos otros equipos",
+      "en": "engineering and technologies, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://echanges.dila.gouv.fr/OPENDATA/AMF/ECO/2026/02/FCECO080999_20260220.pdf",
+     "fecha": "2026-02-20"
+    },
+    {
+     "id": "linde",
+     "es": "Es dueña de Linde Kryotechnik, que fabrica las máquinas que licúan helio.",
+     "en": "Owns Linde Kryotechnik, which makes the machines that liquefy helium.",
+     "pct": 6.6,
+     "seg": 2250,
+     "total": 33986,
+     "moneda": "USD",
+     "segmento": {
+      "es": "ingeniería, con muchas otras plantas",
+      "en": "engineering, with many other plants"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.lobbyregister.bundestag.de/media/42/b1/812501/2025-annual-report-to-shareholders.pdf",
+     "fecha": "2026-02-26"
+    }
+   ],
+   "fuera": []
+  },
+  "fusion/helio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable con la cuota de cada empresa. Los datos oficiales solo dan la de cada país.",
+    "en": "No reliable source was found with each company’s share. Official data only give each country’s."
+   }
+  },
+  "fusion/vasija": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [
+    {
+     "nombre": "Ansaldo Nucleare",
+     "es": "Empresa italiana. Hace las piezas europeas de ITER junto a Westinghouse y Walter Tosto, que tampoco cotizan",
+     "en": "An Italian company. It makes ITER’s European pieces with Westinghouse and Walter Tosto, which are not listed either",
+     "url": "https://fusionforenergy.europa.eu/news/iter-vacuum-vessel-journey-factory-assembly-tokamak/"
+    }
+   ],
+   "ninguna": {
+    "es": "Las empresas europeas que la hacen para ITER no cotizan. Las piezas coreanas son de HD Hyundai Heavy Industries, que sí cotiza, pero no se ha podido comprobar su ficha en la bolsa.",
+    "en": "The European companies that make it for ITER are not listed. The Korean pieces come from HD Hyundai Heavy Industries, which is listed, but its exchange listing could not be checked."
+   }
+  },
+  "fusion/pared": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Mitsubishi Heavy, divertor de ITER",
+     "en": "Mitsubishi Heavy, ITER divertor",
+     "url": "https://www.mhi.com/news/25100201.html",
+     "fecha": "2025-10-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "mhi",
+     "es": "Fabrica 38 de las 58 piezas exteriores del divertor de ITER.",
+     "en": "Makes 38 of the 58 outer pieces of the ITER divertor.",
+     "pct": null,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.mhi.com/finance/library/result/pdf/fy20254q/presentation.pdf",
+     "fecha": "2026-05-12"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "Solo cuenta quién fabrica para ITER.",
+    "en": "This only counts who makes parts for ITER."
+   }
+  },
+  "fusion/tungsteno": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Guosen Securities, sobre China Tungsten and Hightech",
+     "en": "Guosen Securities, on China Tungsten and Hightech",
+     "url": "https://pdf.dfcfw.com/pdf/H3_AP202609241829832266_1.pdf",
+     "fecha": "2026-09-23"
+    }
+   ],
+   "lista": [
+    {
+     "id": "chinatungsten",
+     "es": "Extrae tungsteno y fabrica con él polvo, piezas y herramientas de corte.",
+     "en": "Mines tungsten and turns it into powder, parts and cutting tools.",
+     "cuota": {
+      "valor": 8.5,
+      "es": "Cuota: 8,5 % del tungsteno extraído en China en 2025.",
+      "en": "Share: 8.5% of the tungsten mined in China in 2025."
+     },
+     "pct": 31.6,
+     "seg": 5572.923,
+     "total": 17638.511,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "tungsteno en mineral y en polvo, sin contar las herramientas",
+      "en": "tungsten ore and powder, not counting tools"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-27/1225183873.PDF",
+     "fecha": "2026-04-27"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "China extrae casi todo el tungsteno y tiene otros fabricantes que cotizan. No se ha encontrado una lista fiable que los ordene.",
+    "en": "China mines almost all tungsten and has other listed producers. No reliable ranking of them was found."
+   }
+  },
+  "fusion/calentamiento": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Foro japonés de la industria atómica, girotrones de ITER",
+     "en": "Japan Atomic Industrial Forum, ITER gyrotrons",
+     "url": "https://www.jaif.or.jp/en/news/industry/7626",
+     "fecha": "2025-08-31"
+    },
+    {
+     "es": "Fusion for Energy, contrato con Thales",
+     "en": "Fusion for Energy, contract with Thales",
+     "url": "https://fusionforenergy.europa.eu/news/f4e-and-thales-to-unleash-high-energy-microwaves-in-iter-plasma",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "canon",
+     "es": "Su filial Canon Electron Tubes fabrica 8 de los 24 girotrones de ITER.",
+     "en": "Its subsidiary Canon Electron Tubes makes 8 of ITER’s 24 gyrotrons.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://global.canon/en/ir/results/2025/rslt2025e.pdf",
+     "fecha": "2026-01-29"
+    },
+    {
+     "id": "thales",
+     "es": "Fabrica seis girotrones para ITER.",
+     "en": "Makes six gyrotrons for ITER.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.edrmagazine.eu/wp-content/uploads/2026/03/2025-Q4-Thales.pdf",
+     "fecha": "2026-03-03"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Kyoto Fusioneering",
+     "es": "Empresa japonesa, ya entre los grandes proveedores",
+     "en": "A Japanese company, already among the major suppliers",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    }
+   ]
+  },
+  "fusion/laseres": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "SCSP, la cadena de suministro de la fusión",
+     "en": "SCSP, the fusion supply chain",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf",
+     "fecha": "2025-12-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "coherent",
+     "es": "Fabrica láseres, diodos y lentes para la industria y las telecomunicaciones.",
+     "en": "Makes lasers, diodes and optics for industry and telecoms.",
+     "pct": 25.9,
+     "seg": 1844,
+     "total": 7118,
+     "moneda": "USD",
+     "segmento": {
+      "es": "todo lo que vende a la industria",
+      "en": "everything it sells to industry"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en junio de 2026",
+      "en": "in the fiscal year ended in June 2026"
+     },
+     "url": "https://finviz.com/news/381358/coherent-corp-reports-fourth-quarter-and-full-year-fiscal-2026-results",
+     "fecha": "2026-08-12"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "Es la única que nombra la fuente como gran fabricante. No se ha encontrado una cuota.",
+    "en": "It is the only one the source names as a major maker. No share was found."
+   }
+  },
+  "fusion/blancos": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Aún no se fabrican en serie: hoy salen de laboratorios, en pocas unidades.",
+    "en": "They are not mass-produced yet: today laboratories make them in small numbers."
+   }
+  },
+  "fusion/deuterio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "SCSP, la cadena de suministro de la fusión",
+     "en": "SCSP, the fusion supply chain",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf",
+     "fecha": "2025-12-01"
+    }
+   ],
+   "lista": [],
+   "fuera": [
+    {
+     "nombre": "Isowater",
+     "es": "Empresa norteamericana",
+     "en": "A North American company",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    },
+    {
+     "nombre": "Cambridge Isotope Laboratories",
+     "es": "Empresa de EE. UU. No cotiza por sí misma",
+     "en": "A US company. It is not listed on its own",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    }
+   ],
+   "ninguna": {
+    "es": "Las que nombra la fuente no cotizan por sí mismas.",
+    "en": "The ones the source names are not listed on their own."
+   }
+  },
+  "fusion/tritio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "SCSP, la cadena de suministro de la fusión",
+     "en": "SCSP, the fusion supply chain",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf",
+     "fecha": "2025-12-01"
+    }
+   ],
+   "lista": [],
+   "fuera": [
+    {
+     "nombre": "Ontario Power Generation",
+     "es": "Empresa pública de Ontario, en Canadá",
+     "en": "A public company owned by Ontario, Canada",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    }
+   ],
+   "ninguna": {
+    "es": "El mayor productor civil es una empresa pública.",
+    "en": "The largest civilian producer is publicly owned."
+   }
+  },
+  "fusion/litio6": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "SCSP, la cadena de suministro de la fusión",
+     "en": "SCSP, the fusion supply chain",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf",
+     "fecha": "2025-12-01"
+    }
+   ],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No hay producción comercial a gran escala.",
+    "en": "There is no large-scale commercial production."
+   }
+  },
+  "fusion/electronica_f": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "SCSP, la cadena de suministro de la fusión",
+     "en": "SCSP, the fusion supply chain",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf",
+     "fecha": "2025-12-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "crrctimes",
+     "es": "Es dueña de Dynex, que la fuente cita como el proveedor de interruptores más destacado. Sobre todo fabrica equipos para trenes.",
+     "en": "Owns Dynex, which the source calls the most prominent switch supplier. It mostly makes equipment for trains.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225041946.PDF",
+     "fecha": "2026-03-28"
+    },
+    {
+     "id": "hitachi",
+     "es": "Es dueña de Hitachi Energy, que fabrica interruptores de potencia.",
+     "en": "Owns Hitachi Energy, which makes high-power switches.",
+     "pct": 28.4,
+     "seg": 3005.6,
+     "total": 10586.7,
+     "moneda": "JPY",
+     "segmento": {
+      "es": "redes eléctricas, con muchos otros equipos",
+      "en": "power grids, with many other kinds of equipment"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.hitachi.com/content/dam/hitachi/global/en/press/files/2026/04/260427/2025_Anpre.pdf",
+     "fecha": "2026-04-27"
+    },
+    {
+     "id": "siemens",
+     "es": "Fabrica interruptores de potencia, entre muchos otros equipos.",
+     "en": "Makes high-power switches, among many other products.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en septiembre de 2026",
+      "en": "in the fiscal year ended in September 2026"
+     },
+     "url": "https://press.siemens.com/global/en/node/7496",
+     "fecha": "2026-11-12"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "OCEM",
+     "es": "Empresa italiana que fabrica interruptores",
+     "en": "An Italian company that makes switches",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    },
+    {
+     "nombre": "JEMA",
+     "es": "Empresa española que fabrica interruptores",
+     "en": "A Spanish company that makes switches",
+     "url": "https://www.scsp.ai/wp-content/uploads/2025/12/Fusion-Supply-Chain-Report.pdf"
+    }
+   ]
+  },
+  "cuantico/niobio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "CMOC, informe anual: segundo productor mundial",
+     "en": "CMOC, annual report: second-largest producer in the world",
+     "url": "https://stockmc.xueqiu.com/202604/603993_20260402_QYFW.pdf",
+     "fecha": "2026-04-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "cmoc",
+     "es": "Extrae niobio en Brasil. Vive sobre todo del cobre y de comerciar con metales.",
+     "en": "Mines niobium in Brazil. Most of its revenue comes from copper and metals trading.",
+     "pct": 1.8,
+     "seg": 3624.971,
+     "total": 206684,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "niobio",
+      "en": "niobium"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://stockmc.xueqiu.com/202604/603993_20260402_QYFW.pdf",
+     "fecha": "2026-04-02"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "CBMM",
+     "es": "Empresa brasileña, el mayor productor del mundo",
+     "en": "A Brazilian company, the largest producer in the world",
+     "url": "https://www.cbmm.com/en"
+    }
+   ]
+  },
+  "espacio/galio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Global Market Insights, principales empresas de galio y germanio en 2025",
+     "en": "Global Market Insights, main gallium and germanium companies in 2025",
+     "url": "https://www.gminsights.com/industry-analysis/gallium-and-germanium-market",
+     "fecha": "2026-09-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "chalco",
+     "es": "Saca galio al fabricar aluminio y dice tener la mayor capacidad del mundo.",
+     "en": "Recovers gallium while making aluminum and says it has the largest capacity in the world.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225048106.PDF",
+     "fecha": "2026-03-28"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente mide el galio y el germanio juntos. Otros productores chinos no se han comprobado.",
+    "en": "The source covers gallium and germanium together. Other Chinese producers were not checked."
+   }
+  },
+  "espacio/germanio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Global Market Insights, principales empresas de galio y germanio en 2025",
+     "en": "Global Market Insights, main gallium and germanium companies in 2025",
+     "url": "https://www.gminsights.com/industry-analysis/gallium-and-germanium-market",
+     "fecha": "2026-09-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "yunnange",
+     "es": "Extrae germanio y hace con él lentes, fibra y placas solares para satélites.",
+     "en": "Mines germanium and turns it into optics, fiber and solar wafers for satellites.",
+     "pct": 82.7,
+     "seg": 881.782,
+     "total": 1065.881,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "todos sus productos de germanio",
+      "en": "all its germanium products"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-23/1225152695.PDF",
+     "fecha": "2026-04-23"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente nombra también a Umicore y a Teck. No se han comprobado para este metal.",
+    "en": "The source also names Umicore and Teck. They were not checked for this metal."
+   }
   },
   "robot/robot": {
    "revisado": "2027-01-02",
