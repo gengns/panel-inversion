@@ -226,6 +226,12 @@
   "centro_datos/chip": {
    "revisado": "2027-01-02",
    "orden": "cuota",
+   "mas": {
+    "es": "Entre ellas, Broadcom, que diseña chips de IA a medida junto a otras empresas, como Google. La cuota de la fuente los cuenta a nombre de esas empresas.",
+    "en": "Among them is Broadcom, which designs custom AI chips with other companies, such as Google. The source counts those chips under the other companies’ names.",
+    "url": "https://finviz.com/news/288744/broadcom-set-to-dominate-custom-ai-chip-market-with-60-share-by-2027-counterpoint-says",
+    "fecha": "2026-01-27"
+   },
    "criterio": [
     {
      "es": "Epoch AI, cuota de chips de IA por diseñador",
@@ -450,6 +456,12 @@
      "en": "Yicai, on the Shanghai Stock Exchange website, on CXMT",
      "url": "https://english.sse.com.cn/news/newsrelease/voice/c/c_20260710_10825103.shtml",
      "fecha": "2026-07-10"
+    },
+    {
+     "es": "TechNews, sobre la memoria HBM de CXMT",
+     "en": "TechNews, on CXMT’s HBM memory",
+     "url": "https://technews.tw/2026/03/26/china-cxmt-ai-boom/",
+     "fecha": "2026-03-26"
     }
    ],
    "lista": [
@@ -468,6 +480,10 @@
       "en": "DRAM memory: DDR, 32%, and LPDDR, 66%"
      },
      "medio": true,
+     "nota": {
+      "es": "No incluye memoria HBM: en marzo de 2026 aún la estaba desarrollando.",
+      "en": "It does not include HBM memory, which was still in development in March 2026."
+     },
      "periodo": {
       "es": "en 2025",
       "en": "in 2025"
@@ -489,8 +505,13 @@
      "total": 133188,
      "moneda": "USD",
      "segmento": {
-      "es": "memoria DRAM, con la HBM incluida",
-      "en": "DRAM memory, including HBM"
+      "es": "toda su memoria DRAM",
+      "en": "all its DRAM memory"
+     },
+     "amplio": true,
+     "nota": {
+      "es": "Incluye la memoria HBM, y sus cuentas no dicen cuánto es.",
+      "en": "It includes HBM memory, and its accounts do not say how much that is."
      },
      "periodo": {
       "es": "del ejercicio cerrado en septiembre de 2026",
@@ -658,10 +679,18 @@
      },
      "pct": 74,
      "segmento": {
-      "es": "chips de 7 nm o menos, medidos solo sobre lo que ingresa por fabricar obleas",
-      "en": "chips of 7nm or smaller, measured only against its wafer revenue"
+      "es": "chips de 7 nm o menos",
+      "en": "chips of 7nm or smaller"
      },
      "medio": true,
+     "base": {
+      "es": "de sus ingresos por obleas",
+      "en": "of its wafer revenue"
+     },
+     "nota": {
+      "es": "No se ha encontrado la cifra sobre el total de ingresos.",
+      "en": "The figure against total revenue was not found."
+     },
      "periodo": {
       "es": "en 2025",
       "en": "in 2025"
@@ -842,7 +871,11 @@
      "fecha": "2026-08-12"
     }
    ],
-   "fuera": []
+   "fuera": [],
+   "falta": {
+    "es": "Broadcom vende chips que otras empresas montan en sus conmutadores. No está en la lista porque la fuente mide los conmutadores terminados.",
+    "en": "Broadcom sells chips that other companies build into their switches. It is not listed because the source measures finished switches."
+   }
   },
   "centro_datos/refrigeracion": {
    "revisado": "2027-01-02",

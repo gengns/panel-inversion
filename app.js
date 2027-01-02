@@ -3700,9 +3700,10 @@ function cadPrecio(n) {
 // «Empresas que cotizan» (data/cotizadas.json, que se carga al abrir el apartado). El peso sale del porcentaje de sus cuentas y de dos límites fijos, explicados en el README y en la página.
 const COT_CASI = 75, COT_PARTE = 20, COT_MESES = 12;
 // «Sin comprobar» (`sin`): no se ha encontrado el dato en sus cuentas. «No lo desglosa»: se han leído y no lo dicen.
+// `base`: el porcentaje se calcula sobre otra cosa que no es el total de ingresos; se dice al lado y no lleva etiqueta, para no comparar lo que no es comparable.
 // Si sus cuentas solo dan un segmento más amplio que el eslabón (`amplio`), ese porcentaje es un techo: por debajo del 20 % la actividad es pequeña seguro; por encima no se sabe.
 // scripts/idiomas.mjs lee de aquí esta función.
-function cotPeso(x, casi, parte) { return x.sin ? 'sin' : x.pct == null || (x.amplio && x.pct >= parte) ? 'nada' : x.pct >= casi ? 'casi' : x.pct >= parte ? 'parte' : 'poco'; }
+function cotPeso(x, casi, parte) { return x.sin ? 'sin' : x.base ? 'base' : x.pct == null || (x.amplio && x.pct >= parte) ? 'nada' : x.pct >= casi ? 'casi' : x.pct >= parte ? 'parte' : 'poco'; }
 const cotViejo = (f) => { const d = new Date(f); d.setUTCMonth(d.getUTCMonth() + COT_MESES); return Date.now() > d; };
 let _cotAbierto = false; // al pasar de un eslabón a otro, el apartado sigue como estaba
 function cotCuerpo(d, clave) {
@@ -3713,15 +3714,17 @@ function cotCuerpo(d, clave) {
     if (e.lista.length > 1) s.push(pon('p', 'p27-k', T('cad.cot.orden.' + e.orden)));
     const ul = pon('ul', 'p27-cot');
     e.lista.forEach((x) => {
-      const m = d.empresas[x.id], li = pon('li'), cab = pon('p', 'p27-cot-cab'), peso = cotPeso(x, COT_CASI, COT_PARTE), por = pon('p'), v = F.pct(x.pct);
+      const m = d.empresas[x.id], li = pon('li'), cab = pon('p', 'p27-cot-cab'), peso = cotPeso(x, COT_CASI, COT_PARTE), por = pon('p', 'p27-cot-peso'), que = pon('p'), sin = peso === 'nada' || peso === 'sin', seg = {segmento: x.segmento?.[l], periodo: x.periodo[l]};
       cab.append(pon('b', '', m.nombre), ' ', pon('span', 'p27-k', T('cad.pais.' + m.pais) + ' · ' + m.bolsa + ': '), enlaceA(m.url, m.simbolo));
-      por.append(pon('span', 'p27-chip', T('cad.cot.peso.' + peso)), ' ', x.pct == null ? T(x.sin ? 'cad.cot.sincomprobar' : 'cad.cot.sin', {periodo: x.periodo[l]}) : T('cad.cot.' + (x.amplio ? 'amplio' : 'pct'), {pct: v, segmento: x.segmento[l], periodo: x.periodo[l]}));
-      li.append(cab, pon('p', '', x[l])); if (x.cuota) li.append(pon('p', '', x.cuota[l])); li.append(por, conFuenteCot(x));
+      // Primero la cifra y después la etiqueta; sin dato de este eslabón, en gris y sin cifra.
+      if (sin) por.append(pon('span', 'p27-k', T('cad.cot.peso.' + peso))); else por.append(pon('b', '', x.base ? F.pct(x.pct) + ' ' + x.base[l] : x.amplio ? T('cad.cot.tope', {pct: F.pct(x.pct)}) : F.pct(x.pct)), ' · ' + T('cad.cot.peso.' + peso));
+      que.textContent = T('cad.cot.' + (x.sin ? 'sincomprobar' : x.pct == null ? 'sin' : x.amplio ? 'amplio' : 'pct'), seg); if (x.nota) que.textContent += ' ' + x.nota[l]; if (sin) que.className = 'p27-k';
+      li.append(cab, pon('p', '', x[l])); if (x.cuota) li.append(pon('p', '', x.cuota[l])); li.append(por, que, conFuenteCot(x));
       const otros = cotOtros(d, x.id, clave);
       if (otros.length) { const seg = pon('div', 'p27-seg'); seg.append(pon('span', 'p27-k', T('cad.cot.otros')), ...otros); li.append(seg); }
       ul.append(li);
     });
-    s.push(ul); if (e.mas) s.push(pon('p', '', T('cad.cot.mas'))); if (e.falta) s.push(pon('p', '', e.falta[l]));
+    s.push(ul); if (e.mas) { const p = pon('p', '', T('cad.cot.mas')); if (e.mas[l]) p.append(' ' + e.mas[l] + ' ', enlaceA(e.mas.url, T('cad.cot.fuente'))); s.push(p); } if (e.falta) s.push(pon('p', '', e.falta[l]));
   }
   if (e.fuera.length) { const ul = pon('ul', 'p27-cad-sitios'); e.fuera.forEach((x) => { const li = pon('li'), p = pon('p'); p.append(pon('b', '', x.nombre + ': '), x[l] + '. ', enlaceA(x.url, T('cad.cot.fuente'))); li.append(p); ul.append(li); }); s.push(pon('h6', '', T('cad.cot.fuera')), ul); }
   if (e.criterio.length) s.push(pon('h6', '', T('cad.cot.criterio')), pon('p', 'p27-k', T('cad.cot.criterio.que')), ...e.criterio.map(cita));

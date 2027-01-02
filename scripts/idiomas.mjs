@@ -220,11 +220,11 @@ if (cot) {
     const [c, n] = k.split('/'), nodo = cadCrudas.find((x) => x.id === c)?.nodos.find((x) => x.id === n && !x.de);
     if (!nodo || nodo.grupo) mal('data/cotizadas.json, ' + k + ': no es un eslabón escrito en esa cadena');
     if (!ES_FECHA.test(e.revisado) || !Array.isArray(e.fuera) || e.lista.length > 4 || !['cuota', 'alfabetico'].includes(e.orden)) mal('data/cotizadas.json, ' + k + ': falta la revisión, sobran empresas (cuatro como mucho) o no dice su orden');
-    if (e.lista.length ? !e.criterio.length : !e.ninguna) mal('data/cotizadas.json, ' + k + ': falta la fuente del criterio o el motivo de que no haya ninguna'); if (e.ninguna) dos(e.ninguna, k); if (e.falta) dos(e.falta, k);
+    if (e.lista.length ? !e.criterio.length : !e.ninguna) mal('data/cotizadas.json, ' + k + ': falta la fuente del criterio o el motivo de que no haya ninguna'); if (e.ninguna) dos(e.ninguna, k); if (e.falta) dos(e.falta, k); if (e.mas && e.mas !== true) { dos(e.mas, k); web(e.mas, k); }
     for (const x of [...e.criterio, ...e.fuera]) { dos(x, k); web(x, k); }
     e.lista.forEach((x, i, a) => {
       const aqui = k + ', ' + x.id; if (!cot.empresas[x.id] || a.findIndex((y) => y.id === x.id) !== i) mal('data/cotizadas.json, ' + aqui + ': no está en `empresas` o está repetida');
-      dos(x, aqui); dos(x.periodo, aqui); web(x, aqui); if (!x.fecha) mal('data/cotizadas.json, ' + aqui + ': falta la fecha de las cuentas'); if (x.pct !== null) dos(x.segmento, aqui); if (x.cuota) dos(x.cuota, aqui);
+      dos(x, aqui); dos(x.periodo, aqui); web(x, aqui); if (!x.fecha) mal('data/cotizadas.json, ' + aqui + ': falta la fecha de las cuentas'); if (x.pct !== null) dos(x.segmento, aqui); if (x.cuota) dos(x.cuota, aqui); if (x.base) dos(x.base, aqui); if (x.nota) dos(x.nota, aqui);
       if (x.sin && x.pct !== null) mal('data/cotizadas.json, ' + aqui + ': «sin comprobar» no lleva porcentaje');
       if (x.pct !== null && !(x.pct >= 0 && x.pct <= 100)) mal('data/cotizadas.json, ' + aqui + ': el peso no es un porcentaje');
       if (x.seg !== undefined && Math.abs(x.seg / x.total * 100 - x.pct) > 0.06) mal('data/cotizadas.json, ' + aqui + ': el porcentaje no sale de sus cuentas: ' + (x.seg / x.total * 100).toFixed(2));
