@@ -3708,7 +3708,7 @@ const cotViejo = (f) => { const d = new Date(f); d.setUTCMonth(d.getUTCMonth() +
 let _cotAbierto = false; // al pasar de un eslabón a otro, el apartado sigue como estaba
 function cotCuerpo(d, clave) {
   const l = dash.idioma, e = d.eslabones[clave]; if (!e) return [cadSinBuscar()];
-  const s = [pon('p', 'p27-cot-aviso', T('cad.cot.aviso'))], cita = (x) => { const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T('cad.fuente', {fecha: F.date(x.fecha)}), [enlaceA(x.url, x[l])]); return p; };
+  const s = [pon('p', 'p27-cot-aviso', T('cad.cot.aviso'))], cita = (x) => { const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T(x.leida ? 'cad.cot.fuente.leida' : 'cad.fuente', {fecha: F.date(x.fecha)}), [enlaceA(x.url, x[l])]); return p; };
   if (!e.lista.length) s.push(pon('p', '', e.ninguna[l]));
   else {
     if (e.lista.length > 1) s.push(pon('p', 'p27-k', T('cad.cot.orden.' + e.orden)));
@@ -3733,7 +3733,7 @@ function cotCuerpo(d, clave) {
   return s;
 }
 // `medio`: las cuentas se han leído en un medio, porque la web de la empresa no deja abrirlas.
-const conFuenteCot = (x) => { const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T('cad.cot.cuentas', {fecha: F.date(x.fecha)}), [enlaceA(x.url, T(x.medio ? 'cad.cot.cuentas.medio' : 'cad.cot.cuentas.que'))]); return p; };
+const conFuenteCot = (x) => { const p = pon('p', 'p27-k p27-cad-f'); conEnlaces(p, T(x.leida ? 'cad.cot.cuentas.leidas' : 'cad.cot.cuentas', {fecha: F.date(x.fecha)}), [enlaceA(x.url, T(x.medio ? 'cad.cot.cuentas.medio' : 'cad.cot.cuentas.que'))]); return p; };
 // Los demás eslabones donde sale la misma empresa: en la cadena abierta si también están ahí y, si no, en la suya, con su nombre.
 function cotOtros(d, id, clave) {
   const c = cadena(), l = dash.idioma;

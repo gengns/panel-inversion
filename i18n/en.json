@@ -1572,6 +1572,9 @@
  "cad.cot.cuentas.medio": "Company accounts, read in a news outlet",
  "cad.pais.ie": "Ireland",
  "cad.pais.se": "Sweden",
+ "cad.pais.il": "Israel",
+ "cad.cot.cuentas.leidas": "{1}, accessed on {fecha}.",
+ "cad.cot.fuente.leida": "{1} (accessed on {fecha})",
  "cad.cot.peso.base": "no label",
  "cad.cot.tope": "{pct} at most"
 }

@@ -1572,6 +1572,9 @@
  "cad.cot.cuentas.medio": "Cuentas de la empresa, leídas en un medio",
  "cad.pais.ie": "Irlanda",
  "cad.pais.se": "Suecia",
+ "cad.pais.il": "Israel",
+ "cad.cot.cuentas.leidas": "{1}, consultadas el {fecha}.",
+ "cad.cot.fuente.leida": "{1} (consultada el {fecha})",
  "cad.cot.peso.base": "sin etiqueta",
  "cad.cot.tope": "{pct} como mucho"
 }

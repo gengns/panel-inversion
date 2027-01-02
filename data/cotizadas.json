@@ -769,6 +769,76 @@
    "bolsa": "SZSE",
    "simbolo": "002222",
    "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225227139.pdf"
+  },
+  "spacex": {
+   "nombre": "SpaceX",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "SPCX",
+   "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=dtn2026-8"
+  },
+  "rocketlab": {
+   "nombre": "Rocket Lab",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "RKLB",
+   "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-fourth-quarter-and-full-year-2025-financial"
+  },
+  "boeing": {
+   "nombre": "Boeing",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "BA",
+   "url": "https://boeing.mediaroom.com/2026-01-27-Boeing-Reports-Fourth-Quarter-Results"
+  },
+  "fivenplus": {
+   "nombre": "5N Plus",
+   "pais": "ca",
+   "bolsa": "TSX",
+   "simbolo": "VNP",
+   "url": "https://www.5nplus.com/en/"
+  },
+  "sharp": {
+   "nombre": "Sharp",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "6753",
+   "url": "https://global.sharp/corporate/ir/"
+  },
+  "newmarket": {
+   "nombre": "NewMarket",
+   "pais": "us",
+   "bolsa": "NYSE",
+   "simbolo": "NEU",
+   "url": "https://www.newmarket.com/investor-relations/"
+  },
+  "microchip": {
+   "nombre": "Microchip",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "MCHP",
+   "url": "https://finviz.com/news/352360/microchip-technology-announces-financial-results-for-fourth-quarter-and-fiscal-year-2026"
+  },
+  "echostar": {
+   "nombre": "EchoStar",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "SATS",
+   "url": "https://finviz.com/news/326589/echostar-announces-financial-results-for-the-three-and-twelve-months-ended-december-31-2025"
+  },
+  "viasat": {
+   "nombre": "Viasat",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "VSAT",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/viasat-inc-vsat-q4-2026-050134858.html"
+  },
+  "gilat": {
+   "nombre": "Gilat",
+   "pais": "il",
+   "bolsa": "Nasdaq",
+   "simbolo": "GILT",
+   "url": "https://finviz.com/news/305358/gilat-reports-fourth-quarter-and-full-year-2025-results"
   }
  },
  "eslabones": {
@@ -1940,7 +2010,8 @@
      "es": "Battery Tech, ventas mundiales de enero a septiembre de 2026, con datos de SNE Research",
      "en": "Battery Tech, world sales from January to September 2026, with SNE Research data",
      "url": "https://battery-tech.net/battery-markets-news/global-ev-sales-2026/",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -2117,7 +2188,8 @@
      "es": "Battery Tech, material usado de enero a septiembre de 2026, con datos de SNE Research",
      "en": "Battery Tech, material used from January to September 2026, with SNE Research data",
      "url": "https://battery-tech.net/battery-markets-news/lfp-cathode-material-consumption/",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -2190,7 +2262,8 @@
      "es": "Battery Tech, material usado de enero a septiembre de 2026, con datos de SNE Research",
      "en": "Battery Tech, material used from January to September 2026, with SNE Research data",
      "url": "https://battery-tech.net/battery-markets-news/ev-anode-materials-consumption/",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -2631,7 +2704,8 @@
      "es": "Eramet, sus minas de manganeso en Gabón",
      "en": "Eramet, its manganese mines in Gabon",
      "url": "https://eramet.com/en/activities/manganese",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -2692,7 +2766,8 @@
      "es": "DoNews, sistemas de motor montados en China en el 1.er semestre de 2026, con datos de Gasgoo",
      "en": "DoNews, motor systems installed in China in the first half of 2026, with Gasgoo data",
      "url": "https://www.donews.com/news/detail/4/6666617.html",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -3005,7 +3080,8 @@
      "es": "DoNews, módulos de potencia montados en China en el 1.er semestre de 2026, con datos de Gasgoo",
      "en": "DoNews, power modules installed in China in the first half of 2026, with Gasgoo data",
      "url": "https://www.donews.com/news/detail/4/6666617.html",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -3434,7 +3510,8 @@
      "es": "Fusion for Energy, contrato con Thales",
      "en": "Fusion for Energy, contract with Thales",
      "url": "https://fusionforenergy.europa.eu/news/f4e-and-thales-to-unleash-high-energy-microwaves-in-iter-plasma",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -3798,7 +3875,7 @@
      "es": "Asociación Nuclear Mundial, empresas con prensas para forjar piezas muy pesadas",
      "en": "World Nuclear Association, companies with presses for very heavy forgings",
      "url": "https://world-nuclear.org/information-library/nuclear-power-reactors/other/heavy-manufacturing-of-power-plants",
-     "fecha": "2027-01-02"
+     "fecha": "2026-12-09"
     }
    ],
    "lista": [
@@ -3840,7 +3917,8 @@
       "en": "in the fiscal year ended in March 2026"
      },
      "url": "https://edinetdb.jp/company/E01232/presentations/",
-     "fecha": "2026-05-18"
+     "fecha": "2027-01-02",
+     "leida": true
     },
     {
      "id": "shanghaielectric",
@@ -3870,7 +3948,7 @@
      "es": "Turbomachinery International, pedidos de 2025, con datos de McCoy Power Reports",
      "en": "Turbomachinery International, 2025 orders, with McCoy Power Reports data",
      "url": "https://www.turbomachinerymag.com/view/steam-turbines-gas-turbine-bottleneck-siemens-energy",
-     "fecha": "2027-01-02"
+     "fecha": "2026-09-11"
     }
    ],
    "lista": [
@@ -3976,13 +4054,14 @@
      "es": "World Nuclear News, los dos mayores productores",
      "en": "World Nuclear News, the two largest producers",
      "url": "https://www.world-nuclear-news.org/articles/cameco-kazatomprom-release-2025-figures",
-     "fecha": "2026-02-16"
+     "fecha": "2026-02-17"
     },
     {
      "es": "Samruk-Kazyna, dueña de Kazatomprom",
      "en": "Samruk-Kazyna, owner of Kazatomprom",
      "url": "https://sk.kz/ar2025/en/production-mining.html",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -4016,7 +4095,8 @@
       "en": "in 2025"
      },
      "url": "https://sk.kz/ar2025/en/production-mining.html",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "fuera": [
@@ -4040,7 +4120,7 @@
      "es": "Asociación Nuclear Mundial, plantas de conversión",
      "en": "World Nuclear Association, conversion plants",
      "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/conversion-and-deconversion",
-     "fecha": "2027-01-02"
+     "fecha": "2026-12-22"
     }
    ],
    "lista": [
@@ -4099,7 +4179,7 @@
      "es": "Asociación Nuclear Mundial, grandes empresas de enriquecimiento",
      "en": "World Nuclear Association, major enrichment companies",
      "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/uranium-enrichment",
-     "fecha": "2027-01-02"
+     "fecha": "2026-12-22"
     }
    ],
    "lista": [],
@@ -4117,7 +4197,7 @@
      "es": "Asociación Nuclear Mundial, quién produce HALEU",
      "en": "World Nuclear Association, who produces HALEU",
      "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/high-assay-low-enriched-uranium-haleu",
-     "fecha": "2027-01-02"
+     "fecha": "2026-10-26"
     }
    ],
    "lista": [
@@ -4159,7 +4239,7 @@
      "es": "Asociación Nuclear Mundial, las cuatro que dominan el combustible de agua ligera",
      "en": "World Nuclear Association, the four that dominate light water fuel",
      "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/fuel-fabrication",
-     "fecha": "2027-01-02"
+     "fecha": "2026-12-23"
     }
    ],
    "lista": [
@@ -4744,7 +4824,8 @@
      "es": "Freedonia, principales fabricantes de rodamientos de todo tipo",
      "en": "Freedonia, main makers of bearings of every kind",
      "url": "https://www.freedoniagroup.com/industry-study/global-bearings",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     }
    ],
    "lista": [
@@ -4759,7 +4840,8 @@
       "en": "in the fiscal year ended in March 2026"
      },
      "url": "https://www.nsk.com/am-en/company/investors/stock-and-bond/",
-     "fecha": "2027-01-02"
+     "fecha": "2027-01-02",
+     "leida": true
     },
     {
      "id": "schaeffler",
@@ -5161,7 +5243,7 @@
      "es": "Wood Mackenzie, los tres mayores de 2025: Tesla y Sungrow, los dos primeros, y BYD; suman el 30 %",
      "en": "Wood Mackenzie, the three largest in 2025: Tesla and Sungrow, the top two, and BYD; 30% together",
      "url": "https://www.woodmac.com/press-releases/2026-bess-market-share-chinese-integrators-76-percent-global-dominance-2025/",
-     "fecha": "2027-01-02"
+     "fecha": "2026-06-29"
     }
    ],
    "lista": [
@@ -5257,7 +5339,7 @@
       "en": "in 2025"
      },
      "url": "https://finance.yahoo.com/news/ionq-q4-earnings-call-highlights-143807226.html",
-     "fecha": "2026-02-26"
+     "fecha": "2026-02-28"
     },
     {
      "id": "quantinuum",
@@ -5377,8 +5459,8 @@
      "pct": null,
      "sin": true,
      "periodo": {
-      "es": "del ejercicio cerrado en marzo de 2026",
-      "en": "in the fiscal year ended in March 2026"
+      "es": "de abril a junio de 2025",
+      "en": "from April to June 2025"
      },
      "url": "https://www2.jpx.co.jp/disc/57130/140120250807533916.pdf",
      "fecha": "2025-08-07"
@@ -5406,6 +5488,339 @@
    "ninguna": {
     "es": "No se ha encontrado una fuente fiable con los mayores. Varias de las más citadas, como Quantum Machines, Qblox y Zurich Instruments, no cotizan.",
     "en": "No reliable source naming the largest was found. Several of the most cited, such as Quantum Machines, Qblox and Zurich Instruments, are not listed."
+   }
+  },
+  "espacio/espacio": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "Es la obra completa: las empresas están en cada una de sus partes.",
+    "en": "This is the whole build: the companies are in each of its parts."
+   }
+  },
+  "espacio/lanzador": {
+   "revisado": "2027-01-02",
+   "orden": "cuota",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "BryceTech, lanzamientos de 2025",
+     "en": "BryceTech, 2025 launches",
+     "url": "https://brycetech.com/reports/report-documents/global-orbital-activity-2025/BryceTech_Orbital_Launches_2025.pdf",
+     "fecha": "2027-01-02",
+     "leida": true
+    }
+   ],
+   "lista": [
+    {
+     "id": "spacex",
+     "es": "Lanza cohetes y es dueña de Starlink, que da internet por satélite y es su mayor negocio.",
+     "en": "Launches rockets and owns Starlink, its satellite internet service and largest business.",
+     "cuota": {
+      "valor": 51,
+      "es": "Cuota: 51 % de los lanzamientos de 2025.",
+      "en": "Share: 51% of 2025 launches."
+     },
+     "pct": 21.9,
+     "seg": 4086,
+     "total": 18674,
+     "moneda": "USD",
+     "segmento": {
+      "es": "cohetes y naves espaciales",
+      "en": "rockets and spacecraft"
+     },
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://sec-api.io/insights/financial-analysis-of-spacex-the-three-audited-years-and-the-first-quarter-as-a-public-company",
+     "fecha": "2026-09-06"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "CASC",
+     "es": "es una empresa pública de China. Cuota: 21 %",
+     "en": "a Chinese state-owned company. Share: 21%",
+     "url": "https://brycetech.com/reports/report-documents/global-orbital-activity-2025/BryceTech_Orbital_Launches_2025.pdf"
+    }
+   ]
+  },
+  "espacio/motores": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "New Space Economy, motores de combustible líquido en 2026",
+     "en": "New Space Economy, liquid-fuel engines in 2026",
+     "url": "https://newspaceeconomy.ca/2026/03/16/liquid-propulsion-rocket-engines-market-analysis-2026/",
+     "fecha": "2026-03-16"
+    }
+   ],
+   "lista": [
+    {
+     "id": "spacex",
+     "es": "Fabrica los motores de sus propios cohetes. Es la que más hace.",
+     "en": "Makes the engines for its own rockets. It makes the most.",
+     "pct": 21.9,
+     "seg": 4086,
+     "total": 18674,
+     "moneda": "USD",
+     "segmento": {
+      "es": "cohetes y naves espaciales",
+      "en": "rockets and spacecraft"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://sec-api.io/insights/financial-analysis-of-spacex-the-three-audited-years-and-the-first-quarter-as-a-public-company",
+     "fecha": "2026-09-06"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente cita también motores de Aerojet Rocketdyne, Blue Origin, Rocket Lab, ArianeGroup y empresas públicas de China, Rusia y la India, sin cuotas.",
+    "en": "The source also names engines from Aerojet Rocketdyne, Blue Origin, Rocket Lab, ArianeGroup and state companies in China, Russia and India, without shares."
+   }
+  },
+  "espacio/propelentes": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Contrary Research, único productor de perclorato de amonio de EE. UU.",
+     "en": "Contrary Research, the only US producer of ammonium perchlorate",
+     "url": "https://research.contrary.com/report/the-american-missile-crisis",
+     "fecha": "2026-05-26"
+    }
+   ],
+   "lista": [
+    {
+     "id": "newmarket",
+     "es": "Es dueña de AMPAC, que hace el perclorato de amonio de los cohetes sólidos en EE. UU. Su gran negocio son los aditivos para aceites y combustibles.",
+     "en": "Owns AMPAC, which makes the ammonium perchlorate used in solid rockets in the US. Its main business is additives for oils and fuels.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finance.yahoo.com/news/newmarket-corporation-q4-2025-earnings-133000369.html",
+     "fecha": "2026-02-12"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "Es solo EE. UU. y solo los cohetes sólidos. No se ha encontrado una fuente del resto del mundo.",
+    "en": "This covers only the US and only solid rockets. No source was found for the rest of the world."
+   }
+  },
+  "espacio/solar": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Departamento de Energía de EE. UU., pequeño grupo de fabricantes que concentra la producción",
+     "en": "US Department of Energy, the small group of makers that concentrates production",
+     "url": "https://www.energy.gov/documents/2026-ieso-space-photovoltaics-workshop-0",
+     "fecha": "2027-01-02",
+     "leida": true
+    }
+   ],
+   "lista": [
+    {
+     "id": "fivenplus",
+     "es": "Es dueña de AZUR SPACE, que hace estas células en Alemania. También vende otros semiconductores y metales.",
+     "en": "Owns AZUR SPACE, which makes these cells in Germany. It also sells other semiconductors and metals.",
+     "pct": 73.0,
+     "seg": 285.4,
+     "total": 391.1,
+     "moneda": "USD",
+     "segmento": {
+      "es": "semiconductores especiales, con los de las placas solares de tierra",
+      "en": "specialty semiconductors, including those for solar panels on Earth"
+     },
+     "amplio": true,
+     "medio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finance.yahoo.com/news/5n-plus-q4-earnings-call-141621138.html",
+     "fecha": "2026-03-01"
+    },
+    {
+     "id": "boeing",
+     "es": "Es dueña de Spectrolab, que hace estas células. Sobre todo fabrica aviones.",
+     "en": "Owns Spectrolab, which makes these cells. It mainly builds airplanes.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://boeing.mediaroom.com/2026-01-27-Boeing-Reports-Fourth-Quarter-Results",
+     "fecha": "2026-01-27"
+    },
+    {
+     "id": "rocketlab",
+     "es": "Es dueña de SolAero, que hace estas células. También lanza cohetes y fabrica satélites.",
+     "en": "Owns SolAero, which makes these cells. It also launches rockets and builds satellites.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-fourth-quarter-and-full-year-2025-financial",
+     "fecha": "2026-02-26"
+    },
+    {
+     "id": "sharp",
+     "es": "Hace células solares para el espacio, además de pantallas y electrodomésticos.",
+     "en": "Makes solar cells for space, as well as displays and home appliances.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://global.sharp/corporate/ir/",
+     "fecha": "2027-01-02",
+     "leida": true
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "Los satélites Starlink, de SpaceX, llevan paneles de silicio, más baratos, que no entran aquí.",
+    "en": "SpaceX’s Starlink satellites use cheaper silicon panels, which are not covered here."
+   }
+  },
+  "espacio/radiacion": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Mordor Intelligence, empresas destacadas en chips resistentes a la radiación",
+     "en": "Mordor Intelligence, prominent companies in radiation-hardened chips",
+     "url": "https://www.mordorintelligence.com/industry-reports/radiation-hardened-electronics-market",
+     "fecha": "2026-03-11"
+    }
+   ],
+   "lista": [
+    {
+     "id": "microchip",
+     "es": "Hace chips para el espacio, además de los de coches, fábricas y aparatos.",
+     "en": "Makes chips for space, as well as for cars, factories and appliances.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://finviz.com/news/352360/microchip-technology-announces-financial-results-for-fourth-quarter-and-fiscal-year-2026",
+     "fecha": "2026-05-07"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente destaca también a BAE Systems, que cotiza en Londres, pero no se ha podido comprobar su símbolo en la bolsa ni en su web.",
+    "en": "The source also highlights BAE Systems, listed in London, but its symbol could not be checked with the exchange or on its website."
+   }
+  },
+  "espacio/propulsion": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable que diga quiénes son los mayores. Solo hay anuncios de informes de pago.",
+    "en": "No reliable source naming the largest was found. There are only ads for paid reports."
+   }
+  },
+  "espacio/xenon": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable con cuotas. Linde y Air Liquide, que cotizan, venden estos gases, pero no se sabe qué parte del mercado tienen.",
+    "en": "No reliable source with shares was found. Linde and Air Liquide, which are listed, sell these gases, but their share of the market is not known."
+   }
+  },
+  "espacio/terminales": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "mas": true,
+   "criterio": [
+    {
+     "es": "Mordor Intelligence, las mayores en antenas y terminales de satélite",
+     "en": "Mordor Intelligence, major companies in satellite antennas and terminals",
+     "url": "https://www.mordorintelligence.com/industry-reports/very-small-aperture-terminal-market",
+     "fecha": "2026-09-11"
+    }
+   ],
+   "lista": [
+    {
+     "id": "echostar",
+     "es": "Es dueña de Hughes, que hace terminales y da internet por satélite. Su mayor negocio es la televisión de pago.",
+     "en": "Owns Hughes, which makes terminals and provides satellite internet. Its largest business is pay TV.",
+     "pct": 9.7,
+     "seg": 1456.052,
+     "total": 15004.989,
+     "moneda": "USD",
+     "segmento": {
+      "es": "internet y servicios por satélite, con los terminales",
+      "en": "satellite internet and services, with the terminals"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finviz.com/news/326589/echostar-announces-financial-results-for-the-three-and-twelve-months-ended-december-31-2025",
+     "fecha": "2026-03-02"
+    },
+    {
+     "id": "gilat",
+     "es": "Hace antenas, terminales y equipos para redes por satélite.",
+     "en": "Makes antennas, terminals and equipment for satellite networks.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://finviz.com/news/305358/gilat-reports-fourth-quarter-and-full-year-2025-results",
+     "fecha": "2026-02-10"
+    },
+    {
+     "id": "viasat",
+     "es": "Da internet por satélite y hace terminales y equipos de defensa.",
+     "en": "Provides satellite internet and makes terminals and defense equipment.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://finance.yahoo.com/markets/stocks/articles/viasat-inc-vsat-q4-2026-050134858.html",
+     "fecha": "2026-05-29"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente no cuenta los terminales de Starlink, de SpaceX, ni los enlaces por láser entre satélites.",
+    "en": "The source does not count the terminals of SpaceX’s Starlink, or laser links between satellites."
    }
   }
  }
