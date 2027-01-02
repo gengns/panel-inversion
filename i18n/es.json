@@ -1571,6 +1571,7 @@
  "cad.cot.sincomprobar": "No se ha encontrado cuánto pesa esta actividad en sus ingresos {periodo}.",
  "cad.cot.cuentas.medio": "Cuentas de la empresa, leídas en un medio",
  "cad.pais.ie": "Irlanda",
+ "cad.pais.se": "Suecia",
  "cad.cot.peso.base": "sin etiqueta",
  "cad.cot.tope": "{pct} como mucho"
 }

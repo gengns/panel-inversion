@@ -209,6 +209,104 @@
    "bolsa": "SSE",
    "simbolo": "601899",
    "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042902638.pdf"
+  },
+  "unitree": {
+   "nombre": "Unitree",
+   "pais": "cn",
+   "bolsa": "SSE STAR",
+   "simbolo": "688836",
+   "url": "https://technode.com/?p=198220"
+  },
+  "ubtech": {
+   "nombre": "UBTech",
+   "pais": "cn",
+   "bolsa": "HKEX",
+   "simbolo": "9880",
+   "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf"
+  },
+  "hds": {
+   "nombre": "Harmonic Drive Systems",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "6324",
+   "url": "https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/kaigi/dai9/shiryou12.pdf"
+  },
+  "leaderdrive": {
+   "nombre": "Leaderdrive",
+   "pais": "cn",
+   "bolsa": "SSE STAR",
+   "simbolo": "688017",
+   "url": "https://pdf.dfcfw.com/pdf/H2_AN202604221821456278_1.pdf"
+  },
+  "laifual": {
+   "nombre": "Laifual Drive",
+   "pais": "cn",
+   "bolsa": "HKEX",
+   "simbolo": "3952",
+   "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802824.pdf"
+  },
+  "schaeffler": {
+   "nombre": "Schaeffler",
+   "pais": "de",
+   "bolsa": "Xetra",
+   "simbolo": "SHA0",
+   "url": "https://www.schaeffler.com/en/investor-relations/share/"
+  },
+  "skf": {
+   "nombre": "SKF",
+   "pais": "se",
+   "bolsa": "Nasdaq Stockholm",
+   "simbolo": "SKF B",
+   "url": "https://www.skf.com/financial-reports-service/download/2242/report/Annual%20Report%202025"
+  },
+  "nsk": {
+   "nombre": "NSK",
+   "pais": "jp",
+   "bolsa": "TSE",
+   "simbolo": "6471",
+   "url": "https://www.nsk.com/am-en/company/investors/stock-and-bond/"
+  },
+  "upoptotech": {
+   "nombre": "Changchun UP Optotech",
+   "pais": "cn",
+   "bolsa": "SZSE",
+   "simbolo": "002338",
+   "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223192794.PDF"
+  },
+  "qualcomm": {
+   "nombre": "Qualcomm",
+   "pais": "us",
+   "bolsa": "Nasdaq",
+   "simbolo": "QCOM",
+   "url": "https://www.techpowerup.com/354494/qualcomm-announces-fourth-quarter-and-fiscal-2026-results"
+  },
+  "rockchip": {
+   "nombre": "Rockchip",
+   "pais": "cn",
+   "bolsa": "SSE",
+   "simbolo": "603893",
+   "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821197102_1.pdf"
+  },
+  "robosense": {
+   "nombre": "RoboSense",
+   "pais": "cn",
+   "bolsa": "HKEX",
+   "simbolo": "2498",
+   "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400954.pdf"
+  },
+  "hesai": {
+   "nombre": "Hesai",
+   "pais": "cn",
+   "bolsa": "HKEX",
+   "simbolo": "2525",
+   "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402278.pdf"
+  },
+  "orbbec": {
+   "nombre": "Orbbec",
+   "pais": "cn",
+   "bolsa": "SSE STAR",
+   "simbolo": "688322",
+   "url": "https://pdf.dfcfw.com/pdf/H2_AN202604191821320839_1.pdf"
   }
  },
  "eslabones": {
@@ -1370,6 +1468,578 @@
      "url": "https://investingnews.com/daily/resource-investing/base-metals-investing/copper-investing/top-copper-producing-companies/"
     }
    ]
+  },
+  "robot/robot": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "TechNode, entregas del 1.er semestre, con datos de Smart Analytics Global",
+     "en": "TechNode, first-half shipments, with Smart Analytics Global data",
+     "url": "https://technode.com/2026/08/11/chinese-makers-accounted-for-more-than-97-of-global-humanoid-robot-shipments-in-h1-2026/",
+     "fecha": "2026-08-11"
+    },
+    {
+     "es": "Cuentas de UBTech: 1.079 robots humanoides vendidos en 2025",
+     "en": "UBTech accounts: 1,079 humanoid robots sold in 2025",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+     "fecha": "2026-03-31"
+    }
+   ],
+   "lista": [
+    {
+     "id": "ubtech",
+     "es": "Fabrica robots humanoides de tamaño real para fábricas y otros robots.",
+     "en": "Makes full-size humanoid robots for factories, and other robots.",
+     "pct": 41.0,
+     "seg": 820.6,
+     "total": 2001.0,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "robots humanoides de tamaño real",
+      "en": "full-size humanoid robots"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0331/2026033102607.pdf",
+     "fecha": "2026-03-31"
+    },
+    {
+     "id": "unitree",
+     "es": "Fabrica robots humanoides y robots de cuatro patas. Cotiza desde agosto de 2026.",
+     "en": "Makes humanoid robots and four-legged robots. Listed since August 2026.",
+     "cuota": {
+      "valor": 31,
+      "es": "Cuota: 31 % de los robots humanoides entregados en el 1.er semestre de 2026.",
+      "en": "Share: 31% of humanoid robots shipped in the first half of 2026."
+     },
+     "pct": 51.1,
+     "seg": 867.8319,
+     "total": 1699.2693,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "robots humanoides",
+      "en": "humanoid robots"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-05-25/3d7fc0538abe281340a95c9c77a90525.pdf",
+     "fecha": "2026-05-25"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "AgiBot",
+     "es": "La que más entrega, con un 44 %. En julio de 2026 empezó los trámites para salir a bolsa en Hong Kong y no hay noticia de que haya terminado",
+     "en": "The largest by shipments, with 44%. In July 2026 it began the process to list in Hong Kong, and there is no news that it has finished",
+     "url": "https://technode.com/2026/07/27/agibot-starts-hong-kong-ipo-process/"
+    }
+   ]
+  },
+  "robot/lineales": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable que diga quiénes son los principales fabricantes. La prensa nombra a varias empresas chinas cotizadas como proveedoras de Tesla, pero son encargos que nadie ha confirmado.",
+    "en": "No reliable source was found that says who the main makers are. The press names several listed Chinese companies as Tesla suppliers, but nobody has confirmed those orders."
+   }
+  },
+  "robot/rotatorios": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable que diga quiénes son los principales fabricantes. Casi ningún fabricante de robots dice a quién compra.",
+    "en": "No reliable source was found that says who the main makers are. Almost no robot maker says who it buys from."
+   }
+  },
+  "robot/husillos": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Zhiyan, ventas en China en 2022, leído en su web",
+     "en": "Zhiyan, sales in China in 2022, read on its website",
+     "url": "https://www.chyxx.com/industry/1168240.html",
+     "fecha": "2023-12-23"
+    }
+   ],
+   "lista": [
+    {
+     "id": "schaeffler",
+     "es": "Es dueña de Ewellix, uno de los fabricantes de husillos con más ventas en China.",
+     "en": "Owns Ewellix, one of the screw makers with the largest sales in China.",
+     "cuota": {
+      "valor": 14,
+      "es": "Cuota: 14 % de las ventas en China en 2022, a través de Ewellix.",
+      "en": "Share: 14% of sales in China in 2022, through Ewellix."
+     },
+     "pct": 27.1,
+     "seg": 6368,
+     "total": 23492,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "toda su división de rodamientos y soluciones industriales",
+      "en": "its whole bearings and industrial solutions division"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.mynewsdesk.com/se/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435256",
+     "fecha": "2026-03-03"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "GSA",
+     "es": "Empresa suiza, con un 26 % de las ventas en China en 2022",
+     "en": "A Swiss company with 26% of sales in China in 2022",
+     "url": "https://www.chyxx.com/industry/1168240.html"
+    },
+    {
+     "nombre": "Rollvis",
+     "es": "Empresa suiza, con otro 26 %",
+     "en": "A Swiss company with another 26%",
+     "url": "https://www.chyxx.com/industry/1168240.html"
+    }
+   ],
+   "falta": {
+    "es": "La única cuota encontrada es de China y de 2022. No se ha encontrado una mundial ni más reciente.",
+    "en": "The only share found is for China in 2022. No worldwide or newer one was found."
+   }
+  },
+  "robot/reductoras": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "36Kr, cuotas mundiales de 2024 y 2025, con datos de QY Research",
+     "en": "36Kr, world shares for 2024 and 2025, with QY Research data",
+     "url": "https://eu.36kr.com/en/p/3965936541654273",
+     "fecha": "2026-09-02"
+    },
+    {
+     "es": "Gasgoo, cuotas en China en 2025",
+     "en": "Gasgoo, shares in China in 2025",
+     "url": "https://autonews.gasgoo.com/articles/news/laifual-drive-launches-ipo-plans-to-list-on-june-30-2069799357594185729",
+     "fecha": "2026-06-24"
+    }
+   ],
+   "lista": [
+    {
+     "id": "hds",
+     "es": "Es el mayor fabricante mundial de reductoras armónicas.",
+     "en": "The world’s largest maker of strain-wave gears.",
+     "cuota": {
+      "valor": 40,
+      "es": "Cuota: 40 % del mercado mundial en 2024.",
+      "en": "Share: 40% of the world market in 2024."
+     },
+     "pct": 77.6,
+     "seg": 32717,
+     "total": 42183,
+     "moneda": "JPY",
+     "segmento": {
+      "es": "reductoras",
+      "en": "speed reducers"
+     },
+     "periodo": {
+      "es": "de abril a diciembre de 2025",
+      "en": "from April to December 2025"
+     },
+     "url": "https://assets.minkabu.jp/news/article_media_content/urn:newsml:tdnet.info:20260218564339/140120260218564339.pdf",
+     "fecha": "2026-02-18"
+    },
+    {
+     "id": "laifual",
+     "es": "Fabrica reductoras armónicas para robots. Cotiza desde junio de 2026.",
+     "en": "Makes strain-wave gears for robots. Listed since June 2026.",
+     "cuota": {
+      "valor": 21.4,
+      "es": "Cuota: 21,4 % de las unidades vendidas en China en 2025, no en el mundo.",
+      "en": "Share: 21.4% of units sold in China in 2025, not worldwide."
+     },
+     "pct": 83.9,
+     "segmento": {
+      "es": "reductoras armónicas y otras piezas de precisión",
+      "en": "strain-wave gears and other precision parts"
+     },
+     "periodo": {
+      "es": "en el 1.er semestre de 2026",
+      "en": "in the first half of 2026"
+     },
+     "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802824.pdf",
+     "fecha": "2026-08-28"
+    },
+    {
+     "id": "leaderdrive",
+     "es": "Fabrica reductoras armónicas. Es el primer fabricante chino.",
+     "en": "Makes strain-wave gears. It is the largest Chinese maker.",
+     "cuota": {
+      "valor": 12,
+      "es": "Cuota: 12 % del mercado mundial en 2025.",
+      "en": "Share: 12% of the world market in 2025."
+     },
+     "pct": 83.5,
+     "seg": 47648.68,
+     "total": 57071.4,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "reductoras armónicas y piezas de metal",
+      "en": "strain-wave gears and metal parts"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://epaper.cs.com.cn/zgzqb/images/2026-07/10/B047/zqB04710.pdf",
+     "fecha": "2026-07-10"
+    }
+   ],
+   "fuera": []
+  },
+  "robot/motores": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable que diga quiénes son los principales fabricantes de motores para estos robots.",
+    "en": "No reliable source was found that says who the main makers of motors for these robots are."
+   }
+  },
+  "robot/rodamientos": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Freedonia, principales fabricantes de rodamientos de todo tipo",
+     "en": "Freedonia, main makers of bearings of every kind",
+     "url": "https://www.freedoniagroup.com/industry-study/global-bearings",
+     "fecha": "2027-01-02"
+    }
+   ],
+   "lista": [
+    {
+     "id": "nsk",
+     "es": "Fabrica rodamientos, también los de alta precisión.",
+     "en": "Makes bearings, including high-precision ones.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en marzo de 2026",
+      "en": "in the fiscal year ended in March 2026"
+     },
+     "url": "https://www.nsk.com/am-en/company/investors/stock-and-bond/",
+     "fecha": "2027-01-02"
+    },
+    {
+     "id": "schaeffler",
+     "es": "Fabrica rodamientos y también piezas para robots humanoides.",
+     "en": "Makes bearings and also parts for humanoid robots.",
+     "pct": 27.1,
+     "seg": 6368,
+     "total": 23492,
+     "moneda": "EUR",
+     "segmento": {
+      "es": "toda su división de rodamientos y soluciones industriales",
+      "en": "its whole bearings and industrial solutions division"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.mynewsdesk.com/se/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435256",
+     "fecha": "2026-03-03"
+    },
+    {
+     "id": "skf",
+     "es": "Fabrica rodamientos para la industria y para vehículos.",
+     "en": "Makes bearings for industry and vehicles.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www.skf.com/financial-reports-service/download/2242/report/Annual%20Report%202025",
+     "fecha": "2026-03-06"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "La fuente mide todos los rodamientos, no solo los de precisión. Nombra también a NTN, Timken, JTEKT e ILJIN, que no se han podido comprobar.",
+    "en": "The source covers all bearings, not only precision ones. It also names NTN, Timken, JTEKT and ILJIN, which could not be checked."
+   }
+  },
+  "robot/codificadores": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Guanyan, mercado chino de codificadores en 2025",
+     "en": "Guanyan, Chinese encoder market in 2025",
+     "url": "https://www.chinabaogao.com/market/202606/803341.html",
+     "fecha": "2026-06-30"
+    }
+   ],
+   "lista": [
+    {
+     "id": "upoptotech",
+     "es": "Es dueña de Yuheng Optics, el primer fabricante chino de codificadores.",
+     "en": "Owns Yuheng Optics, the largest Chinese encoder maker.",
+     "cuota": {
+      "valor": 7.6,
+      "es": "Cuota: 7,6 % del mercado chino en 2025, el tercer puesto.",
+      "en": "Share: 7.6% of the Chinese market in 2025, in third place."
+     },
+     "pct": 22.4,
+     "seg": 167.29,
+     "total": 745.481,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "sensores de rejilla, que incluyen los codificadores y las reglas de medida",
+      "en": "grating sensors, which include encoders and measuring scales"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2024",
+      "en": "in 2024"
+     },
+     "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223192794.PDF",
+     "fecha": "2025-04-22"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "Heidenhain",
+     "es": "Empresa alemana, de las que dominan el mercado",
+     "en": "A German company, among those that lead the market",
+     "url": "https://www.chinabaogao.com/market/202606/803341.html"
+    },
+    {
+     "nombre": "Tamagawa Seiki",
+     "es": "Empresa japonesa, de las que dominan el mercado",
+     "en": "A Japanese company, among those that lead the market",
+     "url": "https://www.chinabaogao.com/market/202606/803341.html"
+    }
+   ]
+  },
+  "robot/placas": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable que diga quiénes son los principales fabricantes de estas placas para robots.",
+    "en": "No reliable source was found that says who the main makers of these robot boards are."
+   }
+  },
+  "robot/manos": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [
+    {
+     "nombre": "Inspire Robots",
+     "es": "Empresa china que dice haber entregado más de 10.000 manos en 2025",
+     "en": "A Chinese company that says it delivered more than 10,000 hands in 2025",
+     "url": "https://www.huxiu.com/article/4882124.html"
+    },
+    {
+     "nombre": "LinkerBot",
+     "es": "Empresa china que dice tener más del 80 % de las manos más complejas. Cada fabricante cuenta a su manera",
+     "en": "A Chinese company that says it has more than 80% of the most complex hands. Each maker counts in its own way",
+     "url": "https://www.huxiu.com/article/4882124.html"
+    }
+   ],
+   "ninguna": {
+    "es": "Los fabricantes que dicen entregar más no cotizan.",
+    "en": "The makers that say they ship the most are not listed."
+   }
+  },
+  "robot/control": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Jon Peddie Research, los diez principales proveedores de chips para robots chinos",
+     "en": "Jon Peddie Research, the ten main chip suppliers for Chinese robots",
+     "url": "https://www.jonpeddie.com/wp-content/uploads/2026/10/EDITED-China-robots-copy-2.pdf",
+     "fecha": "2026-10-01"
+    }
+   ],
+   "lista": [
+    {
+     "id": "nvidia",
+     "es": "Su módulo Jetson es el cerebro de la mayoría de los humanoides chinos.",
+     "en": "Its Jetson module is the brain of most Chinese humanoids.",
+     "pct": 1.1,
+     "seg": 2300,
+     "total": 215938,
+     "moneda": "USD",
+     "segmento": {
+      "es": "coches y robots juntos",
+      "en": "cars and robots together"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en enero de 2026",
+      "en": "in the fiscal year ended in January 2026"
+     },
+     "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/Q426/Q4FY26-CFO-Commentary.pdf",
+     "fecha": "2026-02-25"
+    },
+    {
+     "id": "qualcomm",
+     "es": "Presentó en 2026 un chip pensado para robots.",
+     "en": "Introduced a chip designed for robots in 2026.",
+     "pct": null,
+     "sin": true,
+     "periodo": {
+      "es": "del ejercicio cerrado en septiembre de 2026",
+      "en": "in the fiscal year ended in September 2026"
+     },
+     "url": "https://www.techpowerup.com/354494/qualcomm-announces-fourth-quarter-and-fiscal-2026-results",
+     "fecha": "2026-11-05"
+    },
+    {
+     "id": "rockchip",
+     "es": "Vende chips de bajo consumo que usan robots, cámaras y otros aparatos.",
+     "en": "Sells low-power chips used in robots, cameras and other devices.",
+     "pct": 89.2,
+     "seg": 39.27,
+     "total": 44.02,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "todos sus procesadores, para cualquier aparato",
+      "en": "all its processors, for any device"
+     },
+     "amplio": true,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202604141821197102_1.pdf",
+     "fecha": "2026-04-14"
+    }
+   ],
+   "fuera": [
+    {
+     "nombre": "D-Robotics",
+     "es": "Empresa china. Dice tener más de 20 clientes de robots",
+     "en": "A Chinese company. It says it has more than 20 robot clients",
+     "url": "https://www.jonpeddie.com/wp-content/uploads/2026/10/EDITED-China-robots-copy-2.pdf"
+    },
+    {
+     "nombre": "Huawei",
+     "es": "Empresa china. La fuente la sitúa entre los diez principales proveedores",
+     "en": "A Chinese company. The source lists it among the ten main suppliers",
+     "url": "https://www.jonpeddie.com/wp-content/uploads/2026/10/EDITED-China-robots-copy-2.pdf"
+    }
+   ],
+   "falta": {
+    "es": "La fuente cita también a XPeng, que hace chips para su propio robot, a AMD y a otras cuatro empresas chinas. No se han comprobado.",
+    "en": "The source also names XPeng, which makes chips for its own robot, AMD and four other Chinese companies. They were not checked."
+   }
+  },
+  "robot/sensores": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [
+    {
+     "es": "Gasgoo, sensores láser para robots, con datos de GGII",
+     "en": "Gasgoo, lidar for robots, with GGII data",
+     "url": "https://autonews.gasgoo.com/articles/news/lidar-growth-accelerates-as-non-automotive-markets-take-off-2074499746373615616",
+     "fecha": "2026-07-07"
+    },
+    {
+     "es": "36Kr, visión 3D para robots, con datos de Frost & Sullivan",
+     "en": "36Kr, 3D vision for robots, with Frost & Sullivan data",
+     "url": "https://eu.36kr.com/en/p/4003083020865408",
+     "fecha": "2026-09-29"
+    }
+   ],
+   "lista": [
+    {
+     "id": "hesai",
+     "es": "Fabrica sensores láser para coches y robots.",
+     "en": "Makes lidar sensors for cars and robots.",
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402278.pdf",
+     "fecha": "2026-04-24"
+    },
+    {
+     "id": "orbbec",
+     "es": "Fabrica cámaras que miden la distancia, para robots y otros aparatos.",
+     "en": "Makes depth cameras for robots and other devices.",
+     "cuota": {
+      "valor": 29,
+      "es": "Cuota: 29 % de la visión 3D para robots en 2025.",
+      "en": "Share: 29% of 3D vision for robots in 2025."
+     },
+     "pct": null,
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202604191821320839_1.pdf",
+     "fecha": "2026-04-20"
+    },
+    {
+     "id": "robosense",
+     "es": "Fabrica sensores láser. Es la que más vende para robots.",
+     "en": "Makes lidar sensors. It sells the most for robots.",
+     "pct": 36.6,
+     "seg": 709.841,
+     "total": 1941.008,
+     "moneda": "CNY",
+     "segmento": {
+      "es": "sensores láser para robots y otros usos que no son coches",
+      "en": "lidar sensors for robots and other uses that are not cars"
+     },
+     "periodo": {
+      "es": "en 2025",
+      "en": "in 2025"
+     },
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400954.pdf",
+     "fecha": "2026-04-24"
+    }
+   ],
+   "fuera": [],
+   "falta": {
+    "es": "Los sensores de los robots son de varios tipos. Aquí solo están los de visión y los láser.",
+    "en": "Robots use several kinds of sensors. Only vision and lidar are covered here."
+   }
+  },
+  "robot/baterias": {
+   "revisado": "2027-01-02",
+   "orden": "alfabetico",
+   "criterio": [],
+   "lista": [],
+   "fuera": [],
+   "ninguna": {
+    "es": "No se ha encontrado una fuente fiable que diga quién vende más baterías para robots. Las mayores fábricas de celdas son las de la cadena «Coche eléctrico».",
+    "en": "No reliable source was found that says who sells the most batteries for robots. The largest cell factories are those in the “Electric car” chain."
+   }
   }
  }
 }

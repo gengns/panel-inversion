@@ -1571,6 +1571,7 @@
  "cad.cot.sincomprobar": "How much of its revenue comes from this activity was not found, {periodo}.",
  "cad.cot.cuentas.medio": "Company accounts, read in a news outlet",
  "cad.pais.ie": "Ireland",
+ "cad.pais.se": "Sweden",
  "cad.cot.peso.base": "no label",
  "cad.cot.tope": "{pct} at most"
 }
